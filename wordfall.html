@@ -2226,6 +2226,8 @@ body[data-v="puzzle"] .hz-panel,body[data-v="puzzle"] .atk{display:none}
 .m-modes .ht-cap{transition:background .15s}
 .m-modes .ht-cap:hover{background:color-mix(in srgb,var(--mc) 20%,#0d0b1fd0)}
 .rk-tiers{transform:scale(1.15)}
+/* The Ranked badges sit in the middle of the art box, not on its floor. */
+.ha .pc-pane[data-p="ranked"] .pd-art{place-items:center}
 /* Versus card: the bot slider and the room panel (in place of the art and description). */
 .vs-n .tc-k{display:flex;justify-content:space-between;gap:8px}
 .vs-n .tc-k b{color:var(--fg);font:800 12px var(--f-ui);letter-spacing:0;text-transform:none}
@@ -6657,16 +6659,19 @@ function syncSeedText() {
   document.querySelectorAll('#playCard .pm-k').forEach(k => { k.textContent = `${k.dataset.play} · ${seedWords ? 'seed: ' + seedWords : 'random seed'}`; });
 }
 // Scale each card's art to fit the room its pane leaves it (the box sizes never change).
+// On phones and tablets the small block examples grow to fill the art box (desktop keeps its 1.2x cap).
 function fitArt() {
+  const narrow = matchMedia('(max-width:1020px)').matches;
   for (const a of document.querySelectorAll('.ha .pd-art:not(.vs-room)')) {
     const k = [...a.children].find(c => !c.hidden && getComputedStyle(c).display !== 'none');
     if (!k) continue;
-    const max = k.classList.contains('ha-board') && !k.classList.contains('big') ? 1.2 : 1;
+    const board = k.classList.contains('ha-board') && !k.classList.contains('big'), grow = board && narrow;
+    const max = board ? (grow ? 2.6 : 1.2) : 1;
     k.style.setProperty('--fit', '1');
     const kr = k.getBoundingClientRect(), cs = getComputedStyle(a);
     const ah = a.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), aw = a.clientWidth;
     if (!kr.height || !kr.width || !aw) continue;
-    const f = Math.min(max, ah / kr.height, aw / kr.width);
+    const f = Math.min(max, ah / kr.height * (grow ? 0.96 : 1), aw / kr.width * (grow ? 0.92 : 1));
     k.style.setProperty('--fit', Math.max(0.3, f).toFixed(3));
     k.style.visibility = f < 0.42 ? 'hidden' : '';
   }
