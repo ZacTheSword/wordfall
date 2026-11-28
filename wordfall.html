@@ -2438,8 +2438,8 @@ body[data-v="puzzle"] .hz-panel,body[data-v="puzzle"] .atk{display:none}
 .inc-s{display:none}
 :root{--nfb:0px;--lift:0px}
 /* Change mode tile: Today's drop picks its own seed and is always solo, so those go; the tile wears the picked mode. */
-#hbModes.daily .pc-seed,#hbModes.daily .qs-way{display:none}
-#hbModes.daily .qs-grid{max-width:320px}
+/* Today's drop hides the seed and Solo / VS in place, so the icons don't move when you switch to it. */
+#hbModes.daily .pc-seed,#hbModes.daily .qs-way{visibility:hidden}
 .m-modes[data-m="daily"]{--mc:var(--bank)}.m-modes[data-m="practice"]{--mc:var(--o-clear)}.m-modes[data-m="bot"]{--mc:var(--o-clear)}.m-modes[data-m="online"]{--mc:var(--o-clear)}.m-modes[data-m="ranked"]{--mc:#9d8bff}.m-modes[data-m="tut"]{--mc:var(--full)}
 .m-modes[data-v="puzzle"]{--mc:#6fe3c4}.m-modes[data-v="chaos"]{--mc:#ff4f9a}.m-modes[data-v="amnesia"]{--mc:#b8a7ff}.m-modes[data-v="bounty"]{--mc:#ffc94a}.m-modes[data-v="rot"]{--mc:#9fdcff}
 .m-modes[data-v="puzzle"] .ht-art{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 60%),linear-gradient(#6fe3c40e 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#6fe3c40e 1px,transparent 1px) 0 0/22px 22px,linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,var(--well)),var(--well))}
