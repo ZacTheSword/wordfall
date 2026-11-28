@@ -48,5 +48,18 @@ head = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
 os.makedirs(OUT_DIR, exist_ok=True)
 with open(os.path.join(OUT_DIR, "index.html"), "w", encoding="utf8") as f:
     f.write(head + src + "\n</body></html>\n")
+# Security headers. Netlify reads _headers from the published folder, drag-and-drop deploys included
+# (netlify.toml's [[headers]] only apply to CLI and Git deploys).
+#   object-src / base-uri: no plugins, and an injected <base> tag can't redirect the page's links and scripts.
+#   form-action: forms only post back to this site.  frame-ancestors: other sites can't frame the game.
+# script-src isn't locked down yet: Netlify's badge runs inline scripts inside an iframe that would inherit it.
+CSP = "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+with open(os.path.join(OUT_DIR, "_headers"), "w", encoding="utf8") as f:
+    f.write("/*\n"
+            f"  Content-Security-Policy: {CSP}\n"
+            "  X-Content-Type-Options: nosniff\n"
+            "  Referrer-Policy: strict-origin-when-cross-origin\n"
+            "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n"
+            "  Cache-Control: public, max-age=0, must-revalidate\n")
 print("Wrote", os.path.join(OUT_DIR, "index.html"), "| Online:", "Supabase" if url else "off",
       f"| left out {n_html + n_code} artifact-only blocks")

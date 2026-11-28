@@ -41,10 +41,12 @@ drop policy if exists "announcements are public" on public.announcements;
 create policy "announcements are public" on public.announcements for select using (true);
 
 -- One message every 3 seconds per player; spaces trimmed; the time is always the server's.
+-- Control characters, zero-width characters and text-direction overrides (which can make a message
+-- read differently from what was typed) become spaces, the same as the game does when it shows them.
 create or replace function public.chat_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  new.body := btrim(regexp_replace(new.body, '\s+', ' ', 'g'));
+  new.body := btrim(regexp_replace(regexp_replace(new.body, '[[:cntrl:]​-‏‪-‮⁦-⁩﻿]', ' ', 'g'), '\s+', ' ', 'g'));
   new.created_at := now();
   if exists (select 1 from public.chat_messages
              where user_id = new.user_id and created_at > now() - interval '3 seconds') then

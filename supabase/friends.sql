@@ -27,6 +27,9 @@ create table if not exists public.direct_messages (
   created_at timestamptz not null default now(),
   check (sender <> recipient)
 );
+-- An invite's mode is one of the game's mode keys (lowercase letters), never free text.
+alter table public.direct_messages drop constraint if exists dm_mode_key;
+alter table public.direct_messages add constraint dm_mode_key check (mode is null or mode ~ '^[a-z]{1,16}$') not valid;
 create index if not exists direct_messages_recipient on public.direct_messages (recipient, id desc);
 create index if not exists direct_messages_sender on public.direct_messages (sender, id desc);
 
@@ -67,10 +70,11 @@ create policy "messages: send to a friend" on public.direct_messages for insert 
       and ((f.a = sender and f.b = recipient) or (f.a = recipient and f.b = sender))));
 
 -- One message a second per player; spaces trimmed; the time is always the server's.
+-- Control, zero-width and text-direction characters become spaces (see chat_guard in chat.sql).
 create or replace function public.dm_guard() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin
-  new.body := btrim(regexp_replace(new.body, '\s+', ' ', 'g'));
+  new.body := btrim(regexp_replace(regexp_replace(new.body, '[[:cntrl:]​-‏‪-‮⁦-⁩﻿]', ' ', 'g'), '\s+', ' ', 'g'));
   new.created_at := now();
   if exists (select 1 from public.direct_messages
              where sender = new.sender and created_at > now() - interval '1 second') then

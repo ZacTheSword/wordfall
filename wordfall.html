@@ -3045,7 +3045,8 @@ const store = {
   set(k, v) { this.mem.set(k, String(v)); try { localStorage.setItem(k, v); } catch {} if (syncSt) syncTouch(k); },
 };
 // Seed words: typed on the play card (or in an online room); empty means a fresh random seed each game.
-const normSeed = t => String(t || '').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 40);
+// Control, zero-width and text-direction characters become spaces (seeds travel between players in online rooms).
+const normSeed = t => String(t || '').replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁦-⁩]/g, ' ').trim().toLowerCase().replace(/\s+/g, ' ').slice(0, 40);
 let seedWords = normSeed(store.get('wordfall-seed'));
 // "#1234567890" in the seed box replays that exact seed (the copy-seed buttons hand these out).
 const seedNum = w => { const m = /^#(\d{1,10})$/.exec(String(w || '').trim()); return m && +m[1] < 2 ** 32 ? +m[1] >>> 0 : null; };
@@ -7493,7 +7494,7 @@ function hcCount(t, n) {
   setText($('#' + dot), n > 0 ? cap99(n) : '');
   if (tab) tab.setAttribute('aria-label', n > 0 ? `${name}, ${cap99(n)} new` : name);
 }
-const cleanMsg = v => String(v || '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, CHAT_LEN);
+const cleanMsg = v => String(v || '').replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, CHAT_LEN);
 const chatMe = () => lb.self ? (acct.user ? acct.user.id : null) : lb.uid;
 function chatAgo(t) {
   const d = (Date.now() - t) / 1000;
