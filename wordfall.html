@@ -2572,6 +2572,36 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
   html.g8 .wellwrap{--pzc:clamp(10px, min(calc((100vw - 60px - (var(--gn) - 8) * 2px) / var(--gn)), calc((100svh - 400px - var(--lift, 0px) - (var(--gn) - 8) * var(--pg)) / var(--gn))), 46px)}
   html.g8 body.versus .wellwrap{--pzc:clamp(10px, min(calc((100vw - 60px - (var(--gn) - 8) * 2px) / var(--gn)), calc((100svh - 454px - var(--lift, 0px) - (var(--gn) - 8) * var(--pg)) / var(--gn))), 46px)}
 }
+/* Puzzle Box's finished box in results and History: the box beside a fixed-height note on what a tile made. */
+.ptag.p-box{color:#b8a7ff;border-color:#b8a7ff55;letter-spacing:.02em;text-transform:none}
+.pzm-box{--pzw:300px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px;align-items:flex-start;margin:14px 0 4px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:color-mix(in srgb,var(--well) 70%,transparent)}
+.pzm-side{flex:1 1 220px;min-width:0}
+.pzm-box>.rs-h{flex:1 0 100%;margin:0}
+.pzm-info{height:4.2em;margin:0;overflow:hidden;font:600 13px/1.4 var(--f-ui);color:var(--muted)}
+.pzm-info b{color:var(--fg)}
+.pzm-w{display:inline-block;margin:2px 6px 0 0;padding:0 6px;border-radius:5px;background:#6fe3c422;color:#a6f2dd;font:700 11.5px/1.6 var(--f-ui)}
+.pzm-w.ban{background:#ff7d7d22;color:#ff9f9f}
+.pzm-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font:600 11px/1.4 var(--f-ui);color:var(--muted)}
+.pzm-key span{display:inline-flex;align-items:center;gap:5px}
+.pzm-key i{width:11px;height:11px;border-radius:3px;background:var(--tile)}
+.pzm-key i.lit{background:#a6f2dd}.pzm-key i.ban{background:#ff9f9f}.pzm-key i.st{background:#6d6791}.pzm-key i.wc{background:var(--tile);box-shadow:inset 0 0 0 2px #ffc94a}
+.pzm-box.n12{--pzw:380px}.pzm-box.n20{--pzw:440px}
+.pzm{--g:3px;flex:0 1 var(--pzw);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g);width:var(--pzw);max-width:100%;padding:6px;box-sizing:border-box;background:var(--well);border:1px solid var(--line2);border-radius:10px;container-type:inline-size}
+.pzm.n12{--g:2px}
+.pzm.n20{--g:1px}
+.pzm i{aspect-ratio:1;display:grid;place-items:center;border-radius:max(2px,calc(100cqw / var(--n) * .14));font:800 calc(100cqw / var(--n) * .5)/1 var(--f-ui);font-style:normal;background:var(--empty);color:var(--ink);transition:opacity .15s,box-shadow .15s}
+.pzm i.st{background:#6d6791;box-shadow:inset 0 -2px 0 #0000005c}
+.pzm i.t{background:var(--tile);box-shadow:inset 0 -2px 0 #bbb;cursor:default}
+.pzm i.t.lit{background:linear-gradient(160deg,#e6fff8,#a6f2dd 60%,#6fe3c4);color:#063d31;box-shadow:inset 0 -2px 0 #23977a;cursor:pointer}
+.pzm i.t.lit.ban{background:linear-gradient(160deg,#ffe4e4,#ff9f9f 60%,#e8605f);color:#4a0d0d;box-shadow:inset 0 -2px 0 #a8333a}
+.pzm i.t.wc{box-shadow:inset 0 -2px 0 #bbb,inset 0 0 0 2px #ffc94a}
+.pzm i.t.lit.wc{box-shadow:inset 0 -2px 0 #23977a,inset 0 0 0 2px #ffc94a}
+.pzm.focus i:not(.on){opacity:.3}
+.pzm i.t.on{box-shadow:0 0 0 1.5px #fff,0 0 10px #6fe3c4}
+.pzm i.t.lit.ban.on{box-shadow:0 0 0 1.5px #fff,0 0 10px #ff7d7d}
+.pzm i.t.sel{outline:2px solid #ffc94a;outline-offset:1px;z-index:1}
+.pzm i.t:focus-visible{outline:2px solid #ffc94a;outline-offset:1px}
+@media (max-width:600px){.pzm-box{padding:12px}}
 </style>
 
 <div class="app" id="app">
@@ -3095,6 +3125,10 @@ function paceSteps(p, n) { const P = PACES[p], e = P.easy; n = Math.max(0, n);
 const rungMult = (p, r) => (1 + MULT_STEP * Math.max(0, r)) * PACES[p].bonus;
 const fmtX = v => '×' + String(+(+v).toFixed(2));
 const paceTag = p => PACES[p] ? `<span class="ptag p-${p}" title="Played at ${PACES[p].name} speed">${PACES[p].name}</span>` : '';
+// Puzzle Box is always Slow, so its runs are tagged with the box size instead.
+const boxTag = z => { const S = PUZZLE_SIZES[pzSizeOf(z)]; return `<span class="ptag p-box" title="Played in the ${S.name} box (${S.n}×${S.n})">${S.n}×${S.n}</span>`; };
+const isBox = r => !!r && r.variant === 'puzzle' && !!r.box8;
+const runTag = r => isBox(r) ? boxTag(r.size) : paceTag(r.pace);
 const PACE_KEYS = ['slow', 'normal', 'fast'];
 const paceOf = p => PACES[p] ? p : 'normal';
 const blocksToTop = p => paceStepAt(paceOf(p), TOP_RUNG - PACES[paceOf(p)].start);
@@ -3948,7 +3982,7 @@ class Board {
       this.banned = [...AMN_START]; this.banIdx = 0; this.banAt = AMN_EVERY;
     }
     if (this.variant === 'bounty') { this.bounties = []; this.bountyX = 1; this.bountyAt = 0; this.bountyN = 0; this.bountyBag = []; }
-    if (this.variant === 'puzzle') { this.litKeys = new Set(); this.bonusN = 0; this.bonusBag = {}; this.wotd = this.bonusDraw(PUZZLE_BONUS_FROM); this.pzStones(PUZZLE_SIZES[this.pzSize].stones); }
+    if (this.variant === 'puzzle') { this.litKeys = new Set(); this.pzw = []; this.bonusN = 0; this.bonusBag = {}; this.wotd = this.bonusDraw(PUZZLE_BONUS_FROM); this.pzStones(PUZZLE_SIZES[this.pzSize].stones); }
     if (this.variant === 'chaos') { this.chaos = null; this.chaosAt = CHAOS_FIRST; this.chaosBag = []; this.chaosLast = ''; this.chaosNext = this.chaosDraw(); }
   }
   modeTick() {
@@ -4022,12 +4056,15 @@ class Board {
     const { fresh, combo, n } = puzzleDrop(g, this.litKeys, this.bans, this.wotd);
     for (const h of fresh) {
       this.litKeys.add(h.dir + h.key);
-      for (const [x, y] of h.cells) { const c = g[y][x]; c.lit = true; c[h.dir === 'h' ? 'litH' : 'litV'] = true; if (!h.ban) c.litOk = true; }
+      // Every word lit, and which tiles it used, for the finished box in results and History.
+      h.wi = this.pzw.push([h.word, 0, h.dir, h.ban ? 1 : 0]) - 1;
+      for (const [x, y] of h.cells) { const c = g[y][x]; (c.wi || (c.wi = [])).push(h.wi); c.lit = true; c[h.dir === 'h' ? 'litH' : 'litV'] = true; if (!h.ban) c.litOk = true; }
     }
     const rockHit = new Set();
     for (const h of fresh) {
       if (h.ban) { this.run.bannedHits++; this.h('toast', `${h.dir === 'v' ? '↓ ' : ''}${h.word.toUpperCase()} was already scored`, 'bad'); continue; }
       const got = this.pts(h.base), mult = +((1 + CROSS_X * h.cross + ROCK_X * h.rock) * combo).toFixed(2);
+      this.pzw[h.wi][1] = got;
       this.score += got; this.words++; this.noteWord(h.word);
       this.run.litWords++; this.run.crossings += h.cross;
       if (h.rock) { this.run.rockWords = (this.run.rockWords || 0) + 1; for (const [x, y] of h.rockCells) rockHit.add(x + ',' + y); }
@@ -4059,7 +4096,7 @@ class Board {
       for (const h of puzzleDrop(this.grid, this.litKeys, this.bans, this.wotd).fresh) if (!h.ban) v += h.base + (h.word === this.wotd ? 1e6 : 0);
       if (v > bv) { bv = v; best = ch; }
     }
-    c.ch = best; c.id = this.uid++; c.wildFx = performance.now() + 900;
+    c.ch = best; c.wc = true; c.id = this.uid++; c.wildFx = performance.now() + 900;
   }
   // Puzzle Box's power: the falling piece becomes a single ★ tile where it is. Three to spend each game.
   useWild() {
@@ -6263,7 +6300,7 @@ function renderHist() {
   if (last) {
     const top = Math.max(...runs.map(r => +r.score || 0)), best = runs.length > 1 && +last.score > 0 && +last.score >= top;
     $('#hbHist').innerHTML = `<span class="ha-k">${best ? '★ New best!' : 'Last run'}</span><b class="ha-big">${n0(last.score)}</b>`
-      + `<span class="ha-s">${esc(MODE_NAME(last))} · ${+last.words || 0} word${+last.words === 1 ? '' : 's'}${paceTag(last.pace)}</span>`
+      + `<span class="ha-s">${esc(MODE_NAME(last))} · ${+last.words || 0} word${+last.words === 1 ? '' : 's'}${runTag(last)}</span>`
       + `<span class="h2-chips"><span class="h2-chip">📜 ${runs.length} run${runs.length === 1 ? '' : 's'}</span><button class="h2-chip" id="hbWords" type="button">📊 Wordstistics</button></span>`;
     $('#hbWords').onclick = () => { histPane = 'words'; openPage('hist'); };
   } else $('#hbHist').innerHTML = '<span class="ha-k">No runs yet</span><span class="ha-s">Finish a game and it shows up here, with every word you scored.</span>';
@@ -8786,21 +8823,21 @@ function modeBests() {
   for (const x of Array.isArray(rs) ? rs : []) {
     if (!x || typeof x !== 'object') continue;
     const v = MODES[x.variant] ? x.variant : 'classic', sc = cs(x.score);
-    if (sc && (!m[v] || sc > m[v].s)) m[v] = { s: sc, p: PACES[x.pace] ? x.pace : 'normal', at: +x.at || 0 };
+    if (sc && (!m[v] || sc > m[v].s)) m[v] = { s: sc, p: PACES[x.pace] ? x.pace : 'normal', at: +x.at || 0, ...(isBox(x) ? { z: pzSizeOf(x.size) } : {}) };
   }
   return m;
 }
 function noteModeBest(e) {
   const m = modeBests(), v = e.variant || 'classic', sc = cleanScore(e.score);
   if (!sc || (m[v] && +m[v].s >= sc)) return;
-  m[v] = { s: sc, p: e.pace || 'normal', at: e.at || Date.now() };
+  m[v] = { s: sc, p: e.pace || 'normal', at: e.at || Date.now(), ...(isBox(e) ? { z: pzSizeOf(e.size) } : {}) };
   store.set('wordfall-modebest', JSON.stringify(m));
 }
 function renderModeBest() {
   const pc = $('#playCard'); if (!pc) return;
   const v = pc.dataset.v || 'classic', b = modeBests()[v], el = $('#pcBest');
   el.classList.toggle('none', !b);
-  $('#pcBestV').innerHTML = b ? `${(+b.s || 0).toLocaleString()} ${paceTag(b.p)}` : 'No runs yet';
+  $('#pcBestV').innerHTML = b ? `${(+b.s || 0).toLocaleString()} ${v === 'puzzle' && b.z ? boxTag(b.z) : paceTag(b.p)}` : 'No runs yet';
 }
 const getRuns = () => savedRuns().slice();
 // A run's stats for its mode (saved with the run, shown in History).
@@ -8810,7 +8847,7 @@ function modeStats(B, v) {
   if (v === 'bounty') return { bounties: r.bounties, bountyMax: r.bountyMax, bountyMissed: r.bountyMissed };
   if (v === 'puzzle') return { litWords: r.litWords, crossings: r.crossings, litTiles: B.litCount(), timeUp: !!B.timeUp,
     maxCombo: r.maxCombo || 0, bonusWords: r.bonusWords || 0, wildsUsed: (r.powers && r.powers.wild) || 0, taken: r.bannedHits || 0, box8: 1, rockWords: r.rockWords || 0,
-    size: B.pzSize || 's', raw: B.bonusDone ? B.rawScore : B.score };
+    size: B.pzSize || 's', raw: B.bonusDone ? B.rawScore : B.score, box: pzBoxOf(B) };
   if (v === 'chaos') return { events: r.events, blasted: r.blasted, wilds: r.wilds, tilts: r.tilts };
   return {};
 }
@@ -9104,11 +9141,99 @@ function seedBtn(r, cls = 'seedbtn') {
   const md = MODES[r.variant] ? MODES[r.variant].name : 'Classic';
   return `<button type="button" class="${cls}" data-seed="${esc(code)}" title="Copy this seed. Paste it into the seed box with ${esc(md)} picked to play the same run again." aria-label="Copy seed ${esc(code)}"><svg class="ps-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5V8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 9.2C7.9 6 5.7 4.1 2.2 4.2 2.2 7.5 4.5 9.4 8 9.2Z"/><path d="M8 7.9C8.2 4.7 10.3 2.7 13.8 2.8 13.8 6.1 11.5 8.1 8 7.9Z"/></svg><b>${esc(code)}</b><span class="cp-ic">Copy</span></button>`;
 }
+/* ----- Puzzle Box: the finished box, in results and History -----
+   Saved with the run as { n, g, w, c }: g has one character per cell (a letter, upper case when a wildcard
+   made it, # for a stone, . for empty), w lists every word lit as [word, points, 'h' or 'v', 1 if taken],
+   and c lists each lettered cell that's in a word as [cell index, word index, ...]. */
+const PZW_MAX = 400;
+function pzBoxOf(B) {
+  const g = B.grid, n = g[0].length, c = [];
+  let t = '';
+  for (let y = 0; y < g.length; y++) for (let x = 0; x < n; x++) {
+    const e = g[y][x];
+    t += !e ? '.' : e.stone ? '#' : /^[a-z]$/.test(e.ch) ? (e.wc ? e.ch.toUpperCase() : e.ch) : '.';
+    const wi = e && !e.stone && Array.isArray(e.wi) ? e.wi.filter(i => i < PZW_MAX) : [];
+    if (wi.length) c.push([y * n + x, ...wi]);
+  }
+  return { n, g: t, w: (B.pzw || []).slice(0, PZW_MAX), c };
+}
+// Checked on the way in, so a run from someone else's profile can only ever draw letters and numbers.
+function pzBoxClean(b) {
+  if (!b || typeof b !== 'object') return null;
+  const n = +b.n;
+  if (!Object.values(PUZZLE_SIZES).some(S => S.n === n)) return null;
+  const g = typeof b.g === 'string' ? b.g : '';
+  if (g.length !== n * n || /[^a-zA-Z#.]/.test(g)) return null;
+  const w = (Array.isArray(b.w) ? b.w : []).slice(0, PZW_MAX).map(e => Array.isArray(e)
+    ? [String(e[0] || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 24), Math.max(0, Math.min(1e9, Math.round(+e[1] || 0))), e[2] === 'v' ? 'v' : 'h', e[3] ? 1 : 0]
+    : ['', 0, 'h', 0]);
+  const c = (Array.isArray(b.c) ? b.c : []).slice(0, n * n)
+    .filter(e => Array.isArray(e) && Number.isInteger(e[0]) && e[0] >= 0 && e[0] < n * n)
+    .map(e => [e[0], ...e.slice(1, 13).filter(i => Number.isInteger(i) && i >= 0 && i < w.length)]);
+  return { n, g, w, c };
+}
+const PZM_HINT = 'Hover or tap a letter to see the words it made and what they scored.';
+function pzMapHTML(r) {
+  const b = pzBoxClean(r.box);
+  if (!b) return '';
+  const at = new Map(b.c.map(([k, ...ix]) => [k, ix]));
+  let t = '';
+  for (let k = 0; k < b.n * b.n; k++) {
+    const ch = b.g[k], ix = at.get(k) || [];
+    if (ch === '.') { t += '<i class="e"></i>'; continue; }
+    if (ch === '#') { t += '<i class="st"></i>'; continue; }
+    const cls = ix.length ? (ix.some(i => !b.w[i][3]) ? ' lit' : ' lit ban') : '';
+    t += `<i class="t${cls}${ch < 'a' ? ' wc' : ''}" data-k="${k}"${ix.length ? ` data-w="${ix.join(' ')}" tabindex="0"` : ''}>${ch.toUpperCase()}</i>`;
+  }
+  const legend = [['lit', 'Lit word'], ...(b.w.some(e => e[3]) ? [['ban', 'Already taken']] : []), ...(b.g.includes('#') ? [['st', 'Stone']] : []),
+    ...(/[A-Z]/.test(b.g) ? [['wc', 'From a wildcard']] : [])];
+  return `<div class="pzm-box n${b.n}" style="${rcStyle('puzzle')}"><h3 class="rs-h">Final box</h3><div class="pzm n${b.n}" style="--n:${b.n}" data-words="${esc(JSON.stringify(b.w))}">${t}</div>
+    <div class="pzm-side">
+    <p class="pzm-info" aria-live="polite">${PZM_HINT}</p>
+    <p class="pzm-key">${legend.map(([k, nm]) => `<span><i class="${k}"></i>${nm}</span>`).join('')}</p></div></div>`;
+}
+// Show one tile: light up every tile in the words it's part of, and say what they scored.
+function pzmShow(m, t) {
+  const W = m._w || (m._w = (() => { try { return JSON.parse(m.dataset.words || '[]'); } catch { return []; } })());
+  const info = m.parentElement.querySelector('.pzm-info');
+  m.querySelectorAll('.on,.sel').forEach(e => e.classList.remove('on', 'sel'));
+  if (!t) { m.classList.remove('focus'); if (info) info.textContent = PZM_HINT; return; }
+  const ix = (t.dataset.w || '').split(' ').filter(Boolean).map(Number).filter(i => W[i]);
+  t.classList.add('sel');
+  m.classList.toggle('focus', ix.length > 0);
+  if (ix.length) m.querySelectorAll('[data-w]').forEach(e => { if (e.dataset.w.split(' ').some(i => ix.includes(+i))) e.classList.add('on'); });
+  if (!info) return;
+  const L = UP(t.textContent), wc = t.classList.contains('wc') ? ' · from a wildcard' : '';
+  if (!ix.length) { info.innerHTML = `<b>${L}</b>${wc} · not part of a word`; return; }
+  const pts = ix.reduce((a, i) => a + (+W[i][1] || 0), 0);
+  info.innerHTML = `<b>${L}</b>${wc} · ${ix.length} word${ix.length === 1 ? '' : 's'} · <b>+${n0(pts)}</b><br>`
+    + ix.map(i => { const [w, p, d, ban] = W[i]; return `<span class="pzm-w${ban ? ' ban' : ''}">${d === 'v' ? 'down ' : ''}${UP(w)} ${ban ? 'taken' : '+' + n0(p)}</span>`; }).join(' ');
+}
+const pzmTile = e => e.target && e.target.closest ? e.target.closest('.pzm i.t') : null;
+document.addEventListener('pointerover', e => {
+  if (e.pointerType !== 'mouse') return;
+  const t = pzmTile(e); if (t) pzmShow(t.parentElement, t);
+});
+document.addEventListener('pointerout', e => {
+  if (e.pointerType !== 'mouse') return;
+  const m = e.target && e.target.closest ? e.target.closest('.pzm') : null;
+  if (!m || (e.relatedTarget && m.contains(e.relatedTarget))) return;
+  pzmShow(m, m.querySelector('i.t.pin'));
+});
+document.addEventListener('click', e => {
+  const t = pzmTile(e); if (!t) return;
+  const m = t.parentElement, was = t.classList.contains('pin');
+  m.querySelectorAll('.pin').forEach(x => x.classList.remove('pin'));
+  if (was) { pzmShow(m, null); return; }
+  t.classList.add('pin'); pzmShow(m, t);
+});
+document.addEventListener('focusin', e => { const t = pzmTile(e); if (t) pzmShow(t.parentElement, t); });
+
 function runBody(r, opt = {}) {
   const fav = favWord(r.list), pw = r.powers || {}, used = POWERS.filter(k => +pw[k] > 0);
   const kind = k => k === 'v' ? 'v' : k === 'f' ? 'f' : 'h';
   const chart = tlHTML(r);
-  return `<div class="rb${chart ? ' has-tl' : ''}"><div class="rb-when"><p>${fmtWhen(r.at)} · ${modeName(runVar(r))}${PACES[r.pace] ? ` · ${PACES[r.pace].name} speed` : ''} · ${fmtUp(+r.time || 0)}${r.place ? ` · placed #${+r.place} of ${+r.players}` : ''}${r.quit ? ' · left early' : ''}</p>${opt.seed === false ? '' : seedBtn(r)}</div>
+  return `<div class="rb${chart ? ' has-tl' : ''}"><div class="rb-when"><p>${fmtWhen(r.at)} · ${modeName(runVar(r))}${isBox(r) ? ` · ${PUZZLE_SIZES[pzSizeOf(r.size)].name} box, ${PUZZLE_SIZES[pzSizeOf(r.size)].n}×${PUZZLE_SIZES[pzSizeOf(r.size)].n}` : PACES[r.pace] ? ` · ${PACES[r.pace].name} speed` : ''} · ${fmtUp(+r.time || 0)}${r.place ? ` · placed #${+r.place} of ${+r.players}` : ''}${r.quit ? ' · left early' : ''}</p>${opt.seed === false ? '' : seedBtn(r)}</div>
     <div class="rb-top">${chart}
     <div class="rs-grid rb-tiles">
       ${rsTile('Words', +r.words || 0, `${+r.vert || 0} down · ${+r.full || 0} full row${+r.full === 1 ? '' : 's'}`)}
@@ -9120,6 +9245,7 @@ function runBody(r, opt = {}) {
       ${r.wotd && !r.box8 ? rsTile(r.mode === 'daily' ? 'Word of the day' : 'Bonus word', UP(r.wotd), r.wotdHit ? '✓ scored · ×2' : 'not scored') : ''}
       ${rsTile('Blocks placed', +r.placed || 0)}
     </div></div>
+    ${isBox(r) ? pzMapHTML(r) : ''}
     <div class="rb-mid"><div class="rb-col"><h3 class="rs-h">Words by length</h3>
     ${rsBars(r.len || {})}</div>
     <div class="rb-col"><h3 class="rs-h">Every word, in order</h3>
@@ -9607,7 +9733,8 @@ function pfClean(r) {
     list: (Array.isArray(r.list) ? r.list : []).slice(0, 400).filter(e => Array.isArray(e) && word(e[0])).map(e => [word(e[0]).toLowerCase(), num(e[1]), e[2] === 'v' || e[2] === 'f' ? e[2] : 'h']),
     place: num(r.place), players: num(r.players), timeUp: !!r.timeUp };
   for (const k of ['iceWords', 'fireWords', 'iceThawed', 'iceMelted', 'iceShattered', 'rotted', 'rottedWords', 'burned', 'forgot', 'memWords', 'bounties', 'bountyMax',
-    'bountyMissed', 'litWords', 'crossings', 'litTiles', 'rockWords', 'events', 'blasted', 'wilds', 'tilts']) if (r[k] != null) o[k] = num(r[k]);
+    'bountyMissed', 'litWords', 'crossings', 'litTiles', 'rockWords', 'events', 'blasted', 'wilds', 'tilts', 'box8', 'maxCombo', 'bonusWords', 'wildsUsed', 'taken', 'raw']) if (r[k] != null) o[k] = num(r[k]);
+  if (o.variant === 'puzzle') { if (PUZZLE_SIZES[r.size]) o.size = r.size; const bx = pzBoxClean(r.box); if (bx) o.box = bx; }
   if (DAY_RE.test(r.day)) o.day = r.day;
   if (r.seed != null && Number.isFinite(+r.seed)) o.seed = (+r.seed) >>> 0;
   return o;
@@ -9854,7 +9981,7 @@ function histChartHTML(list, f) {
 function runRowHTML(r, i, on, ranks, mark) {
   const v = runVar(r), dr = r.mode === 'daily' && r.day ? ranks[r.day] : null, rk = Array.isArray(dr) && +dr[2] === (+r.score || 0) ? dr : null;
   return `<button class="runrow${on ? ' on' : ''}" type="button" data-i="${i}" aria-pressed="${on}" style="${rcStyle(v)}">
-    <span class="rr-m"><b>${mark ? 'This run · ' : ''}${esc(MODE_NAME(r) + tlVs(r))}${paceTag(r.pace)}</b><small><span class="rr-v">${esc(MODES[v].name)}</span> · ${fmtWhen(r.at)}${r.quit ? ' · left early' : ''}</small></span>
+    <span class="rr-m"><b>${mark ? 'This run · ' : ''}${esc(MODE_NAME(r) + tlVs(r))}${runTag(r)}</b><small><span class="rr-v">${esc(MODES[v].name)}</span> · ${fmtWhen(r.at)}${r.quit ? ' · left early' : ''}</small></span>
     <span class="rr-w">${tlSpark(r)}${rk ? `<i class="tl-pill rr-rk">#${+rk[0]} of ${+rk[1]}</i> ` : ''}${+r.words || 0} word${+r.words === 1 ? '' : 's'}${r.wotdHit ? ' · ⭐' : ''}${r.place ? ' ' + tlResult(r) : ''}</span>
     <b class="rr-s">${n0(r.score)}</b></button>`;
 }
@@ -10463,7 +10590,9 @@ function endHero(c) {
   const sbtn = c.rec || game ? seedBtn(c.rec || { sw: game.seedWords, seed: game.seed, variant: game.variant }, 'es-chip seedbtn') : '';
   if (sbtn) chips.push(sbtn);
   const rp = c.rec ? c.rec.pace : game && game.pace;
-  if (PACES[rp]) chips.push(`<span class="es-chip pace-chip" title="Game speed and its points bonus">${PACES[rp].name} speed · ${fmtX(PACES[rp].bonus)} points</span>`);
+  const bz = c.rec ? (isBox(c.rec) ? c.rec.size : null) : game && game.variant === 'puzzle' ? game.pzSize : null;
+  if (bz) { const S = PUZZLE_SIZES[pzSizeOf(bz)]; chips.push(`<span class="es-chip pace-chip" title="Box size and its points multiplier">${S.name} box · ${S.n}×${S.n} · ×${S.x} points</span>`); }
+  else if (PACES[rp]) chips.push(`<span class="es-chip pace-chip" title="Game speed and its points bonus">${PACES[rp].name} speed · ${fmtX(PACES[rp].bonus)} points</span>`);
   if (c.unlocked && c.unlocked.length) chips.push(`<span class="es-chip gold">🎁 Unlocked: ${c.unlocked.map(esc).join(', ')}</span>`);
   for (const q of c.quests || []) chips.push(`<span class="es-chip gold q-chip">${esc(q)}</span>`);
   const sub = `<b>${c.words}</b> word${c.words === 1 ? '' : 's'} · <b>${fmtUp(c.time)}</b>${c.kind === 'solo' ? ` · best <b>${n0(c.best)}</b>` : ''}`;
