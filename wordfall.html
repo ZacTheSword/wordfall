@@ -9487,7 +9487,11 @@ function renderSettingsPage() {
     body = `<p class="set-note">Click a key to change it, × to remove it, or + to add another. P and Esc pause the game, and M mutes the music.</p>
       <div class="kb" id="setKeys"></div>
       <p class="set-note kb-msg" id="kbMsg" aria-live="polite"></p>
-      <div class="btnrow"><button class="btn sm ghostb" id="kbReset" type="button">Reset controls</button></div>`;
+      <div class="btnrow"><button class="btn sm ghostb" id="kbReset" type="button">Reset controls</button></div>
+      <h3>Holding left or right</h3>
+      <label class="set-row"><span>Start delay</span><input type="range" id="sDas" min="${DAS_MIN}" max="${DAS_MAX}" step="10" value="${settings.das}"><b id="sDasV">${settings.das}ms</b></label>
+      <label class="set-row"><span>Step gap</span><input type="range" id="sArr" min="0" max="${ARR_MAX}" step="5" value="${settings.arr}"><b id="sArrV">${settings.arr}ms</b></label>
+      <p class="set-note">How long you hold before the piece starts sliding, then the time between each step. A step gap of 0 slides straight to the wall.</p>`;
   }
   pgBody.innerHTML = `<div class="pg-side set-page"><nav class="pg-nav" aria-label="Settings sections">${SET_SECS.map(([id, n]) => `<button type="button" data-s="${id}" aria-current="${id === setSec ? 'true' : 'false'}"><span>${n}</span></button>`).join('')}</nav>
     <section class="pg-card set-sec"><h3>${SET_SECS.find(s => s[0] === setSec)[1]}</h3>${body}</section></div>`;
@@ -9528,7 +9532,15 @@ function renderSettingsPage() {
     pq('#sTutAgain').onclick = () => { closeOv(true); startTutorial('basics'); };
     pq('#sCalm').onchange = e => { settings.calm = e.target.checked; saveSettings(); document.documentElement.classList.toggle('calm', settings.calm); };
   } else {
-    pq('#kbReset').onclick = () => { Object.keys(KEYMAP).forEach(k => delete KEYMAP[k]); Object.assign(KEYMAP, KEY_DEFAULTS); store.set('wordfall-keys', ''); keyCap = null; kbMsg = 'Controls are back to the defaults.'; drawKeys(); };
+    pq('#kbReset').onclick = () => { Object.keys(KEYMAP).forEach(k => delete KEYMAP[k]); Object.assign(KEYMAP, KEY_DEFAULTS); store.set('wordfall-keys', ''); keyCap = null; kbMsg = 'Controls are back to the defaults.';
+      settings.das = 150; settings.arr = 35; saveSettings();
+      for (const id of ['sDas', 'sArr']) { const k = id === 'sDas' ? 'das' : 'arr'; pq('#' + id).value = settings[k]; setText(pq('#' + id + 'V'), settings[k] + 'ms'); }
+      drawKeys(); };
+    for (const [id, key] of [['sDas', 'das'], ['sArr', 'arr']]) {
+      const r = pq('#' + id);
+      r.oninput = () => { settings[key] = +r.value; setText(pq('#' + id + 'V'), r.value + 'ms'); };
+      r.onchange = () => saveSettings();
+    }
     drawKeys();
   }
 }
@@ -10232,9 +10244,40 @@ document.addEventListener('keydown', e => {
   const a = KEYMAP[k];
   if (!a) return;
   e.preventDefault();
-  if ((a === 'hard' || a === 'hold' || a === 'cycle' || a === 'rot' || a === 'power') && e.repeat) return;
+  if (e.repeat) return;               // held keys repeat on our own timer (holdTick), not the system's
   act(a);
+  if (HOLD_ACTS.has(a)) holdStart(k, a);
 });
+document.addEventListener('keyup', e => holdEnd(e.key.length === 1 ? e.key.toLowerCase() : e.key));
+// Held keys: left, right and soft drop repeat on the game clock instead of the system's key repeat, which waits
+// about half a second and then runs at whatever rate the computer is set to. The last direction pressed wins;
+// let go of it while still holding the other one and that one takes over.
+const HOLD_ACTS = new Set(['left', 'right', 'soft']);
+const SOFT_DAS = 80, SOFT_ARR = 35;  // soft drop: a short wait, then fast steps
+const held = { keys: new Map(), act: null, t: 0, armed: false };
+function holdStart(k, a) { held.keys.delete(k); held.keys.set(k, a); held.act = a; held.t = 0; held.armed = false; }
+function holdEnd(k) {
+  if (!held.keys.delete(k)) return;
+  const a = [...held.keys.values()].pop() || null;
+  if (a !== held.act) { held.act = a; held.t = 0; held.armed = false; }
+}
+function holdClear() { held.keys.clear(); held.act = null; held.t = 0; held.armed = false; }
+function holdTick(dt) {
+  const a = held.act, B = game && game.me;
+  if (!a || !B || B.phase !== 'play' || !B.cur) return;
+  const soft = a === 'soft', das = soft ? SOFT_DAS : settings.das, arr = soft ? SOFT_ARR : settings.arr;
+  held.t += dt;
+  if (!held.armed) { if (held.t < das) return; held.armed = true; held.t = arr; }  // first step lands right on the delay
+  if (arr <= 0) {                     // 0: slide to the wall (keeps trying, so it follows gaps as the piece falls)
+    const dx = a === 'left' ? -1 : 1;
+    let moved = false;
+    while (B.move(dx, 0)) moved = true;
+    if (moved && game.mode === 'online') netPush();
+    return;
+  }
+  for (let n = 0; held.t >= arr && n < 8; n++) { held.t -= arr; act(a); }
+  if (held.t >= arr) held.t = 0;      // a long hitch doesn't bank a burst of moves
+}
 let repT = null;
 const stopRep = () => { clearTimeout(repT); clearInterval(repT); repT = null; };
 document.querySelectorAll('#pad button').forEach(b => {
@@ -10251,8 +10294,8 @@ $('#btnMenu').onclick = () => {
   else showMenu(false);
 };
 $('#btnPause').onclick = () => pauseGame();
-window.addEventListener('blur', () => pauseGame());
-document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+window.addEventListener('blur', () => { holdClear(); pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { holdClear(); pauseGame(); } });
 
 /* ================= Music (synthesised live, no audio files) ================= */
 // An original 4-bar chiptune loop in A minor: Am – F – C – G. Bass, arpeggio, drums,
@@ -10262,6 +10305,10 @@ const settings = Object.assign({ music: 80, sfx: 85, lastMusic: 80, ghost: true,
 if (!store.get('wordfall-settings') && store.get('wordfall-music') === 'off') settings.music = 0;
 for (const k of ['music', 'sfx', 'lastMusic']) settings[k] = Math.max(0, Math.min(100, Math.round(+settings[k]) || 0));
 settings.ghost = settings.ghost !== false; settings.calm = settings.calm === true;
+// Held left/right: das = how long before the piece starts sliding, arr = ms between steps (0 slides straight to the wall).
+const DAS_MIN = 50, DAS_MAX = 300, ARR_MAX = 100;
+settings.das = Number.isFinite(+settings.das) ? Math.max(DAS_MIN, Math.min(DAS_MAX, Math.round(+settings.das))) : 150;
+settings.arr = Number.isFinite(+settings.arr) ? Math.max(0, Math.min(ARR_MAX, Math.round(+settings.arr))) : 35;
 const saveSettings = () => store.set('wordfall-settings', JSON.stringify(settings));
 const volGain = v => 1.25 * Math.pow(v / 100, 1.6);
 function applyVolumes() {
@@ -10845,7 +10892,7 @@ function frame(t) {
   const draw = !paused || !titleShown();
   if (draw && game && game.me) measureMeter();
   if (game && !paused && !game.over && !game.counting) {
-    if (game.me.phase !== 'over') game.me.tick(dt);
+    if (game.me.phase !== 'over') { holdTick(dt); game.me.tick(dt); }
     for (const b of game.bots) if (!game.over && b.board.phase !== 'over') { b.board.tick(dt); botStep(b, dt); }
     if (game.tut) tutTick(); else if (!coachEl.hidden) { coachEl.hidden = true; document.body.classList.remove('tutoring'); }
     if (versusMode() && !game.over) { tlSample(false); updateRise(); updateFinale(); broadcastBots(false); checkBattleEnd(); }
