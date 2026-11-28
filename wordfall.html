@@ -2061,7 +2061,7 @@ body[data-v="puzzle"] .hz-panel,body[data-v="puzzle"] .atk{display:none}
 .sw-chip.amn{background:#16122e;color:#e2dbff;border-color:#b8a7ff;box-shadow:0 0 16px -4px #b8a7ff}
 .sw-chip.chaos{background:#2a0b1c;color:#ffd1e6;border-color:#ff4f9a;box-shadow:0 0 16px -4px #ff4f9a}
 .sw-chip.clock{background:#2a0d12;color:#ffd0d6;border-color:var(--bad);box-shadow:0 0 16px -4px var(--bad)}
-/* ---------- Puzzle Box: the box (8×8, 12×12 or 20×20) ----------
+/* ---------- Puzzle Box: the box (8×8, 10×10 or 12×12) ----------
    --pzc is a box tile: small enough that 8 of them take the same width as the usual 6 (so the panels round
    the board don't move), and full size on roomy desktop screens. Set on .wellwrap and read inside it. */
 /* Any box size: the box takes the normal well's height (12 cells and their gaps); the 20-wide box uses thinner gaps.
@@ -3012,12 +3012,13 @@ const PUZZLE_WARN_MS = 60000;            // the one-minute warning
 // boxes have stones dropped in (up to `stones`, in clumps) to build around. Today's drop is always Small.
 const PUZZLE_SIZES = {
   s: { n: 8, name: 'Small', wilds: 3, x: 8, stones: 0 },
-  m: { n: 12, name: 'Medium', wilds: 4, x: 6, stones: 5 },
-  l: { n: 20, name: 'Large', wilds: 5, x: 4, stones: 8 },
+  m: { n: 10, name: 'Medium', wilds: 4, x: 6, stones: 15 },   // stones: about 15% of the box
+  l: { n: 12, name: 'Large', wilds: 5, x: 4, stones: 22 },
 };
 const PZ_KEYS = ['s', 'm', 'l'];
 const pzSizeOf = k => PUZZLE_SIZES[k] ? k : 's';
 const PUZZLE_WILDS = PUZZLE_SIZES.s.wilds;   // wildcards to spend (by box size): each turns your piece into a ★ tile
+const PUZZLE_WILD_MAX = 5;                   // bonus words give wildcards back, but you never hold more than 5
 const PUZZLE_HOLDS = 2;                  // pieces you can keep in Hold
 const CROSS_X = 0.5;                     // +50% for each lit word a new word crosses
 const ROCK_X = 0.5;                      // +50% for each stone a new word is built against (Medium and Large)
@@ -3031,9 +3032,11 @@ const COMBO_X = 0.5;                     // +50% on every word for each extra wo
 // Longer words are worth a lot more: 3 letters 30, 4 is 80, 5 is 180, 6 is 350, 7 is 600, 8 is 1,000.
 const PUZZLE_LEN = { 3: 30, 4: 80, 5: 180, 6: 350, 7: 600, 8: 1000 };
 const puzzleVal = n => PUZZLE_LEN[Math.max(3, Math.min(8, n))];
-// The bonus words: the first has 4 letters and every one after has 5. Each one you spell gives a wildcard
-// back and doubles your final score: the doubling is worked out at the end, apart from the box multiplier.
-const PUZZLE_BONUS_FROM = 4, PUZZLE_BONUS_MAX = 5;
+// The bonus words: the first has 4 letters and each one after is a letter longer, up to 8 (then 8 every time).
+// Each one you spell gives a wildcard back (up to 5) and multiplies your final score by 1.5: that's worked out at
+// the end, apart from the box multiplier.
+const PUZZLE_BONUS_FROM = 4, PUZZLE_BONUS_MAX = 8, PUZZLE_BONUS_X = 1.5;
+const fmtBX = x => +x.toFixed(2);
 const bonusPool = n => n <= 5 ? BOUNTY_WORDS.filter(w => w.length === n) : n === 6 ? wotdList() : [...LONG_WORDS].filter(w => w.length === n);
 // A battle's round: Puzzle Box runs its full five minutes.
 const roundMs = () => game && game.variant === 'puzzle' ? PUZZLE_MS : ROUND_MS;
@@ -3752,7 +3755,7 @@ class Board {
   multX() { return this.variant === 'puzzle' ? this.sizeX : rungMult(this.pace, this.rung()); }   // Puzzle Box: the box size's multiplier, no speed bonus
   // Puzzle Box's bonus words double the final score, worked out at the end. total() is the score with that
   // doubling (what battles rank by); applyBonus() makes it the score once the board is done.
-  bonusX() { return this.variant === 'puzzle' ? 2 ** Math.min(30, this.bonusN || 0) : 1; }
+  bonusX() { return this.variant === 'puzzle' ? PUZZLE_BONUS_X ** Math.min(40, this.bonusN || 0) : 1; }
   total() { return this.variant === 'puzzle' && !this.bonusDone ? Math.round(this.score * this.bonusX()) : this.score; }
   applyBonus() { if (this.variant !== 'puzzle' || this.bonusDone) return; this.rawScore = this.score; this.score = this.total(); this.bonusDone = true; }
   pts(base) { return Math.round(base * this.multX() * this.wotdX * this.modeX()); }
@@ -3767,10 +3770,10 @@ class Board {
   // Word of the day: scoring it doubles everything you've scored and everything you score after.
   checkWotd(word) {
     if (!this.wotd || word !== this.wotd) return;
-    // Puzzle Box: every bonus word gives a wildcard back and doubles the final score (worked out at the end);
-    // the next one is a letter longer, up to 5.
+    // Puzzle Box: every bonus word gives a wildcard back (up to 5) and multiplies the final score by 1.5 (worked
+    // out at the end); the next one is a letter longer, up to 8.
     if (this.variant === 'puzzle') {
-      this.bonusN++; this.wotdHit = true; this.wilds++; this.run.bonusWords = this.bonusN;
+      const w0 = this.wilds; this.bonusN++; this.wotdHit = true; this.wilds = Math.min(PUZZLE_WILD_MAX, this.wilds + 1); this.wildGot = this.wilds > w0; this.run.bonusWords = this.bonusN;
       this.wotd = this.bonusDraw(Math.min(PUZZLE_BONUS_MAX, word.length + 1));
       this.h('wotd', word);
       return;
@@ -4069,32 +4072,45 @@ class Board {
     this.h('changed');
     return true;
   }
-  // The bigger boxes start with stones in them: most of `max` cells (Medium 4 or 5, Large 6 to 8), as one to
-  // three solid shapes that stand on the floor of the box with room between them, so they read as part of the
-  // box and nothing ever hangs in the air over an empty gap. They never move or break, and words stop at them;
-  // a word built against one scores +50% (ROCK_X). Set by the match seed, so everyone in a battle gets the same ones.
+  // The bigger boxes start with stones in them: about 15% of the box (Medium 14 or 15, Large 21 or 22), as
+  // shapes (posts, L shapes, blocks, T shapes) dropped straight down onto the floor or onto other stones, so they
+  // build up into towers and ridges with valleys between. Nothing hangs over an empty gap, no shape sits right
+  // beside another, and none reaches higher than 60% of the way up. They never move or break, and words stop at
+  // them; a word built against one scores +50% (ROCK_X). Set by the match seed, so a battle's boxes all match.
   pzStones(max) {
     if (!max) return;
-    const R = () => this.mrng(), n = max - Math.floor(R() * Math.ceil(max / 3)), parts = [];
-    for (let rem = n; rem > 0;) {
-      // Bigger shapes more often than not, so there are two or three real obstacles rather than a row of posts.
-      const ok = [2, 3, 4].filter(k => k <= rem && rem - k !== 1);
-      const k = ok.length > 1 && R() < 0.6 ? ok[ok.length - 1] : ok[Math.floor(R() * ok.length)]; parts.push(k); rem -= k;
+    const R = () => this.mrng(), want = max - Math.floor(R() * 2), lim = ROWS - Math.ceil(ROWS * 0.6);
+    // The columns where pieces come in (and one either side) keep their stones to the bottom two rows,
+    // so a tower never stands right under the drop and fills the box early.
+    const mid = Math.floor((COLS - 2) / 2), drop = X => X >= mid - 1 && X <= mid + 2;
+    const all = [2, 3, 4].flatMap(k => ROCK_SHAPES[k]);
+    const at = (x, y) => y >= 0 && y < ROWS && x >= 0 && x < COLS ? this.grid[y][x] : null;
+    let left = want, gi = 0;
+    for (let tries = 0; left > 0 && tries < 3000; tries++) {
+      const pool = all.filter(sh => sh.length <= left && left - sh.length !== 1);
+      if (!pool.length) break;
+      // Bigger shapes more often, so they read as a few real obstacles rather than a field of posts.
+      const big = pool.filter(sh => sh.length === Math.max(...pool.map(q => q.length)));
+      const shp = (R() < 0.5 ? big : pool)[Math.floor(R() * (R() < 0.5 ? big : pool).length)] || pool[0];
+      const w = Math.max(...shp.map(c => c[0])) + 1, h = Math.max(...shp.map(c => c[1])) + 1, x = Math.floor(R() * (COLS - w + 1));
+      const fits = top => shp.every(([dx, dy]) => top + dy < ROWS && !at(x + dx, top + dy));
+      if (!fits(0)) continue;
+      let top = 0; while (fits(top + 1)) top++;
+      if (top < lim) continue;
+      const mine = new Set(shp.map(([dx, dy]) => (x + dx) + ',' + (top + dy)));
+      // Resting on something everywhere, and not right beside another shape (that rule eases off if the box
+      // is too crowded to reach the count without it).
+      const apart = tries < 1500;
+      const ok = shp.every(([dx, dy]) => {
+        const X = x + dx, Y = top + dy, below = Y + 1;
+        if (drop(X) && Y < ROWS - 2) return false;
+        if (!mine.has(X + ',' + below) && below < ROWS && !(at(X, below) && at(X, below).rock)) return false;
+        return !apart || [-1, 1].every(d => mine.has((X + d) + ',' + Y) || !(at(X + d, Y) && at(X + d, Y).rock));
+      });
+      if (!ok) continue;
+      for (const [dx, dy] of shp) this.grid[top + dy][x + dx] = { stone: true, fixed: true, rock: true, grp: gi, ch: '', id: this.uid++ };
+      gi++; left -= shp.length;
     }
-    const used = [];   // [from, to] columns taken, with the gap kept clear
-    parts.forEach((k, gi) => {
-      const shp = ROCK_SHAPES[k][Math.floor(R() * ROCK_SHAPES[k].length)];
-      const w = Math.max(...shp.map(c => c[0])) + 1, h = Math.max(...shp.map(c => c[1])) + 1;
-      let x = -1;
-      for (const gap of [3, 2, 1]) {
-        const can = [];
-        for (let c = 0; c + w <= COLS; c++) if (!used.some(([a, b]) => c + w - 1 >= a - gap && c <= b + gap)) can.push(c);
-        if (can.length) { x = can[Math.floor(R() * can.length)]; break; }
-      }
-      if (x < 0) return;
-      used.push([x, x + w - 1]);
-      for (const [dx, dy] of shp) this.grid[ROWS - h + dy][x + dx] = { stone: true, fixed: true, rock: true, grp: gi, ch: '', id: this.uid++ };
-    });
   }
   bonusDraw(n) {
     if (!this.bonusBag[n] || !this.bonusBag[n].length) this.bonusBag[n] = this.mix(bonusPool(n));
@@ -4573,7 +4589,7 @@ function myHooks() {
     toast, changed: updatePanels, over: () => onMeOver(), earned: k => flashPower(k), cleared: sweepFx,
     wotd: w => {
       const B = game.me;
-      if (B.variant === 'puzzle') announce(`BONUS WORD ${B.bonusN}`, `${w.toUpperCase()} · ×${B.bonusX()} at the end · +1 wildcard`, 'wotd');
+      if (B.variant === 'puzzle') announce(`BONUS WORD ${B.bonusN}`, `${w.toUpperCase()} · ×${fmtBX(B.bonusX())} at the end${B.wildGot ? ' · +1 wildcard' : ''}`, 'wotd');
       else announce(wotdLabel().toUpperCase(), `${w.toUpperCase()} · final score ×2`, 'wotd');
       sfx('power'); updatePanels();
     },
@@ -5358,7 +5374,7 @@ function render(now) {
   const pz = game.variant === 'puzzle';
   const danger = !spec && !game.over && (B.phase === 'play' || B.phase === 'resolve') && stackHeight(B.grid) >= (pz ? ROWS - 1 : 9);
   well.classList.toggle('danger', danger);
-  music.danger = danger && !paused;
+  music.danger = danger && !paused && !pz;   // Puzzle Box is meant to fill up: no heartbeat as it does
   const versus = versusMode();
   const t = byId('sTime');
   if (versus && game.roundEndAt) {
@@ -5455,7 +5471,7 @@ function renderModePanel(B) {
   } else if (v === 'puzzle') {
     const n = B.run.litWords, x = B.run.crossings, mc = B.run.maxCombo || 0, taken = B.bans ? B.bans.size : -1;
     html = `<span class="mp-k">Lit</span><b class="mp-n">${n}</b><span class="mp-s">word${n === 1 ? '' : 's'}</span><span class="mp-s">${x} crossing${x === 1 ? '' : 's'}</span>`
-      + (B.bonusN ? `<span class="mp-s" title="Bonus words double your final score, worked out at the end">bonus <b>×${B.bonusX()}</b> at the end</span>` : '')
+      + (B.bonusN ? `<span class="mp-s" title="Each bonus word multiplies your final score by 1.5, worked out at the end">bonus <b>×${fmtBX(B.bonusX())}</b> at the end</span>` : '')
       + `<span class="mp-s">best combo <b>${mc >= 2 ? '×' + +(1 + COMBO_X * (mc - 1)).toFixed(2) : '–'}</b></span>`
       + (taken >= 0 ? `<span class="mp-s mp-ban" title="Words scored by anyone in this battle. They score nothing for anyone else.">${taken} taken</span>` : '');
   } else if (v === 'chaos') {
@@ -5493,7 +5509,7 @@ function updatePanels() {
   // Puzzle Box has no stacks: show what the score comes to with the bonus words' doubling instead.
   const pzB = B.variant === 'puzzle';
   setText(byId('sStackL'), pzB ? 'At the end' : 'Top stack');
-  setText(byId('sStack'), pzB ? (B.bonusN ? `${B.total().toLocaleString()} (×${B.bonusX()})` : B.score.toLocaleString()) : B.topStack ? '×' + B.topStack : '–');
+  setText(byId('sStack'), pzB ? (B.bonusN ? `${B.total().toLocaleString()} (×${fmtBX(B.bonusX())})` : B.score.toLocaleString()) : B.topStack ? '×' + B.topStack : '–');
   const wp = $('#wotdPanel');
   wp.hidden = !B.wotd;
   if (B.wotd) {
@@ -5502,7 +5518,7 @@ function updatePanels() {
     const html = B.wotd.split('').map(ch => `<i>${ch}</i>`).join(''), wt = $('#wotdTiles');
     if (wt.dataset.w !== B.wotd) { wt.innerHTML = html; wt.dataset.w = B.wotd; wt.style.setProperty('--wn', B.wotd.length); }
     wp.classList.toggle('hit', !pz && B.wotdHit);
-    setText($('#wotdNote'), pz ? (B.bonusN ? `${B.bonusN} spelled · ×${B.bonusX()} at the end` : 'Spell it: ×2 at the end, +1 wildcard')
+    setText($('#wotdNote'), pz ? (B.bonusN ? `${B.bonusN} spelled · ×${fmtBX(B.bonusX())} at the end` : 'Spell it: ×1.5 at the end, +1 wildcard')
       : B.wotdHit ? '✓ Scored · final score ×2' : 'Spell it for ×2 final score');
   }
   const btn = $('#pwSlot'), pk = B.power;
@@ -6370,7 +6386,7 @@ const rgArt = rows => rows.map(r => r[0] === '>' ? `<div class="rg-cap">${r.slic
 const MODE_TIP = {
   amnesia: 'A letter is forgotten every 30s · forgotten letters on your board score ×1.5',
   bounty: 'Spell the bounty words · each one claimed raises your multiplier and stones the leader',
-  puzzle: 'Nothing clears · long words and combos score big · bonus words double it at the end · 5:00',
+  puzzle: 'Nothing clears · long words and combos score big · bonus words ×1.5 each at the end · 5:00',
   chaos: 'A new rule takes over every 35 seconds · watch the panel above your board',
 };
 const ROT_GUIDE = [
@@ -6405,13 +6421,13 @@ const BOUNTY_GUIDE = [
 ];
 const PUZZLE_GUIDE = [
   { t: 'Fill the box', art: rgArt(['s:lit k:lit y:lit _ _ _', 'c:lit a:lit t:lit _ _ _', 'w:lit o:lit r:lit d:lit _ _', '>words light up and stay']),
-    p: `<p>You have <b>5 minutes</b> to fill a box: <b>Small 8×8</b>, <b>Medium 12×12</b> or <b>Large 20×20</b> (pick it with − and + where the speed usually is). The smaller the box, the bigger your points multiplier: <b>×8</b>, <b>×6</b> or <b>×4</b>. Medium and Large start with <b>stones</b> standing on the floor of the box: they never move, and words stop at them. Tiles fall at <b>Slow</b> and never speed up, and <b>nothing ever clears</b>: every word you make lights up, scores, and stays put.</p><p>The game ends when the clock runs out or no tile can be placed. You get a warning with a minute to go.</p>` },
+    p: `<p>You have <b>5 minutes</b> to fill a box: <b>Small 8×8</b>, <b>Medium 10×10</b> or <b>Large 12×12</b> (pick it with − and + where the speed usually is). The smaller the box, the bigger your points multiplier: <b>×8</b>, <b>×6</b> or <b>×4</b>. Medium and Large start with <b>stones</b> stacked up from the floor (about 15% of the box): they never move, and words stop at them. Tiles fall at <b>Slow</b> and never speed up, and <b>nothing ever clears</b>: every word you make lights up, scores, and stays put.</p><p>The game ends when the clock runs out or no tile can be placed. You get a warning with a minute to go.</p>` },
   { t: 'Long words and combos', art: rgArt(['_ c:lit _ _ _', 'h:lit a:lit.x t:lit _ _', '_ r:lit _ _ _', '>HAT and CAR in one drop · combo']),
     p: `<p>Words count <b>across and down</b>, and longer ones are worth far more: <b>30, 80, 180, 350, 600 and 1,000</b> for 3 to 8 letters, times your box's multiplier.</p><p>Every lit word a new word crosses adds <b>+50%</b>, and every extra word from the <b>same drop</b> adds <b>+50%</b> to all of them. Build it like a crossword.</p>` },
   { t: 'Stones', art: rgArt(['_ _ _ #:rock _', 'c:lit a:lit t:lit #:rock _', '_ _ #:rock #:rock _', '>CAT is built against a stone · +50%']),
-    p: `<p>The <b>Medium</b> and <b>Large</b> boxes start with a few <b>stones</b> standing on the floor. They never move or break, and a word can't run through one.</p><p>Build up against them: a word with a letter touching a stone scores <b>+50%</b> for each stone it touches, on top of crossings and combos. The stone flashes gold when it counts.</p>` },
+    p: `<p>The <b>Medium</b> and <b>Large</b> boxes start with <b>stones</b> stacked up from the floor into towers and ridges, about 15% of the box. They never move or break, and a word can't run through one.</p><p>Build up against them: a word with a letter touching a stone scores <b>+50%</b> for each stone it touches, on top of crossings and combos. The stone flashes gold when it counts.</p>` },
   { t: 'Wildcards, holds and bonus words', art: rgArt(['★:wild a t _ _', '>★ becomes the best letter', 'd:lit.ban o:lit.ban g:lit.ban _ _', '>battles: taken words go red']),
-    p: `<p>No power letters fall. You start with <b>3, 4 or 5 wildcards</b> (F), by box size: each turns your piece into one <b>★</b> tile that becomes the best letter where it lands. <b>Hold</b> keeps up to <b>2</b> pieces.</p><p>The <b>bonus word</b> starts at 4 letters, then every one after has 5. Each one you spell gives you a <b>wildcard back</b> and <b>doubles your final score</b>, worked out at the end. In a battle a word scores once: whoever spells it first takes it, and it lights up red for everyone else (still good for crossings).</p>` },
+    p: `<p>No power letters fall. You start with <b>3, 4 or 5 wildcards</b> (F), by box size, and can have up to <b>5</b>: each turns your piece into one <b>★</b> tile that becomes the best letter where it lands. <b>Hold</b> keeps up to <b>2</b> pieces.</p><p>The <b>bonus word</b> starts at 4 letters and each one after is a letter longer, up to 8. Each one you spell gives you a <b>wildcard back</b> and multiplies your <b>final score by 1.5</b>, worked out at the end. In a battle a word scores once: whoever spells it first takes it, and it lights up red for everyone else (still good for crossings).</p>` },
 ];
 const CHAOS_GUIDE = [
   { t: 'The rules change', art: `<div class="rg-season"><span class="calm">Normal<small>10s</small></span><b>⇄</b><span class="chaos">🌀 Chaos<small>25s</small></span></div>`,
@@ -6472,7 +6488,7 @@ const HOWTO_HTML = `
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
       <li><b>🧠 Amnesia:</b> J, Q, X and Z never fall, and every 30 seconds another letter is forgotten (uncommon ones first; A and E never). Forgotten letters already on your board glow purple, and words using them score <b>×1.5</b>.</li>
       <li><b>🎯 Bounty:</b> up to three bounty words show above the board, each with a 45s timer. Spell one (it can sit inside a longer word) to claim it: that word scores ×2 to ×4, and your <b>bounty multiplier</b> on every point goes up by 0.5 (1 for five letters). A bounty that gets away takes 0.5 off. In battles, claiming one sends stones to the leader.</li>
-      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 12×12 or Large 20×20 box (points ×8, ×6 or ×4; Medium and Large start with stones on the floor that never move, and a word built against one scores +50%), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size (your piece becomes a ★ tile that turns into the best letter) and can hold 2 pieces. Each bonus word you spell gives a wildcard back and doubles your final score at the end; the first has 4 letters, every one after 5. Today's drop always uses the Small box. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
+      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones stacked up from the floor, about 15% of the box, that never move, and a word built against one scores +50%), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. Today's drop always uses the Small box. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
       <li><b>🌀 Chaos Carnage:</b> every 35 seconds a rule takes over for 25: Tilt, Bombs, Backwards, Wildcards, Giants, Vowel drought, Hyper, Jackpot or Rockslide. The panel above the board shows it, and a chip warns you 5 seconds ahead. Hazards build half as fast.</li>
       <li><b>❄ Rot &amp; Thaw mode</b> (pick it on the menu for Practice, Vs bots or Online; Today's drop sometimes rolls it): the seasons turn every 40s. <b>Blizzards</b> slow the drops, put a fragile <b>ice letter</b> in every piece (it holds one letter, a second shatters it) and snow over the letters already on the board. Ice counts at the <b>thaw</b>, where its words score <b>×1.5</b>. <b>Summer</b> speeds up and <b>rots</b> banked words into rubble, fastest next to the burning red <i class="rotchip"></i> <b>rot tiles</b>. Score a word with a rot tile to earn 🔥 <b>Ignite</b>, the only power: the ignited block burns away rot it touches, melts ice, and its words score <b>×3</b>. The <b>Tutorial</b> button on the menu walks you through it.</li>
       <li><b>Shop:</b> pick up letter skins (free for now) and choose a look for each letter in Inventory. Words you line up still turn gold and power-up letters still glow, so the board stays easy to read.</li>
@@ -6965,7 +6981,7 @@ $('#tLb').onclick = () => openPage('lb');
 for (const id of ['#picker']) $(id).addEventListener('click', e => { if (e.target === e.currentTarget || e.target.classList.contains('ov-in')) closeOv(); });
 const VDESC = {
   classic: 'Spell across to bank points, then spell down through them to cash in for a multiplier. Hazards hit every few blocks, faster the longer you last.',
-  puzzle: 'Pick a box, Small to Large, and pack it with words across and down for 5 minutes at Slow: they light up and stay. Smaller boxes multiply your points more; bigger ones have stones to build against. Long words, crossings and several words in one drop score big, and every bonus word doubles your final score.',
+  puzzle: 'Pick a box, Small to Large, and pack it with words across and down for 5 minutes at Slow: they light up and stay. Smaller boxes multiply your points more; bigger ones have stones to build against. Long words, crossings and several words in one drop score big, and every bonus word multiplies your final score by 1.5.',
   chaos: 'Another mode-shifting event. Game-changing mechanics take over mid-run to challenge you, so adapt to each new rule or get buried.',
   amnesia: 'Ban specific letters from falling. Every 30 seconds another letter is banned, so the longer the game goes, the fewer letters you have to spell with.',
   bounty: 'Word targets appear as you play. Score as many of them as you can to rack up massive multipliers.',
@@ -9118,7 +9134,7 @@ function runBody(r, opt = {}) {
       ${rsTile('Bounties claimed', +r.bounties || 0)}${rsTile('Top multiplier', fmtX(+r.bountyMax || 1))}${rsTile('Got away', +r.bountyMissed || 0)}</div>` : ''}
     ${r.variant === 'puzzle' ? `<h3 class="rs-h rs-mh" style="${rcStyle('puzzle')}"><i class="mi" data-i="puzzle" aria-hidden="true"></i>Puzzle Box</h3><div class="rs-grid">
       ${rsTile('Words lit', +r.litWords || 0)}${rsTile('Crossings', +r.crossings || 0, '+50% each')}${rsTile('Tiles lit', +r.litTiles || 0, 'at the end')}${rsTile('Finish', r.timeUp ? "Time's up" : 'Box full')}${r.box8
-        ? `${rsTile('Bonus words', +r.bonusWords || 0, r.bonusWords ? `score ×${2 ** Math.min(20, +r.bonusWords || 0)}` : 'none this run')}${rsTile('Best combo', +r.maxCombo >= 2 ? `${+r.maxCombo} words` : '–', +r.maxCombo >= 2 ? `×${+(1 + COMBO_X * (+r.maxCombo - 1)).toFixed(2)}` : 'in one drop')}${rsTile('Wildcards', `${+r.wildsUsed || 0} used`)}${pzSizeOf(r.size) !== 's' ? rsTile('Against stones', +r.rockWords || 0, '+50% each') : ''}${rsTile('Box', PUZZLE_SIZES[pzSizeOf(r.size)].name, `${PUZZLE_SIZES[pzSizeOf(r.size)].n}×${PUZZLE_SIZES[pzSizeOf(r.size)].n} · points ×${PUZZLE_SIZES[pzSizeOf(r.size)].x}`)}${+r.taken ? rsTile('Already taken', +r.taken, 'words that went red') : ''}` : ''}</div>` : ''}
+        ? `${rsTile('Bonus words', +r.bonusWords || 0, r.bonusWords ? `score ×${fmtBX(PUZZLE_BONUS_X ** Math.min(40, +r.bonusWords || 0))}` : 'none this run')}${rsTile('Best combo', +r.maxCombo >= 2 ? `${+r.maxCombo} words` : '–', +r.maxCombo >= 2 ? `×${+(1 + COMBO_X * (+r.maxCombo - 1)).toFixed(2)}` : 'in one drop')}${rsTile('Wildcards', `${+r.wildsUsed || 0} used`)}${pzSizeOf(r.size) !== 's' ? rsTile('Against stones', +r.rockWords || 0, '+50% each') : ''}${rsTile('Box', PUZZLE_SIZES[pzSizeOf(r.size)].name, `${PUZZLE_SIZES[pzSizeOf(r.size)].n}×${PUZZLE_SIZES[pzSizeOf(r.size)].n} · points ×${PUZZLE_SIZES[pzSizeOf(r.size)].x}`)}${+r.taken ? rsTile('Already taken', +r.taken, 'words that went red') : ''}` : ''}</div>` : ''}
     ${r.variant === 'chaos' ? `<h3 class="rs-h rs-mh" style="${rcStyle('chaos')}"><i class="mi" data-i="chaos" aria-hidden="true"></i>Chaos Carnage</h3><div class="rs-grid">
       ${rsTile('Rules faced', +r.events || 0)}${rsTile('Tiles blasted', +r.blasted || 0, 'by 💣 bombs')}${rsTile('Wildcards', +r.wilds || 0)}${rsTile('Tilts', +r.tilts || 0)}</div>` : ''}</div>`;
 }
@@ -10278,7 +10294,7 @@ const wotdLabel = () => game && game.mode === 'daily' ? 'Word of the day' : 'Bon
 function soloShareText() {
   const B = game.me;
   return [
-    ...(B.variant === 'puzzle' ? [`⭐ Puzzle Box · ${B.bonusN} bonus word${B.bonusN === 1 ? '' : 's'} (score ×${2 ** B.bonusN}) · best combo ${B.run.maxCombo || 0}`]
+    ...(B.variant === 'puzzle' ? [`⭐ Puzzle Box · ${B.bonusN} bonus word${B.bonusN === 1 ? '' : 's'} (score ×${fmtBX(B.bonusX())}) · best combo ${B.run.maxCombo || 0}`]
       : B.wotd ? [`⭐ ${wotdLabel()} ${B.wotdHit ? '✓ ×2' : '✗'}`] : []),
     `Wordfall ${game.mode === 'daily' ? game.day : 'practice'} · ${B.score.toLocaleString()} pts`,
     `🔤 ${B.words} word${B.words === 1 ? '' : 's'} · ⏱ ${fmtUp(B.elapsed)}`,
@@ -10442,7 +10458,7 @@ function endHero(c) {
   const chips = [];
   if (c.newBest) chips.push('<span class="es-chip gold">★ New personal best</span>');
   if (c.kind === 'battle' && c.win) chips.push('<span class="es-chip gold">🏆 Winner</span>');
-  if (c.bonusN != null) chips.push(`<span class="es-chip${c.bonusN ? ' good' : ''}">${c.bonusN ? `${c.bonusN} bonus word${c.bonusN === 1 ? '' : 's'} · score ×${2 ** c.bonusN}` : 'No bonus words'}</span>`);
+  if (c.bonusN != null) chips.push(`<span class="es-chip${c.bonusN ? ' good' : ''}">${c.bonusN ? `${c.bonusN} bonus word${c.bonusN === 1 ? '' : 's'} · score ×${fmtBX(PUZZLE_BONUS_X ** Math.min(40, c.bonusN))}` : 'No bonus words'}</span>`);
   else if (c.wotd) chips.push(`<span class="es-chip${c.wotdHit ? ' good' : ''}">⭐ ${esc(c.wotdLbl)}: <b>${UP(c.wotd)}</b> ${c.wotdHit ? '· ×2' : '· missed'}</span>`);
   const sbtn = c.rec || game ? seedBtn(c.rec || { sw: game.seedWords, seed: game.seed, variant: game.variant }, 'es-chip seedbtn') : '';
   if (sbtn) chips.push(sbtn);
@@ -11147,7 +11163,7 @@ function playCues(s, t, spb, root) {
     music.chime = 0;
     [12, 7, 2, 0, -5].forEach((d, i) => { const f = mtof(root + 48 + k + d), at = t + i * spb * 0.5; tone('sine', f, at, spb * 2.5, 0.05); tone('sine', f * 2.76, at, spb * 0.8, 0.01); });
   }
-  const h = music.stack || 0;
+  const h = music.mode === 'puzzle' ? 0 : music.stack || 0;   // no trembling strings as Puzzle Box fills
   if (h >= 7) { const p = Math.min(1, (h - 6) / 5); stab('sawtooth', mtof(root + 36 + k + (st % 2)), t, spb * 0.9, 0.012 + 0.03 * p, 1400 + 2200 * p); }
 }
 function playStep(s, t, spb) {
