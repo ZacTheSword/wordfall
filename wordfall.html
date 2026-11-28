@@ -149,13 +149,14 @@ body.solo .vs-only{display:none!important}
 .c.ongem.g2{outline:2px solid #62cdf0;outline-offset:-2px}
 .c.ongem.g3{outline:2px solid #ffd24a;outline-offset:-2px}
 .c.ghost.ongem{outline-style:dashed}
-/* Moss: mossy stones carry a green cap that creeps down as their timer runs; grown moss is a soft green block. */
-.c.stone.rock.mosssrc{background-image:linear-gradient(180deg,#7fd067 0,#4f9d47 calc(14% + var(--mg,0) * 62%),transparent calc(14% + var(--mg,0) * 62%)),linear-gradient(160deg,#ffffff1a,transparent 55%)}
+/* Moss: a soft green block. It wobbles and jiggles in its last 3 seconds before it spreads, and new moss pops in. */
 .c.stone.mossc{border-radius:7px;background:#3f8a49;background-image:radial-gradient(circle at 30% 30%,#8fd97a99 0 16%,transparent 19%),radial-gradient(circle at 70% 64%,#2a5e3199 0 20%,transparent 23%),radial-gradient(circle at 72% 22%,#8fd97a66 0 10%,transparent 12%);box-shadow:inset 0 2px 0 #ffffff26,inset 0 -3px 0 #0000004d}
 .c.stone.mossc.mossnew{animation:mossnew .7s ease-out}
 @keyframes mossnew{0%{transform:scale(.3);filter:brightness(1.8)}70%{transform:scale(1.06)}100%{transform:none;filter:none}}
+.c.stone.mossc.mossready{z-index:2;animation:mossjig .62s ease-in-out infinite}
+@keyframes mossjig{0%,100%{transform:none}20%{transform:rotate(-5deg) scale(1.04,.96)}45%{transform:rotate(4deg) scale(.97,1.05)}70%{transform:rotate(-2deg) scale(1.03,.98)}}
 .rg-art i.gem{background:#1f4d68;color:#d6fbff;font-size:9px}.rg-art i.gem.g3{background:#5c4512;color:#fff1b8}
-.rg-art i.mossc{background:#3f8a49}.rg-art i.mosssrc{background:linear-gradient(180deg,#7fd067 0 35%,#6d6791 0)}
+.rg-art i.mossc{background:#3f8a49;box-shadow:inset 0 2px 0 #ffffff26,inset 0 -3px 0 #0000004d}
 .rg-art i.rock{background:#6d6791;box-shadow:inset 0 2px 0 #ffffff33,inset 0 -3px 0 #0000005c}
 @keyframes stonezap{0%{filter:brightness(3.2) saturate(0);box-shadow:0 0 0 2px #fff,0 0 22px 4px #b06bff,0 0 40px #6fe3ff}35%{filter:brightness(1.8);box-shadow:0 0 0 2px #d9b8ff,0 0 16px 2px #b06bff}100%{filter:none;box-shadow:inset 0 -4px 0 #0006}}
 .announce{position:absolute;left:-8px;right:-8px;bottom:calc(100% + 6px);display:flex;justify-content:center;align-items:flex-end;pointer-events:none;z-index:8}
@@ -876,6 +877,12 @@ html:not(.ingame) #app{content-visibility:hidden}
 .play-card:is([data-v="puzzle"],[data-v="chaos"],[data-v="amnesia"],[data-v="bounty"]) .pd-art>.ha-board:not([data-for]){display:none}
 .play-card[data-v="puzzle"] .pd-art>[data-for="puzzle"],.play-card[data-v="chaos"] .pd-art>[data-for="chaos"],.play-card[data-v="amnesia"] .pd-art>[data-for="amnesia"],.play-card[data-v="bounty"] .pd-art>[data-for="bounty"]{display:grid}
 .ha-board[data-for="puzzle"]{grid-template-columns:repeat(8,20px)}
+.ha-board i.st{background:#6d6791;background-image:linear-gradient(160deg,#ffffff1a,transparent 55%);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -2px 0 #0000005c}
+.ha-board i.mo{background:#3f8a49;background-image:radial-gradient(circle at 30% 30%,#8fd97a99 0 16%,transparent 19%),radial-gradient(circle at 70% 64%,#2a5e3199 0 20%,transparent 23%);box-shadow:inset 0 2px 0 #ffffff26,inset 0 -2px 0 #0000004d}
+.ha-board i.mo.wob{animation:mossjig .62s ease-in-out infinite}
+.ha-board i.gm{position:relative;isolation:isolate;background:color-mix(in srgb,#3aa8d8 18%,transparent);color:#e9fbff;font-size:.62em;text-shadow:0 1px 2px #0009;box-shadow:none}
+.ha-board i.gm::before{content:'';position:absolute;inset:14%;z-index:-1;clip-path:polygon(50% 0,100% 42%,50% 100%,0 42%);background:linear-gradient(150deg,#d6fbff,#62cdf0 45%,#2b86b8)}
+.ha-board i.og{outline:2px solid #62cdf0;outline-offset:-2px}
 .ha-board i.lit{background:linear-gradient(160deg,#d9fff4,#6fe3c4 60%,#38b893);color:#063d31;box-shadow:inset 0 -2px 0 #23977a,0 0 8px #6fe3c4aa}
 .ha-board i.hz{background:repeating-linear-gradient(135deg,#ff4f9a 0 3px,#3a0d26 3px 6px);color:#fff;text-shadow:0 0 2px #000,0 1px 0 #000}
 .ha-board i.tl{transform:rotate(-14deg)}.ha-board i.tr{transform:rotate(12deg)}.ha-board i.ud{transform:rotate(180deg)}
@@ -984,6 +991,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .rc[data-k="classic"]{--dc:#58c4e0}.rc[data-k="daily"]{--dc:#f1cf74}.rc[data-k="amnesia"]{--dc:#b8a7ff}
 .rc[data-k="bounty"]{--dc:#ffc94a}.rc[data-k="puzzle"]{--dc:#6fe3c4}.rc[data-k="chaos"]{--dc:#ff4f9a}
 .rc[data-k]:not([data-k="rot"]) .c.k-D{--pc:#58c4e0}.rc[data-k]:not([data-k="rot"]) .c.k-L{--pc:#b27be6}
+.rc .c.gem{font-size:0}
 .rc .c.pwr{background:var(--o-clear);box-shadow:inset 0 -4px 0 #2a9fc0,0 0 10px var(--o-clear)}
 .rc .c.star{background:linear-gradient(#ffe9a3,var(--bank));box-shadow:inset 0 -4px 0 var(--bankedge),0 0 12px #ffd34d99}
 .rc .c.star::before{content:'★';color:#8a5a00;font-size:.75em}
@@ -1250,7 +1258,7 @@ html:not(.ingame) #app{content-visibility:hidden}
   .well.annfx,.warn-melt .sw-drip,.sw-chip,#sSeason.soon{animation:none}
   .bolts{display:none}
   .powchip,.c.scrfx,.pmult.bump,.c.rotbad,.c.tile.ember,.c.tile.ember::before,.c.tile.burn::before,.c.cur.fire,.blizzard::before,.blizzard::after,.bolts .shard{animation:none}
-  .c.stone.zap,.c.stone.rock.rockhit,.c.gem::before,.c.stone.mossc.mossnew{animation:none}
+  .c.stone.zap,.c.stone.rock.rockhit,.c.gem::before,.c.stone.mossc.mossnew,.c.stone.mossc.mossready{animation:none}
   .t-rain{display:none}
 }
 /* ===== Game screen: focused arena ===== */
@@ -2235,6 +2243,14 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .gmw-t i.hit{box-shadow:0 0 0 2px #fff,0 0 16px #fffc;filter:brightness(1.18)}
 .gmw-t i.gone{transform:scale(.2)!important;opacity:0;transition:transform .26s,opacity .26s}
 .gmw-t i.stn{background:repeating-linear-gradient(135deg,#5d5974 0 3px,#3a374f 3px 6px);box-shadow:inset 0 -2px 0 #0006}
+.gmw-t i.rk{background:#6d6791;background-image:linear-gradient(160deg,#ffffff1a,transparent 55%);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -2px 0 #0000005c}
+.gmw-t i.moss{background:#3f8a49;background-image:radial-gradient(circle at 30% 30%,#8fd97a99 0 16%,transparent 19%),radial-gradient(circle at 70% 64%,#2a5e3199 0 20%,transparent 23%);box-shadow:inset 0 2px 0 #ffffff26,inset 0 -2px 0 #0000004d}
+.gmw-t i.moss.wob{animation:mossjig .62s ease-in-out infinite}
+.gmw-t i.gem{isolation:isolate;background:color-mix(in srgb,#3aa8d8 18%,transparent);color:#e9fbff;font-size:.6em;text-shadow:0 1px 2px #0009;box-shadow:none}
+.gmw-t i.gem::before{content:'';position:absolute;inset:14%;z-index:-1;clip-path:polygon(50% 0,100% 42%,50% 100%,0 42%);background:linear-gradient(150deg,#d6fbff,#62cdf0 45%,#2b86b8)}
+.gmw-t i.ongem{outline:2px solid #62cdf0;outline-offset:-2px}
+.gmw-t i.gem.g3{background:color-mix(in srgb,#e0a21c 20%,transparent);color:#fff6d6}
+.gmw-t i.gem.g3::before{background:linear-gradient(150deg,#fff6c8,#ffd24a 45%,#c98a12)}
 .gmw-t i.lit{background:linear-gradient(160deg,#d9fff4,#6fe3c4 60%,#38b893);color:#063d31;box-shadow:inset 0 -2px 0 #23977a,0 0 8px #6fe3c4aa}
 .gmw-t i.tg{background:#ffc94a1a;color:#ffc94a;box-shadow:inset 0 0 0 1.5px #ffc94a,0 0 10px #ffc94a77}
 .gmw-t i.gd{background:linear-gradient(160deg,#fff3c4,#ffc94a 55%,#d99a1a);color:#3a2600;box-shadow:inset 0 -2px 0 #b07a10,0 0 10px #ffc94aaa}
@@ -2607,6 +2623,11 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .pzm.n20{--g:1px}
 .pzm i{aspect-ratio:1;display:grid;place-items:center;border-radius:max(2px,calc(100cqw / var(--n) * .14));font:800 calc(100cqw / var(--n) * .5)/1 var(--f-ui);font-style:normal;background:var(--empty);color:var(--ink);transition:opacity .15s,box-shadow .15s}
 .pzm i.st{background:#6d6791;box-shadow:inset 0 -2px 0 #0000005c}
+.pzm i.ms{background:#3f8a49;box-shadow:inset 0 -2px 0 #0000004d}
+.pzm i.gm{background:color-mix(in srgb,#3aa8d8 30%,var(--empty));color:#d6fbff;font-size:calc(100cqw / var(--n) * .3)}
+.pzm i.gm.g3{background:color-mix(in srgb,#e0a21c 32%,var(--empty));color:#fff1b8}
+.pzm-key i.ms{background:#3f8a49}.pzm-key i.gm{background:#3aa8d8}
+.rb.has-box .rb-top>.pzm-box{margin:0}
 .pzm i.t{background:var(--tile);box-shadow:inset 0 -2px 0 #bbb;cursor:default}
 .pzm i.t.lit{background:linear-gradient(160deg,#e6fff8,#a6f2dd 60%,#6fe3c4);color:#063d31;box-shadow:inset 0 -2px 0 #23977a;cursor:pointer}
 .pzm i.t.lit.ban{background:linear-gradient(160deg,#ffe4e4,#ff9f9f 60%,#e8605f);color:#4a0d0d;box-shadow:inset 0 -2px 0 #a8333a}
@@ -3059,9 +3080,9 @@ const PUZZLE_WARN_MS = 60000;            // the one-minute warning
 const PUZZLE_SIZES = {
   // Pre-placed blocks: stones (about 15% of Medium and Large), gem squares, and mossy stones that grow moss.
   // Small gets far fewer, and only two of the three kinds (picked by the match seed).
-  s: { n: 8, name: 'Small', wilds: 3, x: 8, stones: 3, gems: 2, moss: 1, kinds: 2 },
-  m: { n: 10, name: 'Medium', wilds: 4, x: 6, stones: 15, gems: 3, moss: 1, kinds: 3 },
-  l: { n: 12, name: 'Large', wilds: 5, x: 4, stones: 22, gems: 4, moss: 2, kinds: 3 },
+  s: { n: 8, name: 'Small', wilds: 3, x: 4, stones: 3, gems: 2, moss: 1, kinds: 2 },
+  m: { n: 10, name: 'Medium', wilds: 4, x: 3, stones: 15, gems: 3, moss: 1, kinds: 3 },
+  l: { n: 12, name: 'Large', wilds: 5, x: 2, stones: 22, gems: 4, moss: 2, kinds: 3 },
 };
 const PZ_KEYS = ['s', 'm', 'l'];
 const pzSizeOf = k => PUZZLE_SIZES[k] ? k : 's';
@@ -3073,8 +3094,8 @@ const ROCK_X = 0.5;                      // +50% for each stone a new word is bu
 // Gem squares: a word with a letter on one scores ×2 (×3 on a gold one; several gems multiply). About one in
 // four is gold.
 const GEM_GOLD = 0.25;
-// Moss: each mossy stone grows moss into one empty square around it (the 8 around) every 30s, 3s sooner for
-// every letter tile around it, down to every 12s. Moss is a block like stone: words stop at it.
+// Moss: every moss block grows moss into one empty square of the 8 around it every 30s, 3s sooner for each
+// letter tile around it, down to every 12s, and the new moss grows too. Moss is a block: words stop at it.
 const MOSS_MS = 30000, MOSS_MIN_MS = 12000, MOSS_STEP_MS = 3000;
 // The stones' shapes, by size; each one stands on the floor of the box (y counts down from its top row).
 const ROCK_SHAPES = {
@@ -4136,16 +4157,15 @@ class Board {
     this.h('changed');
     return true;
   }
-  // The bigger boxes start with stones in them: about 15% of the box (Medium 14 or 15, Large 21 or 22), as
-  // shapes (posts, L shapes, blocks, T shapes) dropped straight down onto the floor or onto other stones, so they
-  // build up into towers and ridges with valleys between. Nothing hangs over an empty gap, no shape sits right
-  // beside another, and none reaches higher than 60% of the way up. They never move or break, and words stop at
-  // them; a word built against one scores +50% (ROCK_X). Set by the match seed, so a battle's boxes all match.
+  // Stones: about 15% of Medium and Large (14 or 15, 21 or 22), a few in Small. Shapes (posts, L shapes, blocks,
+  // T shapes) either dropped onto the floor or other stones, building towers with valleys between, or hung in
+  // the air as structures to build around and under. Never in the top three rows, no shape right beside
+  // another, and the columns where pieces come in keep their stones to the bottom two rows so the box doesn't
+  // fill early. They never move or break, and words stop at them; a word built against one scores +50%
+  // (ROCK_X). Set by the match seed, so a battle's boxes all match.
   pzStones(max) {
     if (!max) return;
-    const R = () => this.mrng(), want = max - Math.floor(R() * 2), lim = ROWS - Math.ceil(ROWS * 0.6);
-    // The columns where pieces come in (and one either side) keep their stones to the bottom two rows,
-    // so a tower never stands right under the drop and fills the box early.
+    const R = () => this.mrng(), want = max - Math.floor(R() * 2), lim = ROWS - Math.ceil(ROWS * 0.6), TOP = 3;
     const mid = Math.floor((COLS - 2) / 2), drop = X => X >= mid - 1 && X <= mid + 2;
     const all = [2, 3, 4].flatMap(k => ROCK_SHAPES[k]);
     const at = (x, y) => y >= 0 && y < ROWS && x >= 0 && x < COLS ? this.grid[y][x] : null;
@@ -4158,18 +4178,20 @@ class Board {
       const shp = (R() < 0.5 ? big : pool)[Math.floor(R() * (R() < 0.5 ? big : pool).length)] || pool[0];
       const w = Math.max(...shp.map(c => c[0])) + 1, h = Math.max(...shp.map(c => c[1])) + 1, x = Math.floor(R() * (COLS - w + 1));
       const fits = top => shp.every(([dx, dy]) => top + dy < ROWS && !at(x + dx, top + dy));
-      if (!fits(0)) continue;
-      let top = 0; while (fits(top + 1)) top++;
-      if (top < lim) continue;
+      const air = R() < 0.5;
+      let top;
+      if (air) { top = TOP + Math.floor(R() * (ROWS - h - TOP + 1)); if (!fits(top)) continue; }
+      else { if (!fits(0)) continue; top = 0; while (fits(top + 1)) top++; if (top < Math.max(TOP, lim)) continue; }
+      if (top < TOP) continue;
       const mine = new Set(shp.map(([dx, dy]) => (x + dx) + ',' + (top + dy)));
-      // Resting on something everywhere, and not right beside another shape (that rule eases off if the box
-      // is too crowded to reach the count without it).
+      // Dropped ones rest on something everywhere; none sits right beside another shape (that rule eases
+      // off if the box is too crowded to reach the count without it).
       const apart = tries < 1500;
       const ok = shp.every(([dx, dy]) => {
         const X = x + dx, Y = top + dy, below = Y + 1;
         if (drop(X) && Y < ROWS - 2) return false;
-        if (!mine.has(X + ',' + below) && below < ROWS && !(at(X, below) && at(X, below).rock)) return false;
-        return !apart || [-1, 1].every(d => mine.has((X + d) + ',' + Y) || !(at(X + d, Y) && at(X + d, Y).rock));
+        if (!air && !mine.has(X + ',' + below) && below < ROWS && !(at(X, below) && at(X, below).rock)) return false;
+        return !apart || [-1, 1].every(d => mine.has((X + d) + ',' + Y) || !(at(X + d, Y) && at(X + d, Y).stone));
       });
       if (!ok) continue;
       for (const [dx, dy] of shp) this.grid[top + dy][x + dx] = { stone: true, fixed: true, rock: true, grp: gi, ch: '', id: this.uid++ };
@@ -4187,25 +4209,18 @@ class Board {
     if (kinds.includes('moss')) this.pzMoss(S.moss);
     if (kinds.includes('gems')) this.pzGems(S.gems);
   }
-  // Mossy stones: stones that grow moss. One already in the box is picked if it has room around it to grow;
-  // otherwise a single mossy stone is set on the floor. Never in the columns where pieces come in.
+  // Moss blocks: the box starts with one or two, on the floor or in the air (never in the top three rows or the
+  // drop columns), each with room around it to grow.
   pzMoss(n) {
     const R = () => this.mrng(), mid = Math.floor((COLS - 2) / 2), drop = X => X >= mid - 1 && X <= mid + 2;
     const room = (x, y) => { let k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if ((dx || dy) && Y >= 0 && Y < ROWS && X >= 0 && X < COLS && !this.grid[Y][X]) k++; } return k; };
     for (let i = 0; i < n; i++) {
       const can = [];
-      for (let y = 3; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const c = this.grid[y][x]; if (c && c.rock && !c.moss && !drop(x) && room(x, y) >= 3 && !this.mossSrc.some(m => Math.abs(m.x - x) + Math.abs(m.y - y) < 4)) can.push([x, y]); }
-      let at = can.length && R() < 0.75 ? can[Math.floor(R() * can.length)] : null;
-      if (!at) {
-        const floor = [];
-        for (let x = 0; x < COLS; x++) if (!drop(x) && !this.grid[ROWS - 1][x] && !this.mossSrc.some(m => Math.abs(m.x - x) < 3)) floor.push(x);
-        if (!floor.length) continue;
-        const x = floor[Math.floor(R() * floor.length)];
-        this.grid[ROWS - 1][x] = { stone: true, fixed: true, rock: true, grp: this.rockGrp++, ch: '', id: this.uid++ };
-        at = [x, ROWS - 1];
-      }
-      this.grid[at[1]][at[0]].moss = true;
-      this.mossSrc.push({ x: at[0], y: at[1], t: 0, ms: MOSS_MS });
+      for (let y = 3; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!this.grid[y][x] && !drop(x) && room(x, y) >= 4 && !this.mossSrc.some(m => Math.abs(m.x - x) + Math.abs(m.y - y) < 4)) can.push([x, y]);
+      if (!can.length) continue;
+      const [x, y] = can[Math.floor(R() * can.length)];
+      this.grid[y][x] = { stone: true, fixed: true, mossc: true, ch: '', id: this.uid++ };
+      this.mossSrc.push({ x, y, t: 0, ms: MOSS_MS });
     }
   }
   // Gem squares: empty squares below the top three rows, about half of them right beside a stone.
@@ -4221,12 +4236,13 @@ class Board {
       this.gems.set(x + ',' + y, R() < GEM_GOLD ? 3 : 2);
     }
   }
-  // Moss grows: each mossy stone fills one empty square around it when its timer runs out. The timer is 30s,
-  // 3s sooner for every letter tile around it (down to 12s); with no room around it, it waits.
+  // Moss grows: every moss block (the starting ones and every one grown since) fills one empty square of the 8
+  // around it when its timer runs out. The timer is 30s, 3s sooner for every letter tile around it (down to
+  // 12s); with no room around it, it waits. New moss starts its own timer.
   mossTick(dt) {
-    const cur = this.cur ? new Set(this.cellsOf(this.cur).map(c => c.x + ',' + c.y)) : null;
-    for (const m of this.mossSrc) {
-      const ring = []; let letters = 0;
+    const cur = this.cur ? new Set(this.cellsOf(this.cur).map(c => c.x + ',' + c.y)) : null, n0 = this.mossSrc.length;
+    for (let i = 0; i < n0; i++) {
+      const m = this.mossSrc[i], ring = []; let letters = 0;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
         const X = m.x + dx, Y = m.y + dy;
         if ((!dx && !dy) || Y < 0 || Y >= ROWS || X < 0 || X >= COLS) continue;
@@ -4235,12 +4251,14 @@ class Board {
         else if (!c.stone) letters++;
       }
       m.ms = Math.max(MOSS_MIN_MS, MOSS_MS - MOSS_STEP_MS * letters);
+      m.room = ring.length > 0;
       if (!ring.length) { m.t = Math.min(m.t, m.ms); continue; }
       m.t += dt;
       if (m.t < m.ms) continue;
       m.t = 0;
       const [X, Y] = ring[Math.floor(this.mrng() * ring.length)];
       this.grid[Y][X] = { stone: true, fixed: true, mossc: true, ch: '', id: this.uid++, born: performance.now() };
+      this.mossSrc.push({ x: X, y: Y, t: 0, ms: MOSS_MS, room: true });
       this.gems.delete(X + ',' + Y);
       this.run.mossGrown = (this.run.mossGrown || 0) + 1;
       this.h('moss', X, Y);
@@ -5445,7 +5463,7 @@ function render(now) {
     const glow = game.variant === 'rot' ? (() => { const g = B.orbCells(); for (const k of B.warmCells()) g.delete(k); return g; })() : null;
     const mem = B.variant === 'amnesia' ? new Set(B.banned) : null;   // Amnesia: forgotten letters still on the board
     const gemM = B.gems && B.gems.size ? B.gems : null;                 // Puzzle Box's gem squares
-    const mossT = B.mossSrc && B.mossSrc.length ? new Map(B.mossSrc.map(m => [m.x + ',' + m.y, Math.min(1, m.t / m.ms)])) : null;
+    const mossT = B.mossSrc && B.mossSrc.length ? new Map(B.mossSrc.map(m => [m.x + ',' + m.y, m.room !== false && m.ms - m.t <= 3000 ? 1 : 0])) : null;
     const zone = B.power === 'scramble' && B.cur && B.phase === 'play' ? new Set((B.scrambleArea() || []).map(([x, y]) => x + ',' + y)) : null;
     if (B.scrFx && now > B.scrFx.until) B.scrFx = null;
     const sfxKeys = B.scrFx ? B.scrFx.keys : null;
@@ -5469,9 +5487,9 @@ function render(now) {
         else if (c.rock) {
           const J = (dx, dy) => { const n = B.grid[y + dy] && B.grid[y + dy][x + dx]; return !!n && !!n.rock && n.grp === c.grp; };
           cls = 'c stone rock' + (J(0, -1) ? ' jn' : '') + (J(1, 0) ? ' je' : '') + (J(0, 1) ? ' js' : '') + (J(-1, 0) ? ' jw' : '')
-            + (B.rockFx && now < B.rockFx.until && B.rockFx.keys.has(k) ? ' rockhit' : '') + (c.moss ? ' mosssrc' : '');
+            + (B.rockFx && now < B.rockFx.until && B.rockFx.keys.has(k) ? ' rockhit' : '');
         }
-        else if (c.mossc) cls = 'c stone mossc' + (c.born && now - c.born < 700 ? ' mossnew' : '');
+        else if (c.mossc) cls = 'c stone mossc' + (c.born && now - c.born < 700 ? ' mossnew' : mossT && mossT.get(k) ? ' mossready' : '');
         else if (c.stone) {
           const z = B.zap && B.zap.get(k);
           cls = z && now < z ? 'c' : z && now < z + ZAP_MS ? 'c stone zap' : 'c stone';
@@ -5488,9 +5506,6 @@ function render(now) {
         if (cls === 'c' && !c) { cls = `c gem g${gv}`; txt = '×' + gv; }
         else if (!c || !c.stone) cls += ` ongem g${gv}`;
       }
-      // How far a mossy stone is through its timer (its moss creeps down over it).
-      const mg = mossT && c && c.moss ? Math.round((mossT.get(k) || 0) * 20) / 20 : 0;
-      if ((el._mg || 0) !== mg) { el._mg = mg; el.style.setProperty('--mg', mg); }
       if (zone && zone.has(k)) cls += ' zone';
       if (tgt && tgt.has(k) && !c && !cur.has(k)) {
         const want = tgt.get(k), g = ghost.get(k);
@@ -6567,13 +6582,13 @@ const BOUNTY_GUIDE = [
 ];
 const PUZZLE_GUIDE = [
   { t: 'Fill the box', art: rgArt(['s:lit k:lit y:lit _ _ _', 'c:lit a:lit t:lit _ _ _', 'w:lit o:lit r:lit d:lit _ _', '>words light up and stay']),
-    p: `<p>You have <b>5 minutes</b> to fill a box: <b>Small 8×8</b>, <b>Medium 10×10</b> or <b>Large 12×12</b> (pick it with − and + where the speed usually is). The smaller the box, the bigger your points multiplier: <b>×8</b>, <b>×6</b> or <b>×4</b>. Medium and Large start with <b>stones</b> stacked up from the floor (about 15% of the box), <b>gem squares</b> and <b>moss</b>; Small gets just a few, two kinds at most. Tiles fall at <b>Slow</b> and never speed up, and <b>nothing ever clears</b>: every word you make lights up, scores, and stays put.</p><p>The game ends when the clock runs out or no tile can be placed. You get a warning with a minute to go.</p>` },
+    p: `<p>You have <b>5 minutes</b> to fill a box: <b>Small 8×8</b>, <b>Medium 10×10</b> or <b>Large 12×12</b> (pick it with − and + where the speed usually is). The smaller the box, the bigger your points multiplier: <b>×4</b>, <b>×3</b> or <b>×2</b>. Medium and Large start with <b>stones</b> (about 15% of the box, on the floor or hanging in the air), <b>gem squares</b> and <b>moss</b>; Small gets just a few, two kinds at most. Tiles fall at <b>Slow</b> and never speed up, and <b>nothing ever clears</b>: every word you make lights up, scores, and stays put.</p><p>The game ends when the clock runs out or no tile can be placed. You get a warning with a minute to go.</p>` },
   { t: 'Long words and combos', art: rgArt(['_ c:lit _ _ _', 'h:lit a:lit.x t:lit _ _', '_ r:lit _ _ _', '>HAT and CAR in one drop · combo']),
     p: `<p>Words count <b>across and down</b>, and longer ones are worth far more: <b>30, 80, 180, 350, 600 and 1,000</b> for 3 to 8 letters, times your box's multiplier.</p><p>Every lit word a new word crosses adds <b>+50%</b>, and every extra word from the <b>same drop</b> adds <b>+50%</b> to all of them. Build it like a crossword.</p>` },
   { t: 'Stones', art: rgArt(['_ _ _ #:rock _', 'c:lit a:lit t:lit #:rock _', '_ _ #:rock #:rock _', '>CAT is built against a stone · +50%']),
-    p: `<p>The <b>Medium</b> and <b>Large</b> boxes start with <b>stones</b> stacked up from the floor into towers and ridges, about 15% of the box. They never move or break, and a word can't run through one.</p><p>Build up against them: a word with a letter touching a stone scores <b>+50%</b> for each stone it touches, on top of crossings and combos. The stone flashes gold when it counts.</p>` },
-  { t: 'Gems and moss', art: rgArt(['_ _ ×2:gem.g2 _ _', '#:mossc #:rock.mosssrc _ _ ×3:gem.g3', '#:rock #:rock _ _ _', '>gems multiply a word · moss creeps out']),
-    p: `<p><b>Gem squares</b> start in the box. A word with a letter on one scores <b>×2</b>, or <b>×3</b> on a gold one, and two gems in one word multiply together. They're empty squares, so you have to get a letter onto them.</p><p><b>Mossy stones</b> grow <b>moss</b> into one empty square around them every <b>30 seconds</b>, and <b>3 seconds sooner</b> for every letter tile around them, down to every <b>12 seconds</b>. The green cap on the stone creeps down as it gets ready. Moss is a block like stone, so words stop at it, and it can cover a gem. Fill every square around a mossy stone and it can't grow at all.</p>` },
+    p: `<p>The <b>Medium</b> and <b>Large</b> boxes start with <b>stones</b>, about 15% of the box: towers up from the floor and structures hanging in the air (never in the top three rows). They never move or break, and a word can't run through one.</p><p>Build up against them: a word with a letter touching a stone scores <b>+50%</b> for each stone it touches, on top of crossings and combos. The stone flashes gold when it counts.</p>` },
+  { t: 'Gems and moss', art: rgArt(['_ _ ×2:gem.g2 _ _', '#:mossc #:mossc _ _ ×3:gem.g3', '#:rock #:mossc _ _ _', '>gems multiply a word · moss spreads']),
+    p: `<p><b>Gem squares</b> start in the box. A word with a letter on one scores <b>×2</b>, or <b>×3</b> on a gold one, and two gems in one word multiply together. They're empty squares, so you have to get a letter onto them.</p><p><b>Moss</b> spreads. Every moss block grows a new one into an empty square around it every <b>30 seconds</b>, <b>3 seconds sooner</b> for every letter tile around it, down to every <b>12 seconds</b>, and the new moss spreads too. A moss block wobbles just before it spreads. Words stop at moss, and it can cover a gem. Fill every square around a moss block and it can't spread at all.</p>` },
   { t: 'Wildcards, holds and bonus words', art: rgArt(['★:wild a t _ _', '>★ becomes the best letter', 'd:lit.ban o:lit.ban g:lit.ban _ _', '>battles: taken words go red']),
     p: `<p>No power letters fall. You start with <b>3, 4 or 5 wildcards</b> (F), by box size, and can have up to <b>5</b>: each turns your piece into one <b>★</b> tile that becomes the best letter where it lands. <b>Hold</b> keeps up to <b>2</b> pieces.</p><p>The <b>bonus word</b> starts at 4 letters and each one after is a letter longer, up to 8. Each one you spell gives you a <b>wildcard back</b> and multiplies your <b>final score by 1.5</b>, worked out at the end. In a battle a word scores once: whoever spells it first takes it, and it lights up red for everyone else (still good for crossings).</p>` },
 ];
@@ -6636,7 +6651,7 @@ const HOWTO_HTML = `
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
       <li><b>🧠 Amnesia:</b> J, Q, X and Z never fall, and every 30 seconds another letter is forgotten (uncommon ones first; A and E never). Forgotten letters already on your board glow purple, and words using them score <b>×1.5</b>.</li>
       <li><b>🎯 Bounty:</b> up to three bounty words show above the board, each with a 45s timer. Spell one (it can sit inside a longer word) to claim it: that word scores ×2 to ×4, and your <b>bounty multiplier</b> on every point goes up by 0.5 (1 for five letters). A bounty that gets away takes 0.5 off. In battles, claiming one sends stones to the leader.</li>
-      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones stacked up from the floor, about 15% of the box, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and mossy stones that grow moss into an empty square around them every 30 seconds, sooner with letters around them, down to 12 seconds; Small gets a few of these, two kinds at most), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. Today's drop always uses the Small box. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
+      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×4, ×3 or ×2; Medium and Large start with stones, about 15% of the box, on the floor or hanging in the air, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and moss blocks that grow new moss into an empty square around them every 30 seconds, sooner with letters around them, down to 12 seconds, and the new moss spreads too; Small gets a few of these, two kinds at most), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. Today's drop always uses the Small box. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
       <li><b>🌀 Chaos Carnage:</b> every 35 seconds a rule takes over for 25: Tilt, Bombs, Backwards, Wildcards, Giants, Vowel drought, Hyper, Jackpot or Rockslide. The panel above the board shows it, and a chip warns you 5 seconds ahead. Hazards build half as fast.</li>
       <li><b>❄ Rot &amp; Thaw mode</b> (pick it on the menu for Practice, Vs bots or Online; Today's drop sometimes rolls it): the seasons turn every 40s. <b>Blizzards</b> slow the drops, put a fragile <b>ice letter</b> in every piece (it holds one letter, a second shatters it) and snow over the letters already on the board. Ice counts at the <b>thaw</b>, where its words score <b>×1.5</b>. <b>Summer</b> speeds up and <b>rots</b> banked words into rubble, fastest next to the burning red <i class="rotchip"></i> <b>rot tiles</b>. Score a word with a rot tile to earn 🔥 <b>Ignite</b>, the only power: the ignited block burns away rot it touches, melts ice, and its words score <b>×3</b>. The <b>Tutorial</b> button on the menu walks you through it.</li>
       <li><b>Shop:</b> pick up letter skins (free for now) and choose a look for each letter in Inventory. Words you line up still turn gold and power-up letters still glow, so the board stays easy to read.</li>
@@ -6897,6 +6912,15 @@ const GMP_OPS = {
     S.h = S.h.map(v => v + n);
   },
   c(S, ids, add, rem = '') { ids.forEach(i => { const e = S.ids[i]; if (!e) return; rem.split(' ').forEach(c => c && e.classList.remove(c)); add.split(' ').forEach(c => c && e.classList.add(c)); }); },
+  // Puzzle Box: a block already in the box at the start (a stone, moss, or a gem square that tiles land on).
+  p(S, id, x, y, ch, cls, o = {}) { gmpTile(S, id, x, y, ch, cls); if (!o.flat) S.h[x] = Math.max(S.h[x], y + 1); },
+  // Moss about to spread wobbles; then new moss pops in beside it.
+  k(S, id) { const e = S.ids[id]; if (e) e.classList.add('wob'); },
+  m(S, id, x, y, from) {
+    const f = S.ids[from]; if (f) f.classList.remove('wob');
+    const el = gmpTile(S, id, x, y, '', 'moss'); S.h[x] = Math.max(S.h[x], y + 1);
+    if (!S.calm) el.animate([{ transform: 'scale(.3)', filter: 'brightness(1.8)' }, { transform: 'scale(1.08)', offset: 0.7 }, { transform: 'none', filter: 'none' }], { duration: 520, easing: 'ease-out' });
+  },
   b(S, big, cls = '', small = '') {
     if (S.calm) return;
     const el = document.createElement('span'); el.className = 'gmw-ban ' + cls;
@@ -6939,11 +6963,14 @@ const GMP_SCRIPT = {
     [1650, 'd', 'e', 1, 'se', { v: 1 }], [1800, 'd', 'f', 4, 'or'], [2400, 'w', ['e0', 'e1', 'a1'], 'clear', 90, 'Cash in ×3'],
     [3200, 's', 1], [3250, 'b', 'Hazard', 'haz', 'Stones rise'],
     [3800, 'd', 'g', 0, 'ha'], [3950, 'd', 'h', 2, 't'], [4600, 'w', ['g0', 'g1', 'h0'], 'b', 30, 'Banked']],
-  puzzle: () => [[0, 'd', 'a', 0, 'wo'], [150, 'd', 'b', 2, 'rd'], [300, 'd', 'c', 4, 'in'], [450, 'g'],
-    [900, 'w', ['a0', 'a1', 'b0', 'b1'], 'lit', 80, 'Word'], [1200, 'd', 'd', 0, 'ca'], [1350, 'd', 'e', 2, 't'],
-    [1900, 'w', ['d0', 'd1', 'e0'], 'lit', 90, 'Cat'], [2200, 'd', 'f', 5, 'ow', { v: 1 }], [2350, 'd', 'g', 0, 'sk'], [2500, 'd', 'h', 2, 'y'],
-    [3000, 'w', ['f0', 'f1', 'c1'], 'lit', 45, 'Crosses +50%'], [3350, 'w', ['g0', 'g1', 'h0'], 'lit', 90, 'Sky'],
-    [3900, 'g'], [3950, 'b', '4:41', 'pz', 'Fill the box'], [4400, 'd', 'i', 3, 'ten', { v: 1 }]],
+  // Puzzle Box: stone posts (one hanging in the air), a moss block and gem squares start in the box; WORD lands on the gem (×2), SKY is
+  // built against the stone (+50%), and the moss wobbles and spreads twice.
+  puzzle: () => [[0, 'p', 's1', 0, 0, '', 'rk'], [0, 'p', 's2', 0, 1, '', 'rk'], [0, 'p', 'm1', 5, 0, '', 'moss'], [0, 'p', 'g1', 2, 0, '×2', 'gem', { flat: 1 }],
+    [0, 'p', 's3', 0, 4, '', 'rk', { flat: 1 }], [0, 'p', 's4', 0, 5, '', 'rk', { flat: 1 }], [0, 'p', 's5', 5, 5, '', 'rk', { flat: 1 }], [0, 'p', 'g2', 5, 3, '×3', 'gem g3', { flat: 1 }],
+    [150, 'd', 'a', 1, 'wo'], [300, 'd', 'b', 3, 'rd'], [450, 'g'], [700, 'c', ['a1'], 'ongem'],
+    [950, 'w', ['a0', 'a1', 'b0', 'b1'], 'lit', 160, 'Gem ×2'], [1500, 'k', 'm1'], [2400, 'm', 'm2', 5, 1, 'm1'],
+    [2600, 'd', 'c', 1, 'sk'], [2750, 'd', 'd', 3, 'y'], [3300, 'w', ['c0', 'c1', 'd0'], 'lit', 45, 'Stone +50%'],
+    [3500, 'k', 'm2'], [4400, 'm', 'm3', 4, 1, 'm2'], [4500, 'g'], [4550, 'b', 'Moss spreads', 'pz', 'Build around it']],
   bounty: () => [[0, 'b', 'Wanted', 'bty', 'Star · ×3 bounty'], [300, 'd', 'a', 0, 'co'], [450, 'd', 'b', 2, 'in'],
     [1050, 'w', ['a0', 'a1', 'b0', 'b1'], 'b', 40, 'Banked'], [1300, 'd', 'c', 1, 'st'], [1450, 'd', 'd', 3, 'ar'],
     [2000, 'c', ['c0', 'c1', 'd0', 'd1'], 'tg'], [2400, 'w', ['c0', 'c1', 'd0', 'd1'], 'gd', 360, 'Bounty ×3'], [2450, 'g'],
@@ -7129,7 +7156,7 @@ $('#tLb').onclick = () => openPage('lb');
 for (const id of ['#picker']) $(id).addEventListener('click', e => { if (e.target === e.currentTarget || e.target.classList.contains('ov-in')) closeOv(); });
 const VDESC = {
   classic: 'Spell across to bank points, then spell down through them to cash in for a multiplier. Hazards hit every few blocks, faster the longer you last.',
-  puzzle: 'Pick a box, Small to Large, and pack it with words across and down for 5 minutes at Slow: they light up and stay. Smaller boxes multiply your points more; every box has stones, gems or creeping moss to play around. Long words, crossings and several words in one drop score big, and every bonus word multiplies your final score by 1.5.',
+  puzzle: 'Score as many words as you can in a limited space. Use gems and powerups to boost your score to new levels!',
   chaos: 'Another mode-shifting event. Game-changing mechanics take over mid-run to challenge you, so adapt to each new rule or get buried.',
   amnesia: 'Ban specific letters from falling. Every 30 seconds another letter is banned, so the longer the game goes, the fewer letters you have to spell with.',
   bounty: 'Word targets appear as you play. Score as many of them as you can to rack up massive multipliers.',
@@ -7145,7 +7172,9 @@ function DECO_CELL(kind, i, r, n, h) {
     case 'daily': return r === 0 ? (b < 0.5 ? 'bank' : 'stone') : top ? (b < 0.45 ? 'star' : 'bank') : a < 0.55 ? 'bank' : piece;
     case 'amnesia': return r === 0 ? 'stone' : top ? (b < 0.4 ? 'gone' : b < 0.7 ? 'tile mem' : piece) : a < 0.3 ? 'tile mem' : a < 0.45 ? 'gone' : piece;
     case 'bounty': return r === 0 ? (b < 0.4 ? 'bank' : 'stone') : top ? (b < 0.35 ? 'coin' : b < 0.7 ? 'tg' : 'bank') : a < 0.4 ? 'bank' : piece;
-    case 'puzzle': return top && b < 0.3 ? piece : a < 0.15 ? 'tile lit litx' : 'tile lit';
+    case 'puzzle': return r === 0 ? (b < 0.22 ? 'stone rock' : b < 0.34 ? 'stone mossc' : a < 0.2 ? 'tile lit litx' : 'tile lit')
+      : top ? (b < 0.2 ? 'gem g2' : b < 0.27 ? 'gem g3' : b < 0.42 ? 'stone mossc' : b < 0.55 ? 'stone rock' : b < 0.7 ? piece : 'tile lit')
+      : a < 0.18 ? 'stone rock' : a < 0.3 ? 'stone mossc' : 'tile lit';
     case 'chaos': return r === 0 ? (b < 0.5 ? 'hz' : 'stone') : top ? (b < 0.3 ? 'bomb' : b < 0.6 ? 'tile wild' : 'hz') : a < 0.35 ? 'hz' : piece;
     default: return r === 0 ? 'stone' : top ? (b < 0.3 ? 'bank' : b < 0.42 ? 'tile pwr' : piece) : a < 0.25 ? 'bank' : piece;   // classic
   }
@@ -7198,7 +7227,7 @@ function rotDeco() {
 // Game-mode picker: a tile per mode (icon and name). ←/→ step through them while one is focused.
 // The online room's picker can't pick coming-soon modes.
 const MODE_BOARDS = {
-  puzzle: 'e e e f.b f.e e e e  lit.s lit.k lit.y e e e lit.h e  lit.c lit.a lit.t e p.o e lit.o e  lit.w lit.o lit.r lit.d lit.s p.i lit.t p.n',   // 8 wide, like the box
+  puzzle: 'e e e f.b f.e e e e  st lit.s lit.k lit.y e mo+wob e e  st lit.c lit.a lit.t gm.×2 mo mo e  lit.w lit.o lit.r lit.d lit.s og.i st st',   // 8 wide, like the box
   chaos: 'e e f.z e e e  e hz.! e e e e  tl.c p.h tr.a ud.o p.s e  p.b tr.o p.m p.b hz.! tl.y',
   amnesia: 'ban.q ban.z e f.a e ban.x  e e e e e e  e p.m e e p.t e  p.l p.e p.m p.o p.n p.s',
   bounty: 'e e e f.g f.o e  e e e e e e  e e tg.s tg.t tg.a tg+x3.r  gd.c gd.o gd.i gd.n p.a p.t',
@@ -9262,7 +9291,8 @@ function pzBoxOf(B) {
   let t = '';
   for (let y = 0; y < g.length; y++) for (let x = 0; x < n; x++) {
     const e = g[y][x];
-    t += !e ? '.' : e.stone ? '#' : /^[a-z]$/.test(e.ch) ? (e.wc ? e.ch.toUpperCase() : e.ch) : '.';
+    const gm = !e && B.gems ? B.gems.get(x + ',' + y) : 0;
+    t += !e ? (gm === 3 ? '*' : gm ? '+' : '.') : e.mossc ? '%' : e.stone ? '#' : /^[a-z]$/.test(e.ch) ? (e.wc ? e.ch.toUpperCase() : e.ch) : '.';
     const wi = e && !e.stone && Array.isArray(e.wi) ? e.wi.filter(i => i < PZW_MAX) : [];
     if (wi.length) c.push([y * n + x, ...wi]);
   }
@@ -9274,7 +9304,7 @@ function pzBoxClean(b) {
   const n = +b.n;
   if (!Object.values(PUZZLE_SIZES).some(S => S.n === n)) return null;
   const g = typeof b.g === 'string' ? b.g : '';
-  if (g.length !== n * n || /[^a-zA-Z#.]/.test(g)) return null;
+  if (g.length !== n * n || /[^a-zA-Z#.%+*]/.test(g)) return null;
   const w = (Array.isArray(b.w) ? b.w : []).slice(0, PZW_MAX).map(e => Array.isArray(e)
     ? [String(e[0] || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 24), Math.max(0, Math.min(1e9, Math.round(+e[1] || 0))), e[2] === 'v' ? 'v' : 'h', e[3] ? 1 : 0]
     : ['', 0, 'h', 0]);
@@ -9293,10 +9323,12 @@ function pzMapHTML(r) {
     const ch = b.g[k], ix = at.get(k) || [];
     if (ch === '.') { t += '<i class="e"></i>'; continue; }
     if (ch === '#') { t += '<i class="st"></i>'; continue; }
+    if (ch === '%') { t += '<i class="ms"></i>'; continue; }
+    if (ch === '+' || ch === '*') { t += `<i class="gm${ch === '*' ? ' g3' : ''}">×${ch === '*' ? 3 : 2}</i>`; continue; }
     const cls = ix.length ? (ix.some(i => !b.w[i][3]) ? ' lit' : ' lit ban') : '';
     t += `<i class="t${cls}${ch < 'a' ? ' wc' : ''}" data-k="${k}"${ix.length ? ` data-w="${ix.join(' ')}" tabindex="0"` : ''}>${ch.toUpperCase()}</i>`;
   }
-  const legend = [['lit', 'Lit word'], ...(b.w.some(e => e[3]) ? [['ban', 'Already taken']] : []), ...(b.g.includes('#') ? [['st', 'Stone']] : []),
+  const legend = [['lit', 'Lit word'], ...(b.w.some(e => e[3]) ? [['ban', 'Already taken']] : []), ...(b.g.includes('#') ? [['st', 'Stone']] : []), ...(b.g.includes('%') ? [['ms', 'Moss']] : []), ...(/[+*]/.test(b.g) ? [['gm', 'Gem left empty']] : []),
     ...(/[A-Z]/.test(b.g) ? [['wc', 'From a wildcard']] : [])];
   return `<div class="pzm-box n${b.n}" style="${rcStyle('puzzle')}"><h3 class="rs-h">Final box</h3><div class="pzm n${b.n}" style="--n:${b.n}" data-words="${esc(JSON.stringify(b.w))}">${t}</div>
     <div class="pzm-side">
@@ -9343,8 +9375,9 @@ document.addEventListener('focusin', e => { const t = pzmTile(e); if (t) pzmShow
 function runBody(r, opt = {}) {
   const fav = favWord(r.list), pw = r.powers || {}, used = POWERS.filter(k => +pw[k] > 0);
   const kind = k => k === 'v' ? 'v' : k === 'f' ? 'f' : 'h';
-  const chart = tlHTML(r);
-  return `<div class="rb${chart ? ' has-tl' : ''}"><div class="rb-when"><p>${fmtWhen(r.at)} · ${modeName(runVar(r))}${isBox(r) ? ` · ${PUZZLE_SIZES[pzSizeOf(r.size)].name} box, ${PUZZLE_SIZES[pzSizeOf(r.size)].n}×${PUZZLE_SIZES[pzSizeOf(r.size)].n}` : PACES[r.pace] ? ` · ${PACES[r.pace].name} speed` : ''} · ${fmtUp(+r.time || 0)}${r.place ? ` · placed #${+r.place} of ${+r.players}` : ''}${r.quit ? ' · left early' : ''}</p>${opt.seed === false ? '' : seedBtn(r)}</div>
+  // Puzzle Box shows its final box where the score-over-time chart goes.
+  const box = isBox(r) ? pzMapHTML(r) : '', chart = box || tlHTML(r);
+  return `<div class="rb${chart ? ' has-tl' : ''}${box ? ' has-box' : ''}"><div class="rb-when"><p>${fmtWhen(r.at)} · ${modeName(runVar(r))}${isBox(r) ? ` · ${PUZZLE_SIZES[pzSizeOf(r.size)].name} box, ${PUZZLE_SIZES[pzSizeOf(r.size)].n}×${PUZZLE_SIZES[pzSizeOf(r.size)].n}` : PACES[r.pace] ? ` · ${PACES[r.pace].name} speed` : ''} · ${fmtUp(+r.time || 0)}${r.place ? ` · placed #${+r.place} of ${+r.players}` : ''}${r.quit ? ' · left early' : ''}</p>${opt.seed === false ? '' : seedBtn(r)}</div>
     <div class="rb-top">${chart}
     <div class="rs-grid rb-tiles">
       ${rsTile('Words', +r.words || 0, `${+r.vert || 0} down · ${+r.full || 0} full row${+r.full === 1 ? '' : 's'}`)}
@@ -9356,7 +9389,6 @@ function runBody(r, opt = {}) {
       ${r.wotd && !r.box8 ? rsTile(r.mode === 'daily' ? 'Word of the day' : 'Bonus word', UP(r.wotd), r.wotdHit ? '✓ scored · ×2' : 'not scored') : ''}
       ${rsTile('Blocks placed', +r.placed || 0)}
     </div></div>
-    ${isBox(r) ? pzMapHTML(r) : ''}
     <div class="rb-mid"><div class="rb-col"><h3 class="rs-h">Words by length</h3>
     ${rsBars(r.len || {})}</div>
     <div class="rb-col"><h3 class="rs-h">Every word, in order</h3>
