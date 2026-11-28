@@ -861,14 +861,8 @@ html:not(.ingame) #app{content-visibility:hidden}
 .pm-head>div{min-width:0;flex:1 1 0;container-type:inline-size}
 .pm-var{font-size:min(28px,calc(100cqi / var(--len,8) * 1.45));white-space:nowrap}
 .pm-k{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dif{--dc:#62d68a;display:inline-flex;align-items:center;gap:6px;height:20px;box-sizing:border-box;padding:0 8px 0 6px;border-radius:999px;border:1px solid color-mix(in srgb,var(--dc) 55%,transparent);background:color-mix(in srgb,var(--dc) 13%,#0d0b1f);color:var(--dc);font:800 9.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.dif{--dc:#62d68a;display:inline-flex;align-items:center;gap:6px;height:20px;box-sizing:border-box;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--dc) 55%,transparent);background:color-mix(in srgb,var(--dc) 13%,#0d0b1f);color:var(--dc);font:800 9.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .dif[data-d="mid"]{--dc:#ffb547}.dif[data-d="hard"]{--dc:#ff5f6d}
-.dif-b{display:inline-flex;align-items:flex-end;gap:2px;height:10px}
-.dif-b i{display:block;width:3px;border-radius:1px;background:currentColor;opacity:.28}
-.dif-b i:nth-child(1){height:4px}.dif-b i:nth-child(2){height:7px}.dif-b i:nth-child(3){height:10px}
-.dif-b i.on{opacity:1;box-shadow:0 0 6px -1px currentColor}
-.pm-dif{flex:none;align-self:flex-start;margin-top:2px}
-.pm-dif:empty{display:none}
 .gm-dif{display:grid;place-items:center;height:20px}
 /* SEED: type words to pin the pieces and bonus word; empty means a random seed each game. */
 .pc-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:center}
@@ -2106,7 +2100,8 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .rg-art i.lit.x{box-shadow:inset 0 -3px 0 #23977a,0 0 0 2px #fff,0 0 12px #6fe3c4}
 .rg-art i.wild{background:linear-gradient(135deg,#ff4f9a,#ffc94a 50%,#6fe3c4);color:#fff;text-shadow:0 1px 2px #0009}
 .rg-art i.lit.ban{background:linear-gradient(160deg,#ffe4e4,#ff9f9f 60%,#e8605f);color:#4a0d0d;box-shadow:inset 0 -3px 0 #a8333a,0 0 8px #ff7d7daa}
-.pst-fixed .pst-b{opacity:.35;cursor:not-allowed}
+.pst-fixed .pst-gap{visibility:hidden;pointer-events:none}
+.pst-fixed .pst-v{border-inline-color:transparent}
 .rg-art i.bomb{background:#ff5d3a;box-shadow:0 0 0 2px #fff,0 0 12px #ff5d3a;font-size:15px}
 .rg-art i.giant{box-shadow:inset 0 -3px 0 #ec6a6a}
 .rg-season.col{flex-direction:column;gap:3px}
@@ -2695,7 +2690,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
     <div class="pc-stack">
     <div class="pc-pane pd" data-p="daily">
       <div class="pd-info">
-        <div class="pm-head"><span class="t-ic" id="tDay"><i>0</i><i>1</i></span><div><span class="tc-k">Today's drop · <span id="tcDate"></span></span><b class="pm-name" id="tcMode">Classic</b></div><span class="pm-dif" id="tcDif"></span></div>
+        <div class="pm-head"><span class="t-ic" id="tDay"><i>0</i><i>1</i></span><div><span class="tc-k">Today's drop · <span id="tcDate"></span></span><b class="pm-name" id="tcMode">Classic</b></div></div>
         <p class="pm-desc pm-vdesc"></p>
         <div class="pd-stats">
           <div><span class="tc-k">Today's best</span><b id="tBest">0</b></div>
@@ -2707,14 +2702,14 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
     </div>
     <div class="pc-pane pd off" data-p="practice">
       <div class="pd-info">
-        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Practice">Practice · random seed</span><b class="pm-name pm-var">Classic</b></div><span class="pm-dif"></span></div>
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Practice">Practice · random seed</span><b class="pm-name pm-var">Classic</b></div></div>
         <p class="pm-desc pm-vdesc"></p>
       </div>
       <div class="pd-art" aria-hidden="true"><span class="ha-board" aria-hidden="true"><i class="e"></i><i class="e"></i><i class="f">t</i><i class="f">h</i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i>o</i><i class="e"></i><i class="e"></i><i>r</i><i class="e"></i><i class="b">c</i><i class="b">a</i><i class="b">t</i><i class="b">e</i><i class="b">n</i><i class="b">d</i></span></div>
     </div>
     <div class="pc-pane pd off" data-p="bot">
       <div class="pd-info">
-        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Versus">Versus · random seed</span><b class="pm-name pm-var">Classic</b></div><span class="pm-dif"></span></div>
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Versus">Versus · random seed</span><b class="pm-name pm-var">Classic</b></div></div>
         <div class="pc-field vs-n"><span class="tc-k">Bots <b id="tBotsN">1 bot · Duel</b></span>
           <div class="vs-range"><span aria-hidden="true">1</span><input type="range" id="tBots" min="1" max="16" step="1" value="1" aria-label="Number of bots"><span aria-hidden="true">16</span></div></div>
         <div class="pc-field"><span class="tc-k">Bot skill</span><div class="t-lv" id="tLevels"><button type="button" data-l="easy">Easy</button><button type="button" data-l="normal">Normal</button><button type="button" data-l="hard">Hard</button></div></div>
@@ -2723,7 +2718,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
     </div>
     <div class="pc-pane pd off" data-p="online">
       <div class="pd-info">
-        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Online">Online · random seed</span><b class="pm-name pm-var">Classic</b></div><span class="pm-dif"></span></div>
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Online">Online · random seed</span><b class="pm-name pm-var">Classic</b></div></div>
         <p class="pm-desc pm-vdesc"></p>
       </div>
       <div class="pd-art" aria-hidden="true"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">L</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">I</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">V</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">E</text></g><g class="av-t"><rect x="15" y="101" width="17" height="17" rx="4"/><text x="23.5" y="113.6">R</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">A</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">C</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">E</text></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">L</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">A</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">Y</text></g><g class="av-b"><rect x="135" y="101" width="17" height="17" rx="4"/><text x="143.5" y="113.6">O</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">N</text></g><g class="av-b"><rect x="173" y="82" width="17" height="17" rx="4"/><text x="181.5" y="94.6">E</text></g><rect class="av-p1" x="35" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="50" cy="14" r="5"/><path class="av-pp" d="M41 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><rect class="av-p2" x="155" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="170" cy="14" r="5"/><path class="av-pp" d="M161 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><path class="av-link" d="M66 17C82 17 88 44 110 44S138 17 154 17"/><circle class="av-globe" cx="110" cy="85" r="18"/><path class="av-mer" d="M92 85h36M110 67c-9 9-9 27 0 36M110 67c9 9 9 27 0 36M95 76h30M95 94h30"/><circle class="av-ping" cx="110" cy="85" r="18"/></svg></div>
@@ -2952,7 +2947,7 @@ const accIcon = (cls = '') => `<svg class="acc-ic${cls ? ' ' + cls : ''}" viewBo
 const acc = { pend: [], loaded: false, off: false, uid: undefined, at: 0, told: new Set() };
 const DIFF = { easy: { name: 'Easy', n: 1 }, mid: { name: 'Intermediate', n: 2 }, hard: { name: 'Hard', n: 3 } };
 const diffTag = (k, cls = '') => { const d = MODES[k] && DIFF[MODES[k].diff]; if (!d) return '';
-  return `<span class="dif ${cls}" data-d="${MODES[k].diff}" title="Difficulty: ${d.name}"><span class="dif-b" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= d.n ? ' class="on"' : ''}></i>`).join('')}</span>${d.name}</span>`; };
+  return `<span class="dif ${cls}" data-d="${MODES[k].diff}" title="Difficulty: ${d.name}">${d.name}</span>`; };
 const MODE_KEYS = Object.keys(MODES), isSoon = k => !!MODES[k]?.soon;
 // "❄ Rot & Thaw" for any mode but Classic (which needs no label).
 const modeTag = k => MODES[k] && k !== 'classic' ? MODES[k].name : '';
@@ -6999,14 +6994,13 @@ function syncSeedText() {
   document.querySelectorAll('#playCard .pm-k').forEach(k => { k.textContent = `${k.dataset.play} · ${seedWords ? 'seed: ' + seedWords : 'random seed'}`; });
 }
 // Scale each card's art to fit the room its pane leaves it (the box sizes never change).
-// On phones and tablets the small block examples grow to fill the art box (desktop keeps its 1.2x cap).
+// Every card's art grows to fill its art box, on every screen.
 function fitArt() {
-  const narrow = matchMedia('(max-width:1020px)').matches, items = [];
+  const items = [];
   for (const a of document.querySelectorAll('.ha .pd-art:not(.vs-room)')) {
     const k = [...a.children].find(c => !c.hidden && getComputedStyle(c).display !== 'none');
     if (!k) continue;
-    const board = k.classList.contains('ha-board') && !k.classList.contains('big'), grow = board && narrow;
-    items.push({ a, k, grow, max: board ? (grow ? 2.6 : 1.2) : 1 });
+    items.push({ a, k, grow: true, max: 2.6 });
   }
   // Reset every card's art, then measure them all, then size them all: one layout instead of one per card.
   for (const it of items) it.k.style.setProperty('--fit', '1');
@@ -7029,7 +7023,6 @@ function syncVariant() {
   pc.dataset.v = shown;
   pc.querySelectorAll('.pm-var').forEach(el => { el.textContent = MODES[pickMode].name; el.style.setProperty('--len', MODES[pickMode].name.length); });
   setText($('#tcMode'), MODES[dv].name); $('#tcMode').style.setProperty('--len', MODES[dv].name.length);
-  pc.querySelectorAll('.pm-dif').forEach(el => { const k = el.id === 'tcDif' ? dv : pickMode; if (el.dataset.k !== k) { el.dataset.k = k; el.innerHTML = diffTag(k); } });
   // The mode's description shows in the Change mode sheet: today's mode for the daily, else the picked one.
   const dk = playTab === 'daily' ? dv : pickMode;
   const vd = Object.entries(VDESC).map(([k, t]) => `<span${k === dk ? '' : ' class="off"'}>${t}</span>`).join('');
@@ -7268,10 +7261,9 @@ function paceOk(p) { return paceLock(paceOf(p)) ? PACE_KEYS.find(k => !paceLock(
 // v: the mode it's for. Puzzle Box always plays at Slow, so its picker is fixed there.
 function paceSeg(v = variant) {
   if (v === 'puzzle') {
-    const why = 'Puzzle Box always plays at Slow speed, with no speed bonus';
-    const b = (d, sym) => `<button type="button" class="pst-b" data-pace-step="${d}" aria-disabled="true" aria-label="${why}" title="${why}">${sym}</button>`;
-    return `<div class="pace-step pst-fixed" role="group" aria-label="Game speed" data-pace="slow" data-fixed="puzzle">${b(-1, '−')}`
-      + `<span class="pst-v" title="${why}"><b>Slow</b><small>always, in Puzzle Box</small></span>${b(1, '+')}</div>`;
+    const gap = '<span class="pst-b pst-gap" aria-hidden="true"></span>';
+    return `<div class="pace-step pst-fixed" role="group" aria-label="Game speed: Slow" data-pace="slow" data-fixed="puzzle">${gap}`
+      + `<span class="pst-v"><b>Slow</b></span>${gap}</div>`;
   }
   const cur = paceOk(pace), i = PACE_KEYS.indexOf(cur), P = PACES[cur];
   const side = (d, sym, word) => {
@@ -7295,7 +7287,6 @@ function nope(el) { el.classList.remove('nope'); void el.offsetWidth; el.classLi
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('.pace-step [data-pace-step]'); if (!b) return;
   const d = +b.dataset.paceStep, box = b.closest('.pace-step'), k = PACE_KEYS[PACE_KEYS.indexOf(paceOk(pace)) + d];
-  if (box.dataset.fixed === 'puzzle') { nope(box); toast('Puzzle Box always plays at Slow speed, with no speed bonus'); return; }
   if (!k) return;
   if (paceLock(k)) { nope(box); toast(`🔒 ${PACES[k].name} speed: ${lockMsg(k) || paceLock(k)}`); return; }
   // Keep focus on the same side after the redraw, so − and + can be pressed again.
