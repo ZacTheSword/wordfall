@@ -596,6 +596,15 @@ body.spectating .opp{cursor:pointer}
   background-image:linear-gradient(var(--gridc) 2px,transparent 2px),linear-gradient(90deg,var(--gridc) 2px,transparent 2px);background-size:56px 56px;opacity:.55;animation:gridrun 1.6s linear infinite;
   -webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
 @keyframes gridrun{to{background-position:0 56px}}
+/* Phones and tablets: blurring the moving background behind every card and page each frame is what made them lag,
+   so the panels go without it (they're nearly opaque anyway). The floor grid slides as a layer instead of repainting. */
+@media (pointer:coarse){
+  :root :is(.t-mode,.t-board,.t-top,.t-card,.t-bar,.t-page,.t-ov,.modal.sheet){-webkit-backdrop-filter:none;backdrop-filter:none}
+  .t-grid{background:none;overflow:hidden;animation:none}
+  .t-grid::before{content:'';position:absolute;left:0;right:0;top:-56px;bottom:0;background-image:linear-gradient(var(--gridc) 2px,transparent 2px),linear-gradient(90deg,var(--gridc) 2px,transparent 2px);background-size:56px 56px;will-change:transform;animation:gridslide 1.6s linear infinite}
+}
+@media (pointer:coarse) and (prefers-reduced-motion:reduce){.t-grid::before{animation:none}}
+@keyframes gridslide{to{transform:translateY(56px)}}
 .t-rain{position:absolute;inset:0}
 .t-tile{position:absolute;top:0;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .18);display:grid;place-items:center;font:800 calc(var(--s) * .5)/1 var(--f-ui);font-style:normal;text-transform:uppercase;background:var(--tile);color:var(--ink);box-shadow:inset 0 calc(var(--s) * -.12) 0 #58c4e0;animation:rain var(--d) linear var(--dl) infinite}
 .t-tile.bank{background:var(--bank);box-shadow:inset 0 calc(var(--s) * -.12) 0 var(--bankedge)}
@@ -708,6 +717,8 @@ div.hub-t{cursor:default}
 .pc-stack>.pc-pane[data-p="daily"]{grid-row:1/span 2}
 .pc-stack>#pcMode{grid-column:1;grid-row:2;align-self:end}
 .pc-stack>.off,#tGuide.off,#tVdesc>.off{visibility:hidden}
+/* Cards waiting behind the shown one don't animate (the Versus art's pulse cost a layout every frame). */
+.pc-stack>.off *,.pc-stack>.off::before,.pc-stack>.off::after{animation-play-state:paused!important}
 .pm-vdesc{display:grid}
 .pm-vdesc>span{grid-area:1/1}
 .pm-vdesc>.off{visibility:hidden}
@@ -2614,11 +2625,7 @@ body[data-v="puzzle"] .hz-panel,body[data-v="puzzle"] .atk{display:none}
   .pad button small{font-size:10px}
   .pad-l,.pad-r{gap:10px}
 }
-/* Phones: Play stays on screen while you look over the card. */
 @media (pointer:coarse) and (max-width:760px){
-  #playCard .ps-actions{position:sticky;bottom:calc(10px + var(--lift));z-index:4}
-  #playCard .ps-actions .t-play{box-shadow:0 10px 26px -6px #000c,0 0 0 1px #0006}
-  .gm-play{position:sticky;bottom:calc(10px + var(--lift));z-index:4;box-shadow:0 10px 26px -6px #000c,0 0 0 1px #0006}
   /* The mode cards take whatever height the options leave, so Play fits on screen without scrolling. */
   .gm-in{min-height:100svh}
   .gm-cards{flex:1 1 auto;height:auto;min-height:240px;max-height:340px}
@@ -10989,7 +10996,8 @@ function frame(t) {
     else if (!game.over && !game.tut) tlSample(false);
   }
   musicTick();
-  render(t);
+  // The home screen covers the board, so a paused game behind it isn't redrawn (it was a full layout every frame).
+  if (!paused || !titleShown()) render(t);
   requestAnimationFrame(frame);
 }
 
