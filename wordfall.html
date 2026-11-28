@@ -4374,7 +4374,7 @@ function startSoloNow(mode, boot = false, opt = {}) {
   const v = mode === 'daily' ? dailyVariant(day) : variant;
   hideEnd(); game = { mode, day, variant: v, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : seedWords, seed, pace: opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace), onboard: !!opt.onboard };
   game.wotd = mode === 'daily' ? pickWotd(hashStr('wordfall-wotd:' + day)) : runWotd(seed);
-  game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed });
+  game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   game.best = +(store.get('wordfall-best') || 0);
   paused = false;
   setLayout();
@@ -4399,7 +4399,7 @@ function startBotNow(level, count = botCount) {
   const seed = pickSeed();
   hideEnd(); game = { mode: 'bot', royale: botCount > 1, variant, me: null, bots: [], over: false, outAt: {}, finale: false, seedWords, seed, pace: paceOk(pace) };
   game.wotd = runWotd(seed);
-  game.me = new Board({ seed, ...modeOpts(variant, true), hooks: myHooks(), variant, wotd: game.wotd, pace: game.pace, mseed: seed });
+  game.me = new Board({ seed, ...modeOpts(variant, true), hooks: myHooks(), variant, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   const names = shuffled(BOT_NAMES);
   for (let i = 0; i < botCount; i++) game.bots.push(makeBot('bot-' + i, names[i], botLevel, seed ^ Math.imul(0x9e3779b9, i + 1)));
   game.best = +(store.get('wordfall-best') || 0);
@@ -4715,7 +4715,7 @@ function startTutorialNow(id, opt = {}) {
   if (T.versus) {
     hideEnd(); game = { mode: 'bot', royale: false, variant: v, me: null, bots: [], over: false, outAt: {}, finale: false };
     game.wotd = pickWotd((Math.random() * 2 ** 32) >>> 0);
-    game.me = new Board({ seed, orbKinds: ['clear', 'scramble', 'stones', 'stretch'], hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: 1.6, script: T.script });
+    game.me = new Board({ seed, orbKinds: ['clear', 'scramble', 'stones', 'stretch'], hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: 1.6, script: T.script }); runTicket(game);
     const b = makeBot('bot-0', 'Bolt', 'easy', seed ^ 0x9e3779b9);
     b.board.slow = 1.8;
     game.bots.push(b);
@@ -4723,7 +4723,7 @@ function startTutorialNow(id, opt = {}) {
     // Guided tutorials (with a pace) run at that speed and never speed up; the others are just slowed down.
     hideEnd(); game = { mode: 'practice', day: todayStr(), variant: v, me: null, bots: [], over: false, outAt: {}, pace: T.pace || 'normal' };
     game.wotd = T.wotd || pickWotd((Math.random() * 2 ** 32) >>> 0);
-    game.me = new Board({ seed, orbKinds: ['clear', 'scramble'], hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: T.pace ? 1 : 1.7, seasonMs: T.seasons, script: T.script, pace: T.pace, ramp: !T.pace });
+    game.me = new Board({ seed, orbKinds: ['clear', 'scramble'], hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: T.pace ? 1 : 1.7, seasonMs: T.seasons, script: T.script, pace: T.pace, ramp: !T.pace }); runTicket(game);
   }
   game.best = +(store.get('wordfall-best') || 0);
   game.tut = { id, i: -1, tgt: null, hint: null, sent: 0, onboard: !!opt.onboard };
@@ -6900,6 +6900,7 @@ function acctApply() {
   lb.uid = acct.user ? acct.user.id : null;
   lb.canWrite = acct.user ? !!acctName() : null;
   lb.synced = false;
+  runTicket(game);   // signed in part-way through a game: it can still post
   if (lb.loaded) syncLocalBest();
   try { if (fr.started) frStart(); } catch (e) {}
   chatAdmin();
@@ -7164,6 +7165,17 @@ const paceMissing = e => /_pace/.test(`${e && e.message}`) || (/42703|PGRST204/.
 const lb = { db: null, user: null, uid: null, ready: false, loaded: false, failed: false, slow: false, docs: [], view: store.get('wordfall-lb') === 'all' ? 'all' : 'today', canWrite: null, chain: Promise.resolve(), synced: false, tok: 0 };
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const cleanScore = v => { const n = Math.floor(+v); return n > 0 && n < 1e8 ? n : 0; };
+/* Website scores go through the server (supabase/score-guard.sql): each game gets a run ticket from the
+   server when it starts, and its score is posted against that ticket, so the server knows how long the
+   game really lasted and each game posts once. Until that file has run, scores post the old way. */
+const guardMissing = e => /PGRST202|42883/.test(`${e && e.code}`) || /run_start|submit_score/.test(`${e && e.message}`) && /find|exist/i.test(`${e && e.message}`);
+function runTicket(g) {
+  if (!g || g.over || g.ticket || !lb.self || lb.noGuard || !lb.uid || !acct.sb) return;
+  g.ticket = acct.sb.rpc('run_start').then(({ data, error }) => {
+    if (error) { if (guardMissing(error)) lb.noGuard = true; return null; }
+    return typeof data === 'string' ? data : null;
+  }, () => null);
+}
 (async () => {
   try {
     const c = window.claude;
@@ -7192,11 +7204,28 @@ function syncLocalBest() {
   lb.synced = true;
   const mine = lb.docs.find(d => d.id === lb.uid);
   const local = cleanScore(store.get('wordfall-best'));
-  if (local > (mine ? mine.best : 0)) submitScore(local, false);
+  // On the website a score needs a played game behind it, so a best from before accounts stays on this device.
+  if (local > (mine ? mine.best : 0) && !(lb.self && !lb.noGuard)) submitScore(local, false, null, null, null);
 }
-function submitScore(score, isDaily, dtl, sp) {
+function submitScore(score, isDaily, dtl, sp, g = game) {
   score = cleanScore(score);
   if (!lb.db || !lb.uid || !score || lb.canWrite === false) return;
+  if (lb.self && !lb.noGuard) {
+    const ticket = g && g.ticket;
+    if (g) g.ticket = Promise.resolve(null);   // a game posts once
+    if (!ticket) return;
+    const day = todayStr(), tl = isDaily && dtl && dtl.day === day ? { day, t: dtl.t, s: dtl.s } : null;
+    lb.chain = lb.chain.then(async () => {
+      const id = await ticket;
+      if (!id) return;
+      const { error } = await acct.sb.rpc('submit_score', { p_ticket: id, p_score: score, p_daily: !!isDaily, p_day: day, p_tl: tl, p_pace: PACES[sp] ? sp : null })
+        .then(x => x, e => ({ error: e }));
+      if (error && guardMissing(error)) { lb.noGuard = true; submitScore(score, isDaily, dtl, sp, null); return; }
+      if (error) { console.warn('Wordfall: the server didn\'t take that score:', error.message || error); return; }
+      if (lbReload) lbReload();
+    }).catch(() => {});
+    return;
+  }
   lb.chain = lb.chain.then(async () => {
     const ref = lb.db.doc('scores/' + lb.uid);
     const snap = await ref.get();
@@ -10087,7 +10116,7 @@ function onNetStart(msg) {
   const nv = VARIANTS[d.variant] ? d.variant : 'classic';
   hideEnd(); game = { mode: 'online', variant: nv, me: null, bots: [], over: false, outAt: {}, finale: false, seedWords: normSeed(typeof d.sw === 'string' ? d.sw : ''), seed, pace: paceOf(d.pace) };
   game.wotd = pickWotd(hashStr('wordfall-wotd:' + seed));
-  game.me = new Board({ seed, ...modeOpts(nv, true), hooks: { ...myHooks(), changed: () => { updatePanels(); netPush(); } }, variant: nv, wotd: game.wotd, pace: game.pace, mseed: seed });
+  game.me = new Board({ seed, ...modeOpts(nv, true), hooks: { ...myHooks(), changed: () => { updatePanels(); netPush(); } }, variant: nv, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   if (isHost()) game.bots = bots.map((b, i) => makeBot(b.id, b.name, b.level, seed ^ Math.imul(0x85ebca6b, i + 1)));
   game.best = +(store.get('wordfall-best') || 0);
   paused = false;
@@ -10908,7 +10937,8 @@ paused = true;
 showMenu(false);
 requestAnimationFrame(frame);
 
-/* Test hook for automated checks (harmless in play). */
-window.__wordfall = { get game() { return game; }, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; } };
+/* Test hook for automated checks. Only on this computer (localhost or a file), never on the website or claude.ai,
+   where it would let anyone set their level, score or saved data from the console. */
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; } };
 })();
 </script>
