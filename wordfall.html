@@ -6344,7 +6344,7 @@ function onMeOver() {
   if (versusMode()) {
     game.outAt.me = performance.now();
     meKO();
-    if (game.mode === 'online' && net.r) net.r.presence({ st: 'out', score: game.me.score, b: game.me.encode() }).catch(() => {});
+    if (game.mode === 'online' && net.r) net.r.presence({ st: 'out', score: game.me.total(), b: game.me.encode() }).catch(() => {});
     const left = battlers().filter(p => p.alive).length;
     if (left > 0) toast(`Knocked out with ${game.me.score.toLocaleString()} points. Watching the rest…`, 'bad');
     checkBattleEnd();
@@ -6451,13 +6451,17 @@ function updateFinale() {
   document.body.classList.add('finale');
   toast(left <= FINALE_MS ? 'FINAL MINUTE · everything speeds up' : 'FINAL TWO · everything speeds up', 'f');
 }
-function finishBattle(reason) {
+// heard: the end came from another player's game in this match (see onNetAttack), so it isn't passed on again.
+function finishBattle(reason, heard) {
   if (game.over) return;
   tlSample(true);
   game.me.applyBonus(); for (const b of game.bots) b.board.applyBonus();
   if (isHost()) broadcastBots(true);
   const ranked = rankBattlers();
   game.over = true;
+  // Online, the first game to end the match tells the others in it, so everyone gets the results together
+  // instead of each game waiting to reach the same decision from its own (slightly late) view of the others.
+  if (game.mode === 'online' && !heard && net.r && net.match && reason !== 'skip') net.r.emit('attack', { kind: 'end', m: net.match.mid, why: reason }).catch(() => {});
   const me = game.me, meAlive = me.phase !== 'over';
   me.phase = 'over'; me.cur = null;
   for (const b of game.bots) { b.board.phase = 'over'; b.board.cur = null; }
@@ -13532,6 +13536,10 @@ function netBan(w) {
 function onNetAttack(msg) {
   const d = msg.data || {};
   if (msg.sameTab || !game || game.mode !== 'online' || game.over || !net.match) return;
+  if (d.kind === 'end') {
+    if (d.m === net.match.mid) finishBattle(['time', 'last', 'out'].includes(d.why) ? d.why : 'time', true);
+    return;
+  }
   if (d.kind === 'ban') {
     if (game.bans && d.m === net.match.mid && typeof d.w === 'string' && /^[a-z]{3,8}$/.test(d.w)) game.bans.add(d.w);
     return;
