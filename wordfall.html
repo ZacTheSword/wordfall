@@ -2213,7 +2213,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .vr-join input{flex:1;min-width:0;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font:700 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 .vr-msg{margin:0;font-size:11.5px;color:var(--mc);min-height:0}
 .vr-msg:empty{display:none}
-/* Change mode page: a row of tall mode cards (the picked one gold-edged), its description, then the options bar. */
+/* Change mode page: a carousel of tall mode cards (the picked one in the middle, gold-edged and opened out), then the options bar. */
 .ha-board i.ice{background:linear-gradient(160deg,#fff 0%,#b8ecff 40%,#5cc8f5 100%);color:#063a57;box-shadow:inset 0 -2px 0 #2f8fc0,0 0 6px #5fd4ff66}
 .ha-board i.rot{background:radial-gradient(circle at 78% 74%,#5e211e 0 15%,transparent 19%),linear-gradient(#a8504a,#83342f);color:#ffeae4;box-shadow:inset 0 -2px 0 #5c2320}
 .gm-ov{place-items:stretch;grid-template-columns:minmax(0,1fr);padding:0;overflow:hidden}
@@ -2221,11 +2221,38 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .gm-top{display:flex;align-items:center;gap:18px;min-width:0}
 .gm-top .ov-title{flex:1;min-width:0;text-align:left}
 .gm-now{font:700 13px var(--f-mono);color:var(--muted);white-space:nowrap}
-.gm-cards{flex:1;min-height:0;min-width:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;padding:10px 2px 6px}
+.gm-car{position:relative;flex:1;min-height:0;min-width:0;display:flex;overflow-x:clip}
+.gm-cards{position:relative;flex:1;min-height:0;min-width:0}
+/* Carousel: the picked mode sits in the middle, opened out with its details; the rest step back and fade on either side (gmCarPos). */
+.gm-arr{position:absolute;top:50%;z-index:30;display:grid;place-items:center;width:46px;height:46px;margin-top:-23px;padding:0;border-radius:50%;cursor:pointer;color:var(--fg);
+  background:color-mix(in srgb,var(--panel) 88%,transparent);border:1.5px solid color-mix(in srgb,var(--mc) 45%,var(--line2));box-shadow:0 8px 20px -8px #000;transition:border-color .15s,background .15s,transform .15s}
+.gm-arr.l{left:2px}.gm-arr.r{right:2px}
+.gm-arr svg{width:20px;height:20px}
+.gm-arr:hover{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 22%,var(--panel));transform:scale(1.07)}
+.gm-arr:active{transform:scale(.95)}
+.gm-arr:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .gm-card{--rc:var(--accent);position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;color:var(--fg);text-align:left;font:inherit;
   border:2px solid color-mix(in srgb,var(--rc) 34%,var(--line2));
   background:radial-gradient(130% 70% at 50% 0%,color-mix(in srgb,var(--rc) 40%,transparent),transparent 72%),linear-gradient(180deg,color-mix(in srgb,var(--rc) 20%,var(--well)),var(--well) 74%);
-  transition:transform .15s,border-color .15s,box-shadow .15s;animation:gmIn .4s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 40ms)}
+  position:absolute;top:12px;bottom:8px;left:50%;width:var(--cw,200px);flex-direction:row;translate:calc(var(--x,0px) - 50%) 0;scale:var(--s,1);opacity:var(--o,1);z-index:var(--zi,1);
+  transition:translate .5s cubic-bezier(.2,.8,.2,1),scale .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .3s,transform .15s,border-color .15s,box-shadow .15s;animation:gmIn .4s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i) * 50ms)}
+.gm-card:not(.on){filter:brightness(.78) saturate(.85)}
+.gm-card:not(.on):hover{filter:brightness(.9)}
+.gm-card.far{pointer-events:none}
+.gm-card.on{width:calc(var(--cw,200px) + var(--dw,0px))}
+.gm-main{flex:none;display:flex;flex-direction:column;width:var(--cw,200px);min-height:0}
+/* The picked card's details, beside its well (wide screens; on narrow ones the description sits below the cards). */
+.gm-more{flex:none;width:var(--dw,0px);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;min-height:0;padding:26px 24px 20px;overflow:hidden;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 10%,#0d0b1fe6),#0d0b1ff2);border-left:1px solid color-mix(in srgb,var(--rc) 40%,var(--line));opacity:0;transition:opacity .2s}
+.gm-card.on .gm-more{opacity:1;transition:opacity .35s .22s}
+.gm-mh{display:block;font:400 clamp(22px,2.2vw,32px)/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:var(--rc)}
+.gm-mt{display:block;margin-top:-6px;font:700 13px/1.3 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.gm-md{display:block;font:600 15px/1.5 var(--f-ui);color:#dcd8f6;overflow:hidden}
+.gm-mf{display:grid;gap:8px;margin-top:auto}
+.gm-mf>span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:#ffffff0a;border:1px solid #ffffff12;font:700 13px var(--f-ui);color:var(--fg)}
+.gm-mf small{font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.gm-mf b{font:700 13px var(--f-mono);color:color-mix(in srgb,var(--rc) 75%,var(--fg));text-align:right}
+.gm-in.wide .gm-desc{display:none}
 .gm-card::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:var(--rs,var(--rc));z-index:1}
 .gm-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--rc) 70%,var(--line2))}
 .gm-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -2335,9 +2362,10 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
   .gm-top .ov-title{font-size:22px}
   .gm-back{padding:8px 14px 8px 12px;font-size:14px}
   .gm-now{display:none}
-  .gm-cards{flex:none;height:clamp(220px,38dvh,320px);grid-auto-columns:150px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 2px;padding:10px 2px 8px}
-  .gm-card{scroll-snap-align:start}
+  .gm-car{flex:none;height:clamp(240px,40dvh,340px)}
   .gm-card.on,.gm-card:hover{transform:none}
+  .gm-arr{width:38px;height:38px;margin-top:-19px}
+  .gm-arr svg{width:17px;height:17px}
   .gm-desc{font-size:13px;height:5.8em;-webkit-line-clamp:4}
   .gm-opts{grid-template-columns:minmax(0,1fr);gap:10px 12px;padding:12px}
   .gm-ol{gap:10px 12px}
@@ -2547,7 +2575,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 @media (pointer:coarse) and (max-width:760px){
   /* The mode cards take whatever height the options leave, so Play fits on screen without scrolling. */
   .gm-in{min-height:100svh}
-  .gm-cards{flex:1 1 auto;height:auto;min-height:240px;max-height:340px}
+  .gm-car{flex:1 1 auto;height:auto;min-height:240px;max-height:360px}
   /* Options that don't apply to the picked mode (greyed on bigger screens) step aside on a phone. */
   .gm-o.off{display:none}
 }
@@ -2556,12 +2584,11 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
   .title:has(.t-wrap.home.ha:not([hidden])){padding-bottom:calc(14px + var(--lift))}
   .title .t-wrap.home.ha{height:min(calc(100svh - 28px - var(--lift)),980px)}
 }
-/* Change mode page on upright tablets: two rows of five cards that fill the screen. */
+/* Change mode page on upright tablets: the carousel fills the screen. */
 @media (pointer:coarse) and (orientation:portrait) and (min-width:600px){
   .gm-ov{overflow:hidden}
   .gm-in{height:100svh;min-height:0;padding:22px 28px calc(20px + var(--lift));gap:14px}
-  .gm-cards{flex:1;height:auto;min-height:0;overflow:visible;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:auto;scroll-snap-type:none;gap:14px;padding:8px 2px}
-  .gm-card.on{transform:translateY(-4px)}
+  .gm-car{flex:1;height:auto;min-height:0;max-height:none}
   .gm-now{display:inline}
   .gm-desc{height:4.4em;-webkit-line-clamp:3;font-size:14px}
   .gm-opts{grid-template-columns:minmax(0,1fr) auto}
@@ -3541,7 +3568,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
   <div class="t-ov gm-ov" id="modesPage" role="dialog" aria-modal="true" aria-labelledby="gmTitle" hidden>
     <div class="gm-in">
       <header class="gm-top"><button class="ov-back gm-back" id="gmBack" type="button">‹ Back</button><h2 class="ov-title" id="gmTitle">Game modes</h2><span class="gm-now" id="gmNow" aria-live="polite"></span></header>
-      <div class="gm-cards" id="gmCards" role="listbox" aria-label="Game modes" aria-orientation="horizontal"></div>
+      <div class="gm-car"><button class="gm-arr l" id="gmPrev" type="button" aria-label="Previous mode"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gm-cards" id="gmCards" role="listbox" aria-label="Game modes" aria-orientation="horizontal"></div><button class="gm-arr r" id="gmNext" type="button" aria-label="Next mode"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       <p class="gm-desc" id="gmDesc" aria-live="polite"></p>
       <div class="gm-opts" id="gmOpts"></div>
     </div>
@@ -8625,25 +8652,68 @@ const fixedNow = () => playTab === 'daily' || playTab === 'ranked';
 function showModesPage() {
   showOv($('#modesPage'), $('#gmBack'));
   renderModesPage(true);
-  const on = $('#gmCards .gm-card.on'); if (on) { on.focus({ preventScroll: true }); on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  const on = $('#gmCards .gm-card.on'); if (on) on.focus({ preventScroll: true });
+}
+// One step left or right round the carousel.
+function gmStep(d) {
+  const k = GM_ORDER[(GM_ORDER.indexOf(gmCur()) + d + GM_ORDER.length) % GM_ORDER.length];
+  quickPick(k);
+  const b = $(`#gmCards [data-q="${k}"]`); if (b && document.activeElement && document.activeElement.closest('#gmCards')) b.focus({ preventScroll: true });
+}
+// The details beside the picked card's well.
+function gmMore(k) {
+  const dv = dailyVariant(todayStr()), m = k === 'daily' ? dv : k;
+  const desc = k === 'ranked' ? 'Rated matches against other players and ranked bots, with tiers to climb each season.'
+    : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces and bonus word for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
+  const way = k === 'daily' ? 'Solo' : k === 'ranked' ? 'VS' : 'Solo or VS';
+  return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}</span><span class="gm-md">${esc(desc)}</span>
+    <span class="gm-mf"><span><small>Difficulty</small>${k === 'ranked' ? '<b>Coming soon</b>' : diffTag(m)}</span><span><small>Play</small><b>${way}</b></span><span><small>${k === 'daily' ? "Today's best" : 'Your best'}</small><b class="gm-mb"></b></span></span>`;
+}
+// Carousel sizes: card width from the space there is, plus the details panel when the screen is wide enough for it.
+function gmCarFit() {
+  const box = $('#gmCards'), car = box && box.parentElement; if (!car || !car.clientWidth) return;
+  const W = car.clientWidth, H = box.clientHeight - 20, wide = W >= 760;
+  let cw, dw;
+  if (wide) { cw = Math.round(Math.max(170, Math.min(H * 0.6, 380, (W / 2 - 58) / 1.6))); dw = Math.round(Math.min(cw * 0.95, 400)); }
+  else { cw = Math.round(Math.max(130, Math.min(H * 0.62, W * 0.5))); dw = 0; }
+  Object.assign(gmCarFit, { cw, dw });
+  box.style.setProperty('--cw', cw + 'px'); box.style.setProperty('--dw', dw + 'px');
+  $('#modesPage .gm-in').classList.toggle('wide', wide);
+  gmCarPos();
+}
+// Where each card sits: the picked one in the middle, two a side stepping back and fading, the rest out of sight.
+function gmCarPos() {
+  const box = $('#gmCards'), cw = gmCarFit.cw, dw = gmCarFit.dw; if (!box || !cw) return;
+  const n = GM_ORDER.length, c = GM_ORDER.indexOf(gmCur()), S = [1, 0.8, 0.64, 0.52], O = [1, 0.72, 0.36, 0];
+  box.querySelectorAll('.gm-card').forEach(b => {
+    let d = (GM_ORDER.indexOf(b.dataset.q) - c + n) % n; if (d > n / 2) d -= n;
+    const a = Math.min(Math.abs(d), 3), x = d ? Math.sign(d) * ((cw + dw) / 2 + (0.2 + 0.45 * (a - 1)) * cw) : 0;
+    b.style.setProperty('--x', x.toFixed(1) + 'px'); b.style.setProperty('--s', S[a]); b.style.setProperty('--o', O[a]); b.style.setProperty('--zi', 10 - a);
+    b.classList.toggle('far', a >= 3); b.setAttribute('aria-hidden', String(a >= 3));
+  });
 }
 function renderModesPage(full) {
   const el = $('#modesPage'); if (!el || el.hidden) return;
   const cur = gmCur(), bests = modeBests(), cards = $('#gmCards'), vs = playTab === 'bot' || playTab === 'online', fixed = fixedNow();
   if (full || cards.children.length !== GM_ORDER.length) {
-    cards.innerHTML = GM_ORDER.map((k, i) => `<button class="gm-card" type="button" role="option" data-q="${k}" style="--rc:${gmCol(k)};--mc:${gmCol(k)};${k === 'rot' ? '--rs:linear-gradient(90deg,#8fdcff 50%,#e0736a 50%);' : ''}--i:${i}">
-      <span class="gm-art" aria-hidden="true">${gmArt(k)}</span>
-      <span class="gm-lbl"><i class="mi" data-i="${k}" aria-hidden="true"></i><em class="gm-lock" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="7" width="10" height="7.6" rx="2" fill="currentColor"/></svg></em><b>${esc(QS_NAME[k] || MODES[k].name)}</b><small>${esc(GM_TAG[k])}</small><span class="gm-dif">${diffTag(k === 'daily' ? dailyVariant(todayStr()) : k)}</span><span class="gm-best"></span></span></button>`).join('');
-    cards.querySelectorAll('.gm-card').forEach(b => { b.onclick = () => { quickPick(b.dataset.q); b.focus({ preventScroll: true }); }; });
+    const c0 = GM_ORDER.indexOf(cur), N = GM_ORDER.length;
+    cards.innerHTML = GM_ORDER.map((k, i) => `<button class="gm-card" type="button" role="option" data-q="${k}" style="--rc:${gmCol(k)};--mc:${gmCol(k)};${k === 'rot' ? '--rs:linear-gradient(90deg,#8fdcff 50%,#e0736a 50%);' : ''}--i:${Math.min((i - c0 + N) % N, (c0 - i + N) % N)}">
+      <span class="gm-main"><span class="gm-art" aria-hidden="true">${gmArt(k)}</span>
+      <span class="gm-lbl"><i class="mi" data-i="${k}" aria-hidden="true"></i><em class="gm-lock" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="7" width="10" height="7.6" rx="2" fill="currentColor"/></svg></em><b>${esc(QS_NAME[k] || MODES[k].name)}</b><small>${esc(GM_TAG[k])}</small><span class="gm-dif">${diffTag(k === 'daily' ? dailyVariant(todayStr()) : k)}</span><span class="gm-best"></span></span></span><span class="gm-more">${gmMore(k)}</span></button>`).join('');
+    cards.querySelectorAll('.gm-card').forEach(b => { b.onclick = () => { if (performance.now() - (gmCarFit.swiped || 0) < 300) return; quickPick(b.dataset.q); b.focus({ preventScroll: true }); }; });
     cards.querySelectorAll('.sp-em').forEach(e => gmEmbFrame(e, 0, false));
     cards.onkeydown = e => {
       const d = e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : 0;
       if (!d) return;
-      e.preventDefault();
-      const k = GM_ORDER[(GM_ORDER.indexOf(gmCur()) + d + GM_ORDER.length) % GM_ORDER.length];
-      quickPick(k);
-      const b = cards.querySelector(`[data-q="${k}"]`); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+      e.preventDefault(); gmStep(d);
     };
+    $('#gmPrev').onclick = () => gmStep(-1); $('#gmNext').onclick = () => gmStep(1);
+    // Swipe or a sideways scroll turns the carousel too.
+    let sx = null, wt = 0;
+    cards.onpointerdown = e => { sx = e.clientX; };
+    cards.onpointerup = e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { gmStep(dx < 0 ? 1 : -1); gmCarFit.swiped = performance.now(); } };
+    cards.onpointercancel = () => { sx = null; };
+    cards.onwheel = e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return; e.preventDefault(); const t = performance.now(); if (t - wt < 380) return; wt = t; gmStep(e.deltaX > 0 ? 1 : -1); };
     $('#gmOpts').innerHTML = `<div class="gm-ol"><div class="gm-o gm-wy"><span class="tc-k">Play</span><div class="seg gm-way" role="group" aria-label="Play solo or versus"><button type="button" data-w="solo">Solo</button><button type="button" data-w="vs">VS</button></div></div>
       <div class="gm-o gm-vs gm-bots"><span class="tc-k">Bots <b id="gmBotsN"></b></span><div class="vs-range"><span aria-hidden="true">1</span><input type="range" id="gmBots" min="1" max="16" step="1" aria-label="Number of bots"><span aria-hidden="true">16</span></div></div>
       <div class="gm-o gm-vs gm-sk"><span class="tc-k">Bot skill</span><div class="t-lv" id="gmLv" role="group" aria-label="Bot skill">${['easy', 'normal', 'hard'].map(l => `<button type="button" data-l="${l}">${BOT_LEVELS[l].label}</button>`).join('')}</div></div>
@@ -8671,6 +8741,7 @@ function renderModesPage(full) {
     b.classList.toggle('qlock', lock); b.classList.toggle('soon', soon);
     setText(b.querySelector('.gm-best'), soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
     const lk = b.querySelector('.gm-lock'); lk.hidden = !soon && !lock; lk.classList.toggle('q', lock);
+    setText(b.querySelector('.gm-mb'), soon ? 'Coming soon' : lock ? 'Locked' : k === 'daily' ? (/[1-9]/.test(tb) ? tb : 'Not played today') : best ? n0(best.s) : 'Not played yet');
     if (lock) b.title = lockMsg(k); else b.removeAttribute('title');
   });
   const dv = dailyVariant(todayStr());
@@ -8695,10 +8766,12 @@ function renderModesPage(full) {
   const tp = $('#tPlay'), gp = $('#gmPlay');
   gp.textContent = tp.textContent; gp.disabled = tp.disabled; gp.classList.toggle('locked', tp.classList.contains('locked'));
   if (tp.title) gp.title = tp.title; else gp.removeAttribute('title');
+  gmCarPos();
   requestAnimationFrame(gmpSync);
 }
 // Size each card's well: six lanes as wide as it allows and as many rows as fit (the cards never change size).
 function gmFit() {
+  gmCarFit();
   for (const w of document.querySelectorAll('#gmCards .gmw')) {
     const W = w.clientWidth, H = w.clientHeight; if (!W || !H) continue;
     const p = Math.max(4, Math.round(W * 0.045)), g = Math.max(2, Math.round(W * 0.016));
@@ -8720,7 +8793,7 @@ function gmFit() {
     if (need > 0.97) { const f = Math.max(10, Math.floor(f0 * 0.97 / need * 2) / 2); for (const b of bs) b.style.fontSize = f + 'px'; }
     // Difficulty tags: tighter letters when a card is too narrow for "Intermediate".
     const cs = $('#gmCards'); cs.classList.remove('tight');
-    if ([...cs.querySelectorAll('.gm-dif .dif')].some(d => d.offsetWidth > d.closest('.gm-card').clientWidth - 8)) cs.classList.add('tight');
+    if ([...cs.querySelectorAll('.gm-dif .dif')].some(d => d.offsetWidth > d.closest('.gm-main').clientWidth - 8)) cs.classList.add('tight');
   }
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (!$('#modesPage').hidden) gmFit(); });
 }
