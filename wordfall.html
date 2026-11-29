@@ -1101,6 +1101,8 @@ html:not(.ingame) #app{content-visibility:hidden}
 .rg-art i.arw{background:none;box-shadow:none;color:var(--muted);font-size:16px}
 .rg-art i.dn{box-shadow:inset 0 -3px 0 #bbb,0 0 0 2px var(--vert),0 0 10px var(--vert)}
 .rg-art i.bank.dn{box-shadow:inset 0 -3px 0 var(--bankedge),0 0 0 2px var(--vert),0 0 10px var(--vert)}
+/* Glowing letters share the power button's class name: undo its grid and padding so the letter sits in the middle. */
+.rg-art i.pw{grid-template-columns:none;gap:0;padding:0;border:0;overflow:visible}
 .rg-art i.pw.clr{color:var(--o-clear);text-shadow:0 0 6px var(--o-clear);box-shadow:inset 0 -3px 0 #bbb,0 0 0 1.5px var(--o-clear),0 0 12px var(--o-clear)}
 .rg-art i.pw.scr{color:var(--o-scramble);text-shadow:0 0 6px var(--o-scramble);box-shadow:inset 0 -3px 0 #bbb,0 0 0 1.5px var(--o-scramble),0 0 12px var(--o-scramble)}
 .rg-art i.stone{background:#6b6880;background-image:radial-gradient(circle at 30% 30%,#8a87a0 0 18%,transparent 20%),radial-gradient(circle at 70% 70%,#4c4a5e 0 20%,transparent 22%);box-shadow:inset 0 -3px 0 #0007}
