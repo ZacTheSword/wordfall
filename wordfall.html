@@ -3080,9 +3080,9 @@ const PUZZLE_WARN_MS = 60000;            // the one-minute warning
 // Three box sizes. A smaller box starts with fewer wildcards but a bigger points multiplier; the bigger
 // boxes have stones dropped in (up to `stones`, in clumps) to build around. Today's drop is always Small.
 const PUZZLE_SIZES = {
-  // Pre-placed blocks: stones (about 15% of Medium and Large), gem squares, and mossy stones that grow moss.
-  // Small gets far fewer, and only two of the three kinds (picked by the match seed).
-  s: { n: 8, name: 'Small', wilds: 3, x: 8, stones: 3, gems: 2, moss: 1, kinds: 2 },
+  // Pre-placed blocks: stones (about 15% of Medium and Large), gem squares, and moss blocks that spread.
+  // Small gets far fewer of each, but all three kinds.
+  s: { n: 8, name: 'Small', wilds: 3, x: 8, stones: 3, gems: 2, moss: 1, kinds: 3 },
   m: { n: 10, name: 'Medium', wilds: 4, x: 6, stones: 15, gems: 3, moss: 1, kinds: 3 },
   l: { n: 12, name: 'Large', wilds: 5, x: 4, stones: 22, gems: 4, moss: 2, kinds: 3 },
 };
@@ -3097,8 +3097,8 @@ const ROCK_X = 0.5;                      // +50% for each stone a new word is bu
 // four is gold.
 const GEM_GOLD = 0.25;
 // Moss: every moss block grows moss into one empty square of the 8 around it every 30s, 3s sooner for each
-// letter tile around it, down to every 12s, and the new moss grows too. Moss is a block: words stop at it.
-const MOSS_MS = 30000, MOSS_MIN_MS = 12000, MOSS_STEP_MS = 3000;
+// letter tile around it, down to every 16s, and the new moss grows too. Moss is a block: words stop at it.
+const MOSS_MS = 30000, MOSS_MIN_MS = 16000, MOSS_STEP_MS = 3000;
 // The stones' shapes, by size; each one stands on the floor of the box (y counts down from its top row).
 const ROCK_SHAPES = {
   2: [[[0, 0], [0, 1]]],
@@ -4218,7 +4218,7 @@ class Board {
     const room = (x, y) => { let k = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = x + dx, Y = y + dy; if ((dx || dy) && Y >= 0 && Y < ROWS && X >= 0 && X < COLS && !this.grid[Y][X]) k++; } return k; };
     for (let i = 0; i < n; i++) {
       const can = [];
-      for (let y = 3; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!this.grid[y][x] && !drop(x) && room(x, y) >= 4 && !this.mossSrc.some(m => Math.abs(m.x - x) + Math.abs(m.y - y) < 4)) can.push([x, y]);
+      for (let y = Math.max(3, Math.ceil(ROWS / 2)); y < ROWS; y++) for (let x = 0; x < COLS; x++) if (!this.grid[y][x] && !drop(x) && room(x, y) >= 4 && !this.mossSrc.some(m => Math.abs(m.x - x) + Math.abs(m.y - y) < 4)) can.push([x, y]);
       if (!can.length) continue;
       const [x, y] = can[Math.floor(R() * can.length)];
       this.grid[y][x] = { stone: true, fixed: true, mossc: true, ch: '', id: this.uid++ };
@@ -4240,7 +4240,7 @@ class Board {
   }
   // Moss grows: every moss block (the starting ones and every one grown since) fills one empty square of the 8
   // around it when its timer runs out. The timer is 30s, 3s sooner for every letter tile around it (down to
-  // 12s); with no room around it, it waits. New moss starts its own timer.
+  // 16s); with no room around it, it waits. New moss starts its own timer.
   mossTick(dt) {
     const cur = this.cur ? new Set(this.cellsOf(this.cur).map(c => c.x + ',' + c.y)) : null, n0 = this.mossSrc.length;
     for (let i = 0; i < n0; i++) {
@@ -6584,13 +6584,13 @@ const BOUNTY_GUIDE = [
 ];
 const PUZZLE_GUIDE = [
   { t: 'Fill the box', art: rgArt(['s:lit k:lit y:lit _ _ _', 'c:lit a:lit t:lit _ _ _', 'w:lit o:lit r:lit d:lit _ _', '>words light up and stay']),
-    p: `<p>You have <b>5 minutes</b> to fill a box: <b>Small 8×8</b>, <b>Medium 10×10</b> or <b>Large 12×12</b> (pick it with − and + where the speed usually is). The smaller the box, the bigger your points multiplier: <b>×8</b>, <b>×6</b> or <b>×4</b>. Medium and Large start with <b>stones</b> (about 15% of the box, on the floor or hanging in the air), <b>gem squares</b> and <b>moss</b>; Small gets just a few, two kinds at most. Tiles fall at <b>Slow</b> and never speed up, and <b>nothing ever clears</b>: every word you make lights up, scores, and stays put.</p><p>The game ends when the clock runs out or no tile can be placed. You get a warning with a minute to go.</p>` },
+    p: `<p>You have <b>5 minutes</b> to fill a box: <b>Small 8×8</b>, <b>Medium 10×10</b> or <b>Large 12×12</b> (pick it with − and + where the speed usually is). The smaller the box, the bigger your points multiplier: <b>×8</b>, <b>×6</b> or <b>×4</b>. Medium and Large start with <b>stones</b> (about 15% of the box, on the floor or hanging in the air), <b>gem squares</b> and <b>moss</b>; Small gets just a few. Tiles fall at <b>Slow</b> and never speed up, and <b>nothing ever clears</b>: every word you make lights up, scores, and stays put.</p><p>The game ends when the clock runs out or no tile can be placed. You get a warning with a minute to go.</p>` },
   { t: 'Long words and combos', art: rgArt(['_ c:lit _ _ _', 'h:lit a:lit.x t:lit _ _', '_ r:lit _ _ _', '>HAT and CAR in one drop · combo']),
     p: `<p>Words count <b>across and down</b>, and longer ones are worth far more: <b>30, 80, 180, 350, 600 and 1,000</b> for 3 to 8 letters, times your box's multiplier.</p><p>Every lit word a new word crosses adds <b>+50%</b>, and every extra word from the <b>same drop</b> adds <b>+50%</b> to all of them. Build it like a crossword.</p>` },
   { t: 'Stones', art: rgArt(['_ _ _ #:rock _', 'c:lit a:lit t:lit #:rock _', '_ _ #:rock #:rock _', '>CAT is built against a stone · +50%']),
     p: `<p>The <b>Medium</b> and <b>Large</b> boxes start with <b>stones</b>, about 15% of the box: towers up from the floor and structures hanging in the air (never in the top three rows). They never move or break, and a word can't run through one.</p><p>Build up against them: a word with a letter touching a stone scores <b>+50%</b> for each stone it touches, on top of crossings and combos. The stone flashes gold when it counts.</p>` },
   { t: 'Gems and moss', art: rgArt(['_ _ ×2:gem.g2 _ _', '#:mossc #:mossc _ _ ×3:gem.g3', '#:rock #:mossc _ _ _', '>gems multiply a word · moss spreads']),
-    p: `<p><b>Gem squares</b> start in the box. A word with a letter on one scores <b>×2</b>, or <b>×3</b> on a gold one, and two gems in one word multiply together. They're empty squares, so you have to get a letter onto them.</p><p><b>Moss</b> spreads. Every moss block grows a new one into an empty square around it every <b>30 seconds</b>, <b>3 seconds sooner</b> for every letter tile around it, down to every <b>12 seconds</b>, and the new moss spreads too. A moss block wobbles just before it spreads. Words stop at moss, and it can cover a gem. Fill every square around a moss block and it can't spread at all.</p>` },
+    p: `<p><b>Gem squares</b> start in the box. A word with a letter on one scores <b>×2</b>, or <b>×3</b> on a gold one, and two gems in one word multiply together. They're empty squares, so you have to get a letter onto them.</p><p><b>Moss</b> spreads. Every moss block grows a new one into an empty square around it every <b>30 seconds</b>, <b>3 seconds sooner</b> for every letter tile around it, down to every <b>16 seconds</b>, and the new moss spreads too. Moss starts in the bottom half of the box. A moss block wobbles just before it spreads. Words stop at moss, and it can cover a gem. Fill every square around a moss block and it can't spread at all.</p>` },
   { t: 'Wildcards, holds and bonus words', art: rgArt(['★:wild a t _ _', '>★ becomes the best letter', 'd:lit.ban o:lit.ban g:lit.ban _ _', '>battles: taken words go red']),
     p: `<p>No power letters fall. You start with <b>3, 4 or 5 wildcards</b> (F), by box size, and can have up to <b>5</b>: each turns your piece into one <b>★</b> tile that becomes the best letter where it lands. <b>Hold</b> keeps up to <b>2</b> pieces.</p><p>The <b>bonus word</b> starts at 4 letters and each one after is a letter longer, up to 8. Each one you spell gives you a <b>wildcard back</b> and multiplies your <b>final score by 1.5</b>, worked out at the end. In a battle a word scores once: whoever spells it first takes it, and it lights up red for everyone else (still good for crossings).</p>` },
 ];
@@ -6653,7 +6653,7 @@ const HOWTO_HTML = `
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
       <li><b>🧠 Amnesia:</b> J, Q, X and Z never fall, and every 30 seconds another letter is forgotten (uncommon ones first; A and E never). Forgotten letters already on your board glow purple, and words using them score <b>×1.5</b>.</li>
       <li><b>🎯 Bounty:</b> up to three bounty words show above the board, each with a 45s timer. Spell one (it can sit inside a longer word) to claim it: that word scores ×2 to ×4, and your <b>bounty multiplier</b> on every point goes up by 0.5 (1 for five letters). A bounty that gets away takes 0.5 off. In battles, claiming one sends stones to the leader.</li>
-      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones, about 15% of the box, on the floor or hanging in the air, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and moss blocks that grow new moss into an empty square around them every 30 seconds, sooner with letters around them, down to 12 seconds, and the new moss spreads too; Small gets a few of these, two kinds at most), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. Today's drop always uses the Small box. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
+      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones, about 15% of the box, on the floor or hanging in the air, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and moss blocks that grow new moss into an empty square around them every 30 seconds, sooner with letters around them, down to 16 seconds, and the new moss spreads too; Small gets fewer of each), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. Today's drop always uses the Small box. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
       <li><b>🌀 Chaos Carnage:</b> every 35 seconds a rule takes over for 25: Tilt, Bombs, Backwards, Wildcards, Giants, Vowel drought, Hyper, Jackpot or Rockslide. The panel above the board shows it, and a chip warns you 5 seconds ahead. Hazards build half as fast.</li>
       <li><b>❄ Rot &amp; Thaw mode</b> (pick it on the menu for Practice, Vs bots or Online; Today's drop sometimes rolls it): the seasons turn every 40s. <b>Blizzards</b> slow the drops, put a fragile <b>ice letter</b> in every piece (it holds one letter, a second shatters it) and snow over the letters already on the board. Ice counts at the <b>thaw</b>, where its words score <b>×1.5</b>. <b>Summer</b> speeds up and <b>rots</b> banked words into rubble, fastest next to the burning red <i class="rotchip"></i> <b>rot tiles</b>. Score a word with a rot tile to earn 🔥 <b>Ignite</b>, the only power: the ignited block burns away rot it touches, melts ice, and its words score <b>×3</b>. The <b>Tutorial</b> button on the menu walks you through it.</li>
       <li><b>Shop:</b> pick up letter skins (free for now) and choose a look for each letter in Inventory. Words you line up still turn gold and power-up letters still glow, so the board stays easy to read.</li>
@@ -10428,7 +10428,8 @@ function renderSettingsPage() {
       <label class="set-row"><span>Step gap</span><input type="range" id="sArr" min="0" max="${ARR_MAX}" step="5" value="${settings.arr}"><b id="sArrV">${settings.arr}ms</b></label>
       <p class="set-note">How long you hold before the piece starts sliding, then the time between each step. A step gap of 0 slides straight to the wall.</p>
       <h3>Holding down</h3>
-      <label class="set-tog"><input type="checkbox" id="sSoftHold"${settings.softHold ? ' checked' : ''}><span><b>Hold to keep dropping</b><small>Holding the soft drop key moves the piece down fast. Turn it off and each press moves it down one row.</small></span></label>`;
+      <label class="set-row"><span>Drop speed</span><input type="range" id="sSoft" min="${SOFT_MIN}" max="${SOFT_MAX}" step="5" value="${settings.soft}"><b id="sSoftV">${settings.soft}ms</b></label>
+      <p class="set-note">The time between each row while you hold soft drop. Drag left to drop faster, right to drop slower.</p>`;
   }
   pgBody.innerHTML = `<div class="pg-side set-page"><nav class="pg-nav" aria-label="Settings sections">${SET_SECS.map(([id, n]) => `<button type="button" data-s="${id}" aria-current="${id === setSec ? 'true' : 'false'}"><span>${n}</span></button>`).join('')}</nav>
     <section class="pg-card set-sec"><h3>${SET_SECS.find(s => s[0] === setSec)[1]}</h3>${body}</section></div>`;
@@ -10470,11 +10471,10 @@ function renderSettingsPage() {
     pq('#sCalm').onchange = e => { settings.calm = e.target.checked; saveSettings(); document.documentElement.classList.toggle('calm', settings.calm); };
   } else {
     pq('#kbReset').onclick = () => { Object.keys(KEYMAP).forEach(k => delete KEYMAP[k]); Object.assign(KEYMAP, KEY_DEFAULTS); store.set('wordfall-keys', ''); keyCap = null; kbMsg = 'Controls are back to the defaults.';
-      settings.das = 150; settings.arr = 35; settings.softHold = true; pq('#sSoftHold').checked = true; saveSettings();
-      for (const id of ['sDas', 'sArr']) { const k = id === 'sDas' ? 'das' : 'arr'; pq('#' + id).value = settings[k]; setText(pq('#' + id + 'V'), settings[k] + 'ms'); }
+      settings.das = 150; settings.arr = 35; settings.soft = SOFT_DEF; saveSettings();
+      for (const [id, k] of [['sDas', 'das'], ['sArr', 'arr'], ['sSoft', 'soft']]) { pq('#' + id).value = settings[k]; setText(pq('#' + id + 'V'), settings[k] + 'ms'); }
       drawKeys(); };
-    pq('#sSoftHold').onchange = e => { settings.softHold = e.target.checked; saveSettings(); if (!settings.softHold && held.act === 'soft') holdClear(); };
-    for (const [id, key] of [['sDas', 'das'], ['sArr', 'arr']]) {
+    for (const [id, key] of [['sDas', 'das'], ['sArr', 'arr'], ['sSoft', 'soft']]) {
       const r = pq('#' + id);
       r.oninput = () => { settings[key] = +r.value; setText(pq('#' + id + 'V'), r.value + 'ms'); };
       r.onchange = () => saveSettings();
@@ -11201,14 +11201,14 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   if (e.repeat) return;               // held keys repeat on our own timer (holdTick), not the system's
   act(a);
-  if (HOLD_ACTS.has(a) && (a !== 'soft' || settings.softHold)) holdStart(k, a);
+  if (HOLD_ACTS.has(a)) holdStart(k, a);
 });
 document.addEventListener('keyup', e => holdEnd(e.key.length === 1 ? e.key.toLowerCase() : e.key));
 // Held keys: left, right and soft drop repeat on the game clock instead of the system's key repeat, which waits
 // about half a second and then runs at whatever rate the computer is set to. The last direction pressed wins;
 // let go of it while still holding the other one and that one takes over.
 const HOLD_ACTS = new Set(['left', 'right', 'soft']);
-const SOFT_DAS = 80, SOFT_ARR = 35;  // soft drop: a short wait, then fast steps
+const SOFT_DAS = 80;  // soft drop: a short wait, then steps at the Drop speed setting
 const held = { keys: new Map(), act: null, t: 0, armed: false };
 function holdStart(k, a) { held.keys.delete(k); held.keys.set(k, a); held.act = a; held.t = 0; held.armed = false; }
 function holdEnd(k) {
@@ -11220,7 +11220,7 @@ function holdClear() { held.keys.clear(); held.act = null; held.t = 0; held.arme
 function holdTick(dt) {
   const a = held.act, B = game && game.me;
   if (!a || !B || B.phase !== 'play' || !B.cur) return;
-  const soft = a === 'soft', das = soft ? SOFT_DAS : settings.das, arr = soft ? SOFT_ARR : settings.arr;
+  const soft = a === 'soft', das = soft ? SOFT_DAS : settings.das, arr = soft ? settings.soft : settings.arr;
   held.t += dt;
   if (!held.armed) { if (held.t < das) return; held.armed = true; held.t = arr; }  // first step lands right on the delay
   if (arr <= 0) {                     // 0: slide to the wall (keeps trying, so it follows gaps as the piece falls)
@@ -11239,7 +11239,7 @@ document.querySelectorAll('#pad button').forEach(b => {
   b.addEventListener('pointerdown', e => {
     e.preventDefault();
     const a = b.dataset.act; act(a); stopRep();
-    if (a === 'left' || a === 'right' || (a === 'soft' && settings.softHold)) repT = setTimeout(() => { repT = setInterval(() => act(a), a === 'soft' ? 45 : 75); }, 170);
+    if (a === 'left' || a === 'right' || a === 'soft') repT = setTimeout(() => { repT = setInterval(() => act(a), a === 'soft' ? settings.soft : 75); }, 170);
   });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stopRep));
 });
@@ -11259,11 +11259,14 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { hol
 const settings = Object.assign({ music: 80, sfx: 85, lastMusic: 80, ghost: true, calm: false }, loadJSON('wordfall-settings', {}));
 if (!store.get('wordfall-settings') && store.get('wordfall-music') === 'off') settings.music = 0;
 for (const k of ['music', 'sfx', 'lastMusic']) settings[k] = Math.max(0, Math.min(100, Math.round(+settings[k]) || 0));
-settings.ghost = settings.ghost !== false; settings.calm = settings.calm === true; settings.softHold = settings.softHold !== false;
+settings.ghost = settings.ghost !== false; settings.calm = settings.calm === true; 
 // Held left/right: das = how long before the piece starts sliding, arr = ms between steps (0 slides straight to the wall).
 const DAS_MIN = 50, DAS_MAX = 300, ARR_MAX = 100;
 settings.das = Number.isFinite(+settings.das) ? Math.max(DAS_MIN, Math.min(DAS_MAX, Math.round(+settings.das))) : 150;
 settings.arr = Number.isFinite(+settings.arr) ? Math.max(0, Math.min(ARR_MAX, Math.round(+settings.arr))) : 35;
+// Held soft drop: ms between each row it moves down (lower is faster).
+const SOFT_MIN = 10, SOFT_MAX = 200, SOFT_DEF = 35;
+settings.soft = Number.isFinite(+settings.soft) ? Math.max(SOFT_MIN, Math.min(SOFT_MAX, Math.round(+settings.soft / 5) * 5)) : SOFT_DEF;
 const saveSettings = () => store.set('wordfall-settings', JSON.stringify(settings));
 const volGain = v => 1.25 * Math.pow(v / 100, 1.6);
 function applyVolumes() {
