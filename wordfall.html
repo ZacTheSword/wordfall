@@ -2242,22 +2242,29 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .gm-card.on{width:calc(var(--cw,200px) + var(--dw,0px))}
 .gm-main{flex:none;display:flex;flex-direction:column;width:var(--cw,200px);min-height:0}
 /* The picked card's details, beside its well (wide screens; on narrow ones the description sits below the cards). */
-.gm-more{flex:none;width:var(--dw,0px);box-sizing:border-box;display:flex;flex-direction:column;gap:14px;min-height:0;padding:26px 24px 20px;overflow:hidden;
+.gm-more{flex:none;width:var(--dw,0px);box-sizing:border-box;display:flex;flex-direction:column;gap:12px;min-height:0;padding:24px 22px 18px;overflow:hidden auto;scrollbar-width:thin;
   background:linear-gradient(180deg,color-mix(in srgb,var(--rc) 10%,#0d0b1fe6),#0d0b1ff2);border-left:1px solid color-mix(in srgb,var(--rc) 40%,var(--line));opacity:0;transition:opacity .2s}
 .gm-card.on .gm-more{opacity:1;transition:opacity .35s .22s}
 .gm-mh{display:block;font:400 clamp(22px,2.2vw,32px)/1.05 var(--f-display);text-transform:uppercase;letter-spacing:.02em;color:var(--rc)}
-.gm-mt{display:block;margin-top:-6px;font:700 13px/1.3 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.gm-md{display:block;font:600 15px/1.5 var(--f-ui);color:#dcd8f6;overflow:hidden}
-.gm-mf{display:grid;gap:8px;margin-top:auto}
-.gm-mf>span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:10px;background:#ffffff0a;border:1px solid #ffffff12;font:700 13px var(--f-ui);color:var(--fg)}
-.gm-mf small{font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.gm-mf b{font:700 13px var(--f-mono);color:color-mix(in srgb,var(--rc) 75%,var(--fg));text-align:right}
+.gm-mt{margin-top:-6px;font:700 13px/1.3 var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.gm-md{display:block;flex:none;font:600 14px/1.5 var(--f-ui);color:#dcd8f6}
+.gm-mt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gm-mt .dif{flex:none}
+.gm-bl{display:grid;gap:7px;min-height:0}
+.gm-bh{display:block;font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.gm-br{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:4px 12px;padding:6px 10px 6px 6px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff10}
+.gm-br b{display:block;font:800 13.5px/1.2 var(--f-ui);color:var(--fg)}
+.gm-br em{display:block;font:600 12.5px/1.35 var(--f-ui);font-style:normal;color:var(--muted)}
+/* A block as it looks in the game (the guide's tiles), a little smaller. */
+.gm-tl{display:grid;place-items:center;width:34px;height:34px;min-width:0;padding:0;gap:0;background:none;border:0;border-radius:0}
+.gm-tl i{width:28px;height:28px;font-size:12px}
+.gm-tl i.orb::after{content:none}
+.gm-tl i.bomb{background:radial-gradient(circle at 50% 58%,#1b1930 0 36%,transparent 38%),repeating-linear-gradient(135deg,#ff4f9a 0 3px,#3a0d26 3px 6px);box-shadow:0 0 10px #ff4f9a}
 .gm-in.wide .gm-desc{display:none}
 .gm-card::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:var(--rs,var(--rc));z-index:1}
 .gm-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--rc) 70%,var(--line2))}
 .gm-card:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.gm-card.on{border-color:#ffd34d;box-shadow:0 0 0 2px #ffd34d,0 0 38px -6px #ffd34db0;transform:translateY(-6px)}
-.gm-card.on .gm-lbl{border-top-color:#ffd34d99}
+.gm-card.on{border-color:color-mix(in srgb,var(--rc) 70%,var(--line2));box-shadow:0 26px 50px -22px #000}
 .gm-card.nope{animation:nope .3s}
 .gm-card.qlock .gm-art,.gm-card.soon:not(.on) .gm-art{filter:grayscale(.55) brightness(.8)}
 .gm-art{flex:1;min-height:0;display:flex;padding:14px 12px 38px;overflow:hidden}
@@ -2301,7 +2308,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .gmw-ban{position:absolute;left:7%;right:7%;top:9%;display:grid;justify-items:center;gap:2px;padding:7px 4px 6px;border-radius:10px;background:#0d0b1feb;border:1.5px solid var(--bc,var(--rc));box-shadow:0 0 22px -4px var(--bc,var(--rc));animation:gmwban 1.6s ease forwards}
 .gmw-ban b{font:400 max(15px,calc(var(--c) * .78))/1.05 var(--f-display);color:var(--bc,var(--rc));text-align:center;letter-spacing:.03em;text-transform:uppercase}
 .gmw-ban small{font:800 max(8.5px,calc(var(--c) * .36))/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:#dcd8f6;text-align:center}
-.gmw-ban.haz{--bc:#ff6b6b}.gmw-ban.frz{--bc:#bfe9ff}.gmw-ban.thaw{--bc:#ffb347}.gmw-ban.chs{--bc:#ff4f9a}.gmw-ban.bty{--bc:#ffc94a}.gmw-ban.amn{--bc:#b8a7ff}.gmw-ban.pz{--bc:#6fe3c4}.gmw-ban.rk{--bc:#d7defa}
+.gmw-ban.haz{--bc:#ff6b6b}.gmw-ban.frz{--bc:#bfe9ff}.gmw-ban.thaw{--bc:#ffb347}.gmw-ban.chs{--bc:#ff4f9a}.gmw-ban.bnt{--bc:#ffc94a}.gmw-ban.amn{--bc:#b8a7ff}.gmw-ban.pz{--bc:#6fe3c4}.gmw-ban.rk{--bc:#d7defa}
 .gmw-ban.amn b{text-decoration:line-through;text-decoration-thickness:3px}
 @keyframes gmwban{0%{opacity:0;transform:scale(.86)}12%{opacity:1;transform:scale(1.04)}22%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 .gmw-boom{position:absolute;left:calc(var(--px) + var(--cx) * (var(--c) + var(--g)));bottom:calc(var(--p) + var(--cy) * (var(--c) + var(--g)));width:calc(var(--c) * 3.4);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 14%,#ffd34d 30%,#ff4f9a 52%,transparent 70%);transform:translate(-50%,50%);animation:gmwboom .6s ease-out forwards}
@@ -2314,6 +2321,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .sp-em svg{display:block;width:70px;height:70px;overflow:visible;filter:drop-shadow(0 10px 14px #000a)}
 .sp-em text{font-family:var(--f-ui)}
 .sp-em .dg{font-family:var(--f-mono)}
+.sp-em .fx{font-family:'Archivo',system-ui,sans-serif}
 .gmw-sp.go .pk-cal{animation:gmbump .5s cubic-bezier(.3,1.6,.5,1)}
 .gmw-sp.go .pk-tiers .t3{animation:gmglow 1.1s ease-in-out}
 .gmw-sp.go .sp-cw{animation:gmbump .5s cubic-bezier(.3,1.6,.5,1)}
@@ -2323,7 +2331,6 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .gm-art .ha-board{grid-template-rows:20px auto;background:#0d0b1fd9;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 22%,transparent),0 10px 26px -12px #000}
 .gm-lbl{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:5px;padding:28px 10px 14px;background:#0d0b1fe6;border-top:1px solid color-mix(in srgb,var(--rc) 55%,var(--line))}
 .gm-lbl .mi{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:10px;font-size:21px;box-shadow:0 0 0 3px #0d0b1f,0 6px 16px -4px #000}
-.gm-card.on .gm-lbl .mi{box-shadow:0 0 0 3px #0d0b1f,0 0 0 5px #ffd34d,0 6px 16px -4px #000}
 .gm-lbl b{display:grid;place-items:center;width:100%;height:2.2em;font:400 18px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
 .gm-lbl small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.6em;font:600 11.5px/1.3 var(--f-ui);color:var(--muted)}
 .gm-best{max-width:100%;font:700 11px var(--f-mono);color:color-mix(in srgb,var(--rc) 70%,var(--fg));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -8288,7 +8295,7 @@ const GM_EMB = (() => {
   // Bounty: a wanted poster with a letter for a mugshot; it swings on its pin when a bounty is posted or paid.
   E.bounty = {
     svg: () => `<g class="bp"><path d="M12 6h40v48l-4-3-4 4-4-3-4 4-4-3-4 4-4-3-4 4-4-3-4 3z" fill="#f3e2b5" stroke="${D}" stroke-width="2.5" stroke-linejoin="round"/>
-      <rect x="15" y="10" width="34" height="7" rx="1" fill="#4a2c0c"/><text x="32" y="15.6" text-anchor="middle" font-weight="800" font-size="6" letter-spacing="1" fill="#f3e2b5">WANTED</text>
+      <rect x="15" y="10" width="34" height="7" rx="1" fill="#4a2c0c"/><text class="fx" x="32" y="15.7" text-anchor="middle" font-weight="900" font-size="6" textLength="29" lengthAdjust="spacingAndGlyphs" fill="#f3e2b5">WANTED</text>
       <rect x="20" y="20" width="24" height="22" rx="2" fill="#e4c98a" stroke="#4a2c0c" stroke-width="1.2"/>
       <rect x="24" y="22" width="16" height="16" rx="3.2" fill="${TL}" stroke="${D}" stroke-width="2"/><rect x="26" y="34.8" width="12" height="2" rx="1" fill="#0003"/><text x="32" y="33.2" text-anchor="middle" font-weight="800" font-size="9.3" fill="${INK}">Q</text>
       <rect x="16" y="44" width="32" height="6" rx="1" fill="#ffc94a" stroke="#4a2c0c" stroke-width="1.2"/><path d="M20 47h14" stroke="#4a2c0c" stroke-width="1.4" stroke-dasharray="2 1.5"/><text x="43" y="49.2" text-anchor="middle" font-weight="800" font-size="5.5" fill="#4a2c0c">×3</text></g>
@@ -8585,10 +8592,10 @@ const GMP_SCRIPT = {
     [950, 'w', ['a0', 'a1', 'b0', 'b1'], 'lit', 160, 'Gem ×2'], [1500, 'k', 'm1'], [2400, 'm', 'm2', 5, 1, 'm1'],
     [2600, 'd', 'c', 1, 'sk'], [2750, 'd', 'd', 3, 'y'], [3300, 'w', ['c0', 'c1', 'd0'], 'lit', 45, 'Stone +50%'],
     [3500, 'k', 'm2'], [4400, 'm', 'm3', 4, 1, 'm2'], [4500, 'g'], [4550, 'b', 'Moss spreads', 'pz', 'Build around it']],
-  bounty: () => [[0, 'b', 'Wanted', 'bty', 'Star · ×3 bounty'], [300, 'd', 'a', 0, 'co'], [450, 'd', 'b', 2, 'in'],
+  bounty: () => [[0, 'b', 'Wanted', 'bnt', 'Star · ×3 bounty'], [300, 'd', 'a', 0, 'co'], [450, 'd', 'b', 2, 'in'],
     [1050, 'w', ['a0', 'a1', 'b0', 'b1'], 'b', 40, 'Banked'], [1300, 'd', 'c', 1, 'st'], [1450, 'd', 'd', 3, 'ar'],
     [2000, 'c', ['c0', 'c1', 'd0', 'd1'], 'tg'], [2400, 'w', ['c0', 'c1', 'd0', 'd1'], 'gd', 360, 'Bounty ×3'], [2450, 'g'],
-    [3200, 'd', 'e', 0, 'ga'], [3350, 'd', 'f', 4, 'te'], [3500, 'd', 'g', 2, 'l'], [4100, 'b', 'Wanted', 'bty', 'Gold · ×4 bounty']],
+    [3200, 'd', 'e', 0, 'ga'], [3350, 'd', 'f', 4, 'te'], [3500, 'd', 'g', 2, 'l'], [4100, 'b', 'Wanted', 'bnt', 'Gold · ×4 bounty']],
   rot: () => [[0, 'b', 'Blizzard', 'frz', 'Frost creeps in'], [300, 'd', 'a', 0, 'fr'], [450, 'd', 'b', 2, 'ost'],
     [1000, 'c', ['a0', 'b2'], 'ice'], [1250, 'd', 'c', 1, 'wa'], [1400, 'd', 'd', 3, 'rm'], [1700, 'c', ['a1', 'b1', 'c0'], 'ice'],
     [2300, 'w', ['a0', 'a1', 'b0', 'b1', 'b2'], 'clear', 150, 'Ice shatters'], [3000, 'g'], [3050, 'b', 'Summer', 'thaw', 'The thaw sets in'],
@@ -8663,14 +8670,51 @@ function gmStep(d) {
   quickPick(k);
   const b = $(`#gmCards [data-q="${k}"]`); if (b && document.activeElement && document.activeElement.closest('#gmCards')) b.focus({ preventScroll: true });
 }
+// Each mode's blocks and powers for the details panel: [tile, name, what it does]. Tiles use the guide's rgArt tokens.
+const GM_BLOCKS = {
+  classic: [['c:bank', 'Gold word', 'Spell 3 to 5 letters across to bank it. A word down through gold words cashes them in for a multiplier.'],
+    ['s:pw.clr', 'Clear', 'A glowing letter. Score a word with it, then use it to wipe your bottom row.'],
+    ['m:pw.scr', 'Scramble', 'A glowing letter that shuffles the patch where your piece is about to land.'],
+    ['#:stone', 'Stone', 'A hazard that lands on your stack. Score a word while it waits in the meter to block it.']],
+  rot: [['a:ice', 'Ice letter', 'In every Blizzard piece. It holds one letter, a second shatters it, and its words score ×1.5 at the thaw.'],
+    ['c:snow', 'Snow', 'Blizzards bury the letters already on your board.'],
+    ['k:orb', 'Rot tile', 'Rots the words beside it in summer. Spell a word with it to earn Ignite.'],
+    ['#:rub', 'Rubble', 'What summer leaves of a banked word. Only fire burns it away.'],
+    ['f:emb', 'Ignite', 'The only power. Burns away the rot it touches, melts ice, and its words score ×3.']],
+  puzzle: [['w:lit', 'Lit word', 'Every new word lights up, scores and stays in the box.'],
+    ['#:rock', 'Stone', 'Never moves. A word built against one scores +50%.'],
+    ['×2:gem', 'Gem square', 'A word over it scores ×2, or ×3 on a gold one.'],
+    ['#:mossc', 'Moss', 'Grows into an empty square beside it every 30 seconds.'],
+    ['★:wild', 'Wildcard', 'Turns into the best letter. Each bonus word you spell gives one back.']],
+  bounty: [['s:tg', 'Bounty word', 'Up to three at once, 45 seconds each. Spell one for ×2 to ×4 and a bigger bounty multiplier.'],
+    ['c:bank', 'Gold word', 'Bank words across and cash them in down, as in Classic.'],
+    ['s:pw.clr', 'Clear and Scramble', 'Glowing letters earn the usual powers.'],
+    ['#:stone', 'Stone', 'Hazards still land. In battles, a claimed bounty sends stones to the leader.']],
+  chaos: [['#:bomb', 'Bomb', 'During Bombs, blasts the tiles around where it lands.'],
+    ['★:wild', 'Wildcard', 'During Wildcards, turns into the best letter.'],
+    ['g:giant', 'Giant piece', 'During Giants, pieces come bigger.'],
+    ['#:stone', 'Rockslide', 'During Rockslide, stones tumble onto your stack.']],
+  amnesia: [['j:gone', 'Forgotten letter', 'Never falls again. J, Q, X and Z are gone from the start.'],
+    ['y:next', 'Next to go', 'Another letter is forgotten every 30 seconds, uncommon ones first.'],
+    ['w:mem', 'Remembered letter', 'A forgotten letter still on your board glows. Words using it score ×1.5.']],
+  dig: [['#:dg', 'Soft rock', 'Breaks when a word touches it, and anything above falls in.'],
+    ['#:dg.hd', 'Hard rock', 'Cracks on the first hit and breaks on the second.'],
+    ['#:dg.au', 'Gold', 'Dig it out for 150 points.'],
+    ['#:dg.gm', 'Gem', 'Dig it out for 400 points.'],
+    ['#:dg.tn', 'TNT', 'Blasts all the rock around it.']],
+  blitz: [['s:tmt', 'Clock tile', 'On every fourth piece. Use it in a word for 4 more seconds.'],
+    ['f:pw.frz', 'Freeze', 'A power that stops the clock for 6 seconds.'],
+    ['c:bank', 'Gold word', 'Every word adds time: 1.5 to 3.5 seconds, or 6 for a full row.']],
+};
+const gmTile = t => `<span class="rg-art gm-tl" aria-hidden="true">${rgArt([t]).replace(/^<div class="rg-row">|<\/div>$/g, '')}</span>`;
 // The details beside the picked card's well.
 function gmMore(k) {
   const dv = dailyVariant(todayStr()), m = k === 'daily' ? dv : k;
   const desc = k === 'ranked' ? 'Rated matches against other players and ranked bots, with tiers to climb each season.'
     : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces and bonus word for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
-  const way = k === 'daily' ? 'Solo' : k === 'ranked' ? 'VS' : 'Solo or VS';
-  return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}</span><span class="gm-md">${esc(desc)}</span>
-    <span class="gm-mf"><span><small>Difficulty</small>${k === 'ranked' ? '<b>Coming soon</b>' : diffTag(m)}</span><span><small>Play</small><b>${way}</b></span><span><small>${k === 'daily' ? "Today's best" : 'Your best'}</small><b class="gm-mb"></b></span></span>`;
+  const bl = GM_BLOCKS[m] || [];
+  return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}${k === 'ranked' ? '' : diffTag(m)}</span><span class="gm-md">${esc(desc)}</span>
+    ${bl.length ? `<span class="gm-bl"><span class="gm-bh">${k === 'daily' ? `${esc(MODES[m].name)}: blocks and powers` : 'Blocks and powers'}</span>${bl.map(([t, n, d]) => `<span class="gm-br">${gmTile(t)}<span><b>${esc(n)}</b><em>${esc(d)}</em></span></span>`).join('')}</span>` : ''}`;
 }
 // Carousel sizes: card width from the space there is, plus the details panel when the screen is wide enough for it.
 function gmCarFit() {
@@ -8702,7 +8746,7 @@ function renderModesPage(full) {
     const c0 = GM_ORDER.indexOf(cur), N = GM_ORDER.length;
     cards.innerHTML = GM_ORDER.map((k, i) => `<button class="gm-card" type="button" role="option" data-q="${k}" style="--rc:${gmCol(k)};--mc:${gmCol(k)};${k === 'rot' ? '--rs:linear-gradient(90deg,#8fdcff 50%,#e0736a 50%);' : ''}--i:${Math.min((i - c0 + N) % N, (c0 - i + N) % N)}">
       <span class="gm-main"><span class="gm-art" aria-hidden="true">${gmArt(k)}</span>
-      <span class="gm-lbl"><i class="mi" data-i="${k}" aria-hidden="true"></i><em class="gm-lock" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="7" width="10" height="7.6" rx="2" fill="currentColor"/></svg></em><b>${esc(QS_NAME[k] || MODES[k].name)}</b><small>${esc(GM_TAG[k])}</small><span class="gm-dif">${diffTag(k === 'daily' ? dailyVariant(todayStr()) : k)}</span><span class="gm-best"></span></span></span><span class="gm-more">${gmMore(k)}</span></button>`).join('');
+      <span class="gm-lbl"><i class="mi" data-i="${k}" aria-hidden="true"></i><em class="gm-lock" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="7" width="10" height="7.6" rx="2" fill="currentColor"/></svg></em><b>${esc(QS_NAME[k] || MODES[k].name)}</b><span class="gm-best"></span></span></span><span class="gm-more">${gmMore(k)}</span></button>`).join('');
     cards.querySelectorAll('.gm-card').forEach(b => { b.onclick = () => { if (performance.now() - (gmCarFit.swiped || 0) < 300) return; quickPick(b.dataset.q); b.focus({ preventScroll: true }); }; });
     cards.querySelectorAll('.sp-em').forEach(e => gmEmbFrame(e, 0, false));
     cards.onkeydown = e => {
@@ -8744,7 +8788,6 @@ function renderModesPage(full) {
     b.classList.toggle('qlock', lock); b.classList.toggle('soon', soon);
     setText(b.querySelector('.gm-best'), soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
     const lk = b.querySelector('.gm-lock'); lk.hidden = !soon && !lock; lk.classList.toggle('q', lock);
-    setText(b.querySelector('.gm-mb'), soon ? 'Coming soon' : lock ? 'Locked' : k === 'daily' ? (/[1-9]/.test(tb) ? tb : 'Not played today') : best ? n0(best.s) : 'Not played yet');
     if (lock) b.title = lockMsg(k); else b.removeAttribute('title');
   });
   const dv = dailyVariant(todayStr());
@@ -8794,9 +8837,6 @@ function gmFit() {
     let need = 0;
     for (const b of bs) for (const w of b.textContent.toUpperCase().split(/\s+/)) need = Math.max(need, (cx.measureText(w).width + ls * w.length) / b.clientWidth);
     if (need > 0.97) { const f = Math.max(10, Math.floor(f0 * 0.97 / need * 2) / 2); for (const b of bs) b.style.fontSize = f + 'px'; }
-    // Difficulty tags: tighter letters when a card is too narrow for "Intermediate".
-    const cs = $('#gmCards'); cs.classList.remove('tight');
-    if ([...cs.querySelectorAll('.gm-dif .dif')].some(d => d.offsetWidth > d.closest('.gm-main').clientWidth - 8)) cs.classList.add('tight');
   }
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (!$('#modesPage').hidden) gmFit(); });
 }
