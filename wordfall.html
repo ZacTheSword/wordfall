@@ -3233,6 +3233,10 @@ function dailyDayOf(seed) {
   return '';
 }
 const runWotd = seed => pickWotd(hashStr('wordfall-wotd:' + (dailyDayOf(seed) || seed)));
+// Today's drop's word. On a Puzzle Box day it's the box's first bonus word (4 letters), the same for everyone;
+// otherwise the 6-letter word of the day.
+const dailyWord = day => { if (dailyVariant(day) !== 'puzzle') return pickWotd(hashStr('wordfall-wotd:' + day));
+  const l = bonusPool(PUZZLE_BONUS_FROM).filter(w => DICT.has(w)); return l.length ? l[(hashStr('wordfall-pzbonus:' + day) >>> 0) % l.length] : 'word'; };
 // What a run's copy-seed button copies: its seed words, or "#" and its seed number.
 const seedCode = r => r && r.sw ? String(r.sw) : r && r.seed != null && +r.seed >= 0 ? '#' + (+r.seed >>> 0) : '';
 const fmtTime = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -4015,7 +4019,13 @@ class Board {
       this.banned = [...AMN_START]; this.banIdx = 0; this.banAt = AMN_EVERY;
     }
     if (this.variant === 'bounty') { this.bounties = []; this.bountyX = 1; this.bountyAt = 0; this.bountyN = 0; this.bountyBag = []; }
-    if (this.variant === 'puzzle') { this.litKeys = new Set(); this.pzw = []; this.bonusN = 0; this.bonusBag = {}; this.wotd = this.bonusDraw(PUZZLE_BONUS_FROM); this.pzExtras(); }
+    if (this.variant === 'puzzle') { this.litKeys = new Set(); this.pzw = []; this.bonusN = 0; this.bonusBag = {};
+      // The first bonus word comes from the bag, unless the game was handed a 4-letter one (Today's drop), which goes first
+      // and leaves the bag otherwise as it was.
+      const given = this.wotd; this.wotd = this.bonusDraw(PUZZLE_BONUS_FROM);
+      if (given && given !== this.wotd && given.length === PUZZLE_BONUS_FROM && /^[a-z]+$/.test(given)) {
+        const bag = this.bonusBag[PUZZLE_BONUS_FROM], i = bag.indexOf(given); if (i >= 0) bag.splice(i, 1); bag.unshift(this.wotd); this.wotd = given; }
+      this.pzExtras(); }
     if (this.variant === 'chaos') { this.chaos = null; this.chaosAt = CHAOS_FIRST; this.chaosBag = []; this.chaosLast = ''; this.chaosNext = this.chaosDraw(); }
   }
   modeTick() {
@@ -4838,7 +4848,7 @@ function startSoloNow(mode, boot = false, opt = {}) {
   const seed = mode === 'daily' ? hashStr('wordfall3:' + day) : pickSeed();
   const v = mode === 'daily' ? dailyVariant(day) : variant;
   hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? 's' : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : seedWords, seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
-  game.wotd = mode === 'daily' ? pickWotd(hashStr('wordfall-wotd:' + day)) : runWotd(seed);
+  game.wotd = mode === 'daily' ? dailyWord(day) : runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   game.best = +(store.get('wordfall-best') || 0);
   paused = false;
@@ -6477,8 +6487,9 @@ function renderHome() {
   $('#tcDots').innerHTML = Array.from({ length: 7 }, (_, i) => `<i class="${i < streak ? 'on' : ''}"></i>`).join('');
   setText($('#tcStreak'), streak ? `${streak} day${streak === 1 ? '' : 's'}` : '0');
   setText($('#hbStreak'), String(streak));
-  const w = pickWotd(hashStr('wordfall-wotd:' + today));
+  const w = dailyWord(today), pzDay = dailyVariant(today) === 'puzzle', wn = $('#tcWotd').parentElement.querySelector('small');
   $('#tcWotd').innerHTML = w.split('').map(ch => `<i>${ch}</i>`).join('');
+  if (wn) setText(wn, pzDay ? "Today's first bonus word. Spell it for ×1.5 at the end and a wildcard." : 'Score it today for ×2 on your final score.');
   $('#pkWotd').innerHTML = w.split('').map(ch => `<i>${ch}</i>`).join('');
   const now = new Date();
   setText($('#pkDay'), String(now.getDate()).padStart(2, '0'));
@@ -7056,9 +7067,9 @@ const GMP_OPS = {
   g(S) { const sp = S.w.querySelector('.gmw-sp'); if (!sp || S.calm) return; sp.classList.remove('go'); void sp.offsetWidth; sp.classList.add('go'); },
 };
 const GMP_SCRIPT = {
-  daily: () => { const w = pickWotd(hashStr('wordfall-wotd:' + todayStr())).slice(0, 6), n = w.length;
-    return [[0, 'd', 'a', 0, w.slice(0, 2)], [170, 'd', 'b', 2, w.slice(2, 4)], [340, 'd', 'c', 4, w.slice(4, 6)], [500, 'g'],
-      [1100, 'w', ['a0', 'a1', 'b0', 'b1', 'c0', 'c1'].slice(0, n), 'b w', 240, 'Word of the day ×2'],
+  daily: () => { const day = todayStr(), w = dailyWord(day).slice(0, 6), n = w.length, pz = dailyVariant(day) === 'puzzle';
+    return [...[0, 1, 2].filter(i => w.slice(i * 2, i * 2 + 2)).map(i => [i * 170, 'd', 'abc'[i], i * 2, w.slice(i * 2, i * 2 + 2)]), [500, 'g'],
+      [1100, 'w', ['a0', 'a1', 'b0', 'b1', 'c0', 'c1'].slice(0, n), 'b w', 240, pz ? 'Bonus word ×1.5' : 'Word of the day ×2'],
       [1800, 'd', 'e', 0, 'so'], [1950, 'd', 'f', 3, 'n', { v: 1 }], [2100, 'd', 'g', 2, 'w'], [2250, 'd', 'h', 4, 'it'],
       [2800, 'w', ['e0', 'e1', 'g0'], 'b', 30, 'Banked'], [3300, 's', 1], [3350, 'b', 'Hazard', 'haz', 'Stones rise'],
       [3900, 'd', 'i', 0, 'ha'], [4050, 'd', 'j', 2, 'te'], [4200, 'd', 'k', 5, 'd'], [4800, 'w', ['i0', 'i1', 'j0', 'j1', 'k0'], 'b', 60, 'Banked']]; },
