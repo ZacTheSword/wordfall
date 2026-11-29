@@ -10,7 +10,7 @@
   --well:#0d0b1f; --empty:#18153090; --tile:#f2e9d6; --ink:#1b1930; --fg:#ece8ff; --muted:#9a95c6;
   --bank:#f1cf74; --bankedge:#b88a1c; --vert:#ff8d5e; --full:#4e9f5f; --accent:#ff8d5e; --bad:#e2566c;
   --stone:#4a4660; --stone2:#3b3850;
-  --o-clear:#6fe3ff; --o-scramble:#f06bff; --o-ignite:#ff7a2a; --o-stones:#ff6b7d; --o-stretch:#c48bff; --o-speed:#9cff6b;
+  --o-clear:#6fe3ff; --o-scramble:#f06bff; --o-ignite:#ff7a2a; --o-stones:#ff6b7d; --o-stretch:#c48bff; --o-speed:#9cff6b; --o-freeze:#8fdcff;
   --scrim:#0a0918d0;
   --sky1:#100e24; --sky2:#1b1440; --sky3:#2c1745; --sun1:#f1cf74; --sun2:#ff8d5e; --sun3:#e2566c; --gridc:#c48bff;
   --f-display:'Bungee','Archivo Black',Impact,sans-serif;
@@ -878,8 +878,8 @@ html:not(.ingame) #app{content-visibility:hidden}
 .t-card.play-card[data-v="amnesia"]{--mc:#b8a7ff;background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 22%,transparent),transparent 55%),radial-gradient(ellipse at 10% 100%,#b8a7ff24,transparent 55%),radial-gradient(ellipse at 60% 70%,#ffffff0a,transparent 45%),color-mix(in srgb,var(--panel) 92%,transparent)}
 .t-card.play-card[data-v="bounty"]{--mc:#ffc94a;background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 22%,transparent),transparent 55%),radial-gradient(circle at 8% 92%,#ffc94a1c,transparent 38%),color-mix(in srgb,var(--panel) 92%,transparent)}
 .pd-art>.ha-board[data-for]{display:none}
-.play-card:is([data-v="puzzle"],[data-v="chaos"],[data-v="amnesia"],[data-v="bounty"]) .pd-art>.ha-board:not([data-for]){display:none}
-.play-card[data-v="puzzle"] .pd-art>[data-for="puzzle"],.play-card[data-v="chaos"] .pd-art>[data-for="chaos"],.play-card[data-v="amnesia"] .pd-art>[data-for="amnesia"],.play-card[data-v="bounty"] .pd-art>[data-for="bounty"]{display:grid}
+.play-card:is([data-v="puzzle"],[data-v="chaos"],[data-v="amnesia"],[data-v="bounty"],[data-v="dig"],[data-v="blitz"]) .pd-art>.ha-board:not([data-for]){display:none}
+.play-card[data-v="puzzle"] .pd-art>[data-for="puzzle"],.play-card[data-v="chaos"] .pd-art>[data-for="chaos"],.play-card[data-v="amnesia"] .pd-art>[data-for="amnesia"],.play-card[data-v="bounty"] .pd-art>[data-for="bounty"],.play-card[data-v="dig"] .pd-art>[data-for="dig"],.play-card[data-v="blitz"] .pd-art>[data-for="blitz"]{display:grid}
 .ha-board[data-for="puzzle"]{grid-template-columns:repeat(8,20px)}
 .ha-board i.st{background:#6d6791;background-image:linear-gradient(160deg,#ffffff1a,transparent 55%);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -2px 0 #0000005c}
 .ha-board i.mo{background:#3f8a49;background-image:radial-gradient(circle at 30% 30%,#8fd97a99 0 16%,transparent 19%),radial-gradient(circle at 70% 64%,#2a5e3199 0 20%,transparent 23%);box-shadow:inset 0 2px 0 #ffffff26,inset 0 -2px 0 #0000004d}
@@ -902,6 +902,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .dif{--dc:#62d68a;display:inline-flex;align-items:center;gap:6px;height:20px;box-sizing:border-box;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--dc) 55%,transparent);background:color-mix(in srgb,var(--dc) 13%,#0d0b1f);color:var(--dc);font:800 9.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .dif[data-d="mid"]{--dc:#ffb547}.dif[data-d="hard"]{--dc:#ff5f6d}
 .gm-dif{display:grid;place-items:center;height:20px}
+#gmCards.tight .gm-dif .dif{padding:0 5px;letter-spacing:.02em;font-size:8.5px}
 /* SEED: type words to pin the pieces and bonus word; empty means a random seed each game. */
 .pc-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:center}
 .pc-row>.pc-guide{justify-self:start}
@@ -2293,7 +2294,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 @keyframes gmglow{50%{filter:brightness(1.35) drop-shadow(0 0 12px #fff)}}
 @media (prefers-reduced-motion:reduce){.gmw-sp.go *{animation:none!important}}
 .gm-art .ha-board{grid-template-rows:20px auto;background:#0d0b1fd9;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 22%,transparent),0 10px 26px -12px #000}
-.gm-lbl{position:relative;display:grid;justify-items:center;text-align:center;gap:5px;padding:28px 10px 14px;background:#0d0b1fe6;border-top:1px solid color-mix(in srgb,var(--rc) 55%,var(--line))}
+.gm-lbl{position:relative;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:5px;padding:28px 10px 14px;background:#0d0b1fe6;border-top:1px solid color-mix(in srgb,var(--rc) 55%,var(--line))}
 .gm-lbl .mi{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:10px;font-size:21px;box-shadow:0 0 0 3px #0d0b1f,0 6px 16px -4px #000}
 .gm-card.on .gm-lbl .mi{box-shadow:0 0 0 3px #0d0b1f,0 0 0 5px #ffd34d,0 6px 16px -4px #000}
 .gm-lbl b{display:grid;place-items:center;width:100%;height:2.2em;font:400 18px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
@@ -2555,11 +2556,11 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
   .title:has(.t-wrap.home.ha:not([hidden])){padding-bottom:calc(14px + var(--lift))}
   .title .t-wrap.home.ha{height:min(calc(100svh - 28px - var(--lift)),980px)}
 }
-/* Change mode page on upright tablets: two rows of four cards that fill the screen. */
+/* Change mode page on upright tablets: two rows of five cards that fill the screen. */
 @media (pointer:coarse) and (orientation:portrait) and (min-width:600px){
   .gm-ov{overflow:hidden}
   .gm-in{height:100svh;min-height:0;padding:22px 28px calc(20px + var(--lift));gap:14px}
-  .gm-cards{flex:1;height:auto;min-height:0;overflow:visible;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:auto;scroll-snap-type:none;gap:14px;padding:8px 2px}
+  .gm-cards{flex:1;height:auto;min-height:0;overflow:visible;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-columns:auto;scroll-snap-type:none;gap:14px;padding:8px 2px}
   .gm-card.on{transform:translateY(-4px)}
   .gm-now{display:inline}
   .gm-desc{height:4.4em;-webkit-line-clamp:3;font-size:14px}
@@ -2725,6 +2726,129 @@ body.vs-side .opp-side .mw i{font-size:calc(var(--mc,10px) * .6);line-height:var
   @keyframes emoChip{0%{opacity:0}8%,84%{opacity:1}100%{opacity:0}}
   #emoMe{font-size:11.5px;padding:3px 9px}
 }
+/* ================= Gold Rush (copper) and Blitz (lime) ================= */
+/* Gold Rush's rock: soft rock is warm brown and breaks at one hit; hard rock is darker, with bands, and cracks first.
+   Ore shows in the rock: gold nuggets, a cut gem, or a TNT stick with its fuse. */
+.c.stone.dig{background:#8a6240;background-image:radial-gradient(circle at 26% 30%,#a57a52 0 14%,transparent 17%),radial-gradient(circle at 72% 66%,#6e4c30 0 18%,transparent 21%),radial-gradient(circle at 78% 20%,#9c7148 0 9%,transparent 11%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -4px 0 #00000059;color:transparent}
+.c.stone.dig.hard{background-color:#4e3a2e;background-image:linear-gradient(170deg,transparent 28%,#00000052 29% 37%,transparent 38% 60%,#00000042 61% 68%,transparent 69%),radial-gradient(circle at 30% 26%,#6a5242 0 13%,transparent 16%),linear-gradient(160deg,#ffffff12,transparent 60%);box-shadow:inset 0 2px 0 #ffffff14,inset 0 -4px 0 #00000080,inset 0 0 0 1px #2a1d15}
+.c.stone.dig.ore-gold{background-image:radial-gradient(circle at 32% 36%,#fff3b0 0 7%,#ffd34d 9% 17%,#a8700c 19%,transparent 21%),radial-gradient(circle at 68% 64%,#fff3b0 0 6%,#ffd34d 8% 15%,#a8700c 17%,transparent 19%),radial-gradient(circle at 72% 24%,#ffd34d 0 7%,transparent 9%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -4px 0 #00000059,0 0 10px -2px #ffd34d99}
+.c.stone.dig.ore-gem{position:relative;isolation:isolate;box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -4px 0 #00000059,0 0 10px -2px #6fe8ff99}
+.c.stone.dig.ore-gem::before{content:'';position:absolute;inset:22%;z-index:-1;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);background:linear-gradient(150deg,#e6fdff,#6fe8ff 45%,#1f8fc0);filter:drop-shadow(0 0 3px #6fe8ff)}
+.c.stone.dig.ore-tnt{background:#c8321a;background-image:linear-gradient(transparent 35%,#2a0e08 35% 43%,#f2e0c0 43% 57%,#2a0e08 57% 65%,transparent 65%),linear-gradient(90deg,#ffffff24 0 14%,transparent 14% 86%,#00000030 86%);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -4px 0 #00000066,0 0 10px -2px #ff5a3a}
+.c.stone.dig.crk{position:relative}
+.c.stone.dig.crk::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4M8 8l5-2 3.2-3.6M10.3 15.2l5.4-2' fill='none' stroke='%23f6dfc2' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4' fill='none' stroke='%232a1a0e' stroke-width='.6' stroke-linecap='round' stroke-linejoin='round' transform='translate(.8 .6)' opacity='.7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.c.stone.dig{border-radius:4px}
+.c.stone.dig.ore-gem::before{animation:gemglint 2.6s ease-in-out infinite}
+.c.stone.dig.ore-tnt::after{content:'';position:absolute;top:-3px;left:calc(50% + 2px);width:5px;height:5px;border-radius:50%;background:#ffd34d;box-shadow:0 0 6px 1px #ff7a2a;animation:digfuse .35s steps(2) infinite;pointer-events:none}
+@keyframes digfuse{50%{opacity:.35;transform:scale(.7)}}
+.c.stone.dig.digfx{z-index:2;animation:digfx .42s ease-out}
+@keyframes digfx{0%{filter:brightness(2.3) saturate(1.3);transform:scale(1.1)}100%{filter:none;transform:none}}
+.c.stone.dig.zap{z-index:3;animation:stonezap .75s ease-out}
+.well.digrise .c{animation:digrise .36s cubic-bezier(.2,.7,.3,1)}
+@keyframes digrise{from{transform:translateY(calc(var(--cell) + 3px))}to{transform:none}}
+.bolts .shard.rock{background:#9c7148;box-shadow:none}
+.bolts .shard.gold{background:#ffd34d;box-shadow:0 0 8px #ffb000}
+.bolts .shard.gem{background:#a8f4ff;box-shadow:0 0 8px #3ad8ff}
+.bolts .shard.tick{background:#c8f560;box-shadow:0 0 8px #c8f560}
+/* The floor glows in the last 5 seconds before the rock rises; TNT shakes the board. */
+.wellbox.dig-warn .well{animation:digwarn .55s ease-in-out infinite alternate}
+@keyframes digwarn{from{box-shadow:inset 0 -22px 20px -16px #ff9a4d88,0 24px 60px -24px #000c}to{box-shadow:inset 0 -36px 28px -14px #ff9a4dcc,0 0 0 1px #ff9a4d66,0 24px 60px -24px #000c}}
+.wellbox.dig-shake .well{animation:digshake .34s ease-out}
+@keyframes digshake{0%,100%{transform:none}20%{transform:translate(4px,-2px)}40%{transform:translate(-4px,2px)}60%{transform:translate(2px,1px)}80%{transform:translate(-1px,-1px)}}
+/* Blitz's clock tiles: a small stopwatch on the tile's corner. */
+.c.tmt::before,.mini i.tmt::before,.rg-art i.tmt::before,.gmw-t i.tmt::before,.ha-board i.tm::before{content:'';position:absolute;z-index:2;border-radius:50%;background:#1d2a06 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='9.2' r='5.4' fill='none' stroke='%23c8f560' stroke-width='1.9'/%3E%3Cpath d='M8 9.2V6.4M8 9.2l2 1.3' stroke='%23c8f560' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M6.3 1.8h3.4' stroke='%23c8f560' stroke-width='1.9' stroke-linecap='round'/%3E%3C/svg%3E") center/80% no-repeat;box-shadow:0 0 0 1.5px #c8f560,0 0 8px #c8f560aa;pointer-events:none}
+.c.tmt::before{top:-5px;right:-5px;width:calc(var(--cell) * .44);height:calc(var(--cell) * .44)}
+.mini i.tmt,.ha-board i.tm{position:relative}
+.mini i.tmt::before{top:-4px;right:-4px;width:10px;height:10px}
+.rg-art i.tmt::before{top:-6px;right:-6px;width:14px;height:14px}
+.gmw-t i.tmt::before{top:-4px;right:-4px;width:calc(var(--c) * .46);height:calc(var(--c) * .46)}
+.ha-board i.tm::before{top:-4px;right:-4px;width:9px;height:9px}
+.rc .c.tmt::before{top:-3px;right:-3px;width:10px;height:10px}
+/* Freeze: an ice-blue power that stops the clock. */
+.o-freeze{--oc:var(--o-freeze)}
+.c.orb.o-freeze::after{content:'';background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%238fdcff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 1.4v13.2M2.3 4.7l11.4 6.6M2.3 11.3l11.4-6.6'/%3E%3Cpath d='M6.1 2.7L8 4.4l1.9-1.7M6.1 13.3L8 11.6l1.9 1.7M2.6 7l2.5.6-.8 2.4M13.4 9l-2.5-.6.8-2.4'/%3E%3C/g%3E%3C/svg%3E") center/70% no-repeat}
+.pw.o-freeze .ic,.powchip.o-freeze .ic{display:block;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cg fill='none' stroke='%238fdcff' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M8 1.4v13.2M2.3 4.7l11.4 6.6M2.3 11.3l11.4-6.6'/%3E%3Cpath d='M6.1 2.7L8 4.4l1.9-1.7M6.1 13.3L8 11.6l1.9 1.7M2.6 7l2.5.6-.8 2.4M13.4 9l-2.5-.6.8-2.4'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 4px #8fdcff)}
+.powchip.o-freeze .ic{width:22px;height:22px}
+.rg-art i.pw.frz{color:#8fdcff;text-shadow:0 0 6px #8fdcff;box-shadow:inset 0 -3px 0 #bbb,0 0 0 1.5px #8fdcff,0 0 12px #8fdcff}
+/* The board in Blitz: frosted over while the clock is frozen, pulsing red in the last 10 seconds. */
+.wellbox.bz-frozen .well{border-color:#8fdcff;box-shadow:0 0 0 2px #8fdcff55,0 0 34px -4px #8fdcff,0 24px 60px -24px #000c;background-image:linear-gradient(180deg,#8fdcff1a,transparent 35%,transparent 65%,#8fdcff1a)}
+.wellbox.bz-late .well{animation:bzlate .6s ease-in-out infinite alternate}
+@keyframes bzlate{from{box-shadow:0 0 0 0 transparent,0 24px 60px -24px #000c}to{box-shadow:0 0 0 2px var(--bad),0 0 30px -4px var(--bad),0 24px 60px -24px #000c}}
+.bz-pop{--dx:0px;position:absolute;left:50%;top:-4px;z-index:9;font:800 15px/1 var(--f-mono);color:#c8f560;text-shadow:0 0 10px #c8f560,0 1px 2px #000;white-space:nowrap;pointer-events:none;transform:translateX(calc(-50% + var(--dx)));animation:bzpop 1s ease-out forwards}
+.bz-pop.big{font-size:19px;color:#eaffb0}
+@keyframes bzpop{0%{opacity:0;transform:translate(calc(-50% + var(--dx)),10px) scale(.7)}15%{opacity:1;transform:translate(calc(-50% + var(--dx)),0) scale(1.12)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),-28px) scale(1)}}
+/* The mode panel: Gold Rush's ore and the next rise; Blitz's clock, how full it is, and the combo. */
+.mp-dig{--mpc:#ff9a4d}.mp-blitz{--mpc:#c8f560}
+.dg-ore{display:flex;align-items:center;gap:4px;font:800 12.5px var(--f-ui);color:var(--fg)}
+.dg-ore i{flex:none;width:14px;height:14px;border-radius:4px}
+.dg-ore b{margin-right:3px}
+.dg-ore .og{background:radial-gradient(circle at 40% 38%,#fff6c8 0 16%,#ffd34d 20% 52%,#a8700c 58%);border-radius:50%;box-shadow:0 0 6px #ffd34d88}
+.dg-ore .om{background:linear-gradient(150deg,#e6fdff,#6fe8ff 45%,#1f8fc0);clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%)}
+.dg-ore .ot{background:#c8321a;background-image:linear-gradient(transparent 35%,#2a0e08 35% 43%,#f2e0c0 43% 57%,#2a0e08 57% 65%,transparent 65%),linear-gradient(90deg,#ffffff24 0 14%,transparent 14% 86%,#00000030 86%);border-radius:3px}
+.dg-dep b{color:var(--fg)}
+.dg-next b{font-weight:800;color:var(--fg)}
+.dg-next em{position:relative;display:block;width:30px;height:5px;border-radius:3px;background:#ff9a4d2e;overflow:hidden}
+.dg-next em::after{content:'';position:absolute;left:0;top:0;bottom:0;width:calc(var(--f) * 100%);background:#ff9a4d;border-radius:3px}
+.dg-next.soon{color:#ffd9bf}.dg-next.soon b{color:#fff}.dg-next.soon em::after{background:var(--bad)}
+.bz-clock{flex:none;display:flex;align-items:center;gap:6px;font:800 17px/1 var(--f-mono);color:var(--fg);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.bz-clock small{font:700 10px var(--f-mono);color:var(--bad);margin-left:-2px}
+.bz-clock i{flex:none;width:17px;height:17px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='9.2' r='5.6' fill='%23c8f56022' stroke='%23c8f560' stroke-width='1.7'/%3E%3Cpath d='M8 9.2V6.2M8 9.2l2.2 1.4' stroke='%23eaffb0' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M6.2 1.6h3.6M12.6 4.2l1.1-1.1' stroke='%23c8f560' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.bz-clock.frz{color:#bfeaff}.bz-clock.frz i{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='9.2' r='5.6' fill='%238fdcff22' stroke='%238fdcff' stroke-width='1.7'/%3E%3Cpath d='M8 9.2V6.2M8 9.2l2.2 1.4' stroke='%23dff6ff' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M6.2 1.6h3.6' stroke='%238fdcff' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E")}
+.bz-clock.late{color:var(--bad);animation:bzblink .5s ease-in-out infinite alternate}
+@keyframes bzblink{to{opacity:.5}}
+.bz-bar{position:relative;flex:1;min-width:24px;height:7px;border-radius:4px;background:#c8f5601f;overflow:hidden}
+.bz-bar em{position:absolute;left:0;top:0;bottom:0;width:calc(var(--f) * 100%);border-radius:4px;background:#c8f560;box-shadow:0 0 8px #c8f560;transition:width .2s linear}
+.mp-blitz.late .bz-bar em{background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.mp-blitz.frz .bz-bar em{background:#8fdcff;box-shadow:0 0 8px #8fdcff}
+.mp-blitz.frz{border-color:color-mix(in srgb,#8fdcff 55%,var(--line))}
+.bz-combo{flex:none;position:relative;padding-bottom:3px;font:600 11px var(--f-mono);color:var(--muted)}
+.bz-combo b{font:800 13px var(--f-ui);color:var(--fg)}
+.bz-combo.on b{color:#c8f560;text-shadow:0 0 8px #c8f56099}
+.bz-combo em{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:1px;background:#c8f560;transform-origin:left;transform:scaleX(var(--f))}
+@media (max-width:599px){.dg-dep{display:none}.bz-combo{font-size:10px}}
+/* Warnings, banners and the modes' colours on every card. */
+.sw-chip.dig{background:#2a1606;color:#ffd9bf;border-color:#ff9a4d;box-shadow:0 0 16px -4px #ff9a4d}
+.sw-chip.frz{background:#0d1a2a;color:#dff6ff;border-color:#8fdcff;box-shadow:0 0 16px -4px #8fdcff}
+.announce div.dig{border-color:#ff9a4d;box-shadow:0 0 50px -4px #ff9a4d}.announce div.dig b{color:#ffc79a;text-shadow:0 0 18px #ff9a4d}
+.announce div.frz{border-color:#8fdcff;box-shadow:0 0 50px -4px #8fdcff}.announce div.frz b{color:#dff6ff;text-shadow:0 0 18px #8fdcff}
+.announce div.bz{border-color:#c8f560;box-shadow:0 0 50px -4px #c8f560}.announce div.bz b{color:#eaffb0;text-shadow:0 0 18px #c8f560}
+.rc[data-k="dig"]{--dc:#ff9a4d}.rc[data-k="blitz"]{--dc:#c8f560}
+.m-modes[data-v="dig"]{--mc:#ff9a4d}.m-modes[data-v="blitz"]{--mc:#c8f560}
+.gmw-ban.dig{--bc:#ff9a4d}.gmw-ban.bz{--bc:#c8f560}
+.rg-season .bz1{background:#c8f56010;color:#e6ffb8;border:1px solid #c8f56044}
+.rg-season .bz2{background:#c8f56022;color:#d8ff8a;border:1px solid #c8f56088}
+.rg-season .bz3{background:#c8f56038;color:#c8f560;border:1px solid #c8f560;box-shadow:0 0 16px -4px #c8f560}
+:is(.mi,.pm-ic)[data-i="dig"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.6 21.8l1.5-5.2 3.7-2.4 4.4.5 3.4-1.9 4.7 1.4 1.8 2.9v4.7z' fill='%235a361c'/%3E%3Cpath d='M6.6 19.8l1.7-2.3 2.9-.4 2 1.7-.4 2.4-2.9.8-2.5-.4z' fill='%23ffd34d' stroke='%237a4a00' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M8.5 18.4l1.3-.2' stroke='%23fff6c8' stroke-width='.7' stroke-linecap='round'/%3E%3Cpath d='M20 16.6L11.6 6.4' stroke='%233b2414' stroke-width='3.3' stroke-linecap='round'/%3E%3Cpath d='M20 16.6L11.6 6.4' stroke='%23d8a060' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M6.8 10.4Q8.6 3.2 16.4 2.5Q11.3 5.9 6.8 10.4z' fill='%23eef2f7' stroke='%2333363f' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(160deg,#e8b07a,#b0703e 55%,#7a4a26);box-shadow:inset 0 -.2em 0 #4e2e16}
+:is(.mi,.pm-ic)[data-i="blitz"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9.5' y='1.4' width='5' height='2.8' rx='1' fill='%2322320a'/%3E%3Ccircle cx='12' cy='13.3' r='8.7' fill='%2322320a'/%3E%3Ccircle cx='12' cy='13.3' r='6.9' fill='none' stroke='%23c8f560' stroke-width='1.1' stroke-dasharray='1.1 2.5' opacity='.85'/%3E%3Cpath d='M13.5 6.2L8.1 14.3h3.4l-1.3 5.7 5.7-8.4h-3.4l1-5.4z' fill='%23f4ffd0' stroke='%2322320a' stroke-width='.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(160deg,#f1ffc8,#c8f560 55%,#8cc21c);box-shadow:inset 0 -.2em 0 #5f8a0e}
+.t-card.play-card[data-v="dig"]{--mc:#ff9a4d;background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 22%,transparent),transparent 55%),radial-gradient(circle at 10% 92%,#ffd34d1c,transparent 38%),repeating-linear-gradient(176deg,#ff9a4d0a 0 14px,transparent 14px 34px),color-mix(in srgb,var(--panel) 92%,transparent)}
+.t-card.play-card[data-v="blitz"]{--mc:#c8f560;background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 22%,transparent),transparent 55%),repeating-linear-gradient(115deg,#c8f5600b 0 9px,transparent 9px 26px),color-mix(in srgb,var(--panel) 92%,transparent)}
+.rg-art i.dg{background:#8a6240;background-image:radial-gradient(circle at 26% 30%,#a57a52 0 14%,transparent 17%),radial-gradient(circle at 72% 66%,#6e4c30 0 18%,transparent 21%),radial-gradient(circle at 78% 20%,#9c7148 0 9%,transparent 11%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -3px 0 #00000059;color:transparent}
+.rg-art i.dg.hd{background-color:#4e3a2e;background-image:linear-gradient(170deg,transparent 28%,#00000052 29% 37%,transparent 38% 60%,#00000042 61% 68%,transparent 69%),radial-gradient(circle at 30% 26%,#6a5242 0 13%,transparent 16%),linear-gradient(160deg,#ffffff12,transparent 60%);box-shadow:inset 0 2px 0 #ffffff14,inset 0 -3px 0 #00000080,inset 0 0 0 1px #2a1d15}
+.rg-art i.dg.au{background-image:radial-gradient(circle at 32% 36%,#fff3b0 0 7%,#ffd34d 9% 17%,#a8700c 19%,transparent 21%),radial-gradient(circle at 68% 64%,#fff3b0 0 6%,#ffd34d 8% 15%,#a8700c 17%,transparent 19%),radial-gradient(circle at 72% 24%,#ffd34d 0 7%,transparent 9%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -3px 0 #00000059,0 0 10px -2px #ffd34d99}
+.rg-art i.dg.gm{position:relative;isolation:isolate;box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -3px 0 #00000059,0 0 10px -2px #6fe8ff99}
+.rg-art i.dg.gm::before{content:'';position:absolute;inset:22%;z-index:-1;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);background:linear-gradient(150deg,#e6fdff,#6fe8ff 45%,#1f8fc0);filter:drop-shadow(0 0 3px #6fe8ff)}
+.rg-art i.dg.tn{background:#c8321a;background-image:linear-gradient(transparent 35%,#2a0e08 35% 43%,#f2e0c0 43% 57%,#2a0e08 57% 65%,transparent 65%),linear-gradient(90deg,#ffffff24 0 14%,transparent 14% 86%,#00000030 86%);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -3px 0 #00000066,0 0 10px -2px #ff5a3a}
+.rg-art i.dg.ck{position:relative}
+.rg-art i.dg.ck::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4M8 8l5-2 3.2-3.6M10.3 15.2l5.4-2' fill='none' stroke='%23f6dfc2' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4' fill='none' stroke='%232a1a0e' stroke-width='.6' stroke-linecap='round' stroke-linejoin='round' transform='translate(.8 .6)' opacity='.7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.gmw-t i.dg{background:#8a6240;background-image:radial-gradient(circle at 26% 30%,#a57a52 0 14%,transparent 17%),radial-gradient(circle at 72% 66%,#6e4c30 0 18%,transparent 21%),radial-gradient(circle at 78% 20%,#9c7148 0 9%,transparent 11%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -2px 0 #00000059;color:transparent}
+.gmw-t i.dg.hd{background-color:#4e3a2e;background-image:linear-gradient(170deg,transparent 28%,#00000052 29% 37%,transparent 38% 60%,#00000042 61% 68%,transparent 69%),radial-gradient(circle at 30% 26%,#6a5242 0 13%,transparent 16%),linear-gradient(160deg,#ffffff12,transparent 60%);box-shadow:inset 0 2px 0 #ffffff14,inset 0 -2px 0 #00000080,inset 0 0 0 1px #2a1d15}
+.gmw-t i.dg.au{background-image:radial-gradient(circle at 32% 36%,#fff3b0 0 7%,#ffd34d 9% 17%,#a8700c 19%,transparent 21%),radial-gradient(circle at 68% 64%,#fff3b0 0 6%,#ffd34d 8% 15%,#a8700c 17%,transparent 19%),radial-gradient(circle at 72% 24%,#ffd34d 0 7%,transparent 9%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -2px 0 #00000059,0 0 10px -2px #ffd34d99}
+.gmw-t i.dg.gm{position:relative;isolation:isolate;box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -2px 0 #00000059,0 0 10px -2px #6fe8ff99}
+.gmw-t i.dg.gm::before{content:'';position:absolute;inset:22%;z-index:-1;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);background:linear-gradient(150deg,#e6fdff,#6fe8ff 45%,#1f8fc0);filter:drop-shadow(0 0 3px #6fe8ff)}
+.gmw-t i.dg.tn{background:#c8321a;background-image:linear-gradient(transparent 35%,#2a0e08 35% 43%,#f2e0c0 43% 57%,#2a0e08 57% 65%,transparent 65%),linear-gradient(90deg,#ffffff24 0 14%,transparent 14% 86%,#00000030 86%);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -2px 0 #00000066,0 0 10px -2px #ff5a3a}
+.gmw-t i.dg.ck{position:relative}
+.gmw-t i.dg.ck::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4M8 8l5-2 3.2-3.6M10.3 15.2l5.4-2' fill='none' stroke='%23f6dfc2' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4' fill='none' stroke='%232a1a0e' stroke-width='.6' stroke-linecap='round' stroke-linejoin='round' transform='translate(.8 .6)' opacity='.7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ha-board i.dg{background:#8a6240;background-image:radial-gradient(circle at 26% 30%,#a57a52 0 14%,transparent 17%),radial-gradient(circle at 72% 66%,#6e4c30 0 18%,transparent 21%),radial-gradient(circle at 78% 20%,#9c7148 0 9%,transparent 11%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -2px 0 #00000059;color:transparent}
+.ha-board i.dg.hd{background-color:#4e3a2e;background-image:linear-gradient(170deg,transparent 28%,#00000052 29% 37%,transparent 38% 60%,#00000042 61% 68%,transparent 69%),radial-gradient(circle at 30% 26%,#6a5242 0 13%,transparent 16%),linear-gradient(160deg,#ffffff12,transparent 60%);box-shadow:inset 0 2px 0 #ffffff14,inset 0 -2px 0 #00000080,inset 0 0 0 1px #2a1d15}
+.ha-board i.dg.au{background-image:radial-gradient(circle at 32% 36%,#fff3b0 0 7%,#ffd34d 9% 17%,#a8700c 19%,transparent 21%),radial-gradient(circle at 68% 64%,#fff3b0 0 6%,#ffd34d 8% 15%,#a8700c 17%,transparent 19%),radial-gradient(circle at 72% 24%,#ffd34d 0 7%,transparent 9%),linear-gradient(160deg,#ffffff14,transparent 60%);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -2px 0 #00000059,0 0 10px -2px #ffd34d99}
+.ha-board i.dg.gm{position:relative;isolation:isolate;box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -2px 0 #00000059,0 0 10px -2px #6fe8ff99}
+.ha-board i.dg.gm::before{content:'';position:absolute;inset:22%;z-index:-1;clip-path:polygon(50% 0,100% 40%,50% 100%,0 40%);background:linear-gradient(150deg,#e6fdff,#6fe8ff 45%,#1f8fc0);filter:drop-shadow(0 0 3px #6fe8ff)}
+.ha-board i.dg.tn{background:#c8321a;background-image:linear-gradient(transparent 35%,#2a0e08 35% 43%,#f2e0c0 43% 57%,#2a0e08 57% 65%,transparent 65%),linear-gradient(90deg,#ffffff24 0 14%,transparent 14% 86%,#00000030 86%);box-shadow:inset 0 2px 0 #ffffff33,inset 0 -2px 0 #00000066,0 0 10px -2px #ff5a3a}
+.ha-board i.dg.ck{position:relative}
+.ha-board i.dg.ck::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4M8 8l5-2 3.2-3.6M10.3 15.2l5.4-2' fill='none' stroke='%23f6dfc2' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3.5 3l4.5 5-2.2 4 5 3.2 1.2 4' fill='none' stroke='%232a1a0e' stroke-width='.6' stroke-linecap='round' stroke-linejoin='round' transform='translate(.8 .6)' opacity='.7'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.ha-board[data-for="dig"],.ha-board[data-for="blitz"]{grid-template-columns:repeat(6,20px)}
+@media (prefers-reduced-motion:reduce){.c.stone.dig.digfx,.c.stone.dig.ore-gem::before,.c.stone.dig.ore-tnt::after,.wellbox.bz-late .well,.wellbox.dig-warn .well,.wellbox.dig-shake .well,.well.digrise .c,.bz-pop,.bz-clock.late{animation:none}}
+.calm :is(.c.stone.dig.digfx,.well.digrise .c,.bz-clock.late){animation:none}
 /* ================= Themes: full reskins of the menus, the pages and the game background =================
    Classic keeps the sun and grid floor. Every other theme fills in the same --th-* slots (panels, buttons, boxes,
    card captions, the Play button, page and pop-up backgrounds, in-game panels), draws its own scene (#tScene behind
@@ -3499,12 +3623,14 @@ const BURN_MIN = 0.05;            // how rotten a letter must be before it can b
 const MELT_MS = 10000;            // and take 10s of summer to melt
 // Game modes a board can run. (Ranked isn't a mode: it's a way to play, still to come.)
 const VARIANTS = { classic: { name: 'Classic' }, rot: { name: 'Rot & Thaw', icon: '❄' }, amnesia: { name: 'Amnesia', icon: '🧠' },
-  bounty: { name: 'Bounty', icon: '🎯' }, puzzle: { name: 'Puzzle Box', icon: '🧩' }, chaos: { name: 'Chaos Carnage', icon: '🌀' } };
+  bounty: { name: 'Bounty', icon: '🎯' }, puzzle: { name: 'Puzzle Box', icon: '🧩' }, chaos: { name: 'Chaos Carnage', icon: '🌀' },
+  dig: { name: 'Gold Rush' }, blitz: { name: 'Blitz' } };
 // Every mode on the picker. A mode marked soon: true shows its card, but Play stays locked.
 const MODES = {
   classic: { name: 'Classic', diff: 'easy' }, puzzle: { name: 'Puzzle Box', icon: '🧩', diff: 'easy' },
   bounty: { name: 'Bounty', icon: '🎯', diff: 'easy' }, rot: { name: 'Rot & Thaw', icon: '❄', diff: 'mid' },
   chaos: { name: 'Chaos Carnage', icon: '🌀', diff: 'mid' }, amnesia: { name: 'Amnesia', icon: '🧠', diff: 'hard' },
+  dig: { name: 'Gold Rush', diff: 'mid' }, blitz: { name: 'Blitz', diff: 'mid' },
 };
 // How hard each mode is: shown on its card in Change mode and as a tag on the play card.
 // Accolades: earned by your place on a day's Today's drop (1st 10, 2nd 7, 3rd 5, 4th to 10th 2, everyone else 1).
@@ -3695,8 +3821,9 @@ const ORB = {
   stones:  { icon: '▦', name: 'Stones' },
   stretch: { icon: '⇲', name: 'Stretch' },
   speed:   { icon: '⚡', name: 'Speed-up' },
+  freeze:  { icon: '', name: 'Freeze', what: 'Freeze the clock for 6s' },   // Blitz (its icon is drawn in CSS)
 };
-const POWERS = ['clear', 'scramble', 'ignite'];   // you can hold one of these at a time
+const POWERS = ['clear', 'scramble', 'ignite', 'freeze'];   // you can hold one of these at a time
 const attackLabel = (k, n) => k === 'stones' ? `${n} stone${n > 1 ? 's' : ''}` : k === 'stretch' ? 'a stretched piece' : `${RUSH_MS / 1000}s of fast drops`;
 /* Dominoes are real English letter pairs, weighted by how often they appear in words. */
 const PAIRS = {
@@ -4064,7 +4191,7 @@ function placements(grid, banked, b0, withSwap, rev = false, score = evaluate) {
         let py = -4;
         if (!fitsOn(grid, b, px, py)) continue;
         while (fitsOn(grid, b, px, py + 1)) py++;
-        const cells = b.map(o => ({ x: px + o.x, y: py + o.y, ch: o.ch, ice: o.ice, orb: o.orb }));
+        const cells = b.map(o => ({ x: px + o.x, y: py + o.y, ch: o.ch, ice: o.ice, orb: o.orb, tm: o.tm }));
         const ev = score(grid, banked, cells, rev);
         if (!ev) continue;
         out.push({ b, px, py, pts: ev.pts, word: ev.word, bonus: ev.bonus || 0, value: ev.pts + (ev.bonus || 0) - shapeCost(ev.g), ev });
@@ -4177,7 +4304,7 @@ class Board {
     let p = this.makePiece(type, this.genLetters(SHAPES[type].length));
     if (this.orbKinds && this.orbKinds.length && this.pieceCount % ORB_EVERY === 0) {
       const pr = this.rng();
-      let kind = this.variant === 'rot' ? 'ignite' : (pr < 0.5 ? 'clear' : 'scramble');
+      let kind = this.variant === 'rot' ? 'ignite' : this.variant === 'blitz' ? (pr < 0.55 ? 'freeze' : 'clear') : (pr < 0.5 ? 'clear' : 'scramble');
       if (this.orbKinds.includes('stones') && this.rng() >= CLEAR_CHANCE) { kind = ATTACKS[this.attackIdx % ATTACKS.length]; this.attackIdx++; }
       p.b[Math.floor(this.rng() * p.b.length)].orb = kind;
     }
@@ -4186,6 +4313,11 @@ class Board {
     if (this.variant === 'rot' && this.season === 'winter' && this.rng() < ICE_CHANCE) {
       const plain = p.b.filter(o => !o.orb);
       if (plain.length) plain[Math.floor(this.rng() * plain.length)].ice = true;
+    }
+    // Blitz: every fourth piece carries a clock tile (+5s when it's used in a word).
+    if (this.variant === 'blitz' && this.pieceCount % BLITZ_TILE_EVERY === 1) {
+      const plain = p.b.filter(o => !o.orb);
+      if (plain.length) plain[Math.floor(this.rng() * plain.length)].tm = true;
     }
     return p;
   }
@@ -4231,7 +4363,7 @@ class Board {
     });
   }
   fits(b, px, py) { return fitsOn(this.grid, b, px, py); }
-  cellsOf(p, py = p.py) { return p.b.map(o => ({ x: p.px + o.x, y: py + o.y, ch: o.ch, orb: o.orb, ice: o.ice, wild: o.wild, bomb: o.bomb })); }
+  cellsOf(p, py = p.py) { return p.b.map(o => ({ x: p.px + o.x, y: py + o.y, ch: o.ch, orb: o.orb, ice: o.ice, wild: o.wild, bomb: o.bomb, tm: o.tm })); }
   grounded() { return !this.fits(this.cur.b, this.cur.px, this.cur.py + 1); }
   ensureIce(p) {
     if (!p || this.variant !== 'rot' || this.season !== 'winter' || p.b.some(o => o.ice)) return;
@@ -4269,9 +4401,9 @@ class Board {
     }
   }
   swapLetters() {
-    const ord = readOrder(this.cur.b), items = ord.map(o => ({ ch: o.ch, orb: o.orb, wild: o.wild, bomb: o.bomb }));
+    const ord = readOrder(this.cur.b), items = ord.map(o => ({ ch: o.ch, orb: o.orb, wild: o.wild, bomb: o.bomb, tm: o.tm }));
     items.unshift(items.pop());
-    ord.forEach((o, i) => { o.ch = items[i].ch; o.orb = items[i].orb; o.wild = items[i].wild; o.bomb = items[i].bomb; });
+    ord.forEach((o, i) => { o.ch = items[i].ch; o.orb = items[i].orb; o.wild = items[i].wild; o.bomb = items[i].bomb; o.tm = items[i].tm; });
   }
   hardDrop() { while (this.move(0, 1)) this.dropPts(2 * this.wotdX); this.lock(); }
   softDrop() { if (this.move(0, 1)) { this.dropPts(this.wotdX); this.dropAcc = 0; } }
@@ -4300,7 +4432,7 @@ class Board {
     for (const c of this.cellsOf(p)) {
       if (c.y < 0) { over = true; continue; }
       this.grid[c.y][c.x] = { ch: c.ch, k: p.type, id: this.uid++, orb: c.orb || null, ice: !!c.ice, ember: !!p.fire, fresh: this.variant === 'rot' && this.season === 'winter',
-        ...(c.wild ? { wild: true } : {}), ...(c.bomb ? { bomb: true } : {}) };
+        ...(c.wild ? { wild: true } : {}), ...(c.bomb ? { bomb: true } : {}), ...(c.tm ? { tm: true } : {}) };
     }
     this.cur = null; this.canHold = true;
     if (over) { this.end(); return; }
@@ -4351,6 +4483,7 @@ class Board {
   modeX() {
     if (this.variant === 'bounty') return this.bountyX;
     if (this.variant === 'chaos') return this.chaosOn('jackpot') ? 3 : this.chaosOn('hyper') ? 2 : 1;
+    if (this.variant === 'blitz') return this.blitzX();
     return 1;
   }
   // Blocks in the stretch you're on now, for the bar under the chips.
@@ -4395,6 +4528,8 @@ class Board {
   grant(cells, pts) {
     for (const [x, y] of cells) {
       const c = this.grid[y][x];
+      // Blitz: a clock tile used in a word adds time (once).
+      if (c && c.tm) { c.tm = false; this.run.timeTiles = (this.run.timeTiles || 0) + 1; this.h('clockTile', x, y); this.addTime(BLITZ_TILE); }
       if (c && c.orb) {
         const k = c.orb; c.orb = null;
         if (POWERS.includes(k)) {
@@ -4418,7 +4553,7 @@ class Board {
     let crumbled = 0;
     for (const [x, y] of cells) for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
       const nx = x + dx, ny = y + dy;
-      if (nx >= 0 && nx < COLS && ny >= 0 && ny < ROWS && this.grid[ny][nx]?.stone && !rm.has(nx + ',' + ny)) { rm.add(nx + ',' + ny); crumbled++; }
+      if (nx >= 0 && nx < COLS && ny >= 0 && ny < ROWS && this.grid[ny][nx]?.stone && !this.grid[ny][nx].dig && !rm.has(nx + ',' + ny)) { rm.add(nx + ',' + ny); crumbled++; }
     }
     for (const k of rm) { const [x, y] = k.split(',').map(Number); this.grid[y][x] = null; }
     for (let x = 0; x < COLS; x++) {
@@ -4447,8 +4582,11 @@ class Board {
       this.block(stonesFor(each) * full.length);
       this.h('bigplay', Math.min(4, 1 + full.length + (chainMult > 1 ? 1 : 0)));
       this.banked = this.banked.filter(b => !full.some(f => f.key === b.key));
+      // Gold Rush: the row cracks the rock touching it (what breaks goes with the row). Blitz: a full row is 8s on the clock.
+      const dugF = this.variant === 'dig' ? this.digHit(cells) : [];
+      if (this.variant === 'blitz') this.blitzWord(BLITZ_FULL * full.length);
       this.h('changed');
-      this.flash(cells, 'full', () => { this.removeAndDrop(cells); this.chain++; this.settle(); });
+      this.flash(cells, 'full', () => { this.removeAndDrop(cells.concat(dugF)); this.chain++; this.settle(); });
       return;
     }
 
@@ -4467,8 +4605,19 @@ class Board {
       this.h('toast', `+${got}  ${h.rev ? '↩ ' : ''}${h.word.toUpperCase()}${h.tag}${this.multTag()}`, 'h');
       this.grant(h.cells, h.val);
       this.block(stonesFor(h.val));
+      if (this.variant === 'blitz') this.blitzWord(BLITZ_ADD[h.len] || BLITZ_ADD[5]);
     }
     if (fresh.length) this.pulse = { keys: new Set(fresh.flatMap(h => h.cells.map(([x, y]) => x + ',' + y))), until: performance.now() + 520 };
+    // Gold Rush: new words crack the rock touching them. What breaks clears away and everything above falls in
+    // (which can spell more words: a chain).
+    if (this.variant === 'dig' && fresh.length) {
+      const dug = this.digHit(fresh.flatMap(h => h.cells));
+      if (dug.length) {
+        this.h('changed');
+        setTimeout(() => { if (this.phase === 'over') return; this.removeAndDrop(dug); this.chain++; this.settle(); }, 420);
+        return;
+      }
+    }
 
     // 3. A word down through banked words cashes them all in.
     const v = wordDown(this.grid, this.banked, rev);
@@ -4491,8 +4640,10 @@ class Board {
       this.block(stonesFor(pts));
       if (stack >= 3) this.h('bigplay', Math.min(4, stack - 1 + (chainMult > 1 ? 1 : 0)));
       this.banked = this.banked.filter(b => !v.crossed.includes(b));
+      const dugV = this.variant === 'dig' ? this.digHit(cells) : [];
+      if (this.variant === 'blitz') this.blitzWord(BLITZ_DOWN * stack);
       this.h('changed');
-      setTimeout(() => this.flash(cells, 'vert', () => { this.removeAndDrop(cells); this.chain++; this.settle(); }), fresh.length ? 320 : 0);
+      setTimeout(() => this.flash(cells, 'vert', () => { this.removeAndDrop(cells.concat(dugV)); this.chain++; this.settle(); }), fresh.length ? 320 : 0);
       return;
     }
 
@@ -4544,11 +4695,15 @@ class Board {
         const bag = this.bonusBag[PUZZLE_BONUS_FROM], i = bag.indexOf(given); if (i >= 0) bag.splice(i, 1); bag.unshift(this.wotd); this.wotd = given; }
       this.pzExtras(); }
     if (this.variant === 'chaos') { this.chaos = null; this.chaosAt = CHAOS_FIRST; this.chaosBag = []; this.chaosLast = ''; this.chaosNext = this.chaosDraw(); }
+    if (this.variant === 'dig') this.digInit();
+    if (this.variant === 'blitz') this.blitzInit();
   }
-  modeTick() {
+  modeTick(dt) {
     if (this.variant === 'amnesia') this.amnesiaTick();
     else if (this.variant === 'bounty') this.bountyTick();
     else if (this.variant === 'chaos') this.chaosTick();
+    else if (this.variant === 'dig') this.digTick();
+    else if (this.variant === 'blitz') this.blitzTick(dt);
   }
   /* Amnesia: every 30s another letter stops falling. */
   amnesiaNext() { return this.banIdx < this.banOrder.length ? { ch: this.banOrder[this.banIdx], left: Math.max(0, this.banAt - this.elapsed) } : null; }
@@ -5058,7 +5213,7 @@ class Board {
       if (!cols.length) { this.end(); return; }
       const x = cols[Math.floor(this.rng() * cols.length)];
       let y = ROWS - 1; while (this.grid[y][x]) y--;
-      this.grid[y][x] = { stone: true, ch: '', id: this.uid++ };
+      this.grid[y][x] = this.variant === 'dig' ? digRock(this) : { stone: true, ch: '', id: this.uid++ };
       struck.push([x, y]);
     }
     this.h('stoned', struck);
@@ -5115,7 +5270,7 @@ class Board {
   riseStone() { if (this.phase !== 'over') this.riseQ++; }
   doRise() {
     const top = this.grid.shift();
-    const row = Array.from({ length: COLS }, () => ({ stone: true, ch: '', id: this.uid++ }));
+    const row = Array.from({ length: COLS }, () => this.variant === 'dig' ? digRock(this) : { stone: true, ch: '', id: this.uid++ });
     this.grid.push(row);
     this.banked = this.banked.filter(h => h.y > 0);
     for (const h of this.banked) { h.y--; h.cells = h.cells.map(([x, y]) => [x, y - 1]); }
@@ -5131,6 +5286,7 @@ class Board {
     const y0 = ROWS - 1;
     if (!this.grid[y0].some(Boolean)) { this.h('toast', 'Bottom row is already empty', ''); return false; }
     this.spendPower('clear');
+    if (this.variant === 'dig') this.digClearPay(this.grid[y0]);
     this.banked = this.banked.filter(h => h.y !== y0);
     for (let y = y0; y > 0; y--) this.grid[y] = this.grid[y - 1];
     this.grid[0] = Array(COLS).fill(null);
@@ -5189,7 +5345,7 @@ class Board {
     if (this.phase === 'play' || this.phase === 'resolve') {
       this.elapsed += dt;
       if (this.variant === 'rot') this.seasonTick(dt);
-      else if (this.variant !== 'classic' && this.variant !== 'puzzle') this.modeTick();
+      else if (this.variant !== 'classic' && this.variant !== 'puzzle') { this.modeTick(dt); if (this.phase === 'over') return; }
       else if (this.variant === 'puzzle' && this.mossSrc && this.mossSrc.length && this.phase === 'play') this.mossTick(dt);
       // Puzzle Box: the clock runs out (between drops, so the last word still counts).
       if (this.timeLimit && this.elapsed >= this.timeLimit && this.phase === 'play') { this.timeUp = true; this.end(); return; }
@@ -5220,6 +5376,151 @@ class Board {
     return g.map(r => r.join('')).join('');
   }
 }
+
+/* ----- Gold Rush: dig through rock for gold, gems and TNT while the rock rises ----- */
+// The board starts with layers of rock. Every word scored cracks the rock touching its letters: soft rock breaks at
+// once, hard rock (darker, banded) takes two hits. Breaking ore pays out, TNT blasts all the rock around it, and
+// anything above falls into the gap (which can set off more words: a chain). Every 25 seconds a new layer pushes up
+// from below (a second sooner each time, down to every 12 seconds), and anything pushed off the top buries you.
+const DIG_ROWS = 4;                      // rock layers at the start
+const DIG_RISE_MS = 25000;               // the first new layer pushes up after this long
+const DIG_RISE_STEP = 1000, DIG_RISE_MIN = 12000;   // each one after comes a second sooner, down to 12s
+const DIG_WARN = 5000;                   // the board warns 5s before
+const DIG_ORE = { gold: 150, gem: 400 }; // points per ore (times the points multiplier)
+// A layer of rock. The deeper it is, the more of it is hard rock; ore always breaks at the first hit. The layers come
+// from the match's seed, so everyone in a battle digs through the same rock.
+function digLayer(B, depth) {
+  const r = B.mrng, row = [];
+  for (let x = 0; x < COLS; x++) {
+    const o = r(), hard = r() < Math.min(0.62, 0.18 + depth * 0.035);
+    const ore = o < 0.13 ? 'gold' : o < 0.185 ? 'gem' : o < 0.22 ? 'tnt' : null;
+    row.push({ stone: true, dig: true, ch: '', id: B.uid++, hp: !ore && hard ? 2 : 1, ore, hard: !ore && hard });
+  }
+  return row;
+}
+// Stones from attacks (and a battle's rising floor) are plain soft rock in Gold Rush.
+const digRock = B => ({ stone: true, dig: true, ch: '', id: B.uid++, hp: 1, ore: null, hard: false });
+/* ----- Blitz: beat the clock ----- */
+// A clock starts at 60 seconds and runs down, 10% faster every 30 seconds. Every word adds time (longer words more),
+// clock tiles add 4 seconds, and Freeze stops the clock for a while. Score again within 6 seconds to build a combo:
+// x1.2, x1.4 ... up to x2. When the clock runs out, the game is over.
+const BLITZ_START = 60000;               // the clock starts here
+const BLITZ_MAX = 90000;                 // and never holds more than this
+const BLITZ_ADD = { 3: 1500, 4: 2500, 5: 3500 };   // a word across, by length
+const BLITZ_FULL = 6000;                 // a full row
+const BLITZ_DOWN = 1500;                 // a cash-in, for each word it crosses
+const BLITZ_TILE = 4000;                 // a clock tile used in a word
+const BLITZ_RAMP_MS = 30000, BLITZ_RAMP = 0.1, BLITZ_RAMP_MAX = 2;   // the clock runs 10% faster every 30s, up to x2
+const BLITZ_TILE_EVERY = 4;              // every fourth piece has one
+const BLITZ_FREEZE = 6000;               // Freeze stops the clock this long
+const BLITZ_COMBO_MS = 6000;             // score again within this to keep the combo going
+const BLITZ_COMBO_STEP = 0.2, BLITZ_COMBO_MAX = 2;
+const BLITZ_WARN = 10000;                // the last 10 seconds: the board pulses
+Object.assign(Board.prototype, {
+  digInit() {
+    this.digDepth = 0; this.digAt = DIG_RISE_MS; this.digRiseQ = 0; this.digFx = null; this.orePts = 0; this.buried = false;
+    for (let i = 0; i < DIG_ROWS; i++) this.grid[ROWS - DIG_ROWS + i] = digLayer(this, i);
+  },
+  digNext() { return Math.max(0, this.digAt - this.elapsed); },
+  digGap() { return Math.max(DIG_RISE_MIN, DIG_RISE_MS - DIG_RISE_STEP * (this.digDepth + this.digRiseQ + 1)); },
+  digTick() {
+    if (this.elapsed >= this.digAt) { const g = this.digGap(); this.digAt += g; this.digLen = g; this.digRiseQ++; }
+    if (this.digRiseQ && this.phase === 'play') { this.digRiseQ--; this.digRise(); }
+  },
+  // A new layer of rock pushes everything up a row. Anything pushed off the top ends the game.
+  digRise() {
+    const top = this.grid.shift();
+    this.digDepth++;
+    this.grid.push(digLayer(this, DIG_ROWS + this.digDepth));
+    this.banked = this.banked.filter(h => h.y > 0);
+    for (const h of this.banked) { h.y--; h.cells = h.cells.map(([x, y]) => [x, y - 1]); }
+    this.pulse = null;
+    this.run.digRises = (this.run.digRises || 0) + 1;
+    if (top.some(Boolean)) { this.buried = true; this.end(); return; }
+    const p = this.cur;
+    if (p) while (!this.fits(p.b, p.px, p.py) && p.py > -3) p.py--;
+    this.h('digRise', this.digDepth);
+    this.h('changed');
+  },
+  // A word scored: every rock touching its letters takes a hit. Returns the rock that broke (to clear away).
+  digHit(cells) {
+    const hit = new Set();
+    for (const [x, y] of cells) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const c = this.grid[y + dy] && this.grid[y + dy][x + dx];
+      if (c && c.dig) hit.add((x + dx) + ',' + (y + dy));
+    }
+    const broke = [];
+    for (const k of hit) {
+      const [x, y] = k.split(',').map(Number), c = this.grid[y][x];
+      c.hp = (c.hp || 1) - 1;
+      if (c.hp <= 0) broke.push([x, y]); else { c.cracked = true; this.run.rockCracked = (this.run.rockCracked || 0) + 1; }
+    }
+    if (hit.size && !broke.length) { this.digFx = { keys: hit, until: performance.now() + 380 }; this.h('digCrack'); }
+    return this.digBreak(broke);
+  },
+  // Breaks rock and pays out its ore. TNT breaks all the rock around it too (and any TNT there goes off as well).
+  digBreak(cells) {
+    const gone = new Map(), q = cells.slice(), got = { gold: 0, gem: 0, tnt: 0 };
+    while (q.length) {
+      const [x, y] = q.pop(), k = x + ',' + y, c = this.grid[y] && this.grid[y][x];
+      if (!c || !c.dig || gone.has(k)) continue;
+      gone.set(k, c.ore || '');
+      if (c.ore === 'tnt') { got.tnt++; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) q.push([x + dx, y + dy]); }
+      else if (c.ore) got[c.ore]++;
+    }
+    if (!gone.size) return [];
+    let pts = 0;
+    for (const o of ['gold', 'gem']) if (got[o]) pts += this.pts(DIG_ORE[o] * got[o]);
+    this.score += pts; this.orePts += pts;
+    const R = this.run;
+    R.rockBroken = (R.rockBroken || 0) + gone.size; R.oreGold = (R.oreGold || 0) + got.gold; R.oreGems = (R.oreGems || 0) + got.gem; R.oreTnt = (R.oreTnt || 0) + got.tnt;
+    const out = [...gone].map(([k, o]) => [...k.split(',').map(Number), o]);
+    this.digFx = { keys: new Set(gone.keys()), until: performance.now() + 420 };
+    this.h('dug', out, got, pts);
+    return out;
+  },
+  // Clear in Gold Rush is a pickaxe: the ore in the bottom row pays out as it goes.
+  digClearPay(row) {
+    let pts = 0;
+    for (const c of row) if (c && c.dig && (c.ore === 'gold' || c.ore === 'gem')) {
+      pts += this.pts(DIG_ORE[c.ore]);
+      if (c.ore === 'gold') this.run.oreGold = (this.run.oreGold || 0) + 1; else this.run.oreGems = (this.run.oreGems || 0) + 1;
+    }
+    if (pts) { this.score += pts; this.orePts += pts; this.h('toast', `Ore +${pts}`, 'h'); }
+  },
+  blitzInit() { this.clock = BLITZ_START; this.frozen = 0; this.combo = 0; this.comboT = 0; },
+  blitzTick(dt) {
+    if (this.comboT > 0) { this.comboT = Math.max(0, this.comboT - dt); if (!this.comboT && this.combo) { this.combo = 0; this.h('changed'); } }
+    if (this.frozen > 0) { this.frozen = Math.max(0, this.frozen - dt); if (!this.frozen) this.h('thawed'); return; }
+    const rate = this.blitzRate();
+    if (rate > (this.bzRate || 1)) { this.bzRate = rate; this.h('blitzRate', rate); }
+    this.clock = Math.max(0, this.clock - dt * rate);
+    if (!this.clock && this.phase === 'play') { this.timeUp = true; this.end(); }
+  },
+  blitzRate() { return Math.min(BLITZ_RAMP_MAX, 1 + BLITZ_RAMP * Math.floor(this.elapsed / BLITZ_RAMP_MS)); },
+  addTime(ms) {
+    const was = this.clock;
+    this.clock = Math.min(BLITZ_MAX, this.clock + ms);
+    const got = this.clock - was;
+    if (got > 0) { this.run.timeAdded = (this.run.timeAdded || 0) + got; this.h('timeAdd', got); }
+  },
+  // A word scored in Blitz: time on the clock, and the combo goes up (its multiplier counts from the next word).
+  blitzWord(ms) {
+    this.addTime(ms);
+    this.combo = this.comboT > 0 ? this.combo + 1 : 1;
+    this.comboT = BLITZ_COMBO_MS;
+    this.run.maxBlitz = Math.max(this.run.maxBlitz || 0, this.combo);
+  },
+  blitzX() { return Math.min(BLITZ_COMBO_MAX, 1 + BLITZ_COMBO_STEP * Math.max(0, this.combo)); },
+  useFreeze() {
+    if (this.power !== 'freeze' || this.phase === 'over' || this.powerCool() > 0) return false;
+    this.spendPower('freeze');
+    this.frozen = BLITZ_FREEZE;
+    this.h('frozen');
+    this.h('changed');
+    return true;
+  },
+});
 
 /* ================= Game state ================= */
 let game = null;
@@ -5288,7 +5589,37 @@ function myHooks() {
     blast: cells => { cells.forEach(([x, y]) => { shatter(x, y, 'spark'); shatter(x, y); }); sfx('boom'); },
     tilted: () => sfx('rumble'),
     wild: cells => { cells.forEach(([x, y]) => shatter(x, y, 'spark')); sfx('power'); },
+    // Gold Rush
+    dug: (cells, got, pts) => {
+      cells.forEach(([x, y, o]) => shatter(x, y, o === 'gold' ? 'gold' : o === 'gem' ? 'gem' : o === 'tnt' ? 'spark' : 'rock'));
+      sfx(got.tnt ? 'tnt' : got.gem ? 'gem' : got.gold ? 'gold' : 'dig');
+      if (got.tnt) { digShake(); toast(`TNT! ${cells.length} rock blasted`, 'f'); }
+      if (pts) toast(`${oreLine(got)}  +${pts.toLocaleString()}`, 'h');
+    },
+    digCrack: () => sfx('crack'),
+    digRise: d => { announce('ROCK RISES', `Depth ${d} · keep digging or get buried`, 'dig'); sfx('rumble'); digRiseFx(); },
+    // Blitz
+    timeAdd: ms => bzPop(ms),
+    clockTile: (x, y) => { shatter(x, y, 'tick'); sfx('tick'); },
+    frozen: () => { announce('CLOCK FROZEN', `The clock stops for ${BLITZ_FREEZE / 1000} seconds`, 'frz'); sfx('freeze'); },
+    thawed: () => { toast('The clock is running again', ''); sfx('blip'); },
+    blitzRate: r => { toast(`The clock runs faster · ×${r.toFixed(1)}`, 'bad'); sfx('hazard'); },
   };
+}
+// Gold Rush: what a break paid out (for the toast), TNT's shake, and the board sliding up a row as the rock rises.
+const oreLine = got => [got.gold ? `Gold${got.gold > 1 ? ' ×' + got.gold : ''}` : '', got.gem ? `Gem${got.gem > 1 ? 's ×' + got.gem : ''}` : ''].filter(Boolean).join(' + ') || 'Ore';
+function digShake() { wellBox.classList.remove('dig-shake'); void wellBox.offsetWidth; wellBox.classList.add('dig-shake'); clearTimeout(wellBox._dsT); wellBox._dsT = setTimeout(() => wellBox.classList.remove('dig-shake'), 400); }
+function digRiseFx() { well.classList.remove('digrise'); void well.offsetWidth; well.classList.add('digrise'); clearTimeout(well._drT); well._drT = setTimeout(() => well.classList.remove('digrise'), 420); }
+// Blitz: the time a word adds floats up over the board.
+function bzPop(ms) {
+  if (!game || game.variant !== 'blitz' || ms < 500) return;
+  const p = document.createElement('span');
+  p.className = 'bz-pop' + (ms >= BLITZ_TILE ? ' big' : '');
+  p.textContent = `+${Math.round(ms / 100) / 10}s`;
+  wellBox._bzN = ((wellBox._bzN || 0) + 1) % 3;
+  p.style.setProperty('--dx', (wellBox._bzN - 1) * 38 + 'px');
+  wellBox.appendChild(p);
+  setTimeout(() => p.remove(), 1000);
 }
 function hitMessage(who, k, n) {
   return k === 'stones' ? `${who} is sending ${n} stone${n > 1 ? 's' : ''}` : k === 'stretch' ? `${who} is stretching your next piece` : `${who} is speeding up your drops`;
@@ -5549,7 +5880,8 @@ function vsKey(k) {
 function modeOpts(v, vs) {
   const puzzle = v === 'puzzle';
   return {
-    hazards: puzzle ? false : vs ? 'versus' : true,
+    // Gold Rush and Blitz have no hazards: the rising rock and the clock are the danger.
+    hazards: puzzle || v === 'dig' || v === 'blitz' ? false : vs ? 'versus' : true,
     orbKinds: puzzle ? [] : !vs ? ['clear', 'scramble'] : ['clear', 'scramble', 'stones', 'stretch'],
     ...(puzzle ? { ramp: false, timeLimit: vs ? 0 : PUZZLE_MS, pace: 'slow', size: game && game.pzSize, ...(vs && game && game.bans ? { bans: game.bans } : {}) } : {}),
   };
@@ -5676,12 +6008,40 @@ function botBountyValue(B, pl) {
   return v;
 }
 const stackHeight = g => { for (let y = 0; y < ROWS; y++) if (g[y].some(Boolean)) return ROWS - y; return 0; };
+// Gold Rush for bots: a word that hits rock is worth more, much more when the rock holds ore or TNT.
+function botDigValue(B, pl) {
+  if (!pl.pts || !pl.ev || !pl.ev.g) return 0;
+  const g = pl.ev.g, had = new Set(B.banked.map(h => h.key)), seen = new Set();
+  let v = 0;
+  for (const h of wordsAcross(g)) {
+    if (had.has(h.key)) continue;
+    for (const [x, y] of h.cells) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const k = (x + dx) + ',' + (y + dy), c = g[y + dy] && g[y + dy][x + dx];
+      if (!c || !c.dig || seen.has(k)) continue;
+      seen.add(k);
+      v += c.ore === 'gem' ? 240 : c.ore === 'gold' ? 110 : c.ore === 'tnt' ? 150 : c.hp > 1 ? 10 : 24;
+    }
+  }
+  return v;
+}
+// Blitz for bots: time on the clock is life, so words and clock tiles that add time count for more as the clock runs low.
+function botBlitzValue(B, pl) {
+  if (!pl.pts || !pl.ev || !pl.ev.g) return 0;
+  const g = pl.ev.g, had = new Set(B.banked.map(h => h.key)), urg = B.clock < 15000 ? 2.4 : B.clock < 35000 ? 1.3 : 0.6;
+  let ms = 0;
+  for (const h of wordsAcross(g)) {
+    if (had.has(h.key)) continue;
+    ms += h.len === COLS ? BLITZ_FULL : BLITZ_ADD[h.len] || BLITZ_ADD[5];
+    for (const [x, y] of h.cells) if (g[y][x] && g[y][x].tm) ms += BLITZ_TILE;
+  }
+  return urg * ms / 100;
+}
 // What a smarter bot sees in a placement on top of its points: the bonus word (it doubles the whole score), Amnesia's
 // forgotten letters (x1.5), power letters it would pick up, and attacks waiting in its meter that a word would block.
 const ORB_V = { stones: 70, stretch: 55, speed: 55, clear: 45, scramble: 30, ignite: 40 };
 const botScore = B => (grid, banked, cells, rev) => {
   const g = grid.map(r => r.slice());
-  for (const c of cells) { if (c.y < 0) return null; g[c.y][c.x] = { ch: c.ch, id: simId--, ice: !!c.ice, orb: c.orb || null }; }
+  for (const c of cells) { if (c.y < 0) return null; g[c.y][c.x] = { ch: c.ch, id: simId--, ice: !!c.ice, orb: c.orb || null, tm: !!c.tm }; }
   const old = new Map(banked.map(b => [b.key, b])), mem = B.variant === 'amnesia' && B.banned ? B.banned : null;
   const wo = B.wotd && !B.wotdHit && B.variant !== 'puzzle' ? B.wotd : null, used = [];
   const memX = hc => mem && hc.some(([x, y]) => g[y][x] && mem.includes(g[y][x].ch)) ? MEM_MULT : 1;
@@ -5754,6 +6114,8 @@ function botPlan(B, piece, lvl, quick) {
     let x = 0;
     if (B.variant === 'rot') x += botRotValue(B, pl);
     if (B.variant === 'bounty') x += botBountyValue(B, pl);
+    if (B.variant === 'dig') x += botDigValue(B, pl);
+    if (B.variant === 'blitz' && lvl.smart) x += botBlitzValue(B, pl);
     if (lvl.smart) x += botWotdLine(B, pl.ev.g);
     pl.extra = x; pl.value += x;
   }
@@ -5787,6 +6149,10 @@ function botStep(b, dt) {
     }
     if (B.power === 'ignite' && ((B.season === 'winter' && B.grid.flat().filter(c => c && c.ice).length >= 2) || B.grid.flat().filter(c => c && (c.rubble || (!c.stone && c.rot > 0.3))).length >= 3) && Math.random() < lvl.clear + 0.3) {
       if (B.useIgnite()) B.lastEvent = '🔥 ignited a block';
+    }
+    // Blitz: Freeze once the clock runs low (a smarter bot doesn't leave it so late).
+    if (B.power === 'freeze' && B.clock < (lvl.smart ? 14000 : 9000) && Math.random() < lvl.clear + 0.35) {
+      if (B.useFreeze()) B.lastEvent = 'froze its clock';
     }
     if (h >= ROWS - 2) botSay(b, 'oops', 300, 0.05);
     const list = botPlan(B, B.cur.b, lvl);
@@ -6199,7 +6565,7 @@ function flashPower(k) {
   updatePanels();
   const el = $('#pwSlot');
   el.classList.remove('flashy'); void el.offsetWidth; el.classList.add('flashy');
-  announce('POWER READY', `${ORB[k].icon} ${ORB[k].name} · press F`, 'pow o-' + k);
+  announce('POWER READY', `${ORB[k].icon ? ORB[k].icon + ' ' : ''}${ORB[k].name} · press F`, 'pow o-' + k);
   sfx('power');
 }
 function usePower() {
@@ -6213,13 +6579,14 @@ function usePower() {
     if (game.mode === 'online') netPush();
     return;
   }
-  if (!B.power) { toast('No power yet. Score a word with a glowing ⌫ or 🔀 letter.', ''); return; }
+  if (!B.power) { toast(B.variant === 'blitz' ? 'No power yet. Score a word with a glowing letter.' : 'No power yet. Score a word with a glowing ⌫ or 🔀 letter.', ''); return; }
   if (B.phase !== 'play') { toast('Wait for the words to clear first', ''); return; }
   const cd = B.powerCool();
   if (cd > 0) { toast(`Power cooling down · ready in ${(cd / 1000).toFixed(1)}s`, ''); return; }
   if (B.power === 'clear') { if (B.useClear()) sfx('clear'); }
   else if (B.power === 'scramble') B.useScramble();
   else if (B.power === 'ignite') B.useIgnite();
+  else if (B.power === 'freeze') B.useFreeze();
   if (game.mode === 'online') netPush();
 }
 $('#pwSlot').onclick = () => usePower();
@@ -6248,6 +6615,14 @@ function sfxPlay(kind) {
   if (kind === 'bounty') { [0, 4, 7, 12, 16, 19].forEach((n, i) => tone('square', mtof(76 + n), t + i * 0.045, 0.12, 0.045)); tone('triangle', mtof(100), t + 0.3, 0.45, 0.06); }
   if (kind === 'blip') { tone('triangle', mtof(88), t, 0.08, 0.04); tone('triangle', mtof(95), t + 0.07, 0.1, 0.04); }
   if (kind === 'chaos') { for (let i = 0; i < 6; i++) tone('sawtooth', mtof(60 + ((i * 7) % 12)), t + i * 0.06, 0.1, 0.05); noiseHit(t, 0.5, 0.1, 1500, 'bandpass'); }
+  // Gold Rush: rock breaking, cracking, gold, gems and TNT. Blitz: a clock tile, and Freeze.
+  if (kind === 'dig') { noiseHit(t, 0.18, 0.14, 700, 'lowpass'); noiseHit(t + 0.03, 0.12, 0.08, 2400, 'bandpass'); tone('sine', 90, t, 0.18, 0.08); }
+  if (kind === 'crack') { noiseHit(t, 0.06, 0.1, 3200, 'bandpass'); noiseHit(t + 0.05, 0.05, 0.06, 1800, 'bandpass'); }
+  if (kind === 'gold') { noiseHit(t, 0.15, 0.1, 900, 'lowpass'); [0, 4, 7, 12].forEach((n, i) => { tone('triangle', mtof(84 + n), t + 0.04 + i * 0.045, 0.22, 0.07); tone('sine', mtof(96 + n), t + 0.04 + i * 0.045, 0.12, 0.02); }); }
+  if (kind === 'gem') { noiseHit(t, 0.15, 0.1, 900, 'lowpass'); [0, 7, 12, 19, 24].forEach((n, i) => { const q = mtof(86 + n); tone('sine', q, t + 0.04 + i * 0.05, 0.4, 0.06); tone('sine', q * 2.76, t + 0.04 + i * 0.05, 0.15, 0.015); }); }
+  if (kind === 'tnt') { noiseHit(t, 0.9, 0.26, 220, 'lowpass'); tone('sine', 48, t, 0.8, 0.16); noiseHit(t + 0.05, 0.4, 0.12, 2600, 'bandpass'); noiseHit(t, 0.12, 0.08, 7000, 'highpass'); }
+  if (kind === 'tick') { tone('sine', 2200, t, 0.04, 0.05); tone('sine', 1650, t + 0.09, 0.05, 0.045); [0, 7, 12].forEach((n, i) => tone('triangle', mtof(88 + n), t + 0.16 + i * 0.05, 0.14, 0.04)); }
+  if (kind === 'freeze') { noiseHit(t, 0.8, 0.06, 5000, 'highpass'); [24, 19, 12, 7, 0].forEach((n, i) => tone('sine', mtof(84 + n), t + i * 0.06, 0.5, 0.05)); tone('triangle', mtof(60), t, 0.9, 0.05); }
   if (kind === 'emote') { tone('triangle', mtof(86), t, 0.07, 0.035); tone('triangle', mtof(93), t + 0.06, 0.1, 0.035); }
   if (kind === 'ko') { [0, 7, 12, 19].forEach((n, i) => tone('square', mtof(67 + n), t + i * 0.06, 0.16, 0.05)); noiseHit(t, 0.45, 0.12, 900, 'bandpass'); }
   if (kind === 'boom') { noiseHit(t, 0.7, 0.22, 250, 'lowpass'); tone('sine', 55, t, 0.6, 0.12); noiseHit(t + 0.04, 0.3, 0.1, 3000, 'highpass'); }
@@ -6307,6 +6682,7 @@ function render(now) {
     const zone = B.power === 'scramble' && B.cur && B.phase === 'play' ? new Set((B.scrambleArea() || []).map(([x, y]) => x + ',' + y)) : null;
     if (B.scrFx && now > B.scrFx.until) B.scrFx = null;
     const sfxKeys = B.scrFx ? B.scrFx.keys : null;
+    const digK = B.digFx && now < B.digFx.until ? B.digFx.keys : null;   // Gold Rush: rock just hit
     const tgt = game.tut && game.tut.tgt, hint = game.tut && game.tut.hint;
     if (B.cur && (B.phase === 'play' || B.keepCur)) {
       let gy = B.cur.py;
@@ -6319,7 +6695,7 @@ function render(now) {
       let cls = 'c', txt = '', o = '';
       if (cur.has(k)) {
         const cc = cur.get(k); txt = cc.wild ? '★' : cc.ch;
-        cls = `c tile cur k-${B.cur.type}` + (cc.bomb ? ' orb o-bomb' : cc.wild ? ' wild' : cc.orb ? ` orb o-${cc.orb}` : cc.ice ? ' ice' : skinCls(cc.ch));
+        cls = `c tile cur k-${B.cur.type}` + (cc.bomb ? ' orb o-bomb' : cc.wild ? ' wild' : cc.orb ? ` orb o-${cc.orb}` : cc.ice ? ' ice' : skinCls(cc.ch)) + (cc.tm ? ' tmt' : '');
         if (cc.bomb) o = '💣'; else if (cc.orb) o = ORB[cc.orb].icon;
       } else if (c) {
         txt = c.ch;
@@ -6330,6 +6706,10 @@ function render(now) {
             + (B.rockFx && now < B.rockFx.until && B.rockFx.keys.has(k) ? ' rockhit' : '');
         }
         else if (c.mossc) cls = 'c stone mossc' + (c.born && now - c.born < 700 ? ' mossnew' : mossT && mossT.get(k) ? ' mossready' + (mossT.get(k) === 2 ? ' mossgo' : '') : '');
+        else if (c.dig) {
+          const z = B.zap && B.zap.get(k);
+          cls = z && now < z ? 'c' : 'c stone dig' + (c.ore ? ' ore-' + c.ore : c.hard ? ' hard' : '') + (c.cracked ? ' crk' : '') + (digK && digK.has(k) ? ' digfx' : '') + (z && now < z + ZAP_MS ? ' zap' : '');
+        }
         else if (c.stone) {
           const z = B.zap && B.zap.get(k);
           cls = z && now < z ? 'c' : z && now < z + ZAP_MS ? 'c stone zap' : 'c stone';
@@ -6339,7 +6719,7 @@ function render(now) {
         else if (bankedKeys.has(k)) cls = 'c tile bank' + (B.pulse && B.pulse.keys.has(k) ? ' new' : '');
         else if (c.lit) cls = 'c tile lit' + (c.litOk ? '' : ' ban') + (c.litH && c.litV ? ' litx' : '') + (B.pulse && B.pulse.keys.has(k) ? ' new' : '');
         else if (c.ice) cls = 'c tile ice' + (c.cracked ? ' cracked' : '');
-        else { cls = `c tile k-${c.k}` + (c.orb ? ` orb o-${c.orb}` : skinCls(c.ch)); if (c.orb) o = ORB[c.orb].icon; }
+        else { cls = `c tile k-${c.k}` + (c.orb ? ` orb o-${c.orb}` : skinCls(c.ch)) + (c.tm ? ' tmt' : ''); if (c.orb) o = ORB[c.orb].icon; }
       } else if (ghost.has(k)) { cls = 'c ghost'; txt = ghost.get(k); }
       if (gemM && gemM.has(k)) {
         const gv = gemM.get(k);
@@ -6376,13 +6756,20 @@ function render(now) {
   const danger = !spec && !game.over && (B.phase === 'play' || B.phase === 'resolve') && stackHeight(B.grid) >= (pz ? ROWS - 1 : 9);
   well.classList.toggle('danger', danger);
   music.danger = danger && !paused && !pz;   // Puzzle Box is meant to fill up: no heartbeat as it does
+  // Blitz: the board frosts over while the clock is frozen and pulses red in its last 10 seconds. Gold Rush: the floor
+  // glows in the last seconds before the rock rises.
+  const bz = game.variant === 'blitz' && !spec && !game.over && B.phase !== 'over';
+  wellBox.classList.toggle('bz-frozen', bz && B.frozen > 0);
+  wellBox.classList.toggle('bz-late', bz && !(B.frozen > 0) && B.clock <= BLITZ_WARN);
+  wellBox.classList.toggle('dig-warn', game.variant === 'dig' && !spec && !game.over && B.phase === 'play' && B.digNext() <= DIG_WARN);
   const versus = versusMode();
   const t = byId('sTime');
   if (versus && game.roundEndAt) {
     const left = game.over ? 0 : game.counting ? roundMs() : game.roundEndAt - performance.now();
     setText(t, fmtTime(left));
     t.classList.toggle('warn', left < FINALE_MS);
-  } else if (B.timeLimit) { const left = game.over ? 0 : Math.max(0, B.timeLimit - B.elapsed); setText(t, fmtTime(left)); t.classList.toggle('warn', left < (pz ? PUZZLE_WARN_MS : 30000)); }
+  } else if (B.variant === 'blitz') { const left = game.over ? 0 : B.clock; setText(t, fmtTime(left)); t.classList.toggle('warn', left < BLITZ_WARN); }
+  else if (B.timeLimit) { const left = game.over ? 0 : Math.max(0, B.timeLimit - B.elapsed); setText(t, fmtTime(left)); t.classList.toggle('warn', left < (pz ? PUZZLE_WARN_MS : 30000)); }
   else { setText(t, fmtUp(B.elapsed)); t.classList.remove('warn'); }
   if (pz) puzzleClock(B);
   setText(byId('sScore'), B.score.toLocaleString());
@@ -6448,13 +6835,15 @@ function modeChip(B) {
   if (B.variant === 'chaos' && !B.chaos) { const left = B.chaosAt - B.elapsed, k = CHAOS[B.chaosNext]; if (k && left <= CHAOS_WARN) return [`🌀 ${k.icon} ${k.name} in ${s(left)}`, 'chaos']; }
   if (B.variant === 'puzzle') { const left = puzzleLeft(B); if (left <= PUZZLE_WARN_MS) return [left <= 10000 ? `${s(left)}s left` : `${fmtTime(left)} left`, 'clock' + (left <= 10000 ? '' : ' late')]; }
   else if (B.timeLimit) { const left = B.timeLimit - B.elapsed; if (left <= 10000) return [`⏱ ${s(left)}`, 'clock']; }
+  if (B.variant === 'dig') { const left = B.digNext(); if (left <= DIG_WARN) return [`Rock rises in ${s(left)}`, 'dig']; }
+  if (B.variant === 'blitz') { if (B.frozen > 0) return [`Clock frozen · ${s(B.frozen)}s`, 'frz']; if (B.clock <= BLITZ_WARN) return [`${s(B.clock)}s left`, 'clock']; }
   return null;
 }
 /* The mode's panel above the board: Amnesia's forgotten letters, Bounty's targets and multiplier,
    Puzzle Box's lit words, Chaos Carnage's rule (or the next one). Redrawn only when it changes. */
 const mpEl = $('#modePanel');
 function renderModePanel(B) {
-  const v = game.variant, on = !game.tut && ['amnesia', 'bounty', 'puzzle', 'chaos'].includes(v);
+  const v = game.variant, on = !game.tut && ['amnesia', 'bounty', 'puzzle', 'chaos', 'dig', 'blitz'].includes(v);
   if (mpEl.hidden === on) mpEl.hidden = !on;
   if (!on) return;
   const T = ch => `<i>${ch}</i>`, live = B.phase !== 'over' && !game.over;
@@ -6484,8 +6873,20 @@ function renderModePanel(B) {
       const k = CHAOS[B.chaosNext], left = B.chaosAt - B.elapsed;
       html = `<span class="mp-k">🌀 Next rule</span><span class="ch-next${left <= CHAOS_WARN ? ' soon' : ''}">${k ? `${k.icon} ${esc(k.name)}` : '?'}</span>${live ? `<span class="ch-t">${fmtTime(left)}</span>` : ''}`;
     }
+  } else if (v === 'dig') {
+    const R = B.run, left = live ? B.digNext() : 0, f = Math.max(0, Math.min(1, left / (B.digLen || DIG_RISE_MS)));
+    html = `<span class="dg-ore" title="Ore you've dug up: gold ${DIG_ORE.gold}, gems ${DIG_ORE.gem}, and TNT that blasts the rock around it"><i class="og"></i><b>${R.oreGold || 0}</b><i class="om"></i><b>${R.oreGems || 0}</b><i class="ot"></i><b>${R.oreTnt || 0}</b></span>`
+      + `<span class="mp-s dg-dep">depth <b>${B.digDepth}</b></span>`
+      + (live ? `<span class="mp-next dg-next${left <= DIG_WARN ? ' soon' : ''}" title="The next layer of rock pushes up in">Rises <b>${fmtTime(left)}</b><em style="--f:${f.toFixed(2)}"></em></span>` : '');
+  } else if (v === 'blitz') {
+    const c = live ? B.clock : 0, fz = live && B.frozen > 0, cx = B.blitzX();
+    const tx = c >= 10000 ? fmtTime(c) : (Math.ceil(c / 100) / 10).toFixed(1);
+    const rt = B.blitzRate();
+    html = `<span class="bz-clock${fz ? ' frz' : live && c <= BLITZ_WARN ? ' late' : ''}" title="The clock: every word adds time. It runs 10% faster every 30 seconds."><i></i><b>${tx}</b>${rt > 1 ? `<small>×${rt.toFixed(1)}</small>` : ''}</span>`
+      + `<span class="bz-bar"><em style="--f:${Math.min(1, c / BLITZ_MAX).toFixed(3)}"></em></span>`
+      + `<span class="bz-combo${B.combo ? ' on' : ''}" title="Score again within ${BLITZ_COMBO_MS / 1000}s to keep the combo going">combo <b>×${cx.toFixed(1)}</b><em style="--f:${(B.comboT / BLITZ_COMBO_MS).toFixed(2)}"></em></span>`;
   }
-  const cls = 'mode-panel mp-' + v + (v === 'chaos' && live && B.chaos ? ' live' : '');
+  const cls = 'mode-panel mp-' + v + (v === 'chaos' && live && B.chaos ? ' live' : '') + (v === 'blitz' && live ? (B.frozen > 0 ? ' frz' : B.clock <= BLITZ_WARN ? ' late' : '') : '');
   if (mpEl.className !== cls) mpEl.className = cls;
   if (mpEl._h !== html) { mpEl._h = html; mpEl.innerHTML = html; }
 }
@@ -6494,7 +6895,7 @@ function setMini(el, p, used) {
   if (!p) { el.innerHTML = ''; el.style.gridTemplateColumns = ''; return; }
   const w = Math.max(...p.b.map(o => o.x)) + 1;
   el.style.gridTemplateColumns = `repeat(${w}, max-content)`;
-  el.innerHTML = p.b.map(o => `<i class="k-${p.type}${o.bomb ? ' orb o-bomb' : o.wild ? ' wild' : o.orb ? ` orb o-${o.orb}` : o.ice ? ' ice' : skinCls(o.ch)}" style="grid-column:${o.x + 1};grid-row:${o.y + 1}">${o.wild ? '★' : o.ch}</i>`).join('');
+  el.innerHTML = p.b.map(o => `<i class="k-${p.type}${o.bomb ? ' orb o-bomb' : o.wild ? ' wild' : o.orb ? ` orb o-${o.orb}` : o.ice ? ' ice' : skinCls(o.ch)}${o.tm ? ' tmt' : ''}" style="grid-column:${o.x + 1};grid-row:${o.y + 1}">${o.wild ? '★' : o.ch}</i>`).join('');
 }
 const ICON = { h: '—', v: '↓', f: '━' };
 function updatePanels() {
@@ -6540,7 +6941,8 @@ function updatePanels() {
   if (pk) { chip.className = 'powchip o-' + pk; chip.querySelector('.ic').textContent = ORB[pk].icon; }
   const nextAtk = ATTACKS[B.attackIdx % ATTACKS.length];
   document.querySelectorAll('#atkCycle span').forEach(s => s.classList.toggle('on', s.dataset.k === nextAtk));
-  if (!B.hazards && !game.tut) { const hl = $('#hzLine'); setText(hl, game.variant === 'puzzle' ? 'None in Puzzle Box' : 'Off'); hl.classList.remove('soon'); }
+  $('#hzCycle').style.visibility = !B.hazards && !game.tut ? 'hidden' : '';
+  if (!B.hazards && !game.tut) { const hl = $('#hzLine'); setText(hl, game.variant === 'puzzle' ? 'None in Puzzle Box' : game.variant === 'dig' ? 'None: the rock rises instead' : game.variant === 'blitz' ? 'None: beat the clock instead' : 'Off'); hl.classList.remove('soon'); }
   if (!B.hazards && game.tut) { const hl = $('#hzLine'); setText(hl, B.incoming.length ? 'Sent by the lesson' : 'Off in the tutorial'); hl.classList.remove('soon'); }
   if (B.hazards) {
     const left = B.hazardIn(), hl = $('#hzLine');
@@ -6613,9 +7015,9 @@ function setLayout() {
   document.body.classList.toggle('rot', game.variant === 'rot');
   document.body.dataset.v = game.variant;
   document.body.dataset.chaos = '';
-  wellBox.classList.remove('pz-late');
-  document.body.classList.toggle('has-mp', ['amnesia', 'bounty', 'puzzle', 'chaos'].includes(game.variant) && !game.tut);
-  $('#sTimeLbl').textContent = versus ? 'Round' : game.me && game.me.timeLimit ? 'Left' : 'Time';
+  wellBox.classList.remove('pz-late', 'bz-frozen', 'bz-late', 'dig-warn', 'dig-shake');
+  document.body.classList.toggle('has-mp', ['amnesia', 'bounty', 'puzzle', 'chaos', 'dig', 'blitz'].includes(game.variant) && !game.tut);
+  $('#sTimeLbl').textContent = versus ? 'Round' : game.me && game.me.variant === 'blitz' ? 'Clock' : game.me && game.me.timeLimit ? 'Left' : 'Time';
   $('#modePill').textContent = game.mode === 'daily' ? 'Daily ' + game.day : game.mode === 'practice' ? 'Practice'
     : game.mode === 'bot' ? `${game.royale ? 'Battle of ' + (game.bots.length + 1) : 'Vs bot'} · ${BOT_LEVELS[botLevel].label}` : 'Online · ' + net.code.toUpperCase();
   if (modeTag(game.variant)) $('#modePill').textContent += ' · ' + modeTag(game.variant);
@@ -6898,7 +7300,7 @@ function shatter(x, y, kind) {
 }
 // Announcements drop in as a banner just above the board, so they never cover the stack;
 // the board's frame flashes the same colour so you catch it out of the corner of your eye.
-const ANN_COL = { pzw: '#ff8f6b', winter: '#bfe9ff', thaw: '#ffb347', wotd: 'var(--bank)', haz: 'var(--bad)', rise: '#b06bff', amn: '#b8a7ff', bty: '#ffc94a', chaos: '#ff4f9a', mode: '#6fe3c4' };
+const ANN_COL = { pzw: '#ff8f6b', winter: '#bfe9ff', thaw: '#ffb347', wotd: 'var(--bank)', haz: 'var(--bad)', rise: '#b06bff', amn: '#b8a7ff', bty: '#ffc94a', chaos: '#ff4f9a', mode: '#6fe3c4', dig: '#ff9a4d', frz: '#8fdcff', bz: '#c8f560' };
 function announce(title, sub, kind, extra) {
   const box = $('#announce'), d = document.createElement('div');
   if (kind) d.className = kind;
@@ -6990,6 +7392,8 @@ const LOAD_TIPS = {
   amnesia: 'Every 30 seconds a letter is forgotten · words that use one score ×1.5',
   bounty: 'Spell the bounty words above your board · every claim raises your multiplier',
   chaos: 'A new rule takes over every 35 seconds · the panel above your board names it',
+  dig: 'Score words against the rock to break it · gold, gems and TNT pay out · the rock rises, a little sooner each time',
+  blitz: 'Every word adds time to the clock · clock tiles add 4 seconds · run out and the game is over',
 };
 const CLASSIC_TIPS = ['Line up a word of 3 to 5 letters across and it turns gold and banks',
   'Spell a word down through gold words to cash them all in at once',
@@ -7416,10 +7820,11 @@ function renderQuestTile() {
 }
 // Change mode tile: switch in place. Today's drop, the six modes and Ranked; a seed for your own games; Solo or VS.
 // Picking a mode while on Today's drop or Ranked plays it the way you last picked (Solo or VS).
-const QS = ['daily', ...MODE_KEYS.slice(0, 3), 'ranked', ...MODE_KEYS.slice(3)];
+const QS_LATER = ['dig', 'blitz'];   // the newest modes: on the Change mode page, not the quick switch (yet)
+const QS = ['daily', ...MODE_KEYS.slice(0, 3), 'ranked', ...MODE_KEYS.slice(3).filter(k => !QS_LATER.includes(k))];
 const GM_ORDER = ['daily', 'ranked', ...MODE_KEYS];
 const QS_NAME = { daily: "Today's drop", ranked: 'Ranked' };
-const QS_SHORT = { daily: 'Daily', classic: 'Classic', rot: 'Rot & Thaw', puzzle: 'Puzzle', chaos: 'Chaos', amnesia: 'Amnesia', bounty: 'Bounty', ranked: 'Ranked' };
+const QS_SHORT = { daily: 'Daily', classic: 'Classic', rot: 'Rot & Thaw', puzzle: 'Puzzle', chaos: 'Chaos', amnesia: 'Amnesia', bounty: 'Bounty', dig: 'Gold Rush', blitz: 'Blitz', ranked: 'Ranked' };
 function quickPick(k) {
   if (k === 'daily' || k === 'ranked') { setPlayTab(k); return; }
   setVariant(k);
@@ -7518,6 +7923,8 @@ const MODE_TIP = {
   bounty: 'Spell the bounty words · each one claimed raises your multiplier and stones your target',
   puzzle: 'Nothing clears · long words and combos score big · bonus words ×1.5 each at the end · 5:00',
   chaos: 'A new rule takes over every 35 seconds · watch the panel above your board',
+  dig: 'Words crack the rock they touch · gold 150, gems 400, TNT blasts · the rock rises, sooner each time',
+  blitz: '60 seconds on the clock, running faster every 30s · every word adds time · score fast for a combo up to ×2',
 };
 const ROT_GUIDE = [
   { t: 'Two seasons', art: `<div class="rg-season"><span class="sum">☀ Summer<small>40s · speeds up</small></span><b>⇄</b><span class="win">❄ Blizzard<small>40s · slows down</small></span></div>`,
@@ -7569,8 +7976,28 @@ const CHAOS_GUIDE = [
   { t: 'Piece twisters', art: rgArt(['★:wild a t _ _', '>★ becomes the best letter', 'g:giant i:giant a:giant n:giant _', '>🧱 Giants: big pieces']),
     p: `<p><b>★ Wildcards:</b> every other piece has a ★ that turns into whichever letter makes the best word where it lands.<br><b>🧱 Giants:</b> every piece has three or four letters.<br><b>🏜 Vowel drought:</b> no A, E, I, O or U fall.<br><b>⚡ Hyper:</b> drops fall twice as fast, words score ×2.<br><b>⭐ Jackpot:</b> every word scores ×3.</p>` },
 ];
+const DIG_GUIDE = [
+  { t: 'Dig for gold', art: rgArt(['_ c:bank a:bank t:bank _', '#:dg #:dg.ck #:dg.au #:dg #:dg.hd', '>words crack the rock they touch']),
+    p: `<p>The board starts with <b>four layers of rock</b>. Every word you score hits the rock touching its letters: below, above or beside them.</p><p><b>Soft rock</b> breaks straight away, and anything above it falls into the gap. That can spell new words for a <b>chain</b>. <b>Hard rock</b> is darker, with bands: the first hit cracks it, the second breaks it.</p>` },
+  { t: 'Gold, gems and TNT', art: rgArt(['#:dg.au #:dg #:dg.gm #:dg #:dg.tn', '>gold 150 · gem 400 · TNT blasts']),
+    p: `<p>Break <b>gold</b> for <b>150</b> points and a <b>gem</b> for <b>400</b>, times your points multiplier. Deeper rock holds the same riches but more of it is hard.</p><p><b>TNT</b> blasts all the rock around it, and anything the blast breaks pays out too, other TNT included. Find one next to a gem and you're rich.</p>` },
+  { t: 'The rock rises', art: rgArt(['_ _ s _ _', 'h:bank o:bank t:bank _ _', '#:dg #:dg.hd #:dg #:dg.au #:dg', '#:dg.hd #:dg #:dg.tn #:dg #:dg.hd', '>a new layer, sooner each time']),
+    p: `<p>After <b>25 seconds</b> a new layer of rock pushes up from below, and everything on your board moves up a row. Each layer after comes <b>a second sooner</b>, down to one every 12 seconds. The floor glows and the board counts down <b>5 seconds</b> before each one.</p><p>If anything is pushed off the top, you're <b>buried</b> and the game is over. Keep digging to stay ahead of it.</p>` },
+  { t: 'Clear, battles and no hazards', art: rgArt(['r e s:pw.clr t _', '>Clear digs out the bottom row', '#:dg.au #:dg #:dg #:dg.gm #:dg']),
+    p: `<p><b>Clear</b> wipes your bottom row, and any gold or gems in it pay out as it goes. There are no hazards in Gold Rush: the rock is the hazard.</p><p>In a battle everyone digs through the <b>same rock</b>, and the stones your rivals send land as soft rock, so dig through those too.</p>` },
+];
+const BLITZ_GUIDE = [
+  { t: 'Beat the clock', art: `<div class="rg-season"><span class="bz1">60s<small>to start</small></span><b>every word adds time</b><span class="bz2">90s<small>at most</small></span></div>`,
+    p: `<p>The clock starts at <b>60 seconds</b> and never stops, and every <b>30 seconds</b> it runs 10% faster (up to twice as fast). When it reaches zero, your game is over.</p><p>Every word adds time: <b>1.5 seconds</b> for three letters, <b>2.5</b> for four, <b>3.5</b> for five and <b>6</b> for a full row. A word down adds <b>1.5 seconds</b> for each word it cashes in. The clock holds 90 seconds at most.</p>` },
+  { t: 'Clock tiles', art: rgArt(['_ _ _ _ _', 'r u s:tmt h _', '>use the clock tile in a word: +4s']),
+    p: `<p><b>Every fourth piece</b> has a <b>clock tile</b>, marked with a small green stopwatch. Use it in a word for <b>4 more seconds</b>.</p><p>Time is points too: the longer your clock lasts, the more words you get to score.</p>` },
+  { t: 'Keep the combo', art: `<div class="rg-season col"><span class="bz1">×1<small>your first word</small></span><b>score again within 6s</b><span class="bz2">×1.2</span><b>and again</b><span class="bz3">×1.4 … ×2</span></div>`,
+    p: `<p>Score again within <b>6 seconds</b> and your combo goes up: the next word scores <b>×1.2</b>, then <b>×1.4</b>, all the way to <b>×2</b>. Wait too long and it drops back to ×1.</p><p>The panel above your board shows the clock, how full it is and your combo, with a bar that runs down until the combo ends.</p>` },
+  { t: 'Freeze', art: rgArt(['_ _ _ _ _', 'f:pw.frz r o _ _', '>Freeze stops the clock for 6s']),
+    p: `<p>Glowing letters in Blitz give <b>Clear</b> or <b>Freeze</b>. Press <b>F</b> and Freeze stops the clock for <b>6 seconds</b>, so save it for when time runs low.</p><p>There are no hazards in Blitz: the clock is the danger. In a battle, run out of time and you're out.</p>` },
+];
 // Every mode with a guide. The first time you play one, its guide opens first.
-const MODE_GUIDES = { rot: ROT_GUIDE, amnesia: AMNESIA_GUIDE, bounty: BOUNTY_GUIDE, puzzle: PUZZLE_GUIDE, chaos: CHAOS_GUIDE };
+const MODE_GUIDES = { rot: ROT_GUIDE, amnesia: AMNESIA_GUIDE, bounty: BOUNTY_GUIDE, puzzle: PUZZLE_GUIDE, chaos: CHAOS_GUIDE, dig: DIG_GUIDE, blitz: BLITZ_GUIDE };
 function showModeGuide(mk, done) {
   const G = MODE_GUIDES[mk] || ROT_GUIDE, M = MODES[mk] || MODES.rot;
   let i = 0;
@@ -7622,6 +8049,8 @@ const HOWTO_HTML = `
       <li><b>🎯 Bounty:</b> up to three bounty words show above the board, each with a 45s timer. Spell one (it can sit inside a longer word) to claim it: that word scores ×2 to ×4, and your <b>bounty multiplier</b> on every point goes up by 0.5 (1 for five letters). A bounty that gets away takes 0.5 off. In battles, claiming one sends stones to the leader.</li>
       <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones, about 15% of the box, on the floor or hanging in the air, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and moss blocks that grow new moss into an empty square around them every 30 seconds, and the new moss spreads too; Small gets fewer of each), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell (on its own or inside a longer word) gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. On Today's drop the date picks the box size, the same for everyone. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
       <li><b>🌀 Chaos Carnage:</b> every 35 seconds a rule takes over for 25: Tilt, Bombs, Backwards, Wildcards, Giants, Vowel drought, Hyper, Jackpot or Rockslide. The panel above the board shows it, and a chip warns you 5 seconds ahead. Hazards build half as fast.</li>
+      <li><b>Gold Rush:</b> the board starts with four layers of rock, and every word you score hits the rock touching its letters. Soft rock breaks (anything above falls in, which can set off a chain), hard rock cracks first, gold pays 150, gems 400, and TNT blasts all the rock around it. A new layer pushes up after 25 seconds, then a second sooner each time (down to every 12): anything pushed off the top buries you. Clear pays out the ore in your bottom row. No hazards.</li>
+      <li><b>Blitz:</b> a clock starts at 60 seconds and runs down, 10% faster every 30 seconds. Words add time (1.5 to 3.5 seconds across, 6 for a full row, 1.5 for each word a cash-in crosses), clock tiles on every fourth piece add 4, and the Freeze power stops the clock for 6. Score again within 6 seconds to build a combo up to ×2. When the clock reaches zero the game is over. No hazards.</li>
       <li><b>❄ Rot &amp; Thaw mode</b> (pick it on the menu for Practice, Vs bots or Online; Today's drop sometimes rolls it): the seasons turn every 40s. <b>Blizzards</b> slow the drops, put a fragile <b>ice letter</b> in every piece (it holds one letter, a second shatters it) and snow over the letters already on the board. Ice counts at the <b>thaw</b>, where its words score <b>×1.5</b>. <b>Summer</b> speeds up and <b>rots</b> banked words into rubble, fastest next to the burning red <i class="rotchip"></i> <b>rot tiles</b>. Score a word with a rot tile to earn 🔥 <b>Ignite</b>, the only power: the ignited block burns away rot it touches, melts ice, and its words score <b>×3</b>. The <b>Tutorial</b> button on the menu walks you through it.</li>
       <li><b>Shop:</b> pick up letter skins (free for now) and choose a look for each letter in Inventory. Words you line up still turn gold and power-up letters still glow, so the board stays easy to read.</li>
       <li><b>Playing solo, a hazard joins the meter every 10 blocks</b>, cycling through the same three: a stretched piece, stones, then 12s of fast drops. <b>They ramp up:</b> from block 40 they come every 7 blocks with 3 stones, from 80 every 5, and from 120 every 4 with 4 stones. The Hazards panel counts down to the next one.</li>
@@ -7784,7 +8213,7 @@ function closeOv(silent) {
 })();
 /* ---------- Change mode page ---------- */
 const GM_TAG = { daily: 'One board for everyone', classic: 'Spell across, cash in down', rot: 'Winter and summer at war', puzzle: 'Five minutes, fill the box',
-  chaos: 'New rules every 35 seconds', amnesia: 'Your letters slip away', bounty: 'Hunt the wanted words', ranked: 'Climb the tiers' };
+  chaos: 'New rules every 35 seconds', amnesia: 'Your letters slip away', bounty: 'Hunt the wanted words', dig: 'Dig deep, strike gold', blitz: 'Race the clock', ranked: 'Climb the tiers' };
 const gmCol = k => k === 'daily' ? DAILY_COL : k === 'ranked' ? '#9d8bff' : modeCol(k);
 // Each card: an empty well with the mode's emblem in the middle. The picked card plays a short preview (gmpPlay).
 // Drawn emblems for five modes. svg() is the 64×64 drawing; f(svg, ms, on, loopMs) sets one frame: on is the picked card
@@ -7917,6 +8346,53 @@ const GM_EMB = (() => {
       el.style.filter = on && p > 0.5 ? `${SH} drop-shadow(0 0 8px #b8a7ff99)` : '';
     }
   };
+  // Gold Rush: a pickaxe over a seam of rock with a gold nugget and a gem; it swings when the preview's words break rock.
+  E.dig = {
+    svg: () => `<path d="M5 56l3-15 9-7 12 1 9-5 13 4 8 10 1 12z" fill="#7a5233" stroke="${D}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M9 44l9-7 11 1 9-5 12 4" fill="none" stroke="#a8764a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 52l4-3M44 50l5 1M30 54l3-2" stroke="#4e321c" stroke-width="1.8" stroke-linecap="round"/>
+      <g class="ng"><path d="M15 47l4-6 7-1 5 4-1 6-7 2-6-1z" fill="#ffd34d" stroke="${D}" stroke-width="1.8" stroke-linejoin="round"/><path d="M19 43.5l3.5-.6" stroke="#fff6c8" stroke-width="1.4" stroke-linecap="round"/></g>
+      <path d="M40 45l4-5 5 2-1 6-5 1z" fill="#6fe8ff" stroke="${D}" stroke-width="1.6" stroke-linejoin="round"/>
+      <g class="px"><path d="M53 44L31 17" stroke="${D}" stroke-width="6.4" stroke-linecap="round"/><path d="M53 44L31 17" stroke="#c08a4a" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M18 27Q20 8 42 6Q29 13 18 27z" fill="#e3e9f0" stroke="${D}" stroke-width="2.2" stroke-linejoin="round"/></g>
+      <g class="sk" opacity="0" stroke="#ffe27a" stroke-width="2.2" stroke-linecap="round"><path d="M17 33l-5-5M21 31l1-7M14 37l-8-1"/></g>`,
+    f(el, t, on) {
+      let a = 12, hit = 0;
+      if (on) {
+        const ev = [1050, 2650, 4250].filter(e => t >= e).pop();
+        if (ev != null) { const dt = t - ev; a = dt < 140 ? 12 - 20 * eo(dt / 140) : -8 + 20 * eo((dt - 140) / 520); hit = dt >= 110 && dt < 460 ? 1 - (dt - 110) / 350 : 0; }
+      }
+      q(el, '.px').setAttribute('transform', `rotate(${a.toFixed(1)} 53 44)`);
+      q(el, '.sk').setAttribute('opacity', hit.toFixed(2));
+      q(el, '.ng').setAttribute('transform', `translate(23 46) scale(${(1 + 0.12 * hit).toFixed(3)}) translate(-23 -46)`);
+      el.style.filter = hit > 0.2 ? `${SH} drop-shadow(0 0 9px #ffd34daa)` : '';
+    }
+  };
+  // Blitz: an hourglass with a lightning bolt; the sand runs down and jumps back up whenever the preview adds time.
+  E.blitz = {
+    svg: () => `<defs><clipPath id="gmeBzT"><path d="M20 10h24c0 11-8 15-10 22h-4c-2-7-10-11-10-22z"/></clipPath><clipPath id="gmeBzB"><path d="M30 32h4c2 7 10 11 10 22H20c0-11 8-15 10-22z"/></clipPath></defs>
+      <g class="hg"><path d="M20 10h24c0 11-8 15-10 22 2 7 10 11 10 22H20c0-11 8-15 10-22-2-7-10-11-10-22z" fill="#16200a"/>
+        <rect class="st" x="18" y="16" width="28" height="16" fill="#e8ffb0" clip-path="url(#gmeBzT)"/>
+        <rect class="sb" x="18" y="48" width="28" height="6" fill="#e8ffb0" clip-path="url(#gmeBzB)"/>
+        <rect class="sf" x="31.1" y="31" width="1.8" height="22" fill="#e8ffb0"/>
+        <path d="M20 10h24c0 11-8 15-10 22 2 7 10 11 10 22H20c0-11 8-15 10-22-2-7-10-11-10-22z" fill="none" stroke="${D}" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M24 13c1 6 4 9 6 12" fill="none" stroke="#ffffff55" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="14" y="4" width="36" height="7" rx="2.5" fill="#c8f560" stroke="${D}" stroke-width="2.2"/><rect x="14" y="53" width="36" height="7" rx="2.5" fill="#c8f560" stroke="${D}" stroke-width="2.2"/></g>
+      <path class="bt" d="M49 17l-9 14h6l-3 12 10-16h-6l3-10z" fill="#f4ffd0" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>`,
+    f(el, t, on) {
+      const EV = [1250, 2850, 4450];
+      let p = 0.3, fl = 0;
+      if (on) { const k = EV.filter(e => t >= e).length, dt = t - (k ? EV[k - 1] : 0); p = Math.min(0.96, (k ? 0.06 : 0.3) + dt / 2500); if (k) fl = Math.max(0, 1 - dt / 520); }
+      const top = 12 + 20 * p, bot = 54 - 19 * p;
+      const st = q(el, '.st'), sb = q(el, '.sb');
+      st.setAttribute('y', top.toFixed(2)); st.setAttribute('height', Math.max(0, 32 - top).toFixed(2));
+      sb.setAttribute('y', bot.toFixed(2)); sb.setAttribute('height', (54 - bot).toFixed(2));
+      q(el, '.sf').setAttribute('opacity', p < 0.95 ? 1 : 0);
+      q(el, '.hg').setAttribute('transform', `translate(32 32) scale(${(1 + 0.07 * fl).toFixed(3)}) translate(-32 -32)`);
+      q(el, '.bt').setAttribute('transform', `translate(47 30) scale(${(1 + 0.25 * fl).toFixed(3)}) translate(-47 -30)`);
+      el.style.filter = fl > 0.1 ? `${SH} drop-shadow(0 0 10px #c8f560cc)` : '';
+    }
+  };
   return E;
 })();
 const gmEmbFrame = (em, t, on, L) => { const e = GM_EMB[em.dataset.e], svg = em.firstElementChild; if (e && svg) e.f(svg, t, on, L); };
@@ -7995,10 +8471,10 @@ const GMP_OPS = {
     });
   },
   // A row of stone pushes in from the bottom.
-  s(S, n = 1) {
+  s(S, n = 1, cls = 'stn') {
     gmpTiles(S).forEach(e => gmpMove(S, e, e._x, e._y + n, 320));
     for (let y = 0; y < n; y++) for (let x = 0; x < 6; x++) {
-      const el = gmpTile(S, `st${++S.sn}`, x, y, '', 'stn');
+      const el = gmpTile(S, `st${++S.sn}`, x, y, '', cls);
       if (!S.calm) el.animate([{ transform: `translateY(${n * S.step}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
     }
     S.h = S.h.map(v => v + n);
@@ -8039,6 +8515,12 @@ const GMP_OPS = {
     GMP_OPS.b(S, ch.toUpperCase(), 'amn', 'Forgotten');
   },
   g(S) { const sp = S.w.querySelector('.gmw-sp'); if (!sp || S.calm) return; sp.classList.remove('go'); void sp.offsetWidth; sp.classList.add('go'); },
+  // Gold Rush: TNT goes off (the flash and the shake; the rock it breaks is cleared with w).
+  y(S, x, y) {
+    if (S.calm) return;
+    const f = document.createElement('span'); f.className = 'gmw-boom'; f.style.setProperty('--cx', x + 0.5); f.style.setProperty('--cy', y + 0.5); S.fx.appendChild(f); setTimeout(() => f.remove(), 700);
+    S.w.animate([{ transform: 'translate(2px,-1px)' }, { transform: 'translate(-2px,1px)' }, { transform: 'none' }], { duration: 240 });
+  },
 };
 const GMP_SCRIPT = {
   daily: () => { const day = todayStr(), w = dailyWord(day).slice(0, 6), n = w.length, pz = dailyVariant(day) === 'puzzle';
@@ -8079,6 +8561,21 @@ const GMP_SCRIPT = {
     [950, 'w', ['a0', 'a1', 'b0', 'b1', 'b2', 'c0'], 'clear', 90, 'Lemons'], [1500, 'd', 'd', 0, 'me'], [1650, 'd', 'e', 2, 'lt'], [1800, 'd', 'f', 4, 'ed'],
     [2300, 'g'], [2350, 'f', 'e'], [3000, 'w', ['d0', 'd1', 'e0', 'e1', 'f0', 'f1'], 'clear', 180, 'Memory ×1.5'],
     [3700, 'd', 'g', 1, 'to'], [3850, 'd', 'h', 3, 'ast'], [4400, 'g'], [4450, 'f', 't']],
+  // Gold Rush: two layers of rock with gold, a gem and TNT. CAT breaks the rock under it (gold +150), HEN cracks the hard
+  // rock and sets off the TNT, then a new layer rises and GOLD is spelled on top.
+  dig: () => [...[['dg hd', 'dg', 'dg gm', 'dg', 'dg', 'dg au'], ['dg', 'dg au', 'dg', 'dg hd', 'dg tn', 'dg']].flatMap((row, y) => row.map((c, x) => [0, 'p', 'qr'[y] + x, x, y, '', c])),
+    [150, 'd', 'a', 0, 'ca'], [300, 'd', 'b', 2, 't'], [900, 'w', ['a0', 'a1', 'b0'], 'b', 30, 'Banked'], [1050, 'g'],
+    [1100, 'w', ['r0', 'r1', 'r2'], 'clear', 150, 'Gold +150'],
+    [1800, 'd', 'c', 3, 'he'], [1950, 'd', 'd', 5, 'n'], [2500, 'w', ['c0', 'c1', 'd0'], 'b', 30, 'Banked'], [2650, 'g'],
+    [2700, 'y', 4, 1], [2700, 'w', ['r3', 'r4', 'r5', 'q3', 'q4', 'q5'], 'clear', 150, 'TNT · gold +150'],
+    [3300, 's', 1, 'dg'], [3320, 'c', ['st2'], 'au'], [3320, 'c', ['st5'], 'tn'], [3350, 'b', 'Rock rises', 'dig', 'Sooner every time'],
+    [3700, 'd', 'e', 0, 'go'], [3850, 'd', 'f', 2, 'ld'], [4200, 'w', ['e0', 'e1', 'f0', 'f1'], 'b', 60, 'Banked'], [4250, 'g']],
+  // Blitz: RUSH uses a clock tile (+5s), TIME and STOP keep the combo going, and the clock is frozen for a moment.
+  blitz: () => [[0, 'b', 'Blitz', 'bz', '60 seconds on the clock'], [300, 'd', 'a', 0, 'ru'], [450, 'd', 'b', 2, 's', { cls: 'tmt' }], [600, 'd', 'c', 3, 'h'],
+    [1100, 'w', ['a0', 'a1', 'b0', 'c0'], 'b', 60, '+2.5s · clock tile +4s'], [1250, 'g'],
+    [1700, 'd', 'd', 0, 'ti'], [1850, 'd', 'e', 2, 'me'], [2700, 'w', ['d0', 'd1', 'e0', 'e1'], 'b', 72, 'Combo ×1.2 · +2.5s'], [2850, 'g'],
+    [3300, 'd', 'f', 0, 'st'], [3450, 'd', 'g', 2, 'op'], [3600, 'b', 'Freeze', 'frz', 'The clock stops for 6s'],
+    [4300, 'w', ['f0', 'f1', 'g0', 'g1'], 'b', 86, 'Combo ×1.4 · +2.5s'], [4450, 'g']],
 };
 function gmpStop() {
   GMP.run++; GMP.timers.forEach(clearTimeout); GMP.timers = [];
@@ -8201,6 +8698,21 @@ function gmFit() {
     w.style.setProperty('--z', Math.max(0.62, Math.min(1.45, W / 140)).toFixed(3));
     Object.assign(w.dataset, { rows, c, g });
   }
+  // Titles: one size for every card, as big as fits without breaking a word (each theme's font is a different width).
+  const bs = [...document.querySelectorAll('#gmCards .gm-lbl b')];
+  if (bs.length && bs[0].clientWidth) {
+    for (const b of bs) b.style.fontSize = '';
+    const st = getComputedStyle(bs[0]), f0 = parseFloat(st.fontSize), ls = parseFloat(st.letterSpacing) || 0;
+    const cx = gmFit.cx || (gmFit.cx = document.createElement('canvas').getContext('2d'));
+    cx.font = `${st.fontWeight} ${f0}px ${st.fontFamily}`;
+    let need = 0;
+    for (const b of bs) for (const w of b.textContent.toUpperCase().split(/\s+/)) need = Math.max(need, (cx.measureText(w).width + ls * w.length) / b.clientWidth);
+    if (need > 0.97) { const f = Math.max(10, Math.floor(f0 * 0.97 / need * 2) / 2); for (const b of bs) b.style.fontSize = f + 'px'; }
+    // Difficulty tags: tighter letters when a card is too narrow for "Intermediate".
+    const cs = $('#gmCards'); cs.classList.remove('tight');
+    if ([...cs.querySelectorAll('.gm-dif .dif')].some(d => d.offsetWidth > d.closest('.gm-card').clientWidth - 8)) cs.classList.add('tight');
+  }
+  if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (!$('#modesPage').hidden) gmFit(); });
 }
 addEventListener('resize', () => { if (!$('#modesPage').hidden) gmFit(); });
 new MutationObserver(() => { if ($('#modesPage').hidden && GMP.w) gmpStop(); }).observe($('#modesPage'), { attributes: true, attributeFilter: ['hidden'] });
@@ -8258,6 +8770,8 @@ const VDESC = {
   amnesia: 'Ban specific letters from falling. Every 30 seconds another letter is banned, so the longer the game goes, the fewer letters you have to spell with.',
   bounty: 'Word targets appear as you play. Score as many of them as you can to rack up massive multipliers.',
   rot: 'Winter and summer battle over your board. Blizzards bury your words in snow and ice, summer melts it all and sets them rotting, and only fire burns the rot away.',
+  dig: 'Dig through layers of rock for gold, gems and TNT. Every word cracks the rock it touches, and new layers keep pushing up from below, sooner each time, so keep digging or get buried.',
+  blitz: 'A race against the clock. It starts at 60 seconds, every word adds time and clock tiles add more, and quick words build a combo up to ×2. Run out of time and the game is over.',
 };
 /* The play card's stack: a half-played stack of real board cells along the bottom in the mode's look, and
    something drifting behind the card. Rot & Thaw: rubble, rotting blocks with netherrack power tiles, snow
@@ -8273,6 +8787,10 @@ function DECO_CELL(kind, i, r, n, h) {
       : top ? (b < 0.2 ? 'gem g2' : b < 0.27 ? 'gem g3' : b < 0.42 ? 'stone mossc' : b < 0.55 ? 'stone rock' : b < 0.7 ? piece : 'tile lit')
       : a < 0.18 ? 'stone rock' : a < 0.3 ? 'stone mossc' : 'tile lit';
     case 'chaos': return r === 0 ? (b < 0.5 ? 'hz' : 'stone') : top ? (b < 0.3 ? 'bomb' : b < 0.6 ? 'tile wild' : 'hz') : a < 0.35 ? 'hz' : piece;
+    case 'dig': return r === 0 ? (b < 0.3 ? 'stone dig hard' : b < 0.42 ? 'stone dig ore-gold' : 'stone dig')
+      : top ? (b < 0.3 ? 'bank' : b < 0.4 ? 'stone dig ore-tnt' : b < 0.5 ? 'stone dig ore-gem' : piece)
+      : a < 0.35 ? 'stone dig' : a < 0.5 ? 'stone dig ore-gold' : piece;
+    case 'blitz': return r === 0 ? (b < 0.5 ? 'bank' : 'stone') : top ? (b < 0.3 ? 'tile k-D tmt' : b < 0.55 ? 'bank' : piece) : a < 0.3 ? 'bank' : piece;
     default: return r === 0 ? 'stone' : top ? (b < 0.3 ? 'bank' : b < 0.42 ? 'tile pwr' : piece) : a < 0.25 ? 'bank' : piece;   // classic
   }
 }
@@ -8297,12 +8815,12 @@ function rotDeco() {
         out += cell(DECO_CELL(kind, i, r, n, h), x, y, tilt);
       }
     }
-    const P = { classic: 18, daily: 22, amnesia: 14, bounty: 18, puzzle: 12, chaos: 22 }[kind] || 16;
+    const P = { classic: 18, daily: 22, amnesia: 14, bounty: 18, puzzle: 12, chaos: 22, dig: 16, blitz: 22 }[kind] || 16;
     for (let k = 0; k < P; k++) {
       const left = (h(k, 9) * 100).toFixed(1), dur = (6 + h(k, 4) * 6).toFixed(1), del = (h(k, 2) * 12).toFixed(1), o = (0.35 + h(k, 6) * 0.55).toFixed(2);
       if (kind === 'daily') out += `<i class="twk" style="left:${left}%;top:${(4 + h(k, 3) * (H - 140)).toFixed(0)}px;--o:${o};animation-duration:${(2 + h(k, 4) * 3).toFixed(1)}s;animation-delay:-${(h(k, 2) * 5).toFixed(1)}s">✦</i>`;
       else if (kind === 'amnesia' || kind === 'puzzle') out += `<i class="mote" style="left:${left}%;--o:${o};--rise:${H - 60}px;animation-duration:${dur}s;animation-delay:-${del}s">${kind === 'amnesia' ? DECO_LETTERS[Math.floor(h(k, 8) * DECO_LETTERS.length)] : '+'}</i>`;
-      else out += `<i class="bit" style="left:${left}%;--fall:${H + 10}px;--bc:${kind === 'chaos' ? (k % 2 ? '#ff4f9a' : '#ffc94a') : kind === 'bounty' ? '#ffc94a' : k % 3 ? '#f2e9d6' : '#58c4e0'};animation-duration:${dur}s;animation-delay:-${del}s;opacity:${o}"></i>`;
+      else out += `<i class="bit" style="left:${left}%;--fall:${H + 10}px;--bc:${kind === 'chaos' ? (k % 2 ? '#ff4f9a' : '#ffc94a') : kind === 'bounty' ? '#ffc94a' : kind === 'dig' ? (k % 2 ? '#ffd34d' : '#c98a55') : kind === 'blitz' ? (k % 3 ? '#c8f560' : '#f4ffd0') : k % 3 ? '#f2e9d6' : '#58c4e0'};animation-duration:${dur}s;animation-delay:-${del}s;opacity:${o}"></i>`;
     }
     d.innerHTML = out;
     return;
@@ -8328,6 +8846,8 @@ const MODE_BOARDS = {
   chaos: 'e e f.z e e e  e hz.! e e e e  tl.c p.h tr.a ud.o p.s e  p.b tr.o p.m p.b hz.! tl.y',
   amnesia: 'ban.q ban.z e f.a e ban.x  e e e e e e  e p.m e e p.t e  p.l p.e p.m p.o p.n p.s',
   bounty: 'e e e f.g f.o e  e e e e e e  e e tg.s tg.t tg.a tg+x3.r  gd.c gd.o gd.i gd.n p.a p.t',
+  dig: 'e e f.d f.i e e  b.g b.e b.m p.s p.o e  dg dg+au dg+hd dg+ck dg+gm dg  dg+hd dg+tn dg dg+au dg dg+hd',
+  blitz: 'e e f.r f+tm.u e e  e e e e e e  b.t b.i b.m b.e e e  p.f tm.a p.s p.t e e',
 };
 const modeBoard = (k, cells) => `<span class="ha-board" data-for="${k}" aria-hidden="true">${cells.trim().split(/\s+/).map(t => { const [c, l = ''] = t.split('.'); return c === 'p' ? `<i>${l}</i>` : `<i class="${c.replace(/\+/g, ' ')}">${l}</i>`; }).join('')}</span>`;
 function setVariant(v) {
@@ -10086,6 +10606,8 @@ function modeStats(B, v) {
     maxCombo: r.maxCombo || 0, bonusWords: r.bonusWords || 0, wildsUsed: (r.powers && r.powers.wild) || 0, taken: r.bannedHits || 0, box8: 1, rockWords: r.rockWords || 0, gemWords: r.gemWords || 0, mossGrown: r.mossGrown || 0,
     size: B.pzSize || 's', raw: B.bonusDone ? B.rawScore : B.score, box: pzBoxOf(B) };
   if (v === 'chaos') return { events: r.events, blasted: r.blasted, wilds: r.wilds, tilts: r.tilts };
+  if (v === 'dig') return { rockBroken: r.rockBroken || 0, oreGold: r.oreGold || 0, oreGems: r.oreGems || 0, oreTnt: r.oreTnt || 0, orePts: B.orePts || 0, digRises: r.digRises || 0, buried: !!B.buried };
+  if (v === 'blitz') return { timeAdded: Math.round(r.timeAdded || 0), timeTiles: r.timeTiles || 0, maxBlitz: r.maxBlitz || 0, freezes: (r.powers && r.powers.freeze) || 0, timeUp: !!B.timeUp };
   return {};
 }
 // Save the run you just played (once), and add its words to your all-time word stats.
@@ -10502,7 +11024,13 @@ function runBody(r, opt = {}) {
       ${rsTile('Words lit', +r.litWords || 0)}${rsTile('Crossings', +r.crossings || 0, '+50% each')}${rsTile('Tiles lit', +r.litTiles || 0, 'at the end')}${rsTile('Finish', r.timeUp ? "Time's up" : 'Box full')}${r.box8
         ? `${rsTile('Bonus words', +r.bonusWords || 0, r.bonusWords ? `score ×${fmtBX(PUZZLE_BONUS_X ** Math.min(40, +r.bonusWords || 0))}` : 'none this run')}${rsTile('Best combo', +r.maxCombo >= 2 ? `${+r.maxCombo} words` : '–', +r.maxCombo >= 2 ? `×${+(1 + COMBO_X * (+r.maxCombo - 1)).toFixed(2)}` : 'in one drop')}${rsTile('Wildcards', `${+r.wildsUsed || 0} used`)}${+r.rockWords || pzSizeOf(r.size) !== 's' ? rsTile('Against stones', +r.rockWords || 0, '+50% each') : ''}${+r.gemWords ? rsTile('Gem words', +r.gemWords, '×2, gold ×3') : ''}${+r.mossGrown ? rsTile('Moss grown', +r.mossGrown, 'squares') : ''}${rsTile('Box', PUZZLE_SIZES[pzSizeOf(r.size)].name, `${PUZZLE_SIZES[pzSizeOf(r.size)].n}×${PUZZLE_SIZES[pzSizeOf(r.size)].n} · points ×${PUZZLE_SIZES[pzSizeOf(r.size)].x}`)}${+r.taken ? rsTile('Already taken', +r.taken, 'words that went red') : ''}` : ''}</div>` : ''}
     ${r.variant === 'chaos' ? `<h3 class="rs-h rs-mh" style="${rcStyle('chaos')}"><i class="mi" data-i="chaos" aria-hidden="true"></i>Chaos Carnage</h3><div class="rs-grid">
-      ${rsTile('Rules faced', +r.events || 0)}${rsTile('Tiles blasted', +r.blasted || 0, 'by 💣 bombs')}${rsTile('Wildcards', +r.wilds || 0)}${rsTile('Tilts', +r.tilts || 0)}</div>` : ''}</div>`;
+      ${rsTile('Rules faced', +r.events || 0)}${rsTile('Tiles blasted', +r.blasted || 0, 'by 💣 bombs')}${rsTile('Wildcards', +r.wilds || 0)}${rsTile('Tilts', +r.tilts || 0)}</div>` : ''}
+    ${r.variant === 'dig' ? `<h3 class="rs-h rs-mh" style="${rcStyle('dig')}"><i class="mi" data-i="dig" aria-hidden="true"></i>Gold Rush</h3><div class="rs-grid">
+      ${rsTile('Rock broken', +r.rockBroken || 0)}${rsTile('Gold', +r.oreGold || 0, `${DIG_ORE.gold} each`)}${rsTile('Gems', +r.oreGems || 0, `${DIG_ORE.gem} each`)}${rsTile('TNT', +r.oreTnt || 0, 'went off')}
+      ${rsTile('Ore points', n0(r.orePts))}${rsTile('Rock rises', +r.digRises || 0, r.buried ? 'buried at the end' : '')}</div>` : ''}
+    ${r.variant === 'blitz' ? `<h3 class="rs-h rs-mh" style="${rcStyle('blitz')}"><i class="mi" data-i="blitz" aria-hidden="true"></i>Blitz</h3><div class="rs-grid">
+      ${rsTile('Time added', `${Math.round((+r.timeAdded || 0) / 1000)}s`)}${rsTile('Clock tiles', +r.timeTiles || 0, `+${BLITZ_TILE / 1000}s each`)}${rsTile('Best combo', +r.maxBlitz >= 2 ? `${+r.maxBlitz} words` : '–', +r.maxBlitz >= 2 ? `×${Math.min(2, 1 + 0.2 * (+r.maxBlitz - 1)).toFixed(1)}` : 'in a row')}
+      ${rsTile('Freezes', +r.freezes || 0)}${rsTile('Finish', r.timeUp ? "Time's up" : 'Stacked out')}</div>` : ''}</div>`;
 }
 // Copy-seed buttons, wherever they are.
 async function copyText(t) {
@@ -11101,7 +11629,9 @@ function pfClean(r) {
     list: (Array.isArray(r.list) ? r.list : []).slice(0, 400).filter(e => Array.isArray(e) && word(e[0])).map(e => [word(e[0]).toLowerCase(), num(e[1]), e[2] === 'v' || e[2] === 'f' ? e[2] : 'h']),
     place: num(r.place), players: num(r.players), timeUp: !!r.timeUp };
   for (const k of ['iceWords', 'fireWords', 'iceThawed', 'iceMelted', 'iceShattered', 'rotted', 'rottedWords', 'burned', 'forgot', 'memWords', 'bounties', 'bountyMax',
-    'bountyMissed', 'litWords', 'crossings', 'litTiles', 'rockWords', 'gemWords', 'mossGrown', 'events', 'blasted', 'wilds', 'tilts', 'box8', 'maxCombo', 'bonusWords', 'wildsUsed', 'taken', 'raw']) if (r[k] != null) o[k] = num(r[k]);
+    'bountyMissed', 'litWords', 'crossings', 'litTiles', 'rockWords', 'gemWords', 'mossGrown', 'events', 'blasted', 'wilds', 'tilts', 'box8', 'maxCombo', 'bonusWords', 'wildsUsed', 'taken', 'raw',
+    'rockBroken', 'oreGold', 'oreGems', 'oreTnt', 'orePts', 'digRises', 'timeAdded', 'timeTiles', 'maxBlitz', 'freezes']) if (r[k] != null) o[k] = num(r[k]);
+  if (r.buried) o.buried = true;
   if (o.variant === 'puzzle') { if (PUZZLE_SIZES[r.size]) o.size = r.size; const bx = pzBoxClean(r.box); if (bx) o.box = bx; }
   if (DAY_RE.test(r.day)) o.day = r.day;
   if (r.seed != null && Number.isFinite(+r.seed)) o.seed = (+r.seed) >>> 0;
@@ -11263,7 +11793,7 @@ const curStreak = () => { const x = getStats(), y = new Date(); y.setDate(y.getD
 /* Runs by mode: each mode has a colour (rows, charts, its name), History filters by mode and by how you
    played, and the chart compares one mode at a time. Dailies get their own chart: your place on each
    day's leaderboard, saved whenever the board loads (wordfall-dranks, synced with your account). */
-const MODE_COL = { classic: '#58c4e0', rot: '#e0736a', puzzle: '#6fe3c4', chaos: '#ff4f9a', amnesia: '#b8a7ff', bounty: '#ffc94a' };
+const MODE_COL = { classic: '#58c4e0', rot: '#e0736a', puzzle: '#6fe3c4', chaos: '#ff4f9a', amnesia: '#b8a7ff', bounty: '#ffc94a', dig: '#ff9a4d', blitz: '#c8f560' };
 const DAILY_COL = '#f1cf74', DRANK_KEY = 'wordfall-dranks';
 const runVar = r => MODES[r.variant] ? r.variant : 'classic';
 const runKind = r => r.ranked || r.mode === 'ranked' ? 'ranked' : r.mode === 'daily' ? 'daily' : r.mode === 'bot' || r.mode === 'online' ? 'multi' : 'solo';
@@ -11712,7 +12242,7 @@ function showSettings() { openPage('settings'); }
 /* ---------- Guide page ---------- */
 let guideCh = 'start';
 const GUIDE_CH = [['start', 'Getting started'], ['scoring', 'Scoring and keys'], ['rot', 'Rot & Thaw'], ['amnesia', 'Amnesia'], ['bounty', 'Bounty'],
-  ['puzzle', 'Puzzle Box'], ['chaos', 'Chaos Carnage'], ['rules', 'Full rules']];
+  ['puzzle', 'Puzzle Box'], ['chaos', 'Chaos Carnage'], ['dig', 'Gold Rush'], ['blitz', 'Blitz'], ['rules', 'Full rules']];
 const SCORING_HTML = `<dl class="rules">
   <dt><i></i><i></i><i></i></dt><dd>3 across, banked</dd><dd class="p">30</dd>
   <dt><i></i><i></i><i></i><i></i></dt><dd>4 across, banked</dd><dd class="p">60</dd>
@@ -11815,7 +12345,8 @@ function showSoloEnd(newBest, unlocked = []) {
     kind: 'solo', mode: game.mode, rot: game.variant === 'rot', v: game.variant, rec: game.recorded, score: B.score, words: B.words, time: B.elapsed,
     best: game.best, newBest, unlocked, quests: questNews(), wotd: B.wotd, wotdHit: B.wotdHit, wotdLbl: wotdLabel(), share: soloShareText(),
     bonusN: B.variant === 'puzzle' ? B.bonusN : null,
-    head: newBest ? 'New best!' : game.variant === 'puzzle' ? (B.timeUp ? "Time's up" : 'Box full') : B.placed ? 'Stacked out' : 'Game over',
+    head: newBest ? 'New best!' : game.variant === 'puzzle' ? (B.timeUp ? "Time's up" : 'Box full') : game.variant === 'blitz' && B.timeUp ? "Time's up"
+      : game.variant === 'dig' && B.buried ? 'Buried' : B.placed ? 'Stacked out' : 'Game over',
   });
 }
 function showBattleEnd(ranked, place, reason, unlocked) {
@@ -12721,7 +13252,7 @@ function playStep(s, t, spb) {
     return;
   }
   playCues(s, t, spb, 45);
-  const ms = { puzzle: playPuzzle, bounty: playBounty, chaos: playChaos, amnesia: playAmnesia }[music.mode];
+  const ms = { puzzle: playPuzzle, bounty: playBounty, chaos: playChaos, amnesia: playAmnesia, dig: playDig, blitz: playBlitz }[music.mode];
   if (ms) { ms(s, t, spb); return; }
   const st = s % 16, ch = CHORDS[Math.floor((s % 64) / 16)], k = music.key;
   if (music.danger && (st === 0 || st === 3)) thump(t, st === 0 ? 0.7 : 0.45);
@@ -12932,6 +13463,73 @@ function playAmnesia(s, t, spb) {
   if (!music.swelled && music.swellLeft > 0.4 && music.swellLeft < 3.2) { music.swelled = true; riser(t, music.swellLeft, 0.026, 400, 2400); }
   if (music.forget) { music.forget = 0; const c = music.ctx, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(1200, t); o.frequency.exponentialRampToValueAtTime(260, t + 0.6); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.7); o.connect(g); g.connect(music.out); o.start(t); o.stop(t + 0.75); }
 }
+// Gold Rush: a mining-town hoedown in E minor (Em, C, D, B). A minecart rattles along underneath: boom-chick bass, a
+// clickety-clack on the rails and a banjo picking through the chords, then a harmonica tune once the ore starts
+// paying. It gets busier the deeper you dig (music.mi runs 0 → 1), the rails rumble in the seconds before rock
+// rises, and every rise lands with a boom.
+MODE_SONGS.dig = { chords: [{ r: 40, t: 3 }, { r: 36, t: 4 }, { r: 38, t: 4 }, { r: 35, t: 4 }],
+  tune: [76, 0, 79, 76, 74, 0, 71, 0, 72, 0, 76, 72, 71, 0, 0, 0, 74, 0, 78, 74, 72, 0, 69, 0, 71, 0, 75, 78, 76, 0, 0, 0],
+  roll: [0, 7, 12, 0, 7, 12, 'T', 7] };
+function playDig(s, t, spb) {
+  const D = MODE_SONGS.dig, st = s % 16, bar = Math.floor((s % 64) / 16), ch = D.chords[bar], k = music.key, f = music.mi || 0, r = ch.r + k;
+  if (music.danger && (st === 0 || st === 3)) thump(t, st === 0 ? 0.6 : 0.4);
+  // Boom-chick: root and fifth on the beat, a brushed snare on two and four.
+  if (st % 4 === 0) tone('triangle', mtof(r - 12 + (st % 8 ? 7 : 0)), t, spb * 2.6, 0.22);
+  if (st === 0 || st === 8) thump(t, 0.42);
+  if (st === 4 || st === 12) { noiseHit(t, 0.09, 0.09, 2600, 'bandpass'); noiseHit(t, 0.03, 0.035, 7000, 'highpass'); }
+  // The minecart on the rails: clickety-clack into every bar, and into every half bar once you're deep.
+  if (st === 14 || st === 15 || (f > 0.45 && (st === 6 || st === 7))) noiseHit(t, 0.025, 0.05, 4200, 'bandpass');
+  if (st % 2 === 1) noiseHit(t, 0.015, 0.018 + 0.012 * f, 9000, 'highpass');
+  // Banjo roll: a bright pluck through the chord in eighths (sixteenths once you're deep).
+  if (st % 2 === 0 || f > 0.6) {
+    const o = D.roll[(st >> (f > 0.6 ? 0 : 1)) % 8], q = mtof(r + 24 + (o === 'T' ? ch.t + 12 : o));
+    stab('square', q, t, spb * 0.7, 0.026, 3200); tone('triangle', q, t, spb * 0.45, 0.025);
+  }
+  // A pickaxe ringing on the backbeat once you're a few layers down.
+  if (f > 0.25 && st === 12) { tone('square', 1760, t, 0.06, 0.012); tone('sine', 2637, t, 0.18, 0.016); tone('sine', 3951, t, 0.08, 0.006); }
+  // The harmonica tune, from the second time round (or as soon as the first ore pays out).
+  if ((s >= 64 || music.digGot) && st % 2 === 0) {
+    const n = D.tune[Math.floor((s % 64) / 2)];
+    if (n) { const q = mtof(n + k); stab('square', q, t, spb * 1.7, 0.034, 1900); stab('sawtooth', q, t, spb * 1.4, 0.012, 1200); }
+  }
+  // The rails rumble before rock rises; the rise lands with a boom.
+  if (music.digWarn && st % 4 === 0) { tom(t, 70 + 10 * (st / 4), 0.12); noiseHit(t, 0.3, 0.03, 160, 'lowpass'); }
+  if (music.digRose) { music.digRose = 0; thump(t, 0.8); noiseHit(t, 1.2, 0.12, 140, 'lowpass'); crash(t + spb * 2, 0.04); }
+}
+// Blitz: a breakbeat against the clock in A minor (Am, F, G, E). A clock ticks through it, the arpeggio and drums pile
+// on as the clock runs down (music.mi runs 0 → 1), the last 10 seconds bring a heartbeat and an alarm, and while
+// Freeze holds the clock the drums drop out and the music hangs in the air.
+MODE_SONGS.blitz = { chords: [{ r: 45, t: 3 }, { r: 41, t: 4 }, { r: 43, t: 4 }, { r: 40, t: 4 }],
+  arp: [0, 7, 12, 'T', 12, 7, 'T', 7, 0, 7, 12, 'T', 19, 'T', 12, 7] };
+function playBlitz(s, t, spb) {
+  const Z = MODE_SONGS.blitz, st = s % 16, bar = Math.floor((s % 64) / 16), ch = Z.chords[bar], k = music.key, f = music.mi || 0, r = ch.r + k;
+  const ar = o => o === 'T' ? ch.t + 12 : o;
+  if (music.bzFrozen) {
+    // Time stands still: a held chord, a slow glassy arpeggio, and the clock goes quiet.
+    if (st === 0) { pad([r + 12, r + 12 + ch.t, r + 19, r + 24].map(mtof), t, spb * 16, 0.04, 2200); tone('triangle', mtof(r - 12), t, spb * 16, 0.12); }
+    if (st % 4 === 0) { const q = mtof(r + 36 + ar(Z.arp[st])); tone('sine', q, t, spb * 4, 0.035); tone('sine', q * 2.76, t, spb, 0.008); }
+    return;
+  }
+  if (music.danger && (st === 0 || st === 3)) thump(t, st === 0 ? 0.6 : 0.4);
+  // Breakbeat: kick, kick-snare and ghost notes; a snare roll into every fourth bar once the clock is low.
+  if (st === 0 || st === 6 || st === 10) kick(t);
+  if (st === 4 || st === 12) { noiseHit(t, 0.11, 0.13, 2000, 'bandpass'); noiseHit(t, 0.04, 0.06, 6500, 'highpass'); }
+  if (f > 0.3 && (st === 7 || st === 15)) noiseHit(t, 0.05, 0.04, 2200, 'bandpass');
+  if (f > 0.55 && bar === 3 && st >= 12) noiseHit(t, 0.06, 0.05 + 0.015 * (st - 12), 2400, 'bandpass');
+  // The clock: tick and tock on the eighths, sixteenths once time is short.
+  if (st % 2 === 0 || f > 0.7) tone('sine', st % 4 === 0 ? 1900 : 1400, t, 0.03, st % 4 === 0 ? 0.03 : 0.02);
+  // Driving bass in eighths.
+  if (st % 2 === 0) stab('sawtooth', mtof(r - 12 + (st % 8 === 6 ? 12 : 0)), t, spb * 1.6, 0.09, 700 + 900 * f);
+  // The arpeggio, brighter and busier as the clock falls.
+  if (st % 2 === 0 || f > 0.4) stab('square', mtof(r + 24 + ar(Z.arp[st])), t, spb * 0.7, 0.022 + 0.012 * f, 2400 + 2600 * f);
+  // A chord hit on the downbeat of every bar.
+  if (st === 0) [12, 12 + ch.t, 19].forEach(n => stab('sawtooth', mtof(r + n), t, spb * 3, 0.02 + 0.012 * f, 2000));
+  // The last 10 seconds: a heartbeat and a two-note alarm.
+  if (music.bzLate) {
+    if (st === 0 || st === 3 || st === 8 || st === 11) thump(t, 0.5);
+    if (st === 0 || st === 8) { tone('square', 1320, t, spb * 1.5, 0.022); tone('square', 990, t + spb * 2, spb * 1.5, 0.02); }
+  }
+}
 // Results: a laid-back chill-hop groove for the end screen. Same chords as the main theme
 // (A minor, F, C, G) in softer, jazzier voicings, swung hats, a warm sub bass, electric-piano
 // comping and vinyl crackle. After four bars the main melody comes back on a soft lead with a
@@ -13047,7 +13645,7 @@ function musicTick() {
   }
   // The newer modes: how far in (Puzzle Box's clock, Amnesia's letters), what's up (Bounty's bounties, Chaos's rule).
   const live2 = !titleShown() && !!B && !game.over && B.phase !== 'over';
-  music.mode = live2 && ['puzzle', 'bounty', 'chaos', 'amnesia'].includes(game.variant) ? game.variant : null;
+  music.mode = live2 && ['puzzle', 'bounty', 'chaos', 'amnesia', 'dig', 'blitz'].includes(game.variant) ? game.variant : null;
   // Puzzle Box goes by the round clock, so a battle's shared 5:00 counts too.
   if (music.mode === 'puzzle') {
     const left = puzzleLeft(B); music.mi = left === Infinity ? Math.min(1, B.elapsed / PUZZLE_MS) : Math.min(1, Math.max(0, 1 - left / PUZZLE_MS));
@@ -13073,8 +13671,19 @@ function musicTick() {
     if (n > (music.amnN ?? n)) { music.forget = 1; music.swelled = false; }
     const nx = B.phase === 'play' ? B.amnesiaNext() : null;
     music.amnN = n; music.mi = Math.min(1, n / 18); music.swellLeft = nx ? nx.left / 1000 : 99;
+  } else if (music.mode === 'dig') {
+    music.mi = Math.min(1, B.digDepth / 10);
+    music.digWarn = B.phase === 'play' && B.digNext() <= DIG_WARN;
+    if (B.digDepth > (music.digD ?? B.digDepth)) music.digRose = 1;
+    music.digD = B.digDepth;
+    if ((B.run.oreGold || 0) + (B.run.oreGems || 0) > 0) music.digGot = 1;
+  } else if (music.mode === 'blitz') {
+    music.mi = Math.min(1, Math.max(0, 1 - B.clock / BLITZ_START));
+    music.bzFrozen = B.frozen > 0; music.bzLate = !music.bzFrozen && B.clock <= BLITZ_WARN;
   }
   if (!music.mode) { music.bN = 0; music.rule = ''; music.amnN = undefined; music.warned = music.swelled = false; }
+  if (music.mode !== 'dig') { music.digD = undefined; music.digWarn = false; music.digGot = 0; music.digRose = 0; }
+  if (music.mode !== 'blitz') music.bzFrozen = music.bzLate = false;
   if (music.mode !== 'puzzle') { music.pzLoop = 0; music.pzLit = music.pzMossN = music.pzGemN = undefined; music.pzChime = music.pzRustle = music.pzGlint = 0; }
   // What the board is doing, for the cues.
   const busy = !titleShown() && !!B && !game.over && B.phase !== 'over';
@@ -13084,7 +13693,7 @@ function musicTick() {
   if (music.playing) {
     const TS = 2 + 22 * (music.fS || 0) + (music.lateS ? 6 : 0), TW = -2 + 10 * (music.fW || 0) + (music.lateW ? 6 : 0);
     const rot = !music.season ? 0 : Math.round(TS * (1 - music.mixW) + TW * music.mixW);
-    const mi = music.mi || 0, base = { puzzle: 120 + Math.round(10 * mi) + (mi >= 0.8 ? 10 : 0), bounty: 112 + Math.round(10 * mi), chaos: 118 + (music.rule ? 12 : 0) + (music.rule === 'hyper' ? 16 : 0), amnesia: 90 + Math.round(10 * mi) }[music.mode] || 116;
+    const mi = music.mi || 0, base = { puzzle: 120 + Math.round(10 * mi) + (mi >= 0.8 ? 10 : 0), bounty: 112 + Math.round(10 * mi), chaos: 118 + (music.rule ? 12 : 0) + (music.rule === 'hyper' ? 16 : 0), amnesia: 90 + Math.round(10 * mi), dig: 104 + Math.round(12 * mi), blitz: 132 + Math.round(24 * mi) - (music.bzFrozen ? 44 : 0) }[music.mode] || 116;
     const want = music.results ? 84 : titleShown() ? 104 : base + Math.max(-6, Math.min(32, Math.round((game.me.speedX() - 1) * 8))) + (game.me.rush > 0 ? 14 : 0) + (fin ? 18 : 0) + rot;
     // Glide to the new tempo over about half a second instead of jumping.
     music.bpm += (want - music.bpm) * (Math.abs(want - music.bpm) < 0.5 ? 1 : 0.12);
