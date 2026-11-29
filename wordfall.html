@@ -3011,7 +3011,7 @@ html.ingame .g-scene{display:block}
   --th-p-bg:#050806f2;--th-p-bd:4px solid #39ff88;--th-p-rad:0;--th-p-sh:inset 0 0 0 4px #050806,inset 0 0 0 6px #1b6b3e;--th-p-clip:none;
   --th-b-bg:#050806;--th-b-bd:3px solid #2b2b33;--th-b-rad:0;--th-b-sh:0 0 #0000;--th-b-clip:none;
   --th-i-bg:#050806;--th-i-bd:1px solid #1b3a24;--th-i-rad:0;--th-cap-bg:#050806;--th-cap-bd:4px solid #1b6b3e;--th-cap-fg:#39ff88;
-  --th-play-bg:#ff4fd8;--th-play-fg:#050806;--th-play-bd:0 solid #0000;--th-play-rad:0;--th-play-sh:0 6px 0 #8a2070;--th-play-clip:none;--th-play-ls:.04em;
+  --th-play-bg:#ff4fd8;--th-play-fg:#050806;--th-play-bd:0 solid #0000;--th-play-rad:12px;--th-play-sh:0 6px 0 #8a2070;--th-play-clip:none;--th-play-ls:.04em;
   --th-season:#39ff88;--th-season-sh:3px 3px 0 #1b6b3e;--th-tag:#ffe14a;--th-tag-sh:2px 2px 0 #3a3000;
   --th-g-bg:#050806;--th-g-rad:0;--th-g-brad:0;--th-g-sh:inset 0 0 0 2px #050806,inset 0 0 0 3px #1b6b3e;--th-g-dim:radial-gradient(ellipse 44% 58% at 50% 50%,#050806c0,transparent 80%)}
 html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;pointer-events:none;background:repeating-linear-gradient(#ffffff06 0 2px,transparent 2px 4px)}
@@ -8715,6 +8715,24 @@ function gmFit() {
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (!$('#modesPage').hidden) gmFit(); });
 }
 addEventListener('resize', () => { if (!$('#modesPage').hidden) gmFit(); });
+// Today's best, Streak and Today's rank: a value too wide for its box shrinks to fit instead of being cut off
+// (the pixel themes' fonts are wide). Its line keeps the same height, so the box never changes size.
+function fitStat(el) {
+  el.style.fontSize = el.style.lineHeight = '';
+  const W = el.clientWidth; if (!W || !el.textContent.trim()) return;
+  const r = document.createRange(); r.selectNodeContents(el);
+  const need = r.getBoundingClientRect().width / W; if (need <= 0.99) return;
+  const f0 = parseFloat(getComputedStyle(el).fontSize);
+  el.style.lineHeight = el.getBoundingClientRect().height + 'px';
+  el.style.fontSize = Math.max(9, Math.floor(f0 * 0.96 / need * 2) / 2) + 'px';
+}
+{
+  const stats = [...document.querySelectorAll('.pd-stats b')], fitAll = () => stats.forEach(fitStat);
+  const ro = new ResizeObserver(fitAll), mo = new MutationObserver(fitAll);
+  stats.forEach(b => { ro.observe(b.parentElement); mo.observe(b, { childList: true, characterData: true, subtree: true }); });
+  new MutationObserver(fitAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
+  if (document.fonts) { document.fonts.addEventListener('loadingdone', fitAll); document.fonts.ready.then(fitAll); }
+}
 new MutationObserver(() => { if ($('#modesPage').hidden && GMP.w) gmpStop(); }).observe($('#modesPage'), { attributes: true, attributeFilter: ['hidden'] });
 $('#gmBack').onclick = () => { closeOv(true); const pc = $('#playCard'); pc.classList.remove('flash'); void pc.offsetWidth; pc.classList.add('flash'); $('#tPlay').focus({ preventScroll: true }); };
 function showPicker() {
