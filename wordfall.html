@@ -3062,7 +3062,7 @@ const BOUNTY_WORDS = ('cat dog sun sea tea ten net pin tin ant art arm ear eat o
 const PUZZLE_MS = 300000;                // the clock (solo, and a battle's round)
 const PUZZLE_WARN_MS = 60000;            // the one-minute warning
 // Three box sizes. A smaller box starts with fewer wildcards but a bigger points multiplier; the bigger
-// boxes have stones dropped in (up to `stones`, in clumps) to build around. Today's drop is always Small.
+// boxes have stones dropped in (up to `stones`, in clumps) to build around. Today's drop takes the size the date rolls (dailyPzSize).
 const PUZZLE_SIZES = {
   // Pre-placed blocks: stones (about 15% of Medium and Large), gem squares, and moss blocks that spread.
   // Small gets far fewer of each, but all three kinds.
@@ -3235,6 +3235,11 @@ function dailyDayOf(seed) {
 const runWotd = seed => pickWotd(hashStr('wordfall-wotd:' + (dailyDayOf(seed) || seed)));
 // Today's drop's word. On a Puzzle Box day it's the box's first bonus word (4 letters), the same for everyone;
 // otherwise the 6-letter word of the day.
+// A Puzzle Box day's box size, rolled from the date (29 Nov 2026 rolls Medium).
+const dailyPzSize = day => PZ_KEYS[hashStr('wordfall-pzsize:' + day) % PZ_KEYS.length];
+// Today's drop on the leaderboard: the box size on a Puzzle Box day (every run that day used the same box), else the speed.
+const dayTag = sp => { const t = todayStr(); if (dailyVariant(t) !== 'puzzle') return paceTag(sp);
+  const S = PUZZLE_SIZES[dailyPzSize(t)]; return `<span class="ptag p-box" title="Today's drop: the ${S.name} box (${S.n}×${S.n})">${S.name}</span>`; };
 const dailyWord = day => { if (dailyVariant(day) !== 'puzzle') return pickWotd(hashStr('wordfall-wotd:' + day));
   const l = bonusPool(PUZZLE_BONUS_FROM).filter(w => DICT.has(w)); return l.length ? l[(hashStr('wordfall-pzbonus:' + day) >>> 0) % l.length] : 'word'; };
 // What a run's copy-seed button copies: its seed words, or "#" and its seed number.
@@ -4847,7 +4852,7 @@ function startSoloNow(mode, boot = false, opt = {}) {
   const day = todayStr();
   const seed = mode === 'daily' ? hashStr('wordfall3:' + day) : pickSeed();
   const v = mode === 'daily' ? dailyVariant(day) : variant;
-  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? 's' : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : seedWords, seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
+  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : seedWords, seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
   game.wotd = mode === 'daily' ? dailyWord(day) : runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   game.best = +(store.get('wordfall-best') || 0);
@@ -6646,7 +6651,7 @@ const HOWTO_HTML = `
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
       <li><b>🧠 Amnesia:</b> J, Q, X and Z never fall, and every 30 seconds another letter is forgotten (uncommon ones first; A and E never). Forgotten letters already on your board glow purple, and words using them score <b>×1.5</b>.</li>
       <li><b>🎯 Bounty:</b> up to three bounty words show above the board, each with a 45s timer. Spell one (it can sit inside a longer word) to claim it: that word scores ×2 to ×4, and your <b>bounty multiplier</b> on every point goes up by 0.5 (1 for five letters). A bounty that gets away takes 0.5 off. In battles, claiming one sends stones to the leader.</li>
-      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones, about 15% of the box, on the floor or hanging in the air, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and moss blocks that grow new moss into an empty square around them every 30 seconds, and the new moss spreads too; Small gets fewer of each), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell (on its own or inside a longer word) gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. Today's drop always uses the Small box. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
+      <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones, about 15% of the box, on the floor or hanging in the air, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and moss blocks that grow new moss into an empty square around them every 30 seconds, and the new moss spreads too; Small gets fewer of each), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell (on its own or inside a longer word) gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. On Today's drop the date picks the box size, the same for everyone. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
       <li><b>🌀 Chaos Carnage:</b> every 35 seconds a rule takes over for 25: Tilt, Bombs, Backwards, Wildcards, Giants, Vowel drought, Hyper, Jackpot or Rockslide. The panel above the board shows it, and a chip warns you 5 seconds ahead. Hazards build half as fast.</li>
       <li><b>❄ Rot &amp; Thaw mode</b> (pick it on the menu for Practice, Vs bots or Online; Today's drop sometimes rolls it): the seasons turn every 40s. <b>Blizzards</b> slow the drops, put a fragile <b>ice letter</b> in every piece (it holds one letter, a second shatters it) and snow over the letters already on the board. Ice counts at the <b>thaw</b>, where its words score <b>×1.5</b>. <b>Summer</b> speeds up and <b>rots</b> banked words into rubble, fastest next to the burning red <i class="rotchip"></i> <b>rot tiles</b>. Score a word with a rot tile to earn 🔥 <b>Ignite</b>, the only power: the ignited block burns away rot it touches, melts ice, and its words score <b>×3</b>. The <b>Tutorial</b> button on the menu walks you through it.</li>
       <li><b>Shop:</b> pick up letter skins (free for now) and choose a look for each letter in Inventory. Words you line up still turn gold and power-up letters still glow, so the board stays easy to read.</li>
@@ -7676,15 +7681,15 @@ function drawTutCard(tc) {
 function paceOk(p) { return paceLock(paceOf(p)) ? PACE_KEYS.find(k => !paceLock(k)) || 'slow' : paceOf(p); }
 // − slower, + faster; the middle shows the speed and its points bonus.
 // v: the mode it's for. Puzzle Box always plays at Slow, so there the − and + pick the box size instead
-// (fixed at Small on Today's drop: daily, true).
+// (fixed on Today's drop, where the date picks it: daily, true).
 let pzSize = pzSizeOf(store.get('wordfall-pzsize'));
 function paceSeg(v = variant, daily = false) {
   if (v === 'puzzle') {
-    const cur = daily ? 's' : pzSize, i = PZ_KEYS.indexOf(cur), S = PUZZLE_SIZES[cur];
+    const cur = daily ? dailyPzSize(todayStr()) : pzSize, i = PZ_KEYS.indexOf(cur), S = PUZZLE_SIZES[cur];
     const mid = `<span class="pst-v" aria-live="polite"><b>${S.name}</b><small>${S.n}×${S.n} box</small></span>`;
     if (daily) {
       const gap = '<span class="pst-b pst-gap" aria-hidden="true"></span>';
-      return `<div class="pace-step pst-fixed" role="group" aria-label="Box size: Small, 8 by 8" data-mode="pzd">${gap}${mid}${gap}</div>`;
+      return `<div class="pace-step pst-fixed" role="group" aria-label="Box size: ${S.name}, ${S.n} by ${S.n}" data-mode="pzd">${gap}${mid}${gap}</div>`;
     }
     const side = (d, sym) => {
       const k = PZ_KEYS[i + d], lbl = !k ? `Already the ${d < 0 ? 'smallest' : 'largest'} box` : `${d < 0 ? 'Smaller' : 'Bigger'} box: ${PUZZLE_SIZES[k].name}, ${PUZZLE_SIZES[k].n} by ${PUZZLE_SIZES[k].n}`;
@@ -8236,7 +8241,7 @@ async function renderBoard() {
     const who = lbWho(r, ps[r.id] || {}, r.id === lb.uid); who.classList.add('big');
     const sc = document.createElement('b'); sc.className = 'lb-sc'; sc.textContent = r.score.toLocaleString(); if (all) sc.insertAdjacentHTML('beforeend', accIcon());
     const step = document.createElement('span'); step.className = 'lb-step'; step.textContent = rk;
-    col.append(who, sc); if (r.sp) col.insertAdjacentHTML('beforeend', paceTag(r.sp)); col.append(step); pod.appendChild(col);
+    col.append(who, sc); if (r.sp) col.insertAdjacentHTML('beforeend', dayTag(r.sp)); col.append(step); pod.appendChild(col);
   }
   list.innerHTML = '';
   for (const r of show) {
@@ -8247,7 +8252,7 @@ async function renderBoard() {
     li.className = `tb-row r${r.rank}` + (me ? ' me' : ''); pfLink(li, r, ps[r.id]);
     const rk = document.createElement('span'); rk.className = 'tb-rk'; rk.textContent = r.rank;
     const sc = document.createElement('span'); sc.className = 'tb-sc'; sc.textContent = r.score.toLocaleString(); if (all) sc.insertAdjacentHTML('beforeend', accIcon());
-    if (r.sp) sc.insertAdjacentHTML('afterbegin', paceTag(r.sp));
+    if (r.sp) sc.insertAdjacentHTML('afterbegin', dayTag(r.sp));
     li.append(rk, lbWho(r, ps[r.id] || {}, me), sc);
     list.appendChild(li);
   }
@@ -9924,7 +9929,7 @@ function renderLbPage() {
 function renderHomeLb(tRows, ti) {
   const ol = $('#hbLb'); if (!ol) return;
   const row = (d, i, me) => `<li class="lbr-row r${i + 1}${me ? ' me' : ''}" data-id="${esc(d.id)}" tabindex="0" title="See ${me ? 'your' : 'their'} profile"><span class="lbr-rk">${i + 1}</span>${iconHTML(me ? myIcon : d.icon || 'tile', 'sm')}`
-    + `<span class="lbr-who"><span class="lbr-nm">${me ? 'You' : esc(d.name || 'Player')}</span><span class="lbr-sc">${n0(d.daily)}${paceTag(d.dp)}</span></span></li>`;
+    + `<span class="lbr-who"><span class="lbr-nm">${me ? 'You' : esc(d.name || 'Player')}</span><span class="lbr-sc">${n0(d.daily)}${d.dp ? dayTag(d.dp) : ''}</span></span></li>`;
   ol.innerHTML = tRows.slice(0, 3).map((d, i) => row(d, i, d.id === lb.uid)).join('') + (ti >= 3 ? `<li class="lbr-gap" aria-hidden="true"></li>${row(tRows[ti], ti, true)}` : '')
     + (ti < 0 && tRows.length ? `<li class="lbr-gap" aria-hidden="true"></li><li class="lbr-row me none"><span class="lbr-rk">–</span>${iconHTML(myIcon, 'sm')}<span class="lbr-who"><span class="lbr-nm">You</span><span class="lbr-sc lbr-x">Not on today's board yet</span></span></li>` : '');
   setText($('#hbLbNote'), tRows.length ? '' : "No scores yet today. Play Today's drop to set the first one.");
