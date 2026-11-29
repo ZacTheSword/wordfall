@@ -902,10 +902,19 @@ html:not(.ingame) #app{content-visibility:hidden}
 .dif{--dc:#62d68a;display:inline-flex;align-items:center;gap:6px;height:20px;box-sizing:border-box;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--dc) 55%,transparent);background:color-mix(in srgb,var(--dc) 13%,#0d0b1f);color:var(--dc);font:800 9.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .dif[data-d="mid"]{--dc:#ffb547}.dif[data-d="hard"]{--dc:#ff5f6d}
 .gm-dif{display:grid;place-items:center;height:20px}
-.gm-mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
-.gm-mx{display:flex;align-items:center;gap:7px;min-width:0;font:700 12px var(--f-ui);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gm-mx .mi{width:22px;height:22px;border-radius:5px;font-size:12px}
-.gm-mx.out{opacity:.4}.gm-mx.out .mi{filter:grayscale(1)}
+.gm-mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gm-mx{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 10px 7px 7px;border-radius:10px;background:#ffffff0b;border:1px solid color-mix(in srgb,var(--rc) 30%,#ffffff14);font:800 14.5px var(--f-ui);color:var(--fg);cursor:pointer;transition:opacity .15s,background .15s,border-color .15s,transform .1s}
+.gm-mx>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-mx .mi{width:32px;height:32px;border-radius:8px;font-size:16px;transition:filter .15s}
+.gm-mx:hover{background:#ffffff16;border-color:color-mix(in srgb,var(--rc) 60%,transparent)}
+.gm-mx:active{transform:scale(.97)}
+.gm-mx:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gm-mx.off{opacity:.42;background:transparent;border-style:dashed;border-color:#ffffff26}
+.gm-mx.off>span{text-decoration:line-through;text-decoration-thickness:2px}
+.gm-mx:is(.off,.lk) .mi{filter:grayscale(1)}
+.gm-mx.lk{opacity:.3;cursor:not-allowed;background:transparent}
+.gm-bh small{display:block;margin-top:3px;font:600 11.5px var(--f-ui);letter-spacing:0;text-transform:none;color:color-mix(in srgb,var(--muted) 80%,transparent)}
+.gm-bh b{color:var(--fg);font-weight:700}
 .gm-pz .tc-k b{margin-left:6px;color:var(--muted);font-weight:600}
 #gmCards.tight .gm-dif .dif{padding:0 5px;letter-spacing:.02em;font-size:8.5px}
 /* SEED: type words to pin the pieces and bonus word; empty means a random seed each game. */
@@ -5601,7 +5610,8 @@ let pickMode = variant; // the mode the play card shows; a coming-soon pick is n
 // Random: each Practice or Vs game plays a mode picked at random from the ones you've unlocked (never Today's drop or
 // Ranked), always on a random seed. Speed is for every mode but Puzzle Box, which plays at the box size you pick.
 let randomPick = store.get('wordfall-random') === '1';
-const randPool = () => MODE_KEYS.filter(k => !isSoon(k) && has(k));
+const randOff = new Set((() => { try { const a = JSON.parse(store.get('wordfall-random-off') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } })());
+const randPool = () => MODE_KEYS.filter(k => !isSoon(k) && has(k) && !randOff.has(k));
 const runSeed = () => randomPick ? '' : seedWords;   // Random games never use the seed box
 let randLast = '';   // the mode Random picked last, so the next pick is a different one
 const PLAY_MODES = ['daily', 'practice', 'bot', 'online', 'ranked'];
@@ -8763,13 +8773,28 @@ const GM_BLOCKS = {
 };
 const gmTile = t => `<span class="rg-art gm-tl" aria-hidden="true">${rgArt([t]).replace(/^<div class="rg-row">|<\/div>$/g, '')}</span>`;
 // The details beside the picked card's well.
+const gmMixN = n => `${n} mode${n === 1 ? '' : 's'}`;
+// Random's details: clicking a mode leaves it out of the mix (or puts it back). At least one mode always stays in.
+function gmMixToggle(el) {
+  const q = el.dataset.mx; if (!q || el.classList.contains('lk')) { nope(el); return; }
+  if (!randOff.has(q) && randPool().length <= 1) { nope(el); toast('Random needs at least one mode in the mix', ''); return; }
+  if (randOff.has(q)) randOff.delete(q); else randOff.add(q);
+  store.set('wordfall-random-off', JSON.stringify([...randOff]));
+  const off = randOff.has(q);
+  el.classList.toggle('off', off); el.setAttribute('aria-checked', String(!off));
+  el.title = off ? `${MODES[q].name} is left out. Click to put it back.` : `Click to leave ${MODES[q].name} out`;
+  const n = randPool().length; document.querySelectorAll('.gm-mixn').forEach(b => setText(b, gmMixN(n)));
+  sfx('blip');
+  renderModesPage();
+}
 function gmMore(k) {
   const dv = dailyVariant(todayStr()), m = k === 'daily' ? dv : k;
   const desc = k === 'ranked' ? 'Rated matches against other players and ranked bots, with tiers to climb each season.'
     : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces and bonus word for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
   if (k === 'random') { const pool = randPool();
     return `<span class="gm-mh">Random</span><span class="gm-mt">${esc(GM_TAG.random)}</span><span class="gm-md">${esc(RANDOM_DESC)}</span>
-    <span class="gm-bl"><span class="gm-bh">In the mix · ${pool.length} mode${pool.length === 1 ? '' : 's'}</span><span class="gm-mix">${MODE_KEYS.filter(q => !isSoon(q)).map(q => `<span class="gm-mx${pool.includes(q) ? '' : ' out'}" title="${esc(pool.includes(q) ? MODES[q].name : lockMsg(q))}"><i class="mi" data-i="${q}" aria-hidden="true"></i>${esc(QS_SHORT[q] || MODES[q].name)}</span>`).join('')}</span></span>`; }
+    <span class="gm-bl"><span class="gm-bh">In the mix · <b class="gm-mixn">${gmMixN(pool.length)}</b><small>Click a mode to leave it out</small></span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${MODE_KEYS.filter(q => !isSoon(q)).map(q => { const lk = !has(q), off = randOff.has(q);
+      return `<span class="gm-mx${lk ? ' lk' : off ? ' off' : ''}" data-mx="${q}" role="checkbox" aria-checked="${!lk && !off}"${lk ? ' aria-disabled="true"' : ''} tabindex="0" title="${esc(lk ? lockMsg(q) : off ? `${MODES[q].name} is left out. Click to put it back.` : `Click to leave ${MODES[q].name} out`)}"><i class="mi" data-i="${q}" aria-hidden="true"></i><span>${esc(QS_SHORT[q] || MODES[q].name)}</span></span>`; }).join('')}</span></span>`; }
   const bl = GM_BLOCKS[m] || [];
   return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}${k === 'ranked' ? '' : diffTag(m)}</span><span class="gm-md">${esc(desc)}</span>
     ${bl.length ? `<span class="gm-bl"><span class="gm-bh">${k === 'daily' ? `${esc(MODES[m].name)}: blocks and powers` : 'Blocks and powers'}</span>${bl.map(([t, n, d]) => `<span class="gm-br">${gmTile(t)}<span><b>${esc(n)}</b><em>${esc(d)}</em></span></span>`).join('')}</span>` : ''}`;
@@ -8813,6 +8838,9 @@ function renderModesPage(full) {
       e.preventDefault(); gmStep(d);
     };
     $('#gmPrev').onclick = () => gmStep(-1); $('#gmNext').onclick = () => gmStep(1);
+    if (!cards._mx) { cards._mx = true;
+    cards.addEventListener('click', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (!m) return; e.stopPropagation(); e.preventDefault(); gmMixToggle(m); }, true);
+    cards.addEventListener('keydown', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (!m || (e.key !== 'Enter' && e.key !== ' ')) return; e.stopPropagation(); e.preventDefault(); gmMixToggle(m); }, true); }
     // Swipe or a sideways scroll turns the carousel too.
     let sx = null, wt = 0;
     cards.onpointerdown = e => { sx = e.clientX; };
@@ -8845,7 +8873,7 @@ function renderModesPage(full) {
     const k = b.dataset.q, on = k === cur, soon = k === 'ranked' || isSoon(k), lock = !soon && !has(k), best = bests[k], rk = k === 'random';
     b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
     b.classList.toggle('qlock', lock); b.classList.toggle('soon', soon);
-    setText(b.querySelector('.gm-best'), rk ? `${randPool().length} modes in the mix` : soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
+    setText(b.querySelector('.gm-best'), rk ? `${gmMixN(randPool().length)} in the mix` : soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
     const lk = b.querySelector('.gm-lock'); lk.hidden = !soon && !lock; lk.classList.toggle('q', lock);
     if (lock) b.title = lockMsg(k); else b.removeAttribute('title');
   });
