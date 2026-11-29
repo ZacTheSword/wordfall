@@ -5980,10 +5980,10 @@ function markGuide(k) {
 const runLabel = (mode, count) => mode === 'daily' ? "Today's drop" : mode === 'practice' ? 'Practice' : mode === 'online' ? 'Online match' : count > 1 ? `Battle of ${count + 1}` : 'Duel';
 function startSolo(mode, boot = false, opt = {}) {
   if (boot) { startSoloNow(mode, true); return; }
-  playTransition(runLabel(mode), () => startSoloNow(mode, false, opt), { variant: mode === 'daily' ? dailyVariant(todayStr()) : variant });
+  playTransition(randomPick && mode === 'practice' ? 'Random' : runLabel(mode), () => startSoloNow(mode, false, opt), { variant: mode === 'daily' ? dailyVariant(todayStr()) : variant });
 }
 function startBot(level, count = botCount) {
-  const go = () => playTransition(runLabel('bot', clampBots(count)), () => startBotNow(level, count), { variant, vs: true });
+  const go = () => playTransition((randomPick ? 'Random · ' : '') + runLabel('bot', clampBots(count)), () => startBotNow(level, count), { variant, vs: true });
   if (MODE_GUIDES[variant] && !guideSeen(variant)) { markGuide(variant); showModeGuide(variant, () => { closeModal(); go(); }); return; }
   go();
 }
@@ -5992,7 +5992,7 @@ function startSoloNow(mode, boot = false, opt = {}) {
   const day = todayStr();
   const seed = mode === 'daily' ? hashStr('wordfall3:' + day) : pickSeed();
   const v = mode === 'daily' ? dailyVariant(day) : variant;
-  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : runSeed(), seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
+  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : runSeed(), rnd: mode !== 'daily' && randomPick, seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
   game.wotd = mode === 'daily' ? dailyWord(day) : runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   game.best = +(store.get('wordfall-best') || 0);
@@ -6023,7 +6023,7 @@ function startBotNow(level, count = botCount) {
   botLevel = BOT_LEVELS[level] ? level : 'normal'; store.set('wordfall-bot', botLevel);
   botCount = clampBots(count); store.set('wordfall-botcount', String(botCount));
   const seed = pickSeed();
-  hideEnd(); game = { mode: 'bot', royale: botCount > 1, variant, pzSize, me: null, bots: [], over: false, outAt: {}, finale: false, seedWords: runSeed(), seed, pace: paceFor(variant, paceOk(pace)), bans: variant === 'puzzle' ? new Set() : null };
+  hideEnd(); game = { mode: 'bot', royale: botCount > 1, variant, pzSize, me: null, bots: [], over: false, outAt: {}, finale: false, seedWords: runSeed(), rnd: randomPick, seed, pace: paceFor(variant, paceOk(pace)), bans: variant === 'puzzle' ? new Set() : null };
   game.wotd = runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(variant, true), hooks: myHooks(), variant, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   const names = shuffled(BOT_NAMES);
@@ -10906,7 +10906,7 @@ function recordRun(B, extra = {}) {
   const r = B.run;
   const entry = {
     at: Date.now(), mode: game.mode, variant: game.variant, pace: B.pace, royale: !!game.royale, score: B.score,
-    ...(game.onboard ? { onboard: true } : {}), ...(game.mode === 'bot' && game.bots[0] ? { botLv: game.bots[0].level } : {}), time: Math.round(B.elapsed),
+    ...(game.onboard ? { onboard: true } : {}), ...(game.rnd ? { rnd: true } : {}), ...(game.mode === 'bot' && game.bots[0] ? { botLv: game.bots[0].level } : {}), time: Math.round(B.elapsed),
     words: B.words, placed: B.placed, topStack: B.topStack, longest: B.longest, wotd: B.wotd, wotdHit: B.wotdHit,
     len: r.len, chains: r.chains, maxChain: r.maxChain, vert: r.vert, full: r.full, iceWords: r.iceWords, fireWords: r.fireWords,
     iceThawed: r.iceThawed, iceShattered: r.iceShattered, iceMelted: r.iceMelted, rotted: r.rotted, rottedWords: r.rottedWords,
@@ -10926,7 +10926,7 @@ function recordRun(B, extra = {}) {
   game.questNews = questsAfterRun(entry);
   return entry;
 }
-const MODE_NAME = r => r.mode === 'daily' ? "Today's drop" : r.mode === 'practice' ? 'Practice' : r.mode === 'online' ? 'Online' : r.royale ? `Battle of ${+r.players || 8}` : 'Duel';
+const MODE_NAME = r => r.mode === 'daily' ? "Today's drop" : r.mode === 'practice' ? (r.rnd ? 'Random' : 'Practice') : r.mode === 'online' ? 'Online' : (r.rnd ? 'Random · ' : '') + (r.royale ? `Battle of ${+r.players || 8}` : 'Duel');
 const fmtWhen = t => new Date(+t || 0).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const UP = w => esc(String(w || '').toUpperCase());
 const n0 = v => (+v || 0).toLocaleString();
@@ -11923,6 +11923,7 @@ function pfClean(r) {
     'bountyMissed', 'litWords', 'crossings', 'litTiles', 'rockWords', 'gemWords', 'mossGrown', 'events', 'blasted', 'wilds', 'tilts', 'box8', 'maxCombo', 'bonusWords', 'wildsUsed', 'taken', 'raw',
     'rockBroken', 'oreGold', 'oreGems', 'oreTnt', 'orePts', 'digRises', 'timeAdded', 'timeTiles', 'maxBlitz', 'freezes']) if (r[k] != null) o[k] = num(r[k]);
   if (r.buried) o.buried = true;
+  if (r.rnd) o.rnd = true;
   if (o.variant === 'puzzle') { if (PUZZLE_SIZES[r.size]) o.size = r.size; const bx = pzBoxClean(r.box); if (bx) o.box = bx; }
   if (DAY_RE.test(r.day)) o.day = r.day;
   if (r.seed != null && Number.isFinite(+r.seed)) o.seed = (+r.seed) >>> 0;
@@ -12009,7 +12010,7 @@ function renderPlayerPage() {
   if (pq('#pfAll')) pq('#pfAll').onclick = () => { pf.m = 'all'; pf.at = 0; renderPlayerPage(); };
   const draw = () => { const x = list[sel], dd = pq('#pfDetail'); if (!x || !dd) return;
     dd.style.cssText = rcStyle(runVar(x));
-    dd.innerHTML = `<div class="hp-dh"><span class="tc-k">Run ${sel + 1} of ${list.length}</span><h3>${esc(MODE_NAME(x) + tlVs(x))}</h3><b>${n0(x.score)}</b></div>${runBody(x)}`; };
+    dd.innerHTML = `<div class="hp-dh"><span class="tc-k">Run ${sel + 1} of ${list.length} · ${esc(MODE_NAME(x) + tlVs(x))}</span><h3>${esc(MODES[runVar(x)].name)}</h3><b>${n0(x.score)}</b></div>${runBody(x)}`; };
   pqa('.runrow').forEach(b => { b.onclick = () => {
     sel = +b.dataset.i; pf.at = list[sel].at;
     pqa('.runrow').forEach(o => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', String(on)); });
@@ -12170,7 +12171,7 @@ function histChartHTML(list, f) {
 function runRowHTML(r, i, on, ranks, mark) {
   const v = runVar(r), dr = r.mode === 'daily' && r.day ? ranks[r.day] : null, rk = Array.isArray(dr) && +dr[2] === (+r.score || 0) ? dr : null;
   return `<button class="runrow${on ? ' on' : ''}" type="button" data-i="${i}" aria-pressed="${on}" style="${rcStyle(v)}">
-    <span class="rr-m"><b>${mark ? 'This run · ' : ''}${esc(MODE_NAME(r) + tlVs(r))}${runTag(r)}</b><small><span class="rr-v">${esc(MODES[v].name)}</span> · ${fmtWhen(r.at)}${r.quit ? ' · left early' : ''}</small></span>
+    <span class="rr-m"><b>${mark ? 'This run · ' : ''}<span class="rr-v">${esc(MODES[v].name)}</span>${runTag(r)}</b><small>${esc(MODE_NAME(r) + tlVs(r))} · ${fmtWhen(r.at)}${r.quit ? ' · left early' : ''}</small></span>
     <span class="rr-w">${tlSpark(r)}${rk ? `<i class="tl-pill rr-rk">#${+rk[0]} of ${+rk[1]}</i> ` : ''}${+r.words || 0} word${+r.words === 1 ? '' : 's'}${r.wotdHit ? ' · ⭐' : ''}${r.place ? ' ' + tlResult(r) : ''}</span>
     <b class="rr-s">${n0(r.score)}</b></button>`;
 }
@@ -12187,7 +12188,7 @@ function histView(root, runs, f, opt) {
       <div class="pg-card hp-detail" id="${opt.detail}"></div></div>` : `<div class="pg-card"><p>${empty}</p></div>`);
   const draw = () => { const r = list[sel], d = root.querySelector('#' + opt.detail); if (!r || !d) return;
     d.style.cssText = rcStyle(runVar(r));
-    d.innerHTML = `<div class="hp-dh"><span class="tc-k">${opt.thisAt && r.at === opt.thisAt ? 'This run' : `Run ${sel + 1} of ${list.length}`}</span><h3>${esc(MODE_NAME(r) + tlVs(r))}</h3><b>${n0(r.score)}</b></div>${runBody(r)}`; };
+    d.innerHTML = `<div class="hp-dh"><span class="tc-k">${opt.thisAt && r.at === opt.thisAt ? 'This run' : `Run ${sel + 1} of ${list.length}`} · ${esc(MODE_NAME(r) + tlVs(r))}</span><h3>${esc(MODES[runVar(r)].name)}</h3><b>${n0(r.score)}</b></div>${runBody(r)}`; };
   root.querySelectorAll('.runrow').forEach(b => { b.onclick = () => {
     sel = +b.dataset.i; f.at = list[sel].at;
     root.querySelectorAll('.runrow').forEach(o => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', String(on)); });
