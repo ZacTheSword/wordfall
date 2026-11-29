@@ -2177,6 +2177,8 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 @container (min-height:205px){.qs span{display:block}.qs .mi{width:34px;height:34px;font-size:18px}.qs-grid{gap:6px}}
 @container (max-height:150px){.qs .mi{width:26px;height:26px;font-size:14px}#hbModes .pc-seed{height:28px}.qs-way button{padding:4px 8px}}
 .m-modes .ht-cap{position:relative}
+.m-modes{cursor:pointer}
+.m-modes :is(.pc-seed,input){cursor:auto}
 .m-modes .h2-btn::after{border-radius:0 0 14px 14px}
 .m-modes:hover:not(:has(.ht-cap:hover)),.m-modes:focus-within:not(:has(.h2-btn:focus-visible)){transform:none;border-color:var(--line2);box-shadow:0 18px 40px -22px #000}
 .m-modes .ht-cap{transition:background .15s}
@@ -8935,6 +8937,8 @@ $('#tModes').onclick = () => {
   if (tutCard()) { const pc = $('#playCard'); pc.classList.remove('flash'); void pc.offsetWidth; pc.classList.add('flash'); $('#tPlay').focus({ preventScroll: true }); return; }
   showPicker();
 };
+// A click anywhere else in the box (not on its switches, seed or Solo/VS) opens Change mode too.
+$('#tModes').closest('.m-modes').addEventListener('click', e => { if (!e.target.closest('button,input,a,.pc-seed,.seg')) $('#tModes').click(); });
 $('#tLb').onclick = () => openPage('lb');
 for (const id of ['#picker']) $(id).addEventListener('click', e => { if (e.target === e.currentTarget || e.target.classList.contains('ov-in')) closeOv(); });
 const VDESC = {
