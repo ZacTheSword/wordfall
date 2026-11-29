@@ -14,11 +14,12 @@
 -- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
 -- Needs schema.sql first. Safe to run again. Until it has run, the game keeps posting the old way.
 
--- How fast points can come in. The best real run so far averaged about 170 points a second over almost
--- six minutes on Fast (peaks of about 1,200 a second over a few seconds), so this leaves plenty of room.
+-- How high a score can be for how long the game lasted: up to 200,000 for any game, plus 1,000 a
+-- second. Puzzle Box is limited by its box, not the clock, and its end bonuses land all at once, so a
+-- per-second rate alone turned away real runs (see score-cap.sql).
 create or replace function public.score_cap(secs numeric) returns integer
 language sql immutable set search_path = '' as $$
-  select least(99999999, floor(2000 + 450 * greatest(secs, 0)))::integer
+  select least(99999999, floor(200000 + 1000 * greatest(secs, 0)))::integer
 $$;
 
 -- Columns older files add, in case they haven't been run.

@@ -9983,7 +9983,10 @@ function submitScore(score, isDaily, dtl, sp, g = game) {
       const { error } = await acct.sb.rpc('submit_score', { p_ticket: id, p_score: score, p_daily: !!isDaily, p_day: day, p_tl: tl, p_pace: PACES[sp] ? sp : null })
         .then(x => x, e => ({ error: e }));
       if (error && guardMissing(error)) { lb.noGuard = true; submitScore(score, isDaily, dtl, sp, null); return; }
-      if (error) { console.warn('Wordfall: the server didn\'t take that score:', error.message || error); return; }
+      if (error) { console.warn('Wordfall: the server didn\'t take that score:', error.message || error);
+        // Tell the player: the server's own reasons are written to be read ("That score is too high for how long the game lasted").
+        const why = error.code === 'P0001' && error.message ? error.message.replace(/\.?$/, '.') : 'Try another game, or reopen the page.';
+        toast(`Your score didn't reach the leaderboard. ${why}`, 'bad'); return; }
       if (lbReload) lbReload();
     }).catch(() => {});
     return;
