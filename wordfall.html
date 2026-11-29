@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Bungee&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen:wght@400;700&family=Russo+One&family=Rajdhani:wght@500;600;700&family=Kalam:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Caveat+Brush&family=Pixelify+Sans:wght@400;500;600;700&family=Lilita+One&family=Fredoka:wght@400;500;600;700&family=Tiny5&family=DotGothic16&family=Luckiest+Guy&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Bungee&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen:wght@400;700&family=Russo+One&family=Rajdhani:wght@500;600;700&family=Kalam:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Caveat+Brush&family=Pixelify+Sans:wght@400;500;600;700&family=Lilita+One&family=Fredoka:wght@400;500;600;700&family=Tiny5&family=DotGothic16&family=Titan+One&family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
 /* Layout: arcade cabinet. Hold / next / stats / powers rail | 6-wide well | opponents + word log + scoring. Stacks on phones with a touch pad below. */
 :root{
@@ -2938,7 +2938,7 @@ html.ingame .g-scene{display:block}
 :root[data-skin="blocks"]{--f-display:'Monocraft','Pixelify Sans','Bungee',monospace;--f-ui:'Monocraft','Pixelify Sans','Archivo',monospace;--f-mono:'Monocraft','Pixelify Sans','IBM Plex Mono',monospace;font-synthesis:none}
 :root[data-skin="tower"]{--f-display:'Lilita One','Bungee',sans-serif;--f-ui:'Fredoka','Archivo',system-ui,sans-serif;--f-mono:'Fredoka','IBM Plex Mono',monospace}
 :root[data-skin="cosmos"]{--f-display:'Tiny5','Bungee',sans-serif;--f-ui:'DotGothic16','Archivo',system-ui,sans-serif;--f-mono:'DotGothic16','IBM Plex Mono',monospace;font-synthesis:none}
-:root[data-skin="maker"]{--f-display:'Luckiest Guy','Bungee',sans-serif;--f-ui:'Nunito','Archivo',system-ui,sans-serif;--f-mono:'Nunito','IBM Plex Mono',monospace}
+:root[data-skin="maker"]{--f-display:'Titan One','Bungee',sans-serif;--f-ui:'Nunito','Archivo',system-ui,sans-serif;--f-mono:'Nunito','IBM Plex Mono',monospace}
 /* Board letters, previews, mode icons and the countdown stay in the standard fonts. */
 :root:not([data-skin="classic"]) :is(.well,.mini,.wotd,.m-modes .ht-art,.ha-board,.ha-art,.rc,.t-ic,.pm-ic,.lt,.sp-pile,.count){--f-display:'Bungee','Archivo Black',Impact,sans-serif;--f-ui:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
 
@@ -3183,18 +3183,36 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 [data-skin="tower"] .t-logo span:nth-child(1){background:#ff6b5b}[data-skin="tower"] .t-logo span:nth-child(2){background:#ffd23f;color:#3a1d00;text-shadow:none}[data-skin="tower"] .t-logo span:nth-child(3){background:#4fd18b}[data-skin="tower"] .t-logo span:nth-child(4){background:#4aa8ff}
 [data-skin="tower"] .t-logo span:nth-child(5){background:#b36bff}[data-skin="tower"] .t-logo span:nth-child(6){background:#ff9f1c}[data-skin="tower"] .t-logo span:nth-child(7){background:#5ee0e0;color:#0e2c2c;text-shadow:none}[data-skin="tower"] .t-logo span:nth-child(8){background:#ff7ac8}
 [data-skin="tower"] .t-logo span:nth-child(odd){rotate:-3deg}[data-skin="tower"] .t-logo span:nth-child(even){rotate:3deg}
-.t-scene .tw-cloud{width:var(--w);height:calc(var(--w) * .3);border-radius:999px;background:#fff;opacity:.15;animation:twDrift linear infinite}
+.t-scene .tw-moon{right:7%;top:7%;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffbea,#f2e6c4 60%,#d9c9a0);box-shadow:0 0 50px 14px #fff4c740,inset -10px -8px 0 #00000014}
+.t-scene .tw-moon::before{content:'';position:absolute;left:24%;top:52%;width:16%;height:16%;border-radius:50%;background:#0000000f;box-shadow:30px -24px 0 -2px #0000000c,22px 10px 0 2px #0000000a}
+.t-scene .tw-aur{left:-10%;right:-10%;height:28%;border-radius:50%;filter:blur(28px);opacity:.42;animation:twAur 16s ease-in-out infinite alternate}
+.t-scene .tw-aur.a{top:4%;background:linear-gradient(90deg,transparent,#7ff0ff66 25%,#b36bff55 55%,#ff7ac855 80%,transparent)}
+.t-scene .tw-aur.b{top:16%;background:linear-gradient(90deg,transparent,#ffd23f40 30%,#7ff0ff40 60%,transparent);animation-duration:22s;animation-delay:-8s}
+@keyframes twAur{from{transform:translateX(-4%) skewY(-3deg)}to{transform:translateX(4%) skewY(3deg)}}
+.t-scene .tw-isle{opacity:.55;animation:twBob 9s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes twBob{to{transform:translateY(-14px)}}
+.t-scene .tw-cloud{width:var(--w);height:calc(var(--w) * .3);border-radius:999px;background:#fff;opacity:.1;animation:twDrift linear infinite}
 .t-scene .tw-cloud::before,.t-scene .tw-cloud::after{content:'';position:absolute;border-radius:50%;background:#fff}
 .t-scene .tw-cloud::before{left:16%;bottom:30%;width:38%;aspect-ratio:1}
 .t-scene .tw-cloud::after{left:46%;bottom:20%;width:30%;aspect-ratio:1}
 @keyframes twDrift{from{transform:translateX(-40vw)}to{transform:translateX(140vw)}}
-.t-scene .tw-goal{left:0;right:0;top:17%;border-top:3px dashed #ffffff4d}
-.t-scene .tw-goal::before{content:'';position:absolute;left:0;right:0;top:0;height:50px;background:linear-gradient(#ffd23f12,transparent)}
-.t-scene .tw-flag{top:calc(17% - 36px);width:4px;height:36px;background:#e8e6ff}
-.t-scene .tw-flag::after{content:'';position:absolute;left:4px;top:0;width:30px;height:20px;background:repeating-conic-gradient(#fff 0 25%,#0e0c2c 0 50%) 0 0/10px 10px}
+.t-scene .tw-goal{left:0;right:0;top:17%;border-top:2px dashed #ffe9a066;filter:drop-shadow(0 0 6px #ffd23f)}
 .t-scene .tw-tower{bottom:0}
 .t-scene .tw-tower.l{left:1.5%}.t-scene .tw-tower.r{right:1.5%;transform:scaleX(-1)}
-.t-scene .tw-spark{width:5px;height:5px;background:#fff;rotate:45deg;animation:twTw 2.4s ease-in-out infinite alternate}
+.t-scene .tw-tower *{position:static}
+.t-scene .tw-wiz{animation:twWiz 2.6s ease-in-out infinite}
+@keyframes twWiz{50%{transform:translateY(-1.5px)}}
+.t-scene .tw-arm{transform-box:fill-box;transform-origin:0 100%;animation:twArm 6s ease-in-out infinite}
+@keyframes twArm{0%,30%,100%{transform:rotate(0)}40%,62%{transform:rotate(-10deg)}}
+.t-scene .tw-tip{filter:drop-shadow(0 0 4px #fff6a8);animation:twTip 1.2s ease-in-out infinite alternate}
+@keyframes twTip{to{opacity:.45}}
+.t-scene .tw-fall{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 7px #d6c2ff);animation:twFall 6s ease-in-out infinite}
+@keyframes twFall{0%{transform:translateY(-26px) rotate(0);opacity:0}12%{opacity:1}38%{transform:translateY(-10px) rotate(0)}48%{transform:translateY(-6px) rotate(90deg)}80%{transform:translateY(10px) rotate(90deg);opacity:1}92%,100%{transform:translateY(14px) rotate(90deg);opacity:0}}
+.t-scene .tw-beam{animation:twBeam 6s ease-in-out infinite}
+@keyframes twBeam{0%,30%,70%,100%{opacity:0}40%,60%{opacity:.9}}
+.t-scene .tw-mote{bottom:0;width:4px;height:4px;border-radius:50%;background:#fff6a8;box-shadow:0 0 8px #ffd23f;animation:twMote linear infinite}
+@keyframes twMote{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-70vh);opacity:0}}
+.t-scene .tw-spark{width:4px;height:4px;background:#fff;rotate:45deg;animation:twTw 2.4s ease-in-out infinite alternate}
 @keyframes twTw{from{opacity:.15;transform:scale(.6)}to{opacity:.9;transform:scale(1.2)}}
 
 /* ---------- Pixel Cosmos: stars, a ringed planet and a passing ship ---------- */
@@ -3228,35 +3246,66 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 .t-scene .cs-shoot{width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(-24deg);opacity:0;animation:csShoot 9s ease-in infinite}
 @keyframes csShoot{0%,86%{opacity:0;translate:0 0}88%{opacity:1}100%{opacity:0;translate:-260px 116px}}
 
-/* ---------- Level Maker: build a course, bricks, coins and a goal flag ---------- */
-:root[data-skin="maker"]{--th-title:linear-gradient(#ffffff10 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff10 1px,transparent 1px) 0 0/32px 32px,linear-gradient(#0f1a45,#1d2d6e 60%,#2a3f8c);
-  --th-page:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/32px 32px,#111b45f5;--th-ov:#111b45f2;
-  --th-p-bg:#18245af2;--th-p-bd:3px solid #0a1030;--th-p-rad:14px;--th-p-sh:inset 0 0 0 3px #2c3d8a,0 6px 0 #0a1030;--th-p-clip:none;
-  --th-b-bg:#24357a;--th-b-bd:3px solid #0a1030;--th-b-rad:10px;--th-b-sh:inset 0 2px 0 #ffffff1f,0 3px 0 #0a1030;--th-b-clip:none;
-  --th-i-bg:#101a48;--th-i-bd:2px solid #0a1030;--th-i-rad:10px;--th-cap-bg:#ffcc33;--th-cap-bd:3px solid #0a1030;--th-cap-fg:#2a1a00;
-  --th-play-bg:linear-gradient(#ff6a5c,#e8443a);--th-play-fg:#fff;--th-play-bd:3px solid #0a1030;--th-play-rad:14px;--th-play-sh:inset 0 -6px 0 #b8302a,inset 0 3px 0 #fff4,0 6px 0 #0a1030;--th-play-clip:none;--th-play-ls:.06em;
-  --th-season:#fff;--th-season-sh:0 3px 0 #0a1030;--th-tag:#ffcc33;--th-tag-sh:0 2px 0 #0a1030;
-  --th-g-bg:#18245a;--th-g-rad:12px;--th-g-brad:9px;--th-g-sh:0 4px 0 #0a1030;--th-g-dim:radial-gradient(ellipse 44% 58% at 50% 50%,#0f1a45b3,transparent 80%)}
-[data-skin="maker"] .t-play{text-shadow:0 3px 0 #8a1f18}
-[data-skin="maker"] :is(.pm-name,.lbr-h,.hc-txt b){text-shadow:0 3px 0 #0a1030}
-[data-skin="maker"] .t-wrap.home .h2t .h2-go{color:#2a1a00}
-[data-skin="maker"] .t-wrap.home .h2t .ht-art{background:linear-gradient(#ffffff14 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,#ffffff14 1px,transparent 1px) 0 0/20px 20px,radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 70%),linear-gradient(#1d2d6e,#101a48)}
-[data-skin="maker"] .t-logo span{border-radius:5px;border:2px solid #0a1030;color:#fff;text-shadow:0 2px 0 #0a1030;box-shadow:0 4px 0 #0a1030;background:linear-gradient(#7a3a14,#7a3a14) 0 50%/100% 2px no-repeat,linear-gradient(#7a3a14,#7a3a14) 50% 0/2px 50% no-repeat,linear-gradient(#7a3a14,#7a3a14) 22% 100%/2px 50% no-repeat,linear-gradient(#7a3a14,#7a3a14) 78% 100%/2px 50% no-repeat,#c86b2c}
-[data-skin="maker"] .t-logo span:nth-child(-n+4){color:#7a3a00;text-shadow:none;background:radial-gradient(circle at 16% 16%,#7a5200 0 7%,transparent 9%),radial-gradient(circle at 84% 16%,#7a5200 0 7%,transparent 9%),radial-gradient(circle at 16% 84%,#7a5200 0 7%,transparent 9%),radial-gradient(circle at 84% 84%,#7a5200 0 7%,transparent 9%),#ffcc33;box-shadow:inset -3px -3px 0 #c08a10,inset 3px 3px 0 #fff2a8,0 4px 0 #0a1030}
-[data-skin="maker"] .t-logo span:nth-child(6){background:#ff5a4e}[data-skin="maker"] .t-logo span:nth-child(7){background:#f6f8ff;color:#18245a;text-shadow:none;box-shadow:0 4px 0 #0a1030,0 0 14px #8fd3ff}[data-skin="maker"] .t-logo span:nth-child(8){background:#4cd06a}
-.t-scene .mk-ground{left:0;right:0;bottom:0;height:64px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' fill='%23c86b2c'/%3E%3Cpath d='M0 31h32M31 0v32M0 15h14M18 15h14M15 0v4M15 26v6' stroke='%236e3410' stroke-width='2'/%3E%3Cpath d='M1 1h29M1 1v13' stroke='%23ffb27a' stroke-width='2' stroke-opacity='.55'/%3E%3C/svg%3E") 0 0/32px 32px}
-.t-scene .mk-brick{height:32px;width:calc(32px * var(--w));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' shape-rendering='crispEdges'%3E%3Crect width='32' height='32' fill='%23c86b2c'/%3E%3Cpath d='M0 15h32M0 31h32M15 0v15M31 16v15' stroke='%237a3a14' stroke-width='2'/%3E%3Cpath d='M1 1h13M17 17h13' stroke='%23ffb27a' stroke-width='2' stroke-opacity='.5'/%3E%3C/svg%3E") 0 0/32px 32px;box-shadow:0 0 0 2px #0a1030}
-.t-scene .mk-qb{width:32px;height:32px;display:grid;place-items:center;font:400 19px/1 'Luckiest Guy','Bungee',sans-serif;color:#7a3a00;background:radial-gradient(circle at 5px 5px,#7a5200 1.5px,transparent 2px),radial-gradient(circle at 27px 5px,#7a5200 1.5px,transparent 2px),radial-gradient(circle at 5px 27px,#7a5200 1.5px,transparent 2px),radial-gradient(circle at 27px 27px,#7a5200 1.5px,transparent 2px),#ffcc33;box-shadow:inset -3px -3px 0 #c08a10,inset 3px 3px 0 #fff2a8,0 0 0 2px #0a1030;animation:mkBump 5s ease-in-out infinite}
-@keyframes mkBump{0%,88%,100%{transform:none}92%{transform:translateY(-8px)}}
-.t-scene .mk-coin{width:16px;height:22px;border-radius:50%;background:#ffcc33;box-shadow:inset -3px 0 0 #c08a10,inset 3px 0 0 #fff2a8,0 0 0 2px #0a1030;animation:mkSpin 1.4s linear infinite}
-@keyframes mkSpin{50%{transform:scaleX(.15)}}
-.t-scene .mk-pole{bottom:64px;width:6px;background:#e8f0ff;box-shadow:0 0 0 2px #0a1030}
-.t-scene .mk-ball{width:16px;height:16px;border-radius:50%;background:#4cd06a;box-shadow:0 0 0 2px #0a1030}
-.t-scene .mk-flag{width:46px;height:32px;background:#4cd06a;clip-path:polygon(100% 0,0 50%,100% 100%)}
-.t-scene .mk-ghost{width:32px;height:32px;outline:2px dashed #ffffffb0;outline-offset:-2px;animation:mkStamp 3.2s ease-in-out infinite}
-@keyframes mkStamp{0%,45%{background:transparent;transform:scale(1)}52%{background:#c86b2c;transform:scale(1.15)}60%,92%{background:#c86b2c;transform:scale(1)}100%{background:transparent}}
-.t-scene .mk-cur{animation:mkPoke 3.2s ease-in-out infinite}
-@keyframes mkPoke{0%,40%,62%,100%{transform:translate(0,0)}50%{transform:translate(-4px,-4px)}}
+/* ---------- Level Maker: a course editor. A build grid over the sky, a parts palette, a test run to the goal ---------- */
+:root[data-skin="maker"]{--th-title:linear-gradient(#ffffff3d 1.5px,transparent 1.5px) 0 0/32px 32px,linear-gradient(90deg,#ffffff3d 1.5px,transparent 1.5px) 0 0/32px 32px,linear-gradient(#3a8ae4 0%,#62aff4 45%,#9fd6ff 82%,#bfe5ff);
+  --th-page:linear-gradient(#ffffff0c 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0c 1px,transparent 1px) 0 0/32px 32px,#16234af5;--th-ov:#16234af2;
+  --th-p-bg:#152142eb;--th-p-bd:3px solid #0b1228;--th-p-rad:18px;--th-p-sh:inset 0 0 0 2px #ffffff1c,0 6px 0 #0b1228a0,0 18px 30px -16px #0b1228;--th-p-clip:none;
+  --th-b-bg:#22325f;--th-b-bd:2px solid #0b1228;--th-b-rad:12px;--th-b-sh:inset 0 2px 0 #ffffff24,0 3px 0 #0b1228;--th-b-clip:none;
+  --th-i-bg:#0f1833;--th-i-bd:2px solid #2a3c70;--th-i-rad:12px;--th-cap-bg:#ffd21f;--th-cap-bd:3px solid #0b1228;--th-cap-fg:#2a1800;
+  --th-play-bg:repeating-linear-gradient(-55deg,#161616 0 10px,#f7f7f7 10px 20px) 0 0/100% 11px no-repeat,linear-gradient(#ffe14a,#ffc21a);--th-play-fg:#2a1800;--th-play-bd:3px solid #161616;--th-play-rad:14px;--th-play-sh:inset 0 -5px 0 #e09a00,0 6px 0 #161616;--th-play-clip:none;--th-play-ls:.05em;
+  --th-season:#fff;--th-season-sh:0 3px 0 #0b1228;--th-tag:#ffd21f;--th-tag-sh:0 2px 0 #0b1228;
+  --th-g-bg:#152142;--th-g-rad:14px;--th-g-brad:10px;--th-g-sh:0 4px 0 #0b1228;--th-g-dim:radial-gradient(ellipse 44% 58% at 50% 50%,#0b1228b3,transparent 80%)}
+[data-skin="maker"] .t-play{text-shadow:0 2px 0 #fff7;padding-top:21px}
+[data-skin="maker"] :is(.pm-name,.lbr-h,.hc-txt b){text-shadow:0 3px 0 #0b1228}
+[data-skin="maker"] .t-wrap.home .h2t :is(.h2-go,.ht-cap b){color:#2a1800;text-shadow:none}
+[data-skin="maker"] .t-wrap.home .h2t .ht-cap{box-shadow:inset 0 3px 0 #fff3a6,inset 0 -4px 0 #e0a800}
+[data-skin="maker"] .t-wrap.home .h2t .ht-art{background:linear-gradient(#ffffff1f 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,#ffffff1f 1px,transparent 1px) 0 0/20px 20px,radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 70%),linear-gradient(#2d5fae,#183467)}
+/* The logo: each letter on a different course part. */
+[data-skin="maker"] .t-logo span{border-radius:5px;border:2.5px solid #2a1606;color:#fff;text-shadow:0 2px 0 #2a1606,1px 0 0 #2a1606,-1px 0 0 #2a1606;box-shadow:0 4px 0 #0b122899}
+[data-skin="maker"] .t-logo span:nth-child(4n+1){background:linear-gradient(#58c444 0 27%,#2f8a2a 27% 33%,transparent 33%),radial-gradient(circle at 28% 62%,#a2622c 0 5%,transparent 6%),radial-gradient(circle at 72% 80%,#a2622c 0 5%,transparent 6%),#c98a4b}
+[data-skin="maker"] .t-logo span:nth-child(4n+2){background:linear-gradient(135deg,#eef1f8 0 16%,transparent 16%),linear-gradient(315deg,#7d8496 0 16%,transparent 16%),#b9bfce;color:#2a2f40;text-shadow:0 1px 0 #fff9}
+[data-skin="maker"] .t-logo span:nth-child(4n+3){background:linear-gradient(135deg,transparent 0 20%,#ffffffb0 20% 30%,transparent 30% 44%,#ffffff70 44% 50%,transparent 50%),#8fe0ff;color:#0b4c66;text-shadow:0 1px 0 #fff9}
+[data-skin="maker"] .t-logo span:nth-child(4n){background:linear-gradient(transparent 31%,#93531f 31% 38%,transparent 38% 64%,#93531f 64% 71%,transparent 71%),#c47a3a}
+.t-scene .mkb-cloud{width:var(--w);height:calc(var(--w) * .34);border-radius:999px;background:#fff;box-shadow:inset 0 -7px 0 #d9eeff;animation:twDrift linear infinite}
+.t-scene .mkb-cloud::before,.t-scene .mkb-cloud::after{content:'';position:absolute;border-radius:50%;background:#fff}
+.t-scene .mkb-cloud::before{left:14%;bottom:34%;width:40%;aspect-ratio:1}
+.t-scene .mkb-cloud::after{left:46%;bottom:24%;width:32%;aspect-ratio:1}
+.t-scene .mkb-hill{bottom:44px;border-radius:999px 999px 0 0;background:radial-gradient(circle at 30% 40%,#5bb04a 0 4px,transparent 5px),radial-gradient(circle at 64% 58%,#5bb04a 0 3px,transparent 4px),#7fd06a;border:3px solid #2c6a2a;border-bottom:0}
+.t-scene .mkb-hill.b{background:#a8e3a0;border-color:#5a9a5a}
+.g-scene .mkb-hill{opacity:.45}
+.t-scene .mkb-ground{left:0;right:0;bottom:0}
+.t-scene .mkb-l,.t-scene .mkb-r{bottom:44px;width:290px;height:300px}
+.t-scene .mkb-l{left:1.5%;transform-origin:0 100%}.t-scene .mkb-r{right:1.5%;transform-origin:100% 100%}
+.t-scene :is(.mkb-l,.mkb-r){scale:.86}
+@media (min-width:2000px){.t-scene :is(.mkb-l,.mkb-r){scale:1}}
+.t-scene :is(.mkb-l,.mkb-r) svg *{position:static}
+.t-scene .mkb-edit{left:0;bottom:0}
+.t-scene .mkb-play{right:0;bottom:0}
+.t-scene .mkb-pop{transform-box:fill-box;transform-origin:center;animation:mkbPop 4.4s ease-out infinite}
+@keyframes mkbPop{0%,44%{transform:scale(0);opacity:0}50%{transform:scale(1.3);opacity:1}56%{transform:scale(1)}92%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.t-scene .mkb-slot{animation:mkbSlot 4.4s steps(1) infinite}
+@keyframes mkbSlot{0%,46%{opacity:1}47%,100%{opacity:0}}
+.t-scene .mkb-cur{left:0;top:0;animation:mkbCur 4.4s ease-in-out infinite}
+.t-scene .mkb-cur svg{display:block}
+.t-scene .mkb-cur b{left:16px;top:20px;width:24px;height:24px;scale:.75;transform-origin:0 0;animation:mkbHold 4.4s steps(1) infinite}
+.t-scene .mkb-cur b svg{overflow:visible}
+@keyframes mkbCur{0%,18%{transform:translate(34px,30px)}42%{transform:translate(176px,178px)}47%{transform:translate(174px,174px)}52%{transform:translate(176px,178px)}78%,100%{transform:translate(34px,30px)}}
+@keyframes mkbHold{0%,15%{opacity:0}16%,46%{opacity:1}47%,100%{opacity:0}}
+.t-scene .mkb-coin{transform-box:fill-box;transform-origin:center;animation:mkbSpin 1.3s linear infinite}
+@keyframes mkbSpin{50%{transform:scaleX(.2)}}
+.t-scene .mkb-tape{transform-box:fill-box;animation:mkbTape 2.2s ease-in-out infinite alternate}
+@keyframes mkbTape{to{transform:translateY(108px)}}
+.t-scene .mkb-run{left:0;top:0;width:20px;height:20px;box-sizing:border-box;display:grid;place-items:center;border-radius:4px;background:#fff6e0;border:2px solid #2a1606;font:400 12px/1 'Titan One',sans-serif;font-style:normal;color:#2a1606;
+  offset-path:path('M30 249L50 249Q72 150 94 179L130 179Q150 92 170 119L186 119Q214 70 228 249L252 249');offset-rotate:0deg;animation:mkbRun 6s linear infinite}
+.t-scene .mkb-run b{position:static;font:inherit}
+.t-scene .mkb-run::before,.t-scene .mkb-run::after{content:'';position:absolute;bottom:-6px;width:6px;height:4px;border-radius:2px;background:#2a1606;animation:mkbStep .24s steps(2) infinite}
+.t-scene .mkb-run::before{left:1px}.t-scene .mkb-run::after{right:1px;animation-delay:-.12s}
+@keyframes mkbStep{50%{transform:translateY(-2px)}}
+@keyframes mkbRun{0%{offset-distance:0%;opacity:0}5%{opacity:1}80%{offset-distance:100%;transform:none}84%{transform:translateY(-12px)}88%{transform:none;opacity:1}94%,100%{offset-distance:100%;opacity:0}}
+.t-scene .mkb-clap{right:120px;top:6px;animation:twWiz 3s ease-in-out infinite}
+.t-scene .mkb-clap *{position:static}
+.t-scene .mkb-clapt{transform-box:fill-box;transform-origin:0 100%;animation:mkbClap 6s ease-in-out infinite}
+@keyframes mkbClap{0%,4%,10%,100%{transform:none}7%{transform:rotate(-16deg)}}
 
 /* Shop theme pictures: a tiny version of each theme. */
 .th-thumb{position:relative;display:block;width:100%;height:62px;border-radius:7px;overflow:hidden;background:var(--bg)}
@@ -3309,11 +3358,11 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 .th-thumb[data-skin="cosmos"] .tb-b{left:10%;top:14%;width:2px;height:2px;background:#fff;box-shadow:30px 30px 0 #fff,70px 8px 0 #cfe8ff,120px 36px 0 #fff,160px 4px 0 #fff,22px 44px 0 #fff}
 .th-thumb[data-skin="cosmos"] .tb-p{background:#0f0c2a;border:1.5px solid #6a5ad8;border-radius:0}
 .th-thumb[data-skin="cosmos"] .tb-p i{border-radius:0}.th-thumb[data-skin="cosmos"] .tb-p i:nth-child(3){background:#ff5fa2}
-.th-thumb[data-skin="maker"]{background:linear-gradient(#ffffff18 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff18 1px,transparent 1px) 0 0/10px 10px,#1d2d6e}
-.th-thumb[data-skin="maker"] .tb-a{left:0;right:0;bottom:0;height:12%;background:#c86b2c;border-top:1.5px solid #ffb27a}
-.th-thumb[data-skin="maker"] .tb-b{right:6%;bottom:12%;width:2px;height:62%;background:#e8f0ff;box-shadow:2px -1px 0 #4cd06a,6px 1px 0 #4cd06a}
-.th-thumb[data-skin="maker"] .tb-p{background:#18245a;border:2px solid #0a1030;border-radius:7px}
-.th-thumb[data-skin="maker"] .tb-p i{border-radius:2px;background:#ffcc33}.th-thumb[data-skin="maker"] .tb-p i:nth-child(2),.th-thumb[data-skin="maker"] .tb-p i:nth-child(4){background:#c86b2c}.th-thumb[data-skin="maker"] .tb-p i:nth-child(3){background:#ff5a4e}
+.th-thumb[data-skin="maker"]{background:linear-gradient(#ffffff40 1px,transparent 1px) 0 0/10px 10px,linear-gradient(90deg,#ffffff40 1px,transparent 1px) 0 0/10px 10px,linear-gradient(#3a8ae4,#9fd6ff)}
+.th-thumb[data-skin="maker"] .tb-a{left:0;right:0;bottom:0;height:16%;background:linear-gradient(#58c444 0 34%,#c98a4b 34%);border-top:1.5px solid #2a1606}
+.th-thumb[data-skin="maker"] .tb-b{right:8%;bottom:16%;width:22px;height:58%;border:3px solid #3a3f52;border-bottom:0;background:linear-gradient(transparent 40%,#ff5a4e 40% 50%,transparent 50%)}
+.th-thumb[data-skin="maker"] .tb-p{background:#152142;border:2px solid #0b1228;border-radius:8px}
+.th-thumb[data-skin="maker"] .tb-p i{border-radius:2px;background:#ffd21f}.th-thumb[data-skin="maker"] .tb-p i:nth-child(2){background:#b9bfce}.th-thumb[data-skin="maker"] .tb-p i:nth-child(3){background:#58c444}.th-thumb[data-skin="maker"] .tb-p i:nth-child(4){background:#8fe0ff}
 .skin{width:100%}
 </style>
 
@@ -11389,14 +11438,14 @@ const THEMES = [
   { id: 'classic', blurb: 'A synthwave sunset over a glowing grid.', name: 'Classic', need: 'Yours from the start', ok: () => true, prog: () => '' },
   { id: 'arena', blurb: 'You against a packed crowd of rival boards.', name: 'Arena', need: 'Win a bot or online battle', ok: x => x.wins >= 1, prog: () => 'no wins yet' },
   { id: 'note', blurb: 'Doodles and sticky notes on night-blue graph paper.', name: 'Notebook', need: 'Play Today\'s drop 3 days in a row', ok: x => x.maxStreak >= 3, prog: x => `streak ${x.streak}` },
-  { id: 'tower', blurb: 'Wobbly brick towers racing for the finish line.', name: 'Tower Topple', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
+  { id: 'tower', blurb: 'Wizards stack enchanted stone on floating isles under a magic sky.', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
   { id: 'cosmos', blurb: 'Pixel stars, a ringed planet and a passing ship.', name: 'Pixel Cosmos', need: 'Score 3,000 in one run', ok: x => x.best >= 3000, prog: x => `best ${n0(x.best || 0)}` },
   // Quest rewards, or bought with gems in the Shop. Old theme keys (frost, ember, royal) carry over to their replacements.
   { id: 'dive', blurb: 'A pixel dive from the surface into the deep.', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
   { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
   { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
   { id: 'blocks', blurb: 'Grass, dirt and stone, one block at a time.', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
-  { id: 'maker', blurb: 'Build a course: bricks, coins and a goal flag.', name: 'Level Maker', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('maker'), prog: () => '' },
+  { id: 'maker', blurb: 'A course editor: a grid over the sky, parts popping into place and a test run to the goal.', name: 'Level Maker', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('maker'), prog: () => '' },
 ];
 const THEMES_FREE = true;
 if (THEMES_FREE) THEMES.forEach(t => { t.ok = () => true; });
@@ -11507,16 +11556,44 @@ function themeScene(id, where) {
       + land('l', true) + land('r', false);
   }
   if (id === 'tower') {
-    const u = 22, stack = [[[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 1], [1, 1], [0, 2], [1, 2]], [[2, 1], [3, 1], [3, 2], [3, 3]], [[2, 2], [2, 3], [1, 3], [1, 4]],
+    // Stone bricks in seven glazes (face, shade, highlight), stacked in tetromino pieces that lean a little.
+    const u = 20, GL = [['#e86a5a', '#a93c31', '#ffa596'], ['#f0b33f', '#b27612', '#ffe09a'], ['#55b884', '#2c7a52', '#98e6bd'], ['#5a94e6', '#2d5fae', '#a6cbff'],
+      ['#a173e6', '#6a43b3', '#d2b6ff'], ['#45c2c4', '#21807e', '#9cefee'], ['#ee80ad', '#ad4877', '#ffbdd8']];
+    const stack = [[[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 1], [1, 1], [0, 2], [1, 2]], [[2, 1], [3, 1], [3, 2], [3, 3]], [[2, 2], [2, 3], [1, 3], [1, 4]],
       [[0, 3], [0, 4], [0, 5], [1, 5]], [[2, 4], [3, 4], [2, 5], [3, 5]], [[1, 6], [2, 6], [3, 6], [2, 7]], [[2, 8], [2, 9], [2, 10], [2, 11]]];
-    const tower = (cls, cols) => { const x0 = 50, yb = 300;
+    const brick = (x, y, c) => `<rect x="${x}" y="${y}" width="${u}" height="${u}" rx="3.5" fill="${c[0]}"/><path d="M${x + 3} ${y + u - 3}h${u - 6}" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"/>`
+      + `<path d="M${x + 3.5} ${y + 3.5}h${u - 9}" stroke="${c[2]}" stroke-width="2" stroke-linecap="round"/><circle cx="${f1(x + r(5, 15))}" cy="${f1(y + r(7, 13))}" r="1.3" fill="${c[1]}"/>`
+      + `<path d="M${f1(x + r(10, 16))} ${y + 6}l-2 4 3 2" fill="none" stroke="${c[1]}" stroke-width="1.1" stroke-linecap="round" opacity=".8"/><rect x="${x}" y="${y}" width="${u}" height="${u}" rx="3.5" fill="none" stroke="#1b1436" stroke-width="2.2"/>`;
+    // A little wizard of our own on top of each tower, wand up, conjuring the next piece.
+    const wizard = (robe, trim) => `<g class="tw-wiz"><path d="M-12 0L-8.5 -24Q0 -28 8.5 -24L12 0Z" fill="${robe}" stroke="#1b1436" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M-11.4 -3H11.4" stroke="${trim}" stroke-width="2.6"/><circle cx="-3" cy="-14" r="1.4" fill="${trim}"/><circle cx="4" cy="-9" r="1.1" fill="${trim}"/>
+      <circle cx="0" cy="-29" r="7" fill="#ffd9b8" stroke="#1b1436" stroke-width="2"/><path d="M-6.5 -28Q0 -12 6.5 -28Q0 -24 -6.5 -28Z" fill="#f4f2ff" stroke="#1b1436" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="-2.6" cy="-30.5" r="1.1" fill="#1b1436"/><circle cx="2.6" cy="-30.5" r="1.1" fill="#1b1436"/>
+      <ellipse cx="0" cy="-35" rx="12.5" ry="3.3" fill="${robe}" stroke="#1b1436" stroke-width="2"/><path d="M-8 -36Q-3 -50 11 -60Q4 -48 7.5 -36Z" fill="${robe}" stroke="#1b1436" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M-7.4 -39Q0 -41.2 7.2 -39" fill="none" stroke="${trim}" stroke-width="2.4"/><path d="M2.4 -49l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" fill="${trim}"/>
+      <g class="tw-arm"><path d="M7 -20L17 -29" stroke="${robe}" stroke-width="5" stroke-linecap="round"/><path d="M16 -28L25 -40" stroke="#6b3f1e" stroke-width="2.6" stroke-linecap="round"/>
+      <circle class="tw-tip" cx="25.6" cy="-40.8" r="3.2" fill="#fff6a8"/></g></g>`;
+    const tower = (cls, robe, trim, cols) => { const x0 = 58, yb = 330;
       const pcs = stack.map((cells, k) => { const pts = cells.map(([cx, cy]) => [x0 + cx * u, yb - (cy + 1) * u]), mx = pts.reduce((a, p) => a + p[0], 0) / 4 + u / 2, my = pts.reduce((a, p) => a + p[1], 0) / 4 + u / 2;
-        return `<g transform="rotate(${f1(r(-4, 4))} ${f1(mx)} ${f1(my)})">${pts.map(([x, y]) => `<rect x="${x}" y="${y}" width="${u}" height="${u}" rx="4" fill="${cols[k % cols.length]}" stroke="#0e0c2c" stroke-width="3"/><rect x="${x + 5}" y="${y + 4}" width="${u - 10}" height="4" rx="2" fill="#fff" opacity=".35"/>`).join('')}</g>`; }).join('');
-      return `<svg class="tw-tower ${cls}" width="190" height="380" viewBox="0 0 190 380"><path d="M20 300H168Q160 342 110 372Q58 342 20 300Z" fill="#5a3f8f" stroke="#0e0c2c" stroke-width="3"/><path d="M60 330l14 10M120 326l-10 14" stroke="#0e0c2c" stroke-width="3" stroke-linecap="round" opacity=".5"/>${pcs}<path d="M14 296H174V306Q94 316 14 306Z" fill="#4fd18b" stroke="#0e0c2c" stroke-width="3"/></svg>`; };
-    return n(G ? 4 : 6).map(() => `<i class="tw-cloud" style="--w:${Math.round(r(110, 220))}px;top:${f1(r(4, 62))}%;animation-duration:${Math.round(r(70, 120))}s;animation-delay:-${Math.round(r(0, 120))}s"></i>`).join('')
-      + '<div class="tw-goal"></div><i class="tw-flag" style="left:2%"></i><i class="tw-flag" style="right:2%;transform:scaleX(-1)"></i>'
-      + n(14).map(() => `<i class="tw-spark" style="left:${f1(r(0, 100))}%;top:${f1(r(2, 50))}%;animation-delay:-${f1(r(0, 2.4))}s"></i>`).join('')
-      + tower('l', ['#4aa8ff', '#ffd23f', '#b36bff', '#4fd18b', '#ff9f1c', '#5ee0e0', '#ff6b5b', '#ff7ac8']) + tower('r', ['#ff6b5b', '#5ee0e0', '#ffd23f', '#ff7ac8', '#4aa8ff', '#4fd18b', '#b36bff', '#ff9f1c']);
+        return `<g transform="rotate(${f1(r(-3.5, 3.5))} ${f1(mx)} ${f1(my)})">${pts.map(([x, y]) => brick(x, y, GL[cols[k % cols.length]])).join('')}</g>`; }).join('');
+      const fall = [[0, 0], [1, 0], [2, 0], [1, 1]].map(([cx, cy]) => brick(128 + cx * u, 4 + cy * u, GL[cols[3]])).join('');
+      return `<svg class="tw-tower ${cls}" width="200" height="430" viewBox="0 0 200 430">
+        <g class="tw-fall">${fall}</g><path class="tw-beam" d="M134 54Q138 70 132 84" fill="none" stroke="#fff6a8" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+        <path d="M16 332H184L176 348L164 352L156 372L138 380L126 404L108 414L94 396L76 388L64 366L42 354Z" fill="#4b3d72" stroke="#1b1436" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M44 352L70 360L80 384M124 362L140 376M100 356L108 392" fill="none" stroke="#6b5a9c" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M70 368l-6 18 10-6zM132 384l4 18 6-14zM96 400l6 14 4-12z" fill="#7ff0ff" stroke="#1b1436" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M58 366q-3 16 4 26M150 360q4 14-2 24" fill="none" stroke="#7a5a3a" stroke-width="2" stroke-linecap="round"/>
+        ${pcs}<path d="M12 327Q100 318 188 327V336Q100 344 12 336Z" fill="#5fcf7e" stroke="#1b1436" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M30 327l3-6 2 6M160 326l3-6 3 6M120 323l2-5 2 5" fill="none" stroke="#2f8a55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(108 90)">${wizard(robe, trim)}</g></svg>`; };
+    const isle = (x, y, w, sp) => `<svg class="tw-isle" style="left:${x}%;top:${y}%;--d:-${f1(r(0, 9))}s" width="${w}" height="${Math.round(w * .62)}" viewBox="0 0 100 62"><path d="M8 30H92L84 40L70 44L60 58L46 50L34 52L24 40Z" fill="#3b2f66"/><path d="M6 30Q50 25 94 30V34Q50 38 6 34Z" fill="#4f7a6e"/>${sp ? '<path d="M40 30V14L44 8L48 14V30ZM52 30V18L55 13L58 18V30Z" fill="#3b2f66"/><rect x="43" y="16" width="2" height="3" fill="#ffd98a"/>' : '<path d="M60 30l4-10 4 10z" fill="#3b2f66"/>'}</svg>`;
+    return '<i class="tw-moon"></i><i class="tw-aur a"></i><i class="tw-aur b"></i>'
+      + n(G ? 22 : 34).map(() => `<i class="tw-spark" style="left:${f1(r(0, 100))}%;top:${f1(r(2, 46))}%;animation-delay:-${f1(r(0, 2.4))}s"></i>`).join('')
+      + isle(10, 30, 90, true) + isle(84, 40, 70, false) + isle(22, 60, 54, false) + isle(76, 18, 64, true)
+      + n(G ? 3 : 5).map(() => `<i class="tw-cloud" style="--w:${Math.round(r(120, 230))}px;top:${f1(r(10, 70))}%;animation-duration:${Math.round(r(80, 130))}s;animation-delay:-${Math.round(r(0, 130))}s"></i>`).join('')
+      + n(G ? 10 : 16).map(() => `<i class="tw-mote" style="left:${f1(side())}%;animation-duration:${f1(r(7, 13))}s;animation-delay:-${f1(r(0, 13))}s"></i>`).join('')
+      + '<div class="tw-goal"></div>'
+      + tower('l', '#4a6fe0', '#ffd23f', [3, 1, 4, 2, 6, 5, 0, 6]) + tower('r', '#c0458a', '#7ff0ff', [0, 5, 1, 6, 3, 2, 4, 1]);
   }
   if (id === 'cosmos') {
     const ring = (front, cx, cy, rx, ry) => { let b = '';
@@ -11534,18 +11611,46 @@ function themeScene(id, where) {
       + ship + n(2).map(i => `<i class="cs-shoot" style="left:${70 + i * 15}%;top:${8 + i * 20}%;animation-delay:-${i * 4.5}s"></i>`).join('');
   }
   if (id === 'maker') {
-    const W = G ? 1.6 : 1, at = (s, x, y) => `${s}:${Math.round(x * W)}px;bottom:${y}px`;
-    const qb = (s, x, y, ch, d) => `<span class="mk-qb" style="${at(s, x, y)};animation-delay:-${d}s">${ch}</span>`;
-    const coins = (s, x, y) => n(4).map(i => `<i class="mk-coin" style="${at(s, x + i * 24, y + [0, 10, 10, 0][i])};animation-delay:-${f1(i * .2)}s"></i>`).join('');
-    const cur = '<svg width="26" height="32" viewBox="0 0 13 16"><path d="M1 1v12l3-3 2 5 2-1-2-5h4z" fill="#fff" stroke="#0a1030" stroke-width="1.2" stroke-linejoin="round"/></svg>';
-    return '<div class="mk-ground"></div>'
-      + `<i class="mk-brick" style="--w:3;${at('left', 18, 190)}"></i>` + coins('left', 22, 240)
-      + qb('left', 18, 330, 'W', 0) + qb('left', 50, 330, 'O', 1.2) + qb('left', 82, 330, 'R', 2.4)
-      + `<i class="mk-ghost" style="${at('left', 114, 330)}"></i><span class="mk-cur" style="${at('left', 134, 300)}">${cur}</span>`
-      + `<i class="mk-brick" style="--w:3;${at('right', 18, 260)}"></i>` + coins('right', 22, 310)
-      + (() => { const pc = Math.round(62 * W), ph = G ? 360 : 300; return `<i class="mk-brick" style="--w:1;right:${pc - 16}px;bottom:64px"></i><i class="mk-pole" style="right:${pc - 3}px;height:${ph}px"></i>`
-        + `<i class="mk-ball" style="right:${pc - 8}px;bottom:${ph + 56}px"></i><i class="mk-flag" style="right:${pc + 3}px;bottom:${ph + 14}px"></i>`; })()
-      + (G ? qb('left', 18, 520, 'D', 3.6) + qb('right', 82, 470, 'A', 1.8) : '');
+    // Course parts drawn on a 24px grid: grass ground, dirt, hard block, ice, wood.
+    const B = 24, T = G ? 'mkg' : 'mkm';
+    const bev = (x, y, lt, dk) => `<path d="M${x} ${y}h${B}l-4 4h${8 - B}v${B - 8}l-4 4z" fill="${lt}"/><path d="M${x + B} ${y + B}h${-B}l4 -4h${B - 8}v${8 - B}l4 -4z" fill="${dk}"/>`;
+    const ol = (x, y) => `<rect x="${x + 1}" y="${y + 1}" width="${B - 2}" height="${B - 2}" rx="2" fill="none" stroke="#2a1606" stroke-width="2"/>`;
+    const blk = (x, y, k) => {
+      if (k === 'g') return `<rect x="${x}" y="${y}" width="${B}" height="${B}" fill="#c98a4b"/><rect x="${x}" y="${y}" width="${B}" height="8" fill="#58c444"/><path d="M${x + 1} ${y + 8}h4v2h5v-2h5v2h5v-2h3" fill="none" stroke="#2f8a2a" stroke-width="2"/><rect x="${x + 5}" y="${y + 14}" width="2" height="2" fill="#a2622c"/><rect x="${x + 15}" y="${y + 17}" width="2" height="2" fill="#a2622c"/><rect x="${x + 10}" y="${y + 20}" width="2" height="2" fill="#a2622c"/>` + ol(x, y);
+      if (k === 'd') return `<rect x="${x}" y="${y}" width="${B}" height="${B}" fill="#c98a4b"/><rect x="${x + 6}" y="${y + 5}" width="2" height="2" fill="#a2622c"/><rect x="${x + 16}" y="${y + 10}" width="2" height="2" fill="#a2622c"/><rect x="${x + 8}" y="${y + 17}" width="2" height="2" fill="#a2622c"/>` + ol(x, y);
+      if (k === 'h') return `<rect x="${x}" y="${y}" width="${B}" height="${B}" fill="#b9bfce"/>${bev(x, y, '#eef1f8', '#7d8496')}<rect x="${x + 7}" y="${y + 7}" width="${B - 14}" height="${B - 14}" fill="#c9ced9"/>` + ol(x, y);
+      if (k === 'i') return `<rect x="${x}" y="${y}" width="${B}" height="${B}" fill="#8fe0ff"/><path d="M${x + 4} ${y + 12}l8 -8h4l-12 12zM${x + 10} ${y + 20}l10 -10v3l-7 7z" fill="#ffffffb0"/>` + ol(x, y);
+      if (k === 'w') return `<rect x="${x}" y="${y}" width="${B}" height="${B}" fill="#c47a3a"/><path d="M${x} ${y + 8}h${B}M${x} ${y + 16}h${B}" stroke="#93531f" stroke-width="2"/><circle cx="${x + 5}" cy="${y + 4}" r="1.2" fill="#93531f"/><circle cx="${x + 19}" cy="${y + 12}" r="1.2" fill="#93531f"/>` + ol(x, y);
+      return ''; };
+    const coin = (x, y) => `<ellipse class="mkb-coin" cx="${x}" cy="${y}" rx="6" ry="8" fill="#ffd21f" stroke="#2a1606" stroke-width="2"/>`;
+    const cloud = () => `<i class="mkb-cloud" style="--w:${Math.round(r(90, 170))}px;top:${f1(r(6, G ? 40 : 46))}%;animation-duration:${Math.round(r(90, 150))}s;animation-delay:-${Math.round(r(0, 150))}s"></i>`;
+    const hills = [[2, 150, 90, 'b'], [9, 110, 62, ''], [86, 170, 110, 'b'], [93, 120, 70, '']].map(([x, w, h, b]) => `<i class="mkb-hill ${b}" style="left:${x}%;width:${w}px;height:${h}px"></i>`).join('');
+    const ground = `<svg class="mkb-ground" width="100%" height="48"><defs><pattern id="${T}g" width="${B}" height="${B}" patternUnits="userSpaceOnUse">${blk(0, 0, 'g')}</pattern><pattern id="${T}d" width="${B}" height="${B}" patternUnits="userSpaceOnUse">${blk(0, 0, 'd')}</pattern></defs><rect width="100%" height="${B}" fill="url(#${T}g)"/><rect y="${B}" width="100%" height="${B}" fill="url(#${T}d)"/></svg>`;
+    if (G) return n(4).map(cloud).join('') + hills + ground;
+    // Left: editing. A parts palette, a half-built course, and the cursor dropping a block into the dashed slot.
+    const slot = (i, body, on) => `<rect x="${22 + i * 44}" y="18" width="36" height="36" rx="9" fill="#f4f6fb" stroke="${on ? '#ffd21f' : '#0b1228'}" stroke-width="${on ? 4 : 2}"/>${body}`;
+    const mini = (i, k) => `<g transform="translate(${28 + i * 44} 24)">${blk(0, 0, k)}</g>`;
+    const edit = `<svg class="mkb-edit" width="290" height="300" viewBox="0 0 290 300">
+      <rect x="10" y="8" width="230" height="56" rx="16" fill="#16203ccc" stroke="#0b1228" stroke-width="3"/>
+      ${slot(0, mini(0, 'g'), true)}${slot(1, mini(1, 'h'))}${slot(2, `<ellipse cx="128" cy="36" rx="7" ry="9.5" fill="#ffd21f" stroke="#2a1606" stroke-width="2"/>`)}
+      ${slot(3, mini(3, 'i'))}${slot(4, `<path d="M198 46h12M204 46V28M204 28l9 5-9 5" fill="none" stroke="#2a1606" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M204 28l9 5-9 5z" fill="#ff8a3d"/>`)}
+      ${blk(20, 276, 'g')}${blk(44, 252, 'g')}${blk(44, 276, 'd')}${blk(68, 228, 'g')}${blk(68, 252, 'd')}${blk(68, 276, 'd')}
+      ${blk(122, 170, 'h')}${blk(146, 170, 'h')}<rect class="mkb-slot" x="171" y="171" width="22" height="22" rx="3" fill="#ffffff22" stroke="#fff" stroke-width="2" stroke-dasharray="4 3"/>
+      <g class="mkb-pop">${blk(170, 170, 'h')}</g>${coin(146, 140)}${coin(170, 128)}</svg>`;
+    const cur = `<i class="mkb-cur"><svg width="30" height="34" viewBox="0 0 15 17"><path d="M1 1v12.5l3.2-3 2.2 5.2 2.3-1-2.2-5.1h4.4z" fill="#fff" stroke="#0b1228" stroke-width="1.3" stroke-linejoin="round"/></svg><b><svg width="24" height="24" viewBox="0 0 24 24">${blk(0, 0, 'h')}</svg></b></i>`;
+    // Right: test play. A start arrow, platforms, the run's dotted trail, and a goal gate with its moving bar.
+    const trail = 'M30 249L50 249Q72 150 94 179L130 179Q150 92 170 119L186 119Q214 70 228 249L252 249';
+    const play = `<svg class="mkb-play" width="290" height="260" viewBox="0 0 290 260">
+      <path d="M22 260V214" stroke="#6b3f1e" stroke-width="5"/><path d="M8 196h22l10 10-10 10H8z" fill="#ff8a3d" stroke="#2a1606" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 206h14M23 201l5 5-5 5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      ${blk(70, 190, 'w')}${blk(94, 190, 'w')}${blk(118, 190, 'w')}${blk(150, 130, 'i')}${blk(174, 130, 'i')}
+      <path d="${trail}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 9" opacity=".9"/>
+      ${coin(94, 150)}${coin(150, 96)}${coin(210, 120)}
+      <rect x="234" y="112" width="8" height="148" rx="3" fill="#3a3f52" stroke="#0b1228" stroke-width="2"/><rect x="270" y="112" width="8" height="148" rx="3" fill="#3a3f52" stroke="#0b1228" stroke-width="2"/>
+      <circle cx="238" cy="110" r="6" fill="#ffd21f" stroke="#0b1228" stroke-width="2"/><circle cx="274" cy="110" r="6" fill="#ffd21f" stroke="#0b1228" stroke-width="2"/>
+      <rect class="mkb-tape" x="242" y="130" width="28" height="7" rx="2" fill="#ff5a4e" stroke="#0b1228" stroke-width="1.6"/></svg>
+      <i class="mkb-run"><b>W</b></i>
+      <svg class="mkb-clap" width="52" height="46" viewBox="0 0 26 23"><rect x="2" y="9" width="22" height="13" rx="2" fill="#24304f" stroke="#0b1228" stroke-width="1.6"/><g class="mkb-clapt"><path d="M2 8.5l21 -5 1 4 -21 5z" fill="#f7f7f7" stroke="#0b1228" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 7.6l2.6 3.6M11 6.4l2.6 3.6M16 5.2l2.6 3.6" stroke="#161616" stroke-width="2.4"/></g><path d="M11 13v6l5-3z" fill="#ffd21f"/></svg>`;
+    return n(5).map(cloud).join('') + hills + `<div class="mkb-l">${edit}${cur}</div><div class="mkb-r">${play}</div>` + ground;
   }
   return '';
 }
