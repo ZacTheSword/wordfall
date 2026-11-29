@@ -2121,7 +2121,7 @@ html.g8 .wotd-panel .wotd i{height:calc(var(--pzt) * .7);font-size:calc(var(--pz
 html.g8 .mw{grid-template-columns:repeat(var(--gn),calc(72px / var(--gn)));grid-auto-rows:calc(72px / var(--gn))}
 html.g8 .opps.many .mw{grid-template-columns:repeat(var(--gn),calc(40px / var(--gn)));grid-auto-rows:calc(40px / var(--gn))}
 html.g8 .opps.many.lots .mw{grid-template-columns:repeat(var(--gn),calc(24px / var(--gn)));grid-auto-rows:calc(24px / var(--gn))}
-/* A word someone else scored first: lit red, worth nothing, but it still counts as a crossing */
+/* A word someone else scored first: lit red, and worth 10% less */
 .c.tile.lit.ban{background:linear-gradient(160deg,#ffe4e4,#ff9f9f 60%,#e8605f);color:#4a0d0d;box-shadow:inset 0 -4px 0 #a8333a}
 .c.tile.lit.ban.litx{box-shadow:inset 0 -4px 0 #a8333a,0 0 0 2px #ff7d7d,0 0 14px -2px #ff7d7d}
 .mp-ban{color:#ff9d9d}
@@ -2230,6 +2230,35 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .vr-join{display:flex;gap:6px;margin-top:auto}
 .vr-join input{flex:1;min-width:0;height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line2);background:var(--panel);color:var(--fg);font:700 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 .vr-msg{margin:0;font-size:11.5px;color:var(--mc);min-height:0}
+/* Not in a room: two big choices. In one: who's host, and the room's buttons. */
+.vr-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vr-big{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;min-width:0;margin:0;padding:10px 12px;border-radius:11px;border:1px solid var(--line2);background:var(--well);color:var(--fg);text-align:left;font:inherit}
+button.vr-big{cursor:pointer}
+button.vr-big:hover{border-color:var(--mc)}
+button.vr-big.main{background:color-mix(in srgb,var(--mc) 20%,var(--well));border-color:color-mix(in srgb,var(--mc) 65%,transparent)}
+.vr-big b{font:800 14px/1.15 var(--f-ui)}
+.vr-big small{font:600 11.5px/1.3 var(--f-ui);color:var(--muted)}
+.vr-join.vr-big{margin-top:0}
+.vr-jr{display:flex;gap:6px;width:100%}
+.vr-st{margin:0;font:700 12px/1.35 var(--f-ui);color:var(--fg)}
+.vr-host{flex:none;font:800 9.5px/1 var(--f-mono);font-style:normal;text-transform:uppercase;letter-spacing:.08em;color:var(--ink);background:var(--mc,#ffd34d);border-radius:999px;padding:3px 7px}
+.players.lobby .vr-host{margin-left:2px}
+.vr-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.vr-dot{display:inline-grid;place-items:center;min-width:16px;height:16px;margin-left:5px;padding:0 4px;border-radius:999px;background:#ff4f6d;color:#fff;font:800 10px/1 var(--f-ui);font-style:normal;vertical-align:1px}
+/* The host's start countdown. */
+.card.rcount{max-width:420px;text-align:center}
+.card.rcount .btnrow{justify-content:center}
+.rc-n{font:400 92px/1 var(--f-display);color:var(--mc,var(--accent));margin:6px 0 4px;text-shadow:0 6px 24px color-mix(in srgb,var(--mc,#fff) 40%,transparent)}
+.rc-n.beat{animation:rcBeat .9s ease-out}
+@keyframes rcBeat{0%{transform:scale(1.35);opacity:.4}25%{transform:scale(1);opacity:1}100%{transform:scale(.96)}}
+.rc-sub{margin:0 0 6px;color:var(--muted);font:700 14px var(--f-ui)}
+/* The room lobby page: players and room chat on the left. */
+.on-main{display:grid;gap:16px;min-width:0}
+.on-chat{display:flex;flex-direction:column;padding-bottom:6px}
+.rc-list{flex:none;height:240px;padding:4px 0 6px;border-radius:10px;background:#ffffff05}
+.rc-form{padding:10px 0 4px;border-top:0}
+.on-cp{margin:6px 0 10px}
+.on-hv{display:block;font:800 18px var(--f-ui);color:var(--fg)}
 .vr-msg:empty{display:none}
 /* Change mode page: a carousel of tall mode cards (the picked one in the middle, gold-edged and opened out), then the options bar. */
 .ha-board i.ice{background:linear-gradient(160deg,#fff 0%,#b8ecff 40%,#5cc8f5 100%);color:#063a57;box-shadow:inset 0 -2px 0 #2f8fc0,0 0 6px #5fd4ff66}
@@ -3588,6 +3617,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
             <button class="hc-tab" id="hcTab-chat" type="button" role="tab" data-t="chat" aria-selected="true" aria-controls="hcList" aria-label="Global chat" title="Global chat"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.5 2.3 3.7 5.2 3.7 8.6s-1.2 6.3-3.7 8.6c-2.5-2.3-3.7-5.2-3.7-8.6S9.5 5.7 12 3.4z"/></svg><i class="hc-dot" id="hcChatN" aria-hidden="true"></i></button>
             <button class="hc-tab" id="hcTab-friends" type="button" role="tab" data-t="friends" aria-selected="false" aria-controls="hcList" aria-label="Friends" title="Friends"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.6" r="3.2"/><path d="M3.4 19.4c.6-3.4 2.8-5.3 5.6-5.3s5 1.9 5.6 5.3"/><path d="M15.1 5.7a3 3 0 1 1 1.6 5.6"/><path d="M17.4 14.3c1.8.5 3 2.1 3.3 4.7"/></svg><i class="hc-dot" id="hcFrN" aria-hidden="true"></i></button>
             <button class="hc-tab" id="hcTab-inbox" type="button" role="tab" data-t="inbox" aria-selected="false" aria-controls="hcList" aria-label="Inbox" title="Inbox"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 18V10.5a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4V18z"/><path d="M7.5 6.5a4 4 0 0 1 4 4V18"/><path d="M15.5 12.5V3.6h3.6v2.7h-3.6"/><path d="M14 18v3.4"/></svg><i class="hc-dot" id="hcInN" aria-hidden="true"></i></button>
+            <button class="hc-tab" id="hcTab-room" type="button" role="tab" data-t="room" aria-selected="false" aria-controls="hcList" aria-label="Room chat" title="Room chat" hidden><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 11.2L12 4.4l8.2 6.8"/><path d="M6.2 9.4v10h11.6v-10"/><path d="M10.2 19.4v-5.2h3.6v5.2"/></svg><i class="hc-dot" id="hcRoomN" aria-hidden="true"></i></button>
           </div>
           <button class="hc-x" id="hcClose" type="button" aria-label="Close chat" title="Close chat"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
         </div>
@@ -4163,21 +4193,17 @@ function scanCol(grid, x, a, b, out) {
 }
 /* Puzzle Box: what one drop scores. Every new word across or down lights up. Each scoring word is worth its
    length value (puzzleVal), +50% for each lit word it crosses (words lit by this same drop count), then
-   +50% for every other word scored by the same drop (the combo). In a battle, a word anyone has already
-   scored (bans; never the bonus word) lights up red and scores nothing, but still counts as a crossing. */
-function puzzleDrop(g, litKeys, bans, bonus, gems) {
+   +50% for every other word scored by the same drop (the combo). In a battle, a word someone else scored
+   first (bans, less the board's own: own; never the bonus word) lights up red and scores 10% less (TAKEN_X). */
+const TAKEN_X = 0.9;
+function puzzleDrop(g, litKeys, bans, bonus, gems, own) {
   const found = [...wordsAcross(g).map(h => ({ ...h, dir: 'h' })), ...wordsDownAll(g).map(h => ({ ...h, dir: 'v' }))];
   const fresh = found.filter(h => !litKeys.has(h.dir + h.key));
   const litH = new Set(), litV = new Set();
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) { const c = g[y][x]; if (c && c.litH) litH.add(x + ',' + y); if (c && c.litV) litV.add(x + ',' + y); }
   for (const h of fresh) for (const [x, y] of h.cells) (h.dir === 'h' ? litH : litV).add(x + ',' + y);
-  const seen = new Set();
-  let n = 0;
-  for (const h of fresh) {
-    h.ban = !!bans && h.word !== bonus && (bans.has(h.word) || seen.has(h.word));
-    if (bans) seen.add(h.word);
-    if (!h.ban) n++;
-  }
+  for (const h of fresh) h.ban = !!bans && h.word !== bonus && bans.has(h.word) && !(own && own.has(h.word));
+  const n = fresh.length;
   const combo = 1 + COMBO_X * Math.max(0, n - 1);
   for (const h of fresh) {
     h.cross = h.cells.filter(([x, y]) => (h.dir === 'h' ? litV : litH).has(x + ',' + y)).length;
@@ -4190,7 +4216,7 @@ function puzzleDrop(g, litKeys, bans, bonus, gems) {
     h.rock = grp.size;
     // Gem squares under its letters multiply it (×2, gold ×3; two gems multiply together).
     h.gem = gems && gems.size ? h.cells.reduce((m, [x, y]) => m * (gems.get(x + ',' + y) || 1), 1) : 1;
-    h.base = h.ban ? 0 : Math.round(puzzleVal(h.len) * (1 + CROSS_X * h.cross + ROCK_X * h.rock) * combo * h.gem);
+    h.base = Math.round(puzzleVal(h.len) * (1 + CROSS_X * h.cross + ROCK_X * h.rock) * combo * h.gem * (h.ban ? TAKEN_X : 1));
   }
   return { fresh, combo, n };
 }
@@ -4812,7 +4838,7 @@ class Board {
       this.banned = [...AMN_START]; this.banIdx = 0; this.banAt = AMN_EVERY;
     }
     if (this.variant === 'bounty') { this.bounties = []; this.bountyX = 1; this.bountyAt = 0; this.bountyN = 0; this.bountyBag = []; }
-    if (this.variant === 'puzzle') { this.litKeys = new Set(); this.pzw = []; this.bonusN = 0; this.bonusBag = {};
+    if (this.variant === 'puzzle') { this.litKeys = new Set(); this.own = new Set(); this.pzw = []; this.bonusN = 0; this.bonusBag = {};
       // The first bonus word comes from the bag, unless the game was handed a 4-letter one (Today's drop), which goes first
       // and leaves the bag otherwise as it was.
       const given = this.wotd; this.wotd = this.bonusDraw(PUZZLE_BONUS_FROM);
@@ -4893,7 +4919,7 @@ class Board {
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (g[y][x] && g[y][x].wild) wild.push([x, y]);
     for (const [x, y] of wild) this.resolveWildPuzzle(x, y);
     if (wild.length) { this.run.wilds += wild.length; this.h('wild', wild); this.h('toast', `★ became ${wild.map(([x, y]) => g[y][x].ch.toUpperCase()).join(' and ')}`, 'o'); }
-    const { fresh, combo, n } = puzzleDrop(g, this.litKeys, this.bans, this.wotd, this.gems);
+    const { fresh, combo, n } = puzzleDrop(g, this.litKeys, this.bans, this.wotd, this.gems, this.own);
     for (const h of fresh) {
       this.litKeys.add(h.dir + h.key);
       // Every word lit, and which tiles it used, for the finished box in results and History.
@@ -4902,17 +4928,17 @@ class Board {
     }
     const rockHit = new Set();
     for (const h of fresh) {
-      if (h.ban) { this.run.bannedHits++; this.h('toast', `${h.dir === 'v' ? '↓ ' : ''}${h.word.toUpperCase()} was already scored`, 'bad'); continue; }
-      const got = this.pts(h.base), mult = +((1 + CROSS_X * h.cross + ROCK_X * h.rock) * combo * h.gem).toFixed(2);
+      if (h.ban) this.run.bannedHits++;
+      const got = this.pts(h.base), mult = +((1 + CROSS_X * h.cross + ROCK_X * h.rock) * combo * h.gem * (h.ban ? TAKEN_X : 1)).toFixed(2);
       this.pzw[h.wi][1] = got;
       this.score += got; this.words++; this.noteWord(h.word);
       this.run.litWords++; this.run.crossings += h.cross;
       if (h.rock) { this.run.rockWords = (this.run.rockWords || 0) + 1; for (const [x, y] of h.rockCells) rockHit.add(x + ',' + y); }
       if (h.gem > 1) this.run.gemWords = (this.run.gemWords || 0) + 1;
       this.addLog(h.dir === 'v' ? 'v' : h.len >= COLS ? 'f' : 'h', h.word, got, mult > 1 ? mult : 0);
-      this.h('toast', `${h.dir === 'v' ? '↓ ' : ''}${h.word.toUpperCase()}  +${got.toLocaleString()}${h.cross ? `  crosses ${h.cross}` : ''}${h.rock ? `  against ${h.rock > 1 ? h.rock + ' stones' : 'a stone'}` : ''}${h.gem > 1 ? `  gem ×${h.gem}` : ''}`, h.dir === 'v' ? 'v' : 'h');
-      // In a battle, a scored word is gone for everyone (the bonus word never is).
-      if (this.bans && h.word !== this.wotd) { this.bans.add(h.word); this.h('banned', h.word); }
+      this.h('toast', `${h.dir === 'v' ? '↓ ' : ''}${h.word.toUpperCase()}  +${got.toLocaleString()}${h.ban ? '  taken −10%' : ''}${h.cross ? `  crosses ${h.cross}` : ''}${h.rock ? `  against ${h.rock > 1 ? h.rock + ' stones' : 'a stone'}` : ''}${h.gem > 1 ? `  gem ×${h.gem}` : ''}`, h.dir === 'v' ? 'v' : 'h');
+      // In a battle, the first board to score a word takes it: everyone else scores it 10% less (never the bonus word).
+      if (this.bans && h.word !== this.wotd && !this.bans.has(h.word)) { this.bans.add(h.word); if (this.own) this.own.add(h.word); this.h('banned', h.word); }
       this.checkWotd(h.word);
     }
     if (n >= 2) {
@@ -4934,7 +4960,7 @@ class Board {
     for (const ch of 'abcdefghijklmnopqrstuvwxyz') {
       c.ch = ch;
       let v = (LETTER_W[ch] || 0) / 100;
-      for (const h of puzzleDrop(this.grid, this.litKeys, this.bans, this.wotd, this.gems).fresh) if (!h.ban) v += h.base + (this.wotd && h.word.includes(this.wotd) ? 1e6 : 0);
+      for (const h of puzzleDrop(this.grid, this.litKeys, this.bans, this.wotd, this.gems, this.own).fresh) v += h.base + (this.wotd && h.word.includes(this.wotd) ? 1e6 : 0);
       if (v > bv) { bv = v; best = ch; }
     }
     c.ch = best; c.wc = true; c.id = this.uid++; c.wildFx = performance.now() + 900;
@@ -6008,7 +6034,7 @@ function vsKey(k) {
 }
 // What each mode changes about a board. vs: a battle (bots or online). Puzzle Box has no hazards, no power
 // letters and, in a battle, no attacks (same tiles, best box wins); it always plays at Slow and never speeds up.
-// In a Puzzle Box battle every board shares one set of scored words (game.bans): a word scores once, for whoever gets it first.
+// In a Puzzle Box battle every board shares one set of scored words (game.bans): whoever scores a word first takes it, and anyone else scores it 10% less.
 function modeOpts(v, vs) {
   const puzzle = v === 'puzzle';
   return {
@@ -6110,8 +6136,7 @@ const puzzleScore = B => (grid, banked, cells) => {
   const g = grid.map(r => r.slice());
   for (const c of cells) { if (c.y < 0) return null; g[c.y][c.x] = { ch: c.ch, id: simId-- }; }
   let pts = 0, word = '';
-  for (const h of puzzleDrop(g, B.litKeys, B.bans, B.wotd, B.gems).fresh) {
-    if (h.ban) continue;
+  for (const h of puzzleDrop(g, B.litKeys, B.bans, B.wotd, B.gems, B.own).fresh) {
     pts += h.base + (B.wotd && h.word.includes(B.wotd) ? 3000 : 0);
     if (h.len > word.length) word = h.word;
   }
@@ -6995,7 +7020,7 @@ function renderModePanel(B) {
     html = `<span class="mp-k">Lit</span><b class="mp-n">${n}</b><span class="mp-s">word${n === 1 ? '' : 's'}</span><span class="mp-s">${x} crossing${x === 1 ? '' : 's'}</span>`
       + (B.bonusN ? `<span class="mp-s" title="Each bonus word multiplies your final score by 1.5, worked out at the end">bonus <b>×${fmtBX(B.bonusX())}</b> at the end</span>` : '')
       + `<span class="mp-s">best combo <b>${mc >= 2 ? '×' + +(1 + COMBO_X * (mc - 1)).toFixed(2) : '–'}</b></span>`
-      + (taken >= 0 ? `<span class="mp-s mp-ban" title="Words scored by anyone in this battle. They score nothing for anyone else.">${taken} taken</span>` : '');
+      + (taken >= 0 ? `<span class="mp-s mp-ban" title="Words scored by anyone in this battle. Anyone else who spells one scores it 10% less.">${taken} taken</span>` : '');
   } else if (v === 'chaos') {
     const c = live ? B.chaos : null;
     if (c) {
@@ -7513,7 +7538,7 @@ function startCount(g, at) {
 /* ================= Screen transitions ================= */
 const fxCalm = () => settings.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-let xferBusy = false, xferRevealAt = 0;
+let xferBusy = false, xferRevealAt = 0, xferGen = 0;
 // A game's loading screen keeps to a fixed clock on every screen and device, so the players in an online
 // match see their boards (and count down) together: the tiles fill the screen in XF_FILL, it fades into the
 // loading scene over XF_DARK and holds for XF_HOLD, then the tiles drop away, XF_REVEAL after the start.
@@ -7744,9 +7769,10 @@ function playTransition(label, go, opts = {}) {
   const uiFont = cssVar('--f-ui') || 'sans-serif', dispFont = cssVar('--f-display') || 'Impact, sans-serif';
   const DARK = '#06050f';
   let holdPause = false, went = false;
+  const gen = xferGen;
   const doGo = () => {
     if (went) return; went = true;
-    if (!go) return;
+    if (!go || gen !== xferGen) return;   // an online match started meanwhile: it wins
     try { go(); } catch (e) { console.error(e); }
     if (game && !paused && !game.counting && modal.hidden && titleEl.hidden) { paused = true; holdPause = true; }
   };
@@ -7972,12 +7998,12 @@ function renderModesTile() {
   if (!el.firstElementChild) {
     el.innerHTML = `<div class="qs-grid" role="group" aria-label="Switch mode">${QS.map(k => `<button class="qs" type="button" data-q="${k}" aria-pressed="false" title="${esc(QS_NAME[k] || MODES[k].name)}${k === 'ranked' ? ' · coming soon' : ''}"><i class="mi" data-i="${k}" aria-hidden="true"></i><span>${esc(QS_SHORT[k])}</span>${k === 'ranked' ? '<em class="qs-soon">Soon</em>' : ''}</button>`).join('')}</div>
       ${seedField('hbSeed')}
-      <div class="seg qs-way" role="group" aria-label="Play solo or versus"><button type="button" data-w="solo" aria-pressed="false">Solo</button><button type="button" data-w="vs" aria-pressed="false">VS</button></div>`;
-    el.querySelectorAll('.qs').forEach(b => { b.onclick = () => quickPick(b.dataset.q); });
+      <div class="seg qs-way" role="group" aria-label="Play solo or multiplayer"><button type="button" data-w="solo" aria-pressed="false">Solo</button><button type="button" data-w="vs" aria-pressed="false">Multiplayer</button></div>`;
+    el.querySelectorAll('.qs').forEach(b => { b.onclick = () => b.dataset.q === 'daily' ? roomGuard(() => quickPick('daily')) : quickPick(b.dataset.q); });
     el.querySelectorAll('.qs-way button').forEach(b => { b.onclick = () => {
       const vs = b.dataset.w === 'vs';
       if (vs ? playTab === 'bot' || playTab === 'online' : playTab === 'practice') return;
-      setPlayTab(vs ? 'bot' : 'practice');
+      if (vs) setPlayTab('bot'); else roomGuard(() => setPlayTab('practice'));
     }; });
     bindSeed(el.querySelector('.pc-seed'));
   }
@@ -8102,8 +8128,8 @@ const PUZZLE_GUIDE = [
     p: `<p>The <b>Medium</b> and <b>Large</b> boxes start with <b>stones</b>, about 15% of the box: towers up from the floor and structures hanging in the air (never in the top three rows). They never move or break, and a word can't run through one.</p><p>Build up against them: a word with a letter touching a stone scores <b>+50%</b> for each stone it touches, on top of crossings and combos. The stone flashes gold when it counts.</p>` },
   { t: 'Gems and moss', art: rgArt(['_ _ ×2:gem.g2 _ _', '#:mossc #:mossc _ _ ×3:gem.g3', '#:rock #:mossc _ _ _', '>gems multiply a word · moss spreads']),
     p: `<p><b>Gem squares</b> start in the box. A word with a letter on one scores <b>×2</b>, or <b>×3</b> on a gold one, and two gems in one word multiply together. They're empty squares, so you have to get a letter onto them.</p><p><b>Moss</b> spreads. Every moss block grows a new one into an empty square around it every <b>30 seconds</b>, and the new moss spreads too. Moss starts in the bottom half of the box. A moss block wobbles just before it spreads. Words stop at moss, and it can cover a gem. Fill every square around a moss block and it can't spread at all.</p>` },
-  { t: 'Wildcards, holds and bonus words', art: rgArt(['★:wild a t _ _', '>★ becomes the best letter', 'd:lit.ban o:lit.ban g:lit.ban _ _', '>battles: taken words go red']),
-    p: `<p>No power letters fall. You start with <b>3, 4 or 5 wildcards</b> (F), by box size, and can have up to <b>5</b>: each turns your piece into one <b>★</b> tile that becomes the best letter where it lands. <b>Hold</b> keeps up to <b>2</b> pieces.</p><p>The <b>bonus word</b> starts at 4 letters and each one after is a letter longer, up to 8. It counts inside a longer word too: SEALS gets SEAL. Each one you spell gives you a <b>wildcard back</b> and multiplies your <b>final score by 1.5</b>, worked out at the end. In a battle a word scores once: whoever spells it first takes it, and it lights up red for everyone else (still good for crossings).</p>` },
+  { t: 'Wildcards, holds and bonus words', art: rgArt(['★:wild a t _ _', '>★ becomes the best letter', 'd:lit.ban o:lit.ban g:lit.ban _ _', '>battles: taken words score 90%']),
+    p: `<p>No power letters fall. You start with <b>3, 4 or 5 wildcards</b> (F), by box size, and can have up to <b>5</b>: each turns your piece into one <b>★</b> tile that becomes the best letter where it lands. <b>Hold</b> keeps up to <b>2</b> pieces.</p><p>The <b>bonus word</b> starts at 4 letters and each one after is a letter longer, up to 8. It counts inside a longer word too: SEALS gets SEAL. Each one you spell gives you a <b>wildcard back</b> and multiplies your <b>final score by 1.5</b>, worked out at the end. In a battle, whoever spells a word first takes it: it lights up red for everyone else and scores them 10% less.</p>` },
 ];
 const CHAOS_GUIDE = [
   { t: 'The rules change', art: `<div class="rg-season"><span class="calm">Normal<small>10s</small></span><b>⇄</b><span class="chaos">🌀 Chaos<small>25s</small></span></div>`,
@@ -8218,8 +8244,9 @@ function setPlayTab(m) {
 // (The play card first draws before the online code has started, so these check it's there.)
 const netUp = () => { try { return !!net; } catch (e) { return false; } };
 const roomOthers = () => netUp() && net.r ? roomPeers().filter(p => !p.sameTab && p.presence.st !== 'play') : [];
-function onlineState() {
-  if (!has('online')) return { why: 'Playing with friends unlocks with a quest.', act: ['quest', 'See quests'] };
+function onlineState(join) {
+  if (onlineForce && net.ready && net.lobby) return { ok: true };
+  if (!has('online') && !join) return { why: 'Playing with friends unlocks with a quest.', act: ['quest', 'See quests'] };
   if (!net.ready) return { why: 'Connecting…' };
   if (!net.lobby) return { why: window.claude ? 'Playing with friends needs you signed in to claude.ai, with access to this page.' : "This copy can't host online rooms." };
   if (!window.claude && (!acct.ready || !acct.user || !acctName())) return !acct.ready ? { why: 'Checking your account…' } : { why: acct.user ? 'Pick a username to play with friends.' : 'Sign in to play with friends.', act: ['sign', acct.user ? 'Pick a username' : 'Sign in'] };
@@ -8228,8 +8255,9 @@ function onlineState() {
 }
 let vrMsg = '';
 const vrNote = t => { vrMsg = t; const n = $('#vrMsg'); if (n) setText(n, t); };
+let onlineForce = false;   // local test hook only
 async function roomOpen(code) {
-  const st = onlineState();
+  const st = onlineState(!!code);
   if (!st.ok) { vrNote(st.why); return false; }
   if (net.r) return true;
   try { await joinRoom(net.nick, String(code || randCode()).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6)); vrNote(''); return true; }
@@ -8238,12 +8266,146 @@ async function roomOpen(code) {
 }
 // Start the room's match: everyone in the room who isn't mid-game, plus the bots. Returns an error to show, or ''.
 async function roomStart(nBots) {
+  if (!isRoomHost()) { const h = roomHost(); return `Only the host${h ? `, ${peerNick(h)},` : ''} can start the match.`; }
   const ids = roomPeers().filter(p => p.presence.st !== 'play').map(p => p.peer);
   if (ids.length < (nBots ? 1 : 2)) return 'Waiting for at least one more player.';
   const names = shuffled(BOT_NAMES);
   const bots = Array.from({ length: clampBots(nBots, 0) }, (_, i) => ({ id: 'bot-' + i, name: names[i], level: botLevel }));
   try { await net.r.emit('start', { seed: runSeed() ? pickSeed() : (Math.random() * 2 ** 31) | 0, mid: (Math.random() * 2 ** 31) | 0, sw: runSeed(), ids, host: net.myPeer, bots, variant, pz: pzSize, pace: paceOk(pace) }); return ''; }
   catch (e) { return e && e.code === 'not_permitted' ? "Your access can't start matches. Ask the owner to share the page with edit access." : "Couldn't start. Try again."; }
+}
+// The room's host: whoever has been in it longest (the one who opened it, until they leave).
+function roomHost() {
+  const ps = roomPeers(); if (!ps.length) return null;
+  return ps.slice().sort((a, b) => ((+a.presence.j || 9e15) - (+b.presence.j || 9e15)) || (a.peer < b.peer ? -1 : 1))[0];
+}
+const isRoomHost = () => { const h = netUp() && net.r ? roomHost() : null; return !!h && h.sameTab; };
+const roomV = () => randomPick ? 'random' : variant;
+const roomVName = v => v === 'random' ? 'Random' : MODES[v] ? MODES[v].name : 'Classic';
+// The host's Start: before the room's first match everyone gets a five-second countdown (topic 'pre'); after
+// that, matches start straight away.
+const ROOM_COUNT = 5;
+let roomCount = null, roomCountBots = 0;
+async function roomGo(nBots) {
+  if (!isRoomHost()) { showLobby(); return; }
+  if (net.played) { const err = await roomStart(nBots); if (err) { vrNote(err); if ($('#lMsg')) setText($('#lMsg'), err); } return; }
+  if (roomCount) return;
+  roomCountBots = nBots;
+  try { await net.r.emit('pre', { id: (Math.random() * 2 ** 31) | 0, by: net.nick, v: roomV(), n: ROOM_COUNT }); }
+  catch (e) { roomCountEnd(); vrNote(e && e.code === 'not_permitted' ? "Your access can't start matches." : "Couldn't start. Try again."); }
+}
+function onRoomPre(msg) {
+  const d = msg.data || {};
+  if (typeof d.id !== 'number') return;
+  if (d.cancel) { if (roomCount && roomCount.id === d.id) { roomCountEnd(); if (!msg.sameTab) vrNote('The host stopped the countdown.'); } return; }
+  if (!titleShown() || (roomCount && roomCount.mine)) return;
+  const by = msg.sameTab ? net.nick : cleanNick(d.by) || peerNick(net.peers.find(p => p.peer === msg.peer));
+  roomCountShow(d.id, typeof d.v === 'string' ? d.v : 'classic', by, msg.sameTab);
+}
+function roomCountShow(id, v, by, mine) {
+  roomCountEnd();
+  const rc = roomCount = { id, mine, end: performance.now() + ROOM_COUNT * 1000, shown: -1, fired: false, iv: 0 };
+  const people = roomOthers().length + 1, bots = mine ? roomCountBots : 0;
+  openModal(`<h2 class="rc-h">${mine ? 'Starting the match' : `${esc(by)} is starting the match`}</h2>
+    <div class="rc-n" id="rcN" aria-live="polite">${ROOM_COUNT}</div>
+    <p class="rc-sub">${esc(roomVName(v))} · ${people} player${people === 1 ? '' : 's'}${bots ? ` + ${bots} bot${bots === 1 ? '' : 's'}` : ''}</p>
+    <div class="btnrow"><button class="btn ghostb" id="rcX" type="button">${mine ? 'Cancel' : 'Leave room'}</button></div>`, 'rcount');
+  card.style.setProperty('--mc', v === 'random' ? '#ff7ad9' : modeCol(MODES[v] ? v : 'classic'));
+  $('#rcX').onclick = () => { if (mine) roomCountCancel(); else { roomCountEnd(); roomLeave(false).then(() => { roomChanged(); if (curPage === 'online') renderPage(); }); } };
+  $('#rcX').focus({ preventScroll: true });
+  const tick = () => {
+    if (roomCount !== rc) return;
+    // Closed some other way (Escape): the host's closing cancels it for everyone.
+    if (modal.hidden || !card.classList.contains('rcount')) { if (mine) roomCountCancel(); else roomCountEnd(); return; }
+    const left = rc.end - performance.now(), n = Math.max(0, Math.ceil(left / 1000));
+    if (n !== rc.shown) { rc.shown = n; const el = $('#rcN'); if (el) { el.textContent = n ? String(n) : 'GO'; el.classList.remove('beat'); void el.offsetWidth; el.classList.add('beat'); } }
+    if (left <= 0 && !rc.fired) { rc.fired = true; if (mine) roomStart(roomCountBots).then(err => { if (err && roomCount === rc) { roomCountCancel(); vrNote(err); } }); }
+    if (left < -5000) { roomCountEnd(); vrNote("The match didn't start. Ask the host to try again."); }
+  };
+  rc.iv = setInterval(tick, 100); tick();
+  syncPlayLabel();
+}
+function roomCountEnd() {
+  if (!roomCount) return;
+  clearInterval(roomCount.iv); roomCount = null;
+  if (!modal.hidden && card.classList.contains('rcount')) closeModal();
+  if (titleShown()) syncPlayLabel();
+}
+function roomCountCancel() { const rc = roomCount; roomCountEnd(); if (rc && net.r) net.r.emit('pre', { id: rc.id, cancel: true }).catch(() => {}); }
+// Leaving: the host with others in the room closes it for everyone (topic 'room', kind 'disband').
+async function roomLeave(disband) {
+  if (net.r && disband && isRoomHost() && roomPeers().length > 1) await net.r.emit('room', { kind: 'disband', by: net.nick }).catch(() => {});
+  await leaveRoom(); vrNote('');
+}
+function onRoomMsg(msg) {
+  const d = msg.data || {};
+  if (msg.sameTab || d.kind !== 'disband') return;
+  const h = roomHost(); if (h && h.peer !== msg.peer) return;
+  if (game && game.mode === 'online' && !game.over && game.me.phase !== 'over') return;   // finish the match first
+  const who = cleanNick(d.by) || 'The host';
+  roomCountEnd();
+  leaveRoom().then(() => { vrNote(`${who} closed the room.`); toast(`${who} closed the room`, ''); if (curPage === 'online') renderPage(); });
+}
+// Switching to Solo or Today's drop while in a room asks first; yes leaves (the host's room closes for everyone).
+function roomGuard(go) {
+  if (!netUp() || !net.r) { go(); return; }
+  const host = isRoomHost() && roomPeers().length > 1, C = esc(net.code.toUpperCase());
+  openModal(`<h2>${host ? 'Close your room?' : 'Leave the room?'}</h2>
+    <p>${host ? `You're the host of room <b>${C}</b>. Playing solo closes it for everyone in it.` : `You're in room <b>${C}</b>. Playing solo takes you out of it.`}</p>
+    <div class="btnrow"><button class="btn quitb" id="rgYes" type="button">${host ? 'Close room' : 'Leave room'}</button><button class="btn ghostb" id="rgNo" type="button">Stay in the room</button></div>`);
+  $('#rgNo').onclick = () => closeModal();
+  $('#rgYes').onclick = async () => { closeModal(); await roomLeave(true); go(); roomChanged(); };
+  $('#rgNo').focus({ preventScroll: true });
+}
+// Room chat: messages to whoever is in the room, sent over the room itself. Nothing is stored, so they're gone
+// once you leave; the newest 60 are kept.
+const ROOM_CHAT_GAP = 1000;
+function onRoomChat(msg) {
+  const d = msg.data || {}, b = cleanMsg(d.b);
+  if (!b) return;
+  const p = net.peers.find(x => x.peer === msg.peer);
+  net.chat.push({ me: msg.sameTab, peer: msg.peer, name: msg.sameTab ? net.nick : cleanNick(d.n) || peerNick(p), ic: msg.sameTab ? myIcon : ICON_BY[d.ic] ? d.ic : 'tile', b, t: Date.now() });
+  if (net.chat.length > 60) net.chat.shift();
+  const seen = ($('#rcList') && curPage === 'online') || (chat.open && chat.tab === 'room');
+  if (!msg.sameTab && !seen) net.chatUnread = (net.chatUnread || 0) + 1;
+  roomChatDraw();
+}
+async function roomChatSend(v) {
+  const b = cleanMsg(v);
+  if (!b || !net.r) return false;
+  const now = Date.now();
+  if (now - (net.chatAt || 0) < ROOM_CHAT_GAP) { rcNote('One message a second, please.'); return false; }
+  net.chatAt = now;
+  try { await net.r.emit('chat', { b, n: net.nick, ic: myIcon }); rcNote(''); return true; }
+  catch { net.chatAt = 0; rcNote("That message didn't send. Try again."); return false; }
+}
+function rcNote(t) { const n = $('#rcNote'); if (n) setText(n, t); if (chat.tab === 'room') chatNote(t); }
+function roomMsgs(list) {
+  const near = list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+  list.textContent = '';
+  if (!net.chat.length) { const li = document.createElement('li'); li.className = 'hc-empty'; li.textContent = 'No messages yet. Only players in this room see what you write here.'; list.appendChild(li); return; }
+  let prev = null;
+  for (const m of net.chat) {
+    const li = document.createElement('li');
+    li.className = 'hc-m' + (m.me ? ' me' : '') + (prev && prev.peer === m.peer && m.t - prev.t < 300000 ? ' cont' : '');
+    const av = document.createElement('span'); av.className = 'hc-av'; av.innerHTML = iconHTML(m.ic || 'tile');
+    const mb = document.createElement('div'); mb.className = 'hc-mb';
+    const mh = document.createElement('span'); mh.className = 'hc-mh';
+    const nm = document.createElement('b'); nm.textContent = m.name || 'Player';
+    const tm = document.createElement('time'); tm.dateTime = new Date(m.t).toISOString(); tm.textContent = chatAgo(m.t);
+    mh.append(nm, tm);
+    const pp = document.createElement('p'); pp.textContent = m.b;
+    mb.append(mh, pp); li.append(av, mb); list.appendChild(li);
+    prev = m;
+  }
+  if (near || list.dataset.n !== String(net.chat.length - 1)) list.scrollTop = list.scrollHeight;
+  list.dataset.n = String(net.chat.length);
+}
+function roomChatDraw() {
+  const rl = $('#rcList');
+  if (rl && curPage === 'online') { roomMsgs(rl); net.chatUnread = 0; }
+  renderChat();
+  if (titleShown() && !curPage) renderVsRoom();
 }
 function roomChanged() {
   if (!titleShown()) return;
@@ -8252,28 +8414,34 @@ function roomChanged() {
 }
 function renderVsRoom() {
   const el = $('#vsRoom'); if (!el || !netUp()) return;
-  const st = onlineState(), F = typeof friendsToInvite === 'function' ? friendsToInvite() : [];
+  const stJoin = onlineState(true), stHost = onlineState(false), F = typeof friendsToInvite === 'function' ? friendsToInvite() : [];
   let h = '';
   if (net.r) {
-    const ps = roomPeers();
-    h += `<div class="vr-head"><span class="tc-k">Your room</span><b class="vr-code" id="vrCode">${esc(net.code.toUpperCase())}</b><button class="vr-b" type="button" data-a="copy">Copy</button><button class="vr-b" type="button" data-a="leave">Leave</button></div>
-      <ul class="vr-list vr-in">${ps.map(p => `<li class="${p.sameTab ? 'me' : ''}">${iconHTML(ICON_BY[p.presence.ic] ? p.presence.ic : 'tile', 'sm')}<b>${esc(peerNick(p))}${p.sameTab ? ' (you)' : ''}</b><small>${p.presence.st === 'play' ? 'Playing' : 'Ready'}</small></li>`).join('')}</ul>`;
-  } else h += `<div class="vr-head"><span class="tc-k">Play with friends</span>${st.ok ? '<button class="vr-b" type="button" data-a="host">Open a room</button>' : ''}</div>`;
-  if (!st.ok) h += `<p class="vr-note">${esc(st.why)}${st.act ? ` <button class="vr-link" type="button" data-a="${st.act[0]}">${esc(st.act[1])}</button>` : ''}</p>`;
+    const ps = roomPeers(), host = roomHost(), me = !!host && host.sameTab, others = ps.length > 1, unread = net.chatUnread || 0;
+    h += `<div class="vr-head"><span class="tc-k">Room</span><b class="vr-code" id="vrCode">${esc(net.code.toUpperCase())}</b><button class="vr-b" type="button" data-a="copy">Copy code</button>${window.claude ? '' : '<button class="vr-b" type="button" data-a="link">Copy link</button>'}</div>
+      <p class="vr-st">${!others ? 'Invite friends below, or send them the code or link.' : me ? "You're the host. Press Start match when everyone's in." : `${esc(peerNick(host))} is the host and starts the match.`}</p>
+      <ul class="vr-list vr-in">${ps.map(p => `<li class="${p.sameTab ? 'me' : ''}">${iconHTML(ICON_BY[p.presence.ic] ? p.presence.ic : 'tile', 'sm')}<b>${esc(peerNick(p))}${p.sameTab ? ' (you)' : ''}</b>${host && p.peer === host.peer ? '<em class="vr-host">Host</em>' : ''}<small>${p.presence.st === 'play' ? 'Playing' : 'Ready'}</small></li>`).join('')}</ul>
+      <div class="vr-acts"><button class="vr-b" type="button" data-a="lobby">Room lobby · mode</button><button class="vr-b" type="button" data-a="chat">Room chat${unread ? `<i class="vr-dot">${cap99(unread)}</i>` : ''}</button><button class="vr-b" type="button" data-a="leave">${me && others ? 'Close room' : 'Leave'}</button></div>`;
+  } else h += `<div class="vr-head"><span class="tc-k">Play with friends</span></div>`;
+  if (!stJoin.ok) h += `<p class="vr-note">${esc(stJoin.why)}${stJoin.act ? ` <button class="vr-link" type="button" data-a="${stJoin.act[0]}">${esc(stJoin.act[1])}</button>` : ''}</p>`;
   else {
-    const out = F.filter(f => !net.r || !roomPeers().some(p => p.presence.uid === f.id));
-    if (out.length) h += `<span class="tc-k vr-k">Friends</span><ul class="vr-list vr-fr">${out.map(f => `<li>${iconHTML(f.icon || 'tile', 'sm')}<b>${esc(f.name)}</b><button class="vr-b${f.sent ? '' : ' main'}" type="button" data-inv="${esc(f.id)}"${f.sent ? ' disabled' : ''}>${f.sent ? 'Invited' : 'Invite'}</button></li>`).join('')}</ul>`;
-    else if (!net.r) h += `<p class="vr-note">Add friends from Global chat by clicking a player's name, then invite them here. Or open a room and share its code.</p>`;
-    else h += `<p class="vr-note">Share the code: friends join from their Versus card. Press Play when everyone's in.</p>`;
-    if (!net.r) h += `<form class="vr-join" id="vrJoin"><input class="code" maxlength="6" placeholder="Room code" aria-label="Room code" autocomplete="off"><button class="vr-b" type="submit">Join</button></form>`;
+    if (!net.r) h += `<div class="vr-two">${stHost.ok ? '<button class="vr-big main" type="button" data-a="host"><b>Host a room</b><small>Get a code to share</small></button>'
+        : `<button class="vr-big" type="button" data-a="${stHost.act ? stHost.act[0] : 'quest'}"><b>Host a room</b><small>${esc(stHost.why)}</small></button>`}
+      <form class="vr-big vr-join" id="vrJoin"><b>Join a room</b><span class="vr-jr"><input class="code" maxlength="6" placeholder="CODE" aria-label="Room code" autocomplete="off"><button class="vr-b main" type="submit">Join</button></span></form></div>`;
+    const out = stHost.ok || net.r ? F.filter(f => !net.r || !roomPeers().some(p => p.presence.uid === f.id)) : [];
+    if (out.length) h += `<span class="tc-k vr-k">${net.r ? 'Invite friends' : 'Invite a friend · opens a room for you'}</span><ul class="vr-list vr-fr">${out.map(f => `<li>${iconHTML(f.icon || 'tile', 'sm')}<b>${esc(f.name)}</b><button class="vr-b${f.sent ? '' : ' main'}" type="button" data-inv="${esc(f.id)}"${f.sent ? ' disabled' : ''}>${f.sent ? 'Invited' : 'Invite'}</button></li>`).join('')}</ul>`;
+    else if (!net.r) h += `<p class="vr-note">To add friends, click a player's name in Global chat.</p>`;
   }
   h += `<p class="vr-msg" id="vrMsg" aria-live="polite">${esc(vrMsg)}</p>`;
   el.innerHTML = h;
   el.querySelectorAll('[data-a]').forEach(b => { b.onclick = async () => {
     const a = b.dataset.a;
-    if (a === 'host') { b.disabled = true; await roomOpen(); }
-    else if (a === 'leave') { await leaveRoom(); vrNote(''); roomChanged(); }
+    if (a === 'host') { b.disabled = true; if (await roomOpen()) vrNote('Room open. Invite friends, or send them the code.'); }
+    else if (a === 'leave') { await roomLeave(true); roomChanged(); }
     else if (a === 'copy') { try { await navigator.clipboard.writeText(net.code.toUpperCase()); vrNote('Room code copied.'); } catch { vrNote(`The code is ${net.code.toUpperCase()}.`); } }
+    else if (a === 'link') { try { await navigator.clipboard.writeText(inviteLink()); vrNote('Invite link copied. Anyone who opens it joins this room.'); } catch { vrNote(inviteLink()); } }
+    else if (a === 'lobby') showLobby();
+    else if (a === 'chat') { chatOpen(true); chatTab('room'); }
     else if (a === 'quest') openPage('quests', { q: 'online' });
     else if (a === 'sign') openPage('settings', { sec: 'profile' });
   }; });
@@ -8286,14 +8454,31 @@ function renderVsRoom() {
   const jf = el.querySelector('#vrJoin');
   if (jf) jf.onsubmit = async e => { e.preventDefault(); const c = jf.querySelector('input').value.toLowerCase().replace(/[^a-z0-9]/g, '');
     if (c.length < 3) { vrNote('Room codes are 3 to 6 letters or numbers.'); return; }
-    jf.querySelector('button').disabled = true; await roomOpen(c); };
+    jf.querySelector('button').disabled = true; if (await roomOpen(c)) vrNote(`You joined room ${c.toUpperCase()}.`); };
 }
+const inviteLink = () => location.origin + location.pathname + '?join=' + net.code.toUpperCase();
+// An invite link (?join=CODE) opens the Versus card and joins that room as soon as you can.
+let joinAsk = (() => { try { const c = new URLSearchParams(location.search).get('join'); return c ? String(c).toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6) : ''; } catch { return ''; } })(), joinTold = false;
+function tryJoinLink() {
+  if (!joinAsk || !netUp() || !net.ready || !titleShown()) return;
+  if (net.r) { joinAsk = ''; return; }
+  const st = onlineState(true);
+  if (!st.ok) {
+    if (!joinTold && !/…$/.test(st.why)) { joinTold = true; setPlayTab('bot'); vrNote(`You're invited to room ${joinAsk.toUpperCase()}. ${st.why}`); renderVsRoom(); }
+    return;
+  }
+  const c = joinAsk; joinAsk = '';
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch {}
+  setPlayTab('bot');
+  roomOpen(c).then(ok => { if (ok) vrNote(`You joined room ${c.toUpperCase()}.`); });
+}
+if (joinAsk) { const jl = setInterval(() => { if (!joinAsk) { clearInterval(jl); return; } tryJoinLink(); }, 1200); }
 // Play on the Versus card: a room match when friends are in the room, else a bot match.
 function syncPlayLabel() {
   const play = $('#tPlay');
   if (!play || playTab !== 'bot' || tutCard() || play.disabled || play.classList.contains('locked')) return;
   const n = roomOthers().length;
-  play.textContent = n ? 'Start match' : 'Vs Bots';
+  play.textContent = !n ? 'Play Versus' : !isRoomHost() ? 'Open room lobby' : roomCount ? 'Starting…' : 'Start match';
   const gp = $('#gmPlay'); if (gp) gp.textContent = play.textContent;
 }
 function syncBotSel() {
@@ -8316,11 +8501,16 @@ $('#tPlay').onclick = () => {
   const lk = playLock();
   if (lk) { openPage('quests', { q: LOCK_Q[lk] }); return; }
   if (playTab === 'ranked') return;
+  // A solo game while in a room: leave the room first (asks).
+  if (netUp() && net.r && (playTab === 'practice' || playTab === 'daily')) { roomGuard(() => $('#tPlay').click()); return; }
+  // In a room with friends only the host starts; anyone else's Play opens the room lobby.
+  if (playTab === 'bot' && netUp() && net.r && roomOthers().length && !isRoomHost()) { showLobby(); return; }
+  if (playTab === 'bot' && roomCount) return;
   if (randomPick && (playTab === 'practice' || playTab === 'bot')) {
     const pool = randPool(), fresh = pool.length > 1 ? pool.filter(k => k !== randLast) : pool;
     if (fresh.length) { variant = fresh[Math.floor(Math.random() * fresh.length)]; randLast = variant; }
   }
-  if (playTab === 'bot' && roomOthers().length) { roomStart(botCount).then(err => { if (err) vrNote(err); }); return; }
+  if (playTab === 'bot' && roomOthers().length) { roomGo(botCount); return; }
   if (playTab === 'online') showOnline(); else if (playTab === 'bot') startBot(botLevel, clampBots(botCount)); else startSolo(playTab);
 };
 // Full-screen sheets on the home page: the mode picker and the leaderboard.
@@ -8907,7 +9097,7 @@ function renderModesPage(full) {
     cards.onpointerup = e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) { gmStep(dx < 0 ? 1 : -1); gmCarFit.swiped = performance.now(); } };
     cards.onpointercancel = () => { sx = null; };
     cards.onwheel = e => { if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 12) return; e.preventDefault(); const t = performance.now(); if (t - wt < 380) return; wt = t; gmStep(e.deltaX > 0 ? 1 : -1); };
-    $('#gmOpts').innerHTML = `<div class="gm-ol"><div class="gm-o gm-wy"><span class="tc-k">Play</span><div class="seg gm-way" role="group" aria-label="Play solo or versus"><button type="button" data-w="solo">Solo</button><button type="button" data-w="vs">VS</button></div></div>
+    $('#gmOpts').innerHTML = `<div class="gm-ol"><div class="gm-o gm-wy"><span class="tc-k">Play</span><div class="seg gm-way" role="group" aria-label="Play solo or multiplayer"><button type="button" data-w="solo">Solo</button><button type="button" data-w="vs">Multiplayer</button></div></div>
       <div class="gm-o gm-vs gm-bots"><span class="tc-k">Bots <b id="gmBotsN"></b></span><div class="vs-range"><span aria-hidden="true">1</span><input type="range" id="gmBots" min="1" max="16" step="1" aria-label="Number of bots"><span aria-hidden="true">16</span></div></div>
       <div class="gm-o gm-vs gm-sk"><span class="tc-k">Bot skill</span><div class="t-lv" id="gmLv" role="group" aria-label="Bot skill">${['easy', 'normal', 'hard'].map(l => `<button type="button" data-l="${l}">${BOT_LEVELS[l].label}</button>`).join('')}</div></div>
       <div class="gm-o gm-sd"><span class="tc-k">Seed</span>${seedField('gmSeed')}</div>
@@ -8917,7 +9107,7 @@ function renderModesPage(full) {
     $('#gmOpts').querySelectorAll('.gm-way button').forEach(b => { b.onclick = () => {
       const w = b.dataset.w === 'vs';
       if (fixedNow() || (w ? playTab === 'bot' || playTab === 'online' : playTab === 'practice')) return;
-      setPlayTab(w ? 'bot' : 'practice');
+      if (w) setPlayTab('bot'); else roomGuard(() => setPlayTab('practice'));
     }; });
     $('#gmBots').oninput = () => { const sl = $('#gmBots'); botCount = clampBots(sl.value, +sl.min); store.set('wordfall-botcount', String(botCount)); syncBotSel(); syncPlayLabel(); renderModesPage(); };
     $('#gmLv').querySelectorAll('button').forEach(b => { b.onclick = () => { botLevel = b.dataset.l; store.set('wordfall-bot', botLevel); syncBotSel(); renderModesPage(); }; });
@@ -8946,7 +9136,7 @@ function renderModesPage(full) {
     : cur === 'daily' ? `<b>Today's drop · ${esc(MODES[dv].name)}</b>The same board, pieces and bonus word for everyone today, so scores compare fairly on the leaderboard.`
     : cur === 'random' ? `<span class="gm-dtx"><b>Random</b>${RANDOM_DESC}</span><span class="gm-dmix"><span class="gm-dmh"><b>Random</b>Tap a mode to leave it out · <b class="gm-mixn">${gmMixN(randPool().length)}</b> in</span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${gmMixChips()}</span></span>`
     : `<b>${esc(MODES[cur].name)}</b>${VDESC[cur] || ''}`;
-  setText($('#gmNow'), cur === 'daily' ? "Today's drop · Solo" : cur === 'ranked' ? 'Ranked · coming soon' : `${cur === 'random' ? 'Random' : MODES[cur].name} · ${vs ? 'VS' : 'Solo'}`);
+  setText($('#gmNow'), cur === 'daily' ? "Today's drop · Solo" : cur === 'ranked' ? 'Ranked · coming soon' : `${cur === 'random' ? 'Random' : MODES[cur].name} · ${vs ? 'Multiplayer' : 'Solo'}`);
   // Options: Solo / VS (Today's drop and Ranked choose for you), bots for VS, a seed for your own games.
   const opts = $('#gmOpts');
   el.style.setProperty('--mc', gmCol(cur));
@@ -9076,9 +9266,8 @@ $('#pkCards').querySelectorAll('.pk-card').forEach(c => {
       setText($('#pkMsg'), `🔒 ${lockMsg(c.dataset.m)} See the Quests page.`);
       return;
     }
-    setPlayTab(c.dataset.m);
-    pkMark();
-    setText($('#pkMsg'), '');
+    const m = c.dataset.m, go = () => { setPlayTab(m); pkMark(); setText($('#pkMsg'), ''); };
+    if (m === 'practice' || m === 'daily') roomGuard(go); else go();
   };
 });
 function pkMark() {
@@ -9262,6 +9451,7 @@ function fitArt() {
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitArt()); document.querySelectorAll('.pd-art').forEach(a => ro.observe(a)); }
 function syncVariant() {
   document.querySelectorAll('.mtiles').forEach(el => drawModePicker(el));
+  if (netUp() && net.r && net.sentV !== roomV()) { net.sentV = roomV(); net.r.presence({ v: net.sentV }).catch(() => {}); }
   const rnd = randomPick && !tutCard() && playTab !== 'daily' && playTab !== 'ranked';
   const pc = $('#playCard'), dv = dailyVariant(todayStr()), tc = tutCard(), shown = tc || playTab === 'ranked' ? 'classic' : playTab === 'daily' ? dv : rnd ? 'random' : pickMode, soon = !rnd && isSoon(shown);
   pc.dataset.v = shown;
@@ -9288,7 +9478,7 @@ function syncVariant() {
   const rk = playTab === 'ranked' && !tc;
   play.disabled = (soon || rk) && !tc;
   play.classList.toggle('locked', !!lk);
-  const WAY = { daily: 'Play Daily', practice: 'Practice', bot: 'Vs Bots', online: 'Invite / Host', ranked: 'Ranked' };
+  const WAY = { daily: 'Play Daily', practice: 'Practice', bot: 'Play Versus', online: 'Invite / Host', ranked: 'Ranked' };
   play.textContent = tc === 'run' ? '▶ Play first run' : tc ? (mid ? '🎓 Start refresher' : '🎓 Start tutorial') : soon || rk ? '🔒 Coming soon' : lk ? '🔒 Unlock in Quests' : WAY[playTab] || 'Play';
   if (rk) play.title = 'Ranked is coming soon'; else if (soon && !tc) play.title = `${MODES[shown].name} is coming soon`; else if (lk) play.title = lockMsg(lk); else play.removeAttribute('title');
   setOff($('#tGuide'), soon || rk || !!tc);
@@ -10251,7 +10441,7 @@ const chat = { tab: 'chat', open: false, started: false, ready: false, newsReady
   msgs: [], news: [], names: {}, last: 0, reload: null,
   seenChat: +store.get('wordfall-chat-seen') || 0, seenNews: +store.get('wordfall-news-seen') || 0 };
 // The chat tabs' red counts (up to 99+); each tab's name says its count too.
-const HC_TABS = { news: ['hcNewsN', 'Announcements'], chat: ['hcChatN', 'Global chat'], friends: ['hcFrN', 'Friends'], inbox: ['hcInN', 'Inbox'] };
+const HC_TABS = { news: ['hcNewsN', 'Announcements'], chat: ['hcChatN', 'Global chat'], friends: ['hcFrN', 'Friends'], inbox: ['hcInN', 'Inbox'], room: ['hcRoomN', 'Room chat'] };
 const cap99 = n => n > 99 ? '99+' : String(n);
 function hcCount(t, n) {
   const [dot, name] = HC_TABS[t], tab = $('#hcTab-' + t);
@@ -10421,6 +10611,12 @@ function renderChat() {
   const list = $('#hcList');
   if (!list) return;
   chatAskNames();
+  // The Room tab shows while you're in a room.
+  const inRoom = netUp() && !!net.r, rTab = $('#hcTab-room');
+  if (rTab) rTab.hidden = !inRoom;
+  if (!inRoom && chat.tab === 'room') chat.tab = 'chat';
+  if (inRoom && chat.open && chat.tab === 'room') net.chatUnread = 0;
+  const roomN = inRoom ? net.chatUnread || 0 : 0, lastR = inRoom && roomN ? net.chat[net.chat.length - 1] : null;
   const me = chatMe(), prevSeenNews = chat.seenNews;
   const newsN = chat.news.filter(n => n.t > chat.seenNews).length;
   const chatN = chat.msgs.filter(m => m.t > chat.seenChat && m.uid !== me).length;
@@ -10436,18 +10632,21 @@ function renderChat() {
   prev.textContent = '';
   if (frTop) { const em = document.createElement('em'); em.textContent = 'Inbox: '; prev.append(em, frTop); }
   else if (newsN) { const em = document.createElement('em'); em.className = 'hc-pn'; em.innerHTML = '<svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>'; prev.append(em, chat.news[0].title); }
+  else if (lastR) { const em = document.createElement('em'); em.textContent = `Room · ${lastR.name}: `; prev.append(em, lastR.b); }
   else if (lastM) { const em = document.createElement('em'); em.textContent = chatNameFor(lastM) + ': '; prev.append(em, lastM.b); }
   else prev.textContent = chat.off ? 'Announcements and chat with other players' : chat.ready ? 'No messages yet. Say hi to everyone playing!' : 'Announcements and chat with other players';
-  const badge = $('#hcNew'), bn = frN ? `${cap99(frN)} in inbox` : newsN ? `${cap99(newsN)} announcement${newsN > 1 ? 's' : ''}` : chatN ? `${cap99(chatN)} new` : '';
+  const badge = $('#hcNew'), bn = frN ? `${cap99(frN)} in inbox` : newsN ? `${cap99(newsN)} announcement${newsN > 1 ? 's' : ''}` : roomN ? `${cap99(roomN)} in your room` : chatN ? `${cap99(chatN)} new` : '';
+  hcCount('room', roomN);
   badge.hidden = !bn || chat.open; setText(badge, bn);
   hcCount('news', newsN);
   hcCount('chat', chat.tab !== 'chat' ? chatN : 0);
   for (const b of document.querySelectorAll('.hc-tab')) b.setAttribute('aria-selected', String(b.dataset.t === chat.tab));
   if (!chat.open) return;
   // The panel.
-  const can = chatCan(), onChat = chat.tab === 'chat';
-  $('#hcForm').hidden = !onChat || !can.ok;
+  const can = chatCan(), onChat = chat.tab === 'chat', onRoom = chat.tab === 'room';
+  $('#hcForm').hidden = onRoom ? false : !onChat || !can.ok;
   if (onChat) $('#hcIn').placeholder = 'Say something to everyone…';
+  if (onRoom) $('#hcIn').placeholder = 'Message your room…';
   $('#hcPost').hidden = chat.tab !== 'news' || !chat.owner;
   const gate = onChat && !can.ok && !chat.off;
   $('#hcGate').hidden = !gate;
@@ -10457,6 +10656,7 @@ function renderChat() {
   list.textContent = '';
   list.dataset.t = chat.tab;
   if (chat.tab === 'friends' || chat.tab === 'inbox') { frPanel(list); return; }
+  if (onRoom) { roomMsgs(list); return; }
   const empty = t => { const li = document.createElement('li'); li.className = 'hc-empty'; li.textContent = t; list.appendChild(li); };
   if (onChat) {
     if (chat.off) empty(lb.self ? "Global chat isn't switched on yet. Once it is, everyone playing can talk here." : "Chat isn't available here.");
@@ -10514,13 +10714,14 @@ function chatOpen(on) {
   bar.setAttribute('aria-expanded', String(on));
   $('#hChat').classList.toggle('open', on);
   if (on) {
-    if (chat.news.some(n => n.t > chat.seenNews)) chat.tab = 'news';
+    if (netUp() && net.r && net.chatUnread) chat.tab = 'room';
+    else if (chat.news.some(n => n.t > chat.seenNews)) chat.tab = 'news';
     else { try { if (((fr.ready && !fr.off && frInboxN()) || accN()) && chat.tab === 'chat') chat.tab = 'inbox'; } catch (e) {} }
     p.hidden = false;
     void p.offsetWidth;
     p.classList.add('in');
     renderChat();
-    setTimeout(() => { const f = chat.tab === 'chat' && !$('#hcForm').hidden ? $('#hcIn') : $('#hcTab-' + chat.tab); if (f && chat.open) f.focus({ preventScroll: true }); }, 80);
+    setTimeout(() => { const f = (chat.tab === 'chat' || chat.tab === 'room') && !$('#hcForm').hidden ? $('#hcIn') : $('#hcTab-' + chat.tab); if (f && chat.open) f.focus({ preventScroll: true }); }, 80);
   } else {
     p.classList.remove('in');
     setTimeout(() => { if (!chat.open) p.hidden = true; }, 300);
@@ -10535,7 +10736,7 @@ for (const b of document.querySelectorAll('.hc-tab')) b.onclick = () => chatTab(
 $('#hcPanel').addEventListener('keydown', e => {
   if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); chatOpen(false); return; }
   if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && e.target.classList.contains('hc-tab')) {
-    const T = ['news', 'chat', 'friends', 'inbox'], i = T.indexOf(chat.tab), t = T[(i + (e.key === 'ArrowLeft' ? -1 : 1) + T.length) % T.length];
+    const T = ['news', 'chat', 'friends', 'inbox', ...(netUp() && net.r ? ['room'] : [])], i = T.indexOf(chat.tab), t = T[(i + (e.key === 'ArrowLeft' ? -1 : 1) + T.length) % T.length];
     chatTab(t); $('#hcTab-' + t).focus();
   }
 });
@@ -10545,6 +10746,7 @@ $('#hcForm').onsubmit = async e => {
   const inp = $('#hcIn'), v = inp.value;
   if (!cleanMsg(v)) return;
   inp.value = '';
+  if (chat.tab === 'room') { if (!(await roomChatSend(v)) && !inp.value) inp.value = v; return; }
   if (chat.tab === 'friends' && fr.thread) { const err = await frAct('send', fr.thread, cleanMsg(v)); chatNote(err); if (err && !inp.value) inp.value = v; return; }
   if (!(await chatSend(v)) && !inp.value) inp.value = v;
 };
@@ -11309,7 +11511,7 @@ function pzmShow(m, t) {
   if (!ix.length) { info.innerHTML = `<b>${L}</b>${wc} · not part of a word`; return; }
   const pts = ix.reduce((a, i) => a + (+W[i][1] || 0), 0);
   info.innerHTML = `<b>${L}</b>${wc} · ${ix.length} word${ix.length === 1 ? '' : 's'} · <b>+${n0(pts)}</b><br>`
-    + ix.map(i => { const [w, p, d, ban] = W[i]; return `<span class="pzm-w${ban ? ' ban' : ''}">${d === 'v' ? 'down ' : ''}${UP(w)} ${ban ? 'taken' : '+' + n0(p)}</span>`; }).join(' ');
+    + ix.map(i => { const [w, p, d, ban] = W[i]; return `<span class="pzm-w${ban ? ' ban' : ''}">${d === 'v' ? 'down ' : ''}${UP(w)} ${ban && !p ? 'taken' : '+' + n0(p) + (ban ? ' taken' : '')}</span>`; }).join(' ');
 }
 const pzmTile = e => e.target && e.target.closest ? e.target.closest('.pzm i.t') : null;
 document.addEventListener('pointerover', e => {
@@ -12476,27 +12678,45 @@ function renderOnlinePage() {
 const rankedCard = () => `<div class="pg-card on-ranked"><span class="on-soon">Coming soon</span><div><h3>Ranked</h3><p>Rated matches against players and ranked bots, with tiers each season. Your username and icon will show on your rank card.</p></div></div>`;
 function renderLobbyPage() {
   const C = esc(net.code.toUpperCase());
-  setPgHead(`Room ${C}`, 'Friends open this same Wordfall page, choose Online, and type the code.');
+  setPgHead(`Room ${C}`, 'Friends join from the Versus card on the home screen: pick Multiplayer, then type this code.');
   pgBody.innerHTML = `<div class="pg-split on-lobby">
-      <div class="pg-card"><h3 class="rs-h">Players</h3><ul class="players lobby" id="plist"></ul><p class="pkmsg" id="lMsg"></p></div>
+      <div class="on-main">
+        <div class="pg-card"><h3 class="rs-h">Players</h3><ul class="players lobby" id="plist"></ul><p class="pkmsg" id="lMsg"></p></div>
+        <div class="pg-card on-chat"><h3 class="rs-h">Room chat</h3><ol class="hc-list rc-list" id="rcList" role="log" aria-live="polite" tabindex="0"></ol>
+          <form class="hc-form rc-form" id="rcForm" autocomplete="off"><input id="rcIn" type="text" maxlength="200" placeholder="Message the room…" aria-label="Message the room"><button class="btn" type="submit">Send</button></form>
+          <p class="hc-note" id="rcNote" role="status"></p></div>
+      </div>
       <aside class="pg-card on-side"><span class="tc-k">Room code</span><b class="on-code">${C}</b>
-        <button class="btn sm ghostb" id="lCopy" type="button">Copy code</button>
-        <label class="chk"><input type="checkbox" id="fBots"${net.fill ? ' checked' : ''}> Add ${botCount} ${BOT_LEVELS[botLevel].label.toLowerCase()} bot${botCount === 1 ? '' : 's'} (set on the Versus card)</label>
-        <div class="pc-field"><span class="tc-k">Game mode</span><div id="lVar"></div></div>
-        <div class="pc-field"><span class="tc-k">Speed · the starter's pick is used</span>${paceSeg()}</div>
-        <div class="pc-field"><span class="tc-k">Seed · the starter's seed is used</span>${seedField('lSeed')}</div>
-        <div class="btnrow"><button class="btn" id="mStart" type="button">Start match</button><button class="btn ghostb quitb" id="mLeave" type="button">Leave room</button></div>
+        <div class="btnrow on-cp"><button class="btn sm ghostb" id="lCopy" type="button">Copy code</button>${window.claude ? '' : '<button class="btn sm ghostb" id="lLink" type="button">Copy invite link</button>'}</div>
+        <div class="on-hostonly">
+          <label class="chk"><input type="checkbox" id="fBots"${net.fill ? ' checked' : ''}> Add ${botCount} ${BOT_LEVELS[botLevel].label.toLowerCase()} bot${botCount === 1 ? '' : 's'} (set on the Versus card)</label>
+          <div class="pc-field"><span class="tc-k">Game mode</span><div id="lVar"></div></div>
+          <div class="pc-field"><span class="tc-k">Speed</span>${paceSeg()}</div>
+          <div class="pc-field"><span class="tc-k">Seed</span>${seedField('lSeed')}</div>
+        </div>
+        <div class="on-guestonly" hidden><div class="pc-field"><span class="tc-k">Game mode · the host's pick</span><b class="on-hv" id="lHostV"></b></div><p class="pkmsg" id="lHostN"></p></div>
+        <div class="btnrow"><button class="btn on-hostonly" id="mStart" type="button">Start match</button><button class="btn ghostb quitb" id="mLeave" type="button">Leave room</button></div>
       </aside></div>`;
   modePicker(pq('#lVar'), true);
   bindSeed(pq('#lSeed').parentNode);
   copyBtn(pq('#lCopy'), net.code.toUpperCase(), pq('.on-side .on-code'));
+  if (pq('#lLink')) pq('#lLink').onclick = async () => { try { await navigator.clipboard.writeText(inviteLink()); setText(pq('#lLink'), 'Link copied'); } catch { setText(pq('#lMsg'), inviteLink()); } };
   pq('#mStart').onclick = async () => {
+    if (!isRoomHost()) return;
     pq('#mStart').disabled = true;
-    const err = await roomStart(net.fill ? botCount : 0);
-    if (err) { pq('#mStart').disabled = false; setText(pq('#lMsg'), err); }
+    await roomGo(net.fill ? botCount : 0);
+    if (pq('#mStart')) renderLobbyList();
   };
   pq('#fBots').onchange = () => { net.fill = pq('#fBots').checked; store.set('wordfall-fill', net.fill ? 'on' : 'off'); renderLobbyList(); };
-  pq('#mLeave').onclick = async () => { await leaveRoom(); renderPage(); };
+  pq('#mLeave').onclick = async () => { await roomLeave(true); renderPage(); };
+  pq('#rcForm').onsubmit = async e => {
+    e.preventDefault();
+    const inp = pq('#rcIn'), v = inp.value;
+    if (!cleanMsg(v)) return;
+    inp.value = '';
+    if (!(await roomChatSend(v)) && !inp.value) inp.value = v;
+  };
+  roomMsgs(pq('#rcList')); net.chatUnread = 0; renderChat();
   renderLobbyList();
 }
 function showOnline() { openPage('online'); }
@@ -13098,7 +13318,7 @@ async function supabaseRooms() {
   return { join, selfHosted: true };
 }
 
-const net = { lobby: null, ready: false, r: null, code: '', nick: store.get('wordfall-nick') || '', myPeer: null, peers: [], match: null, offs: [], lastPush: 0, pushT: null, botStates: new Map(), fill: store.get('wordfall-fill') !== 'off' };
+const net = { chat: [], chatUnread: 0, played: false, lobby: null, ready: false, r: null, code: '', nick: store.get('wordfall-nick') || '', myPeer: null, peers: [], match: null, offs: [], lastPush: 0, pushT: null, botStates: new Map(), fill: store.get('wordfall-fill') !== 'off' };
 (async () => {
   try {
     const c = window.claude;
@@ -13127,20 +13347,25 @@ async function joinRoom(nick, code) {
     checkBattleEnd();
   }));
   net.offs.push(r.on('start', msg => onNetStart(msg)));
+  net.offs.push(r.on('pre', msg => onRoomPre(msg)));
+  net.offs.push(r.on('room', msg => onRoomMsg(msg)));
+  net.offs.push(r.on('chat', msg => onRoomChat(msg)));
   net.offs.push(r.on('attack', msg => onNetAttack(msg)));
   net.offs.push(r.on('bots', msg => onNetBots(msg)));
   net.offs.push(r.on('bye', msg => {
     const x = !msg.sameTab && net.match && msg.data && msg.data.m === net.match.mid && net.match.roster.get(msg.peer);
     if (x) { x.left = true; checkBattleEnd(); }
   }));
-  await r.presence({ nick, ic: myIcon, st: 'lobby', score: 0, b: '', m: 0, uid: chatMe() || '' });
+  net.sentV = roomV();
+  await r.presence({ nick, ic: myIcon, st: 'lobby', score: 0, b: '', m: 0, uid: chatMe() || '', j: Date.now(), v: net.sentV });
 }
 async function leaveRoom() {
   net.offs.forEach(f => { try { f(); } catch {} });
   net.offs = [];
   if (net.r) { try { await net.r.leave(); } catch {} }
-  net.r = null; net.peers = []; net.match = null;
-  roomChanged();
+  net.r = null; net.peers = []; net.match = null; net.played = false; net.chat = []; net.chatUnread = 0;
+  roomCountEnd();
+  roomChanged(); renderChat();
 }
 // A closing tab says goodbye, so the rest of the match counts it out at once instead of
 // waiting out the grace period, then leaves the room.
@@ -13152,7 +13377,7 @@ addEventListener('pagehide', () => {
 const roomPeers = () => net.peers.filter(p => p.kind === 'viewer');
 function renderLobbyList() {
   const ul = $('#plist'); if (!ul) return;
-  const ps = roomPeers();
+  const ps = roomPeers(), host = roomHost(), me = !!host && host.sameTab;
   ul.innerHTML = '';
   for (const p of ps) {
     const li = document.createElement('li');
@@ -13160,21 +13385,40 @@ function renderLobbyList() {
     const st = p.presence.st || 'lobby';
     li.insertAdjacentHTML('beforeend', iconHTML(ICON_BY[p.presence.ic] ? p.presence.ic : 'tile'));
     const nm = document.createElement('b'); nm.textContent = peerNick(p) + (p.sameTab ? ' (you)' : '');
+    li.appendChild(nm);
+    if (host && p.peer === host.peer) li.insertAdjacentHTML('beforeend', '<em class="vr-host">Host</em>');
     const s = document.createElement('span'); s.textContent = st === 'play' ? 'Playing' : 'Ready';
-    li.append(nm, s);
+    li.appendChild(s);
     ul.appendChild(li);
   }
+  document.querySelectorAll('.on-hostonly').forEach(e => { e.hidden = !me; });
+  document.querySelectorAll('.on-guestonly').forEach(e => { e.hidden = me; });
+  const hn = host ? peerNick(host) : 'the host';
+  setText($('#lHostV'), roomVName(host && host.presence.v));
+  setText($('#lHostN'), `Only ${hn}, the host, can change the mode and start the match.`);
   const ready = ps.filter(p => p.presence.st !== 'play').length;
   const busy = ps.some(p => p.presence.st === 'play');
   const bots = net.fill ? botCount : 0, need = bots ? 1 : 2;
-  $('#mStart').disabled = ready < need;
-  $('#lMsg').textContent = ready < need ? (busy ? 'A match is running. Start the next one when it ends.' : 'Waiting for at least one more player.')
-    : `${ready} player${ready === 1 ? '' : 's'} ready${bots ? ` + ${bots} bot${bots === 1 ? '' : 's'}` : ''}. Whoever presses Start runs the bots.`;
+  $('#mStart').disabled = ready < need || !!roomCount;
+  $('#lMsg').textContent = busy && ready < need ? 'A match is running. The next one can start when it ends.'
+    : !me ? `Waiting for ${hn} to start the match.`
+    : ready < need ? 'Waiting for at least one more player.'
+    : `${ready} player${ready === 1 ? '' : 's'} ready${bots ? ` + ${bots} bot${bots === 1 ? '' : 's'}` : ''}.${net.played ? '' : ' Everyone gets a 5-second countdown.'}`;
 }
 function onNetStart(msg) {
   const d = msg.data || {};
   if (typeof d.seed !== 'number' || !Array.isArray(d.ids) || !d.ids.includes(net.myPeer)) return;
-  if (game && game.mode === 'online' && !game.over) return;
+  // The same start heard twice, or a game still being played here: leave it. A player already knocked out of
+  // the last match (watching the rest, or on its results) goes straight into the new one.
+  if (net.match && typeof d.mid === 'number' && net.match.mid === d.mid >>> 0 && game && game.mode === 'online') return;
+  if (game && !game.over && game.me && game.me.phase !== 'over' && titleEl.hidden && !game.tut) return;
+  roomCountEnd();
+  // A screen change still running here (the trip back to the room, say) must not land on top of the match,
+  // and a box that had the keyboard (a code, a chat message) lets go of it.
+  xferGen++;
+  holdClear();
+  if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
+  net.played = true;
   bankLiveGame();
   const seed = d.seed >>> 0, mid = typeof d.mid === 'number' ? d.mid >>> 0 : seed;
   const bots = (Array.isArray(d.bots) ? d.bots : []).slice(0, BOTS_MAX)
@@ -13365,7 +13609,11 @@ function loadKeys() {
 loadKeys();
 const keyName = k => ({ ArrowLeft: '←', ArrowRight: '→', ArrowUp: '↑', ArrowDown: '↓', ' ': 'Space' })[k] || (k.length === 1 ? k.toUpperCase() : k);
 document.addEventListener('keydown', e => {
-  if (e.target && e.target.tagName === 'INPUT') return;
+  // Typing in a box goes to the box. A box that was hidden when a game took the screen lets go of the keys.
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+    if (e.target.checkVisibility ? e.target.checkVisibility() : e.target.offsetParent) return;
+    e.target.blur();
+  }
   const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
   if (openOv && modal.hidden) { if (k === 'Escape') { e.preventDefault(); if (openOv.id !== 'levelPick') closeOv(); else if (prog().level) lvReturn(); } return; }
   if (k === 'm' && !e.repeat) { toggleMusic(); return; }
@@ -14167,6 +14415,8 @@ function frame(t) {
   const draw = !paused || !titleShown();
   if (draw && game && game.me) measureMeter();
   if (game && game.countHeld && !paused && !game.over && modal.hidden && titleEl.hidden) startCount(game, countFrom());
+  // An online match never pauses: if something left it paused with nothing over the board, carry on.
+  if (game && game.mode === 'online' && paused && !game.over && modal.hidden && titleEl.hidden && !openOv && !xferBusy) paused = false;
   if (game && !paused && !game.over && !game.counting) {
     if (game.me.phase !== 'over') { holdTick(dt); game.me.tick(dt); }
     for (const b of game.bots) if (!game.over && b.board.phase !== 'over') { b.board.tick(dt); botStep(b, dt); }
@@ -14186,6 +14436,6 @@ requestAnimationFrame(frame);
 
 /* Test hook for automated checks. Only on this computer (localhost or a file), never on the website or claude.ai,
    where it would let anyone set their level, score or saved data from the console. */
-if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; } };
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList };
 })();
 </script>
