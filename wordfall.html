@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Bungee&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen:wght@400;700&family=Russo+One&family=Rajdhani:wght@500;600;700&family=Permanent+Marker&family=Kalam:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Yuji+Syuku&family=Shippori+Mincho:wght@400;500;700;800&family=Pixelify+Sans:wght@400;500;600;700&family=Lilita+One&family=Fredoka:wght@400;500;600;700&family=Tiny5&family=DotGothic16&family=Luckiest+Guy&family=Nunito:wght@400;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Bungee&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen:wght@400;700&family=Russo+One&family=Rajdhani:wght@500;600;700&family=Kalam:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Caveat+Brush&family=Pixelify+Sans:wght@400;500;600;700&family=Lilita+One&family=Fredoka:wght@400;500;600;700&family=Tiny5&family=DotGothic16&family=Luckiest+Guy&family=Nunito:wght@400;600;700;800;900&display=swap">
 <style>
 /* Layout: arcade cabinet. Hold / next / stats / powers rail | 6-wide well | opponents + word log + scoring. Stacks on phones with a touch pad below. */
 :root{
@@ -2866,9 +2866,9 @@ html.ingame .g-scene{display:block}
 /* Fonts. Each pair was measured against Bungee / Archivo / IBM Plex Mono so text keeps the same width. */
 :root[data-skin="dive"]{--f-display:'Silkscreen','Bungee',sans-serif;--f-ui:'Pixelify Sans','Archivo',system-ui,sans-serif;--f-mono:'Pixelify Sans','IBM Plex Mono',monospace}
 :root[data-skin="arena"]{--f-display:'Russo One','Bungee',sans-serif;--f-ui:'Rajdhani','Archivo',system-ui,sans-serif;--f-mono:'Rajdhani','IBM Plex Mono',monospace}
-:root[data-skin="note"]{--f-display:'Permanent Marker','Bungee',cursive;--f-ui:'Kalam','Archivo',system-ui,sans-serif;--f-mono:'Kalam','IBM Plex Mono',monospace}
+:root[data-skin="note"]{--f-display:'Note Brush','Caveat Brush','Bungee',cursive;--f-ui:'Kalam','Archivo',system-ui,sans-serif;--f-mono:'Kalam','IBM Plex Mono',monospace}
 :root[data-skin="crt"]{--f-display:'Silkscreen','Bungee',monospace;--f-ui:'Share Tech Mono','IBM Plex Mono',monospace;--f-mono:'Share Tech Mono','IBM Plex Mono',monospace;--f-arcade:'Press Start 2P','Silkscreen',monospace;font-synthesis:none}
-:root[data-skin="lantern"]{--f-display:'Yuji Syuku','Bungee',serif;--f-ui:'Shippori Mincho','Archivo',serif;--f-mono:'Shippori Mincho','IBM Plex Mono',serif}
+:root[data-skin="lantern"]{--f-display:'Mochiy Pop One','Bungee',sans-serif;--f-ui:'Zen Maru Gothic','Archivo',system-ui,sans-serif;--f-mono:'Zen Maru Gothic','IBM Plex Mono',monospace}
 :root[data-skin="blocks"]{--f-display:'Pixelify Sans','Bungee',sans-serif;--f-ui:'Pixelify Sans','Archivo',system-ui,sans-serif;--f-mono:'Pixelify Sans','IBM Plex Mono',monospace}
 :root[data-skin="tower"]{--f-display:'Lilita One','Bungee',sans-serif;--f-ui:'Fredoka','Archivo',system-ui,sans-serif;--f-mono:'Fredoka','IBM Plex Mono',monospace}
 :root[data-skin="cosmos"]{--f-display:'Tiny5','Bungee',sans-serif;--f-ui:'DotGothic16','Archivo',system-ui,sans-serif;--f-mono:'DotGothic16','IBM Plex Mono',monospace;font-synthesis:none}
@@ -2947,14 +2947,16 @@ html.ingame .g-scene{display:block}
 :root[data-skin="arena"]{--th-title:radial-gradient(ellipse at 50% 55%,#2a1f8a 0,#0d0f3c 45%,#06071c 75%);--th-page:linear-gradient(#0d0f3cf2,#06071cf8 40%);--th-ov:radial-gradient(ellipse at 50% 25%,#2a1f8af0,#06071cf7 72%);
   --th-p-bg:#0c1050eb;--th-p-bd:2px solid #39e1ff;--th-p-rad:0;--th-p-sh:0 0 #0000;--th-p-clip:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);
   --th-b-bg:#141a78;--th-b-bd:0 solid #0000;--th-b-rad:0;--th-b-sh:0 0 #0000;--th-b-clip:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);
-  --th-i-bg:#141a78;--th-i-bd:1px solid #3a50d8;--th-i-rad:0;--th-cap-bg:#39e1ff;--th-cap-bd:0 solid #0000;--th-cap-fg:#06071c;
+  --th-i-bg:#141a78;--th-i-bd:1px solid #3a50d8;--th-i-rad:0;--th-cap-bg:#1b93c0;--th-cap-bd:0 solid #0000;--th-cap-fg:#f4fbff;
   --th-play-bg:#ffe14a;--th-play-fg:#1a1400;--th-play-bd:0 solid #0000;--th-play-rad:0;--th-play-sh:0 0 #0000;--th-play-clip:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);--th-play-ls:.08em;
   --th-season:#fff;--th-season-sh:none;--th-tag:#ffe14a;--th-tag-sh:none;
   --th-g-bg:#0c1050;--th-g-rad:0;--th-g-brad:0;--th-g-sh:0 0 #0000;--th-g-dim:radial-gradient(ellipse 44% 58% at 50% 50%,#06071cc0,transparent 80%)}
 [data-skin="arena"] :is(.t-icb,.hb-pill,.lbr-all){padding-inline:16px}
 [data-skin="arena"] .t-icb.sq{padding-inline:12px}
 [data-skin="arena"] .t-wrap.home .h2t .ht-art{background:radial-gradient(ellipse 60% 80% at 50% -10%,color-mix(in srgb,var(--mc) 34%,transparent),transparent 70%),repeating-linear-gradient(115deg,#ffffff07 0 2px,transparent 2px 16px),linear-gradient(#0d1460,#06071c)}
-[data-skin="arena"] .t-wrap.home .h2t :is(.h2-btn,.h2-go){color:#06071c;font-style:italic}
+[data-skin="arena"] .t-wrap.home .h2t :is(.h2-btn,.h2-go){color:#f4fbff;font-style:italic}
+[data-skin="arena"] .t-wrap.home .h2t .ht-cap{box-shadow:inset 0 2px 0 #5fdcff,inset 0 -3px 0 #0f6c94}
+[data-skin="arena"] .t-wrap.home .h2t .ht-cap b{color:#f4fbff;text-shadow:0 2px 0 #06071c80}
 [data-skin="arena"] .h2t .ha-k{text-shadow:none}
 [data-skin="arena"] :is(.t-play,.tt-season,.pm-name){font-style:italic}
 [data-skin="arena"] .t-logo span{border-radius:0;background:#fff;color:#0c1050;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);box-shadow:none}
@@ -2974,9 +2976,17 @@ html.ingame .g-scene{display:block}
 .t-scene .ar-crowd i.hit{animation:arKo 2.6s steps(2) infinite}
 @keyframes arKo{50%{border-color:#ffe14a;box-shadow:0 0 8px #ffe14a}}
 @media (max-width:1400px){.title .ar-crowd{display:none}}
+.t-scene .ar-side{top:0;bottom:0;width:max(0px,calc((100% - var(--home-w,1320px)) / 2 - 20px));display:grid;grid-template-columns:repeat(auto-fill,22px);grid-auto-rows:38px;gap:16px 14px;justify-content:space-evenly;align-content:space-evenly;padding:22px 0;box-sizing:border-box;overflow:hidden}
+.t-scene .ar-side.l{left:10px}.t-scene .ar-side.r{right:10px}
+.t-scene .ar-b{position:relative;width:22px;height:38px;box-sizing:border-box;border:1px solid #3a50d8;background:#0d1460;box-shadow:0 0 0 2px #06071c}
+.t-scene .ar-b::after{content:'';position:absolute;left:2px;right:2px;bottom:2px;height:var(--h);max-height:calc(100% - 4px);background:repeating-linear-gradient(0deg,#4f78ff 0 4px,#2d4fd6 4px 5px);transition:height .35s}
+.t-scene .ar-b.ko{border-color:#ff3b6b;background:#3a0a1a}
+.t-scene .ar-b.ko::after{content:'KO';left:0;right:0;top:0;bottom:0;height:auto;max-height:none;background:none;display:grid;place-items:center;color:#ff3b6b;font:700 9px/1 'Rajdhani',sans-serif}
+.t-scene .ar-shot{left:0;top:0;width:38px;height:4px;margin:-2px 0 0 -19px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c) 70%,#fff);box-shadow:0 0 10px var(--c);opacity:0}
 @media (max-width:1100px){.g-scene .ar-crowd{display:none}}
 
 /* ---------- Notebook: doodles on night-blue graph paper ---------- */
+@font-face{font-family:'Note Brush';font-style:normal;font-weight:400;font-display:swap;size-adjust:118%;src:url(https://fonts.gstatic.com/s/caveatbrush/v12/EYq0maZfwr9S9-ETZc3fKXt8XLOS.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+2215}
 :root[data-skin="note"]{--th-title:linear-gradient(#6f86d61f 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#6f86d61f 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse at 50% 30%,#1b2350,#10152e 80%);
   --th-page:linear-gradient(#6f86d614 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#6f86d614 1px,transparent 1px) 0 0/24px 24px,#121835f5;--th-ov:#121835f2;
   --th-p-bg:#1c2350f2;--th-p-bd:2px solid #dfe4ff;--th-p-rad:22px 6px 18px 8px/8px 18px 6px 22px;--th-p-sh:4px 5px 0 #0a0e22;--th-p-clip:none;
@@ -8715,6 +8725,34 @@ function gmFit() {
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => { if (!$('#modesPage').hidden) gmFit(); });
 }
 addEventListener('resize', () => { if (!$('#modesPage').hidden) gmFit(); });
+// Arena menu: every so often a rival board beside the menu fires an attack at another (sometimes across, behind the menu).
+// The hit board's stack climbs, the attacker's drops, and a board that tops out is knocked out, then comes back.
+setInterval(() => {
+  const sc = byId('tScene');
+  if (document.documentElement.dataset.skin !== 'arena' || document.hidden || !sc || !sc.offsetParent || document.documentElement.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wrap = document.querySelector('.title .t-wrap.home'), ww = wrap && wrap.getBoundingClientRect().width;
+  if (ww) sc.style.setProperty('--home-w', Math.round(ww) + 'px');
+  for (const k of sc.querySelectorAll('.ar-b.ko')) if (Math.random() < .12) { k.classList.remove('ko'); k.style.setProperty('--h', Math.round(10 + Math.random() * 25) + '%'); }
+  if (Math.random() < .35) return;
+  const S = sc.getBoundingClientRect(), live = [...sc.querySelectorAll('.ar-b:not(.ko)')].map(b => [b, b.getBoundingClientRect()]).filter(([, q]) => q.width && q.right > 0 && q.left < S.width && q.bottom > 0 && q.top < S.height);
+  if (live.length < 4) return;
+  const pick = a => a[Math.floor(Math.random() * a.length)], [A, ra] = pick(live), across = Math.random() < .35;
+  const pool = live.filter(([b, q]) => b !== A && (across ? (q.left < S.width / 2) !== (ra.left < S.width / 2) : (q.left < S.width / 2) === (ra.left < S.width / 2)));
+  if (!pool.length) return;
+  const [T, rt] = pick(pool), c = pick(['#ffe14a', '#ff4fd8', '#39e1ff']);
+  const ax = ra.left + ra.width / 2 - S.left, ay = ra.top + ra.height / 2 - S.top, bx = rt.left + rt.width / 2 - S.left, by = rt.top + rt.height / 2 - S.top;
+  const ang = Math.atan2(by - ay, bx - ax), d = Math.hypot(bx - ax, by - ay), at = (x, y, sx) => `translate(${x}px,${y}px) rotate(${ang}rad) scaleX(${sx})`;
+  const sh = document.createElement('i'); sh.className = 'ar-shot'; sh.style.setProperty('--c', c); sc.appendChild(sh);
+  const hA = parseFloat(A.style.getPropertyValue('--h')) || 30; A.style.setProperty('--h', Math.max(8, hA - 6 - Math.random() * 8) + '%');
+  sh.animate([{ transform: at(ax, ay, .2), opacity: 0 }, { transform: at(ax + (bx - ax) * .1, ay + (by - ay) * .1, 1), opacity: 1, offset: .12 }, { transform: at(bx, by, 1), opacity: 1 }],
+    { duration: Math.min(1400, 380 + d * .9), easing: 'cubic-bezier(.45,0,.7,1)' }).onfinish = () => {
+    sh.remove();
+    if (!T.isConnected) return;
+    T.animate([{ borderColor: c, boxShadow: `0 0 0 2px #06071c,0 0 16px ${c}` }, { borderColor: '#3a50d8', boxShadow: '0 0 0 2px #06071c' }], { duration: 650 });
+    const h = (parseFloat(T.style.getPropertyValue('--h')) || 30) + 10 + Math.random() * 14;
+    if (h >= 92) T.classList.add('ko'); else T.style.setProperty('--h', Math.round(h) + '%');
+  };
+}, 900);
 // Today's best, Streak and Today's rank: a value too wide for its box shrinks to fit instead of being cut off
 // (the pixel themes' fonts are wide). Its line keeps the same height, so the box never changes size.
 function fitStat(el) {
@@ -11128,6 +11166,8 @@ const THEMES = [
   { id: 'blocks', blurb: 'Grass, dirt and stone, one block at a time.', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
   { id: 'maker', blurb: 'Build a course: bricks, coins and a goal flag.', name: 'Level Maker', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('maker'), prog: () => '' },
 ];
+const THEMES_FREE = true;
+if (THEMES_FREE) THEMES.forEach(t => { t.ok = () => true; });
 const themeThumb = id => `<span class="th-thumb" data-skin="${id}" aria-hidden="true"><i class="tb-a"></i><i class="tb-b"></i><i class="tb-p"><i></i><i></i><i></i><i></i></i></span>`;
 function ownTheme(id, was) { const o = prog().own; return !!(o['theme:' + id] || o['theme:' + was]); }
 const fullStats = () => ({ ...getStats(), best: cleanScore(store.get('wordfall-best')) });
@@ -11188,7 +11228,8 @@ function themeScene(id, where) {
     const crowd = (s, cc) => `<div class="ar-crowd ${s}" style="--cc:${cc}">${n(cc * 22).map(() => { const ko = R() < .1, hit = !ko && R() < .08;
       return `<i class="${ko ? 'ko' : hit ? 'hit' : ''}" style="--h:${Math.round(r(15, 85))}%;animation-delay:-${f1(r(0, 3))}s"></i>`; }).join('')}</div>`;
     return n(G ? 50 : 70).map(() => `<i class="ar-star" style="left:${f1(r(0, 100))}%;top:${f1(r(0, 100))}%;opacity:${r(.2, .9).toFixed(2)}"></i>`).join('')
-      + '<div class="ar-ring"></div><div class="ar-ring b"></div><i class="ar-spot l"></i><i class="ar-spot r"></i>' + crowd('l', G ? 4 : 2) + crowd('r', G ? 4 : 2);
+      + '<div class="ar-ring"></div><div class="ar-ring b"></div><i class="ar-spot l"></i><i class="ar-spot r"></i>'
+      + (G ? crowd('l', 4) + crowd('r', 4) : ['l', 'r'].map(s => `<div class="ar-side ${s}">${n(96).map(() => `<i class="ar-b${R() < .05 ? ' ko' : ''}" style="--h:${Math.round(r(10, 62))}%"></i>`).join('')}</div>`).join(''));
   }
   if (id === 'note') {
     const C = ['#ffe46b', '#ff8fb1', '#7ce0a0', '#8fd3ff', '#f3f1ea'];
