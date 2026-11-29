@@ -2618,6 +2618,113 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .pzm i.t.sel{outline:2px solid #ffc94a;outline-offset:1px;z-index:1}
 .pzm i.t:focus-visible{outline:2px solid #ffc94a;outline-offset:1px}
 @media (max-width:600px){.pzm-box{padding:12px}}
+/* ================= Battles: targeting, knockouts, emotes, and boards down both sides ================= */
+.tgt-panel{display:flex;flex-direction:column;gap:6px}
+.tgt-panel .label{margin:0;align-items:center}
+.tg-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.tg-modes button,.emos button{display:flex;align-items:center;gap:5px;min-width:0;height:28px;border:1px solid var(--line2);background:var(--well);color:var(--muted);border-radius:7px;padding:0 7px;font:700 11.5px var(--f-ui);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.tg-modes button span,.emos button span{overflow:hidden;text-overflow:ellipsis}
+.tg-modes svg,.emos svg{width:14px;height:14px;flex:none}
+.tg-modes button:hover,.emos button:hover{border-color:var(--accent);color:var(--fg)}
+.tg-modes button[aria-pressed="true"]{color:var(--ink);background:var(--accent);border-color:transparent}
+.tg-line{margin:0;font:600 11px/1.4 var(--f-mono);color:var(--muted);min-height:2.8em}
+.tg-line b{color:var(--fg)}
+.tg-line .onme{color:var(--bad)}
+.tg-line .kon{color:var(--bank);white-space:nowrap}
+.tg-line svg{width:10px;height:10px;vertical-align:-1px}
+.emos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.emos button{color:var(--fg);padding:0 5px;gap:4px;letter-spacing:0}
+.emos svg,.emo-bub svg{color:var(--ec,currentColor)}
+.e-gg{--ec:#7ce0a0}.e-nice{--ec:#ffd35c}.e-wow{--ec:#6fe3ff}.e-oops{--ec:#8fb8ff}.e-bring{--ec:#ff7d6b}.e-thx{--ec:#ff8fc0}
+.emo-k{display:inline-flex;align-items:center;gap:7px}
+.emo-mute{display:grid;place-items:center;width:22px;height:20px;padding:0;border:1px solid var(--line2);border-radius:5px;background:transparent;color:var(--muted);cursor:pointer}
+.emo-mute svg{width:13px;height:13px}
+.emo-mute .sl{display:none}
+.emo-mute[aria-pressed="true"]{color:var(--bad);border-color:var(--bad)}
+.emo-mute[aria-pressed="true"] .sl{display:inline}
+body[data-v="puzzle"] .tgt-only{display:none!important}
+/* Emote bubbles: over a board, or beside yours */
+.opp{position:relative}
+body.versus .opp{cursor:pointer}
+.emo-bub{position:absolute;left:50%;bottom:calc(100% - 2px);z-index:6;display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--fg);color:var(--ink);font:800 11.5px/1.2 var(--f-ui);white-space:nowrap;box-shadow:0 8px 18px -8px #000;pointer-events:none;opacity:0;transform:translate(-50%,4px) scale(.8)}
+.emo-bub::after{content:'';position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--fg)}
+.emo-bub svg{width:14px;height:14px;flex:none;filter:drop-shadow(0 0 1px #0006)}
+.emo-bub b{font-weight:800;color:color-mix(in srgb,var(--ink) 62%,transparent);margin-right:1px}
+.emo-bub.on{animation:emoPop 2.6s ease forwards}
+@keyframes emoPop{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}9%{opacity:1;transform:translate(-50%,0) scale(1.08)}15%{transform:translate(-50%,0) scale(1)}84%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px) scale(1)}}
+#emoMe{top:6px;bottom:auto;font-size:12.5px;padding:4px 11px}
+#emoMe::after{display:none}
+/* Markers on a board: where your attacks go (accent) and who's aiming at you (red) */
+.ob{position:relative;line-height:0}
+.mk{display:none;position:absolute;z-index:2;top:-7px;width:18px;height:18px;border-radius:50%;place-items:center;pointer-events:none}
+.mk svg{width:12px;height:12px}
+.mk-tgt{right:-7px;background:var(--accent);color:var(--ink);box-shadow:0 0 10px var(--accent)}
+.mk-on{left:-7px;background:var(--bad);color:#fff;box-shadow:0 0 10px var(--bad)}
+.opp.tgt .mk-tgt,.opp.onme .mk-on{display:grid}
+.opp.tgt .mw{outline:2px solid var(--accent);outline-offset:1px}
+.opp.onme .mw{box-shadow:0 0 0 1px var(--bad),0 0 12px -2px var(--bad)}
+.opp.lock .mk-tgt{box-shadow:0 0 0 2px var(--fg),0 0 12px var(--accent)}
+.opps.many .mk{width:14px;height:14px;top:-5px}.opps.many .mk svg{width:9px;height:9px}
+.opps.many .mk-tgt{right:-5px}.opps.many .mk-on{left:-5px}
+.opp .kos{display:inline-flex;align-items:center;gap:1px;color:var(--bank)}
+.opp .kos:empty{display:none}
+.opp .kos svg{width:10px;height:10px}
+.opp .kos b{font:700 10px var(--f-mono);margin-left:2px}
+/* A hit lands: the target flashes */
+.opp.hitfx .mw{animation:oppHit .48s ease-out}
+@keyframes oppHit{0%{box-shadow:0 0 0 2px #fff,0 0 20px 2px var(--bad)}100%{box-shadow:0 0 0 0 transparent}}
+.wellbox.hitfx::after{content:'';position:absolute;inset:-5px;border-radius:16px;pointer-events:none;z-index:4;box-shadow:0 0 0 3px var(--bad),0 0 34px var(--bad);animation:hitFade .48s ease-out forwards}
+@keyframes hitFade{to{opacity:0}}
+.atk-fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.atk-fx i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 28%,var(--oc,#fff) 62%);box-shadow:0 0 14px 4px var(--oc,#fff)}
+/* The phone strip's own buttons: change target, and open the emote row in place of the boards */
+.vs-ctl{display:none}
+.opp-panel .emo-strip{display:none}
+/* Wide screens: everyone else's boards line both sides of yours */
+.opp-side{display:none}
+body.vs-side .app{grid-template-columns:minmax(0,1fr) minmax(170px,210px) auto minmax(230px,280px) minmax(0,1fr);grid-template-areas:"oppL top top top oppR" "oppL left well right oppR";justify-content:stretch;gap:12px 22px}
+body.vs-side .opp-side{display:block;position:relative;align-self:stretch;min-width:0;min-height:320px}
+#oppL{grid-area:oppL}#oppR{grid-area:oppR}
+.os-in{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--sc,1),max-content);justify-content:center;align-content:center;gap:10px}
+body.vs-side .opp-panel{display:none}
+body.vs-side .g-scene .ar-crowd{display:none}
+.opp-side .opp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 6px 5px;border-radius:10px;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line)}
+.opp-side .opp:hover{border-color:var(--line2)}
+body.vs-side .opp-side .mw{grid-template-columns:repeat(var(--gn,6),var(--mc,10px));grid-auto-rows:var(--mc,10px);gap:1px;padding:3px}
+body.vs-side .opp-side .mw i{font-size:calc(var(--mc,10px) * .6);line-height:var(--mc,10px);border-radius:2px}
+.opp-side.os-tiny .mw i{font-size:0!important;border-radius:1px}
+.opp-side .meta{flex-direction:row;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:1px 6px;width:100%;max-width:calc(var(--gn,6) * (var(--mc,10px) + 1px) + 10px)}
+.opp-side .nm{font-size:12px;max-width:100%}
+.opp-side .sc{font-size:11px}
+.opp-side .st,.opp-side .ev{display:none}
+.opp-side.os-big .ev{display:block;flex-basis:100%;text-align:center;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
+.opp-side.os-big .nm{font-size:13.5px}.opp-side.os-big .sc{font-size:12.5px}
+.opp-side .opp.out{opacity:.62}
+@media (prefers-reduced-motion:reduce){.emo-bub.on{animation-duration:2.6s;animation-timing-function:steps(1,end)}}
+/* Phones: the opponents strip gets two small buttons (target, emotes); the emote row swaps in for the boards */
+@media (max-width:599px),(max-width:819px) and (pointer:fine),(pointer:coarse) and (max-height:500px){
+  .tgt-panel{display:none}
+  .opp-panel .label{align-items:center}
+  .vs-ctl{display:inline-flex;gap:4px;margin:-4px 0}
+  .vs-ctl button{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border:1px solid var(--line2);border-radius:999px;background:var(--well);color:var(--fg);font:700 9.5px var(--f-ui);letter-spacing:.02em;text-transform:none;cursor:pointer}
+  .vs-ctl svg{width:11px;height:11px}
+  #tgCycle svg{color:var(--accent)}
+  .opp-panel.emoting #emoOpen{background:var(--accent);color:var(--ink);border-color:transparent}
+  .opp-panel.emoting #opps{display:none}
+  .opp-panel.emoting .emo-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;scrollbar-width:none}
+  .emo-strip button{flex:none;height:24px;padding:0 8px;font-size:11px;gap:4px}
+  .emo-strip svg{width:12px;height:12px}
+  .opp .ob{display:none}
+  .opp.tgt .meta{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .opp.onme .nm::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bad);box-shadow:0 0 6px var(--bad);margin-right:5px;vertical-align:1px}
+  .opp .kos svg{width:9px;height:9px}
+  /* A bubble covers the chip itself (the strip scrolls sideways, so nothing can float above it) */
+  .opp .emo-bub{left:0;right:0;top:0;bottom:0;transform:none;justify-content:center;padding:0 6px;font-size:10.5px}
+  .opp .emo-bub::after{display:none}
+  .opp .emo-bub.on{animation:emoChip 2.6s ease forwards}
+  @keyframes emoChip{0%{opacity:0}8%,84%{opacity:1}100%{opacity:0}}
+  #emoMe{font-size:11.5px;padding:3px 9px}
+}
 /* ================= Themes: full reskins of the menus, the pages and the game background =================
    Classic keeps the sun and grid floor. Every other theme fills in the same --th-* slots (panels, buttons, boxes,
    card captions, the Play button, page and pop-up backgrounds, in-game panels), draws its own scene (#tScene behind
@@ -3021,6 +3128,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
     <div class="tb-r"><button class="btn sm ghostb" id="btnMusic" type="button" aria-pressed="true" title="Music (M)">♪ Music on</button></div>
   </header>
 
+  <section class="opp-side vs-only" id="oppL" aria-label="Opponents"><div class="os-in"></div></section>
   <aside class="left">
     <section class="panel hold-panel">
       <h3 class="label">Hold <kbd data-key="hold">C</kbd></h3>
@@ -3036,7 +3144,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
         <button class="pw" id="pwSlot" type="button" disabled><span class="ic">·</span><span class="tx">Empty: score a glowing power letter</span><b class="cd"></b><i class="cdbar"></i></button>
       </div>
       <div class="atk vs-only">
-        <p class="atk-l">Attack letters fire at your rival when you score them, in turn:</p>
+        <p class="atk-l">Attack letters fire at your target when you score them, in turn:</p>
         <div class="cycle" id="atkCycle"><span data-k="stretch" class="o-stretch">⇲ Stretch</span><span data-k="stones" class="o-stones">▦ Stones</span><span data-k="speed" class="o-speed">⚡ Speed</span></div>
       </div>
     </section>
@@ -3069,6 +3177,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
       <div class="meter" id="meter" aria-hidden="true"></div>
       <div class="specbar" id="spec" hidden><span id="specTx"></span><button class="btn sm ghostb" id="specSkip" type="button">Skip to results</button></div>
       <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="emo-bub me" id="emoMe" aria-live="polite"></div>
       <div class="count" id="count" hidden></div>
       <div class="announce" id="announce" aria-live="polite"></div>
       <div class="blizzard" aria-hidden="true"></div>
@@ -3080,9 +3189,17 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
   </main>
 
   <aside class="right">
-    <section class="panel opp-panel vs-only">
-      <h3 class="label">Opponents <span id="oppTitle"></span></h3>
+    <section class="panel opp-panel vs-only" id="oppPanel">
+      <h3 class="label">Opponents <span id="oppTitle"></span><span class="vs-ctl"><button type="button" id="tgCycle" class="tgt-only" title="Change who your attacks go to (T)"></button><button type="button" id="emoOpen" title="Emotes"></button></span></h3>
       <div class="opps" id="opps"></div>
+      <div class="emos emo-strip" id="emoStrip"></div>
+    </section>
+    <section class="panel tgt-panel vs-only" id="tgtPanel">
+      <h3 class="label tgt-only">Target <kbd>T</kbd></h3>
+      <div class="tg-modes tgt-only" id="tgModes" role="group" aria-label="Who your attacks go to"></div>
+      <p class="tg-line tgt-only" id="tgLine"></p>
+      <h3 class="label">Emotes <span class="emo-k"><kbd>5–0</kbd><button class="emo-mute" id="emoMute" type="button" aria-pressed="false"></button></span></h3>
+      <div class="emos" id="emoBar"></div>
     </section>
     <section class="panel log-panel">
       <h3 class="label">Live words <span><b id="sWords">0</b> scored</span></h3>
@@ -3095,6 +3212,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
       </dl>
     </section>
   </aside>
+  <section class="opp-side vs-only" id="oppR" aria-label="Opponents"><div class="os-in"></div></section>
 
   <nav class="pad" id="pad" aria-label="Touch controls">
     <div class="pad-l">
@@ -3946,10 +4064,10 @@ function placements(grid, banked, b0, withSwap, rev = false, score = evaluate) {
         let py = -4;
         if (!fitsOn(grid, b, px, py)) continue;
         while (fitsOn(grid, b, px, py + 1)) py++;
-        const cells = b.map(o => ({ x: px + o.x, y: py + o.y, ch: o.ch, ice: o.ice }));
+        const cells = b.map(o => ({ x: px + o.x, y: py + o.y, ch: o.ch, ice: o.ice, orb: o.orb }));
         const ev = score(grid, banked, cells, rev);
         if (!ev) continue;
-        out.push({ b, px, py, pts: ev.pts, word: ev.word, value: ev.pts - shapeCost(ev.g) });
+        out.push({ b, px, py, pts: ev.pts, word: ev.word, bonus: ev.bonus || 0, value: ev.pts + (ev.bonus || 0) - shapeCost(ev.g), ev });
       }
     }
   }
@@ -4484,7 +4602,7 @@ class Board {
     this.run.bountyMax = Math.max(this.run.bountyMax || 1, this.bountyX);
     this.bountyAt = Math.max(this.bountyAt, this.elapsed + BOUNTY_GAP);
     this.h('bounty', hits.map(b => b.word), this.bountyX);
-    // In a battle, claiming a bounty sends stones at the leader.
+    // In a battle, claiming a bounty sends stones at your target.
     this.h('bigplay', Math.min(4, hits.reduce((n, b) => n + (b.word.length >= 5 ? 2 : 1), 0)));
     return Math.max(...hits.map(b => b.val));
   }
@@ -5106,10 +5224,14 @@ class Board {
 /* ================= Game state ================= */
 let game = null;
 let paused = false;
+// Bot skill. think: ms to plan each piece; pick: how many of its best spots it chooses between; blunder: chance it
+// drops a piece just anywhere; look: how many of its best spots it checks against the next piece too; hold: chance it
+// weighs up the held piece; smart: it knows each mode's extras (the bonus word, power letters, forgotten letters,
+// blocking attacks); clear: chance it uses a power when it should.
 const BOT_LEVELS = {
-  easy:   { label: 'Easy',   think: 2600, pick: 12, clear: 0,   attackDelay: 3500, blunder: 0.3 },
-  normal: { label: 'Normal', think: 1700, pick: 6,  clear: 0.3, attackDelay: 2200, blunder: 0.12 },
-  hard:   { label: 'Hard',   think: 1050, pick: 3,  clear: 0.7, attackDelay: 1300, blunder: 0 },
+  easy:   { label: 'Easy',   think: 2600, pick: 12, clear: 0,   attackDelay: 3500, blunder: 0.3,  look: 0, hold: 0,   smart: false },
+  normal: { label: 'Normal', think: 1600, pick: 4,  clear: 0.6, attackDelay: 2200, blunder: 0.08, look: 0, hold: 0.6, smart: true },
+  hard:   { label: 'Hard',   think: 950,  pick: 2,  clear: 1,   attackDelay: 1300, blunder: 0,    look: 4, hold: 1,   smart: true },
 };
 let botLevel = store.get('wordfall-bot') || 'normal';
 if (!BOT_LEVELS[botLevel]) botLevel = 'normal';
@@ -5141,7 +5263,7 @@ function myHooks() {
     },
     banned: w => netBan(w),
     attack: (k, pts) => sendAttack(k, k === 'stones' ? stonesFor(pts) : 1),
-    bigplay: n => sendAttack('stones', n, true),
+    bigplay: n => { sendAttack('stones', n, true); cheer('me'); },
     speedup: announceSpeed,
     scrambled: () => sfx('scramble'),
     season: k => {
@@ -5171,46 +5293,255 @@ function myHooks() {
 function hitMessage(who, k, n) {
   return k === 'stones' ? `${who} is sending ${n} stone${n > 1 ? 's' : ''}` : k === 'stretch' ? `${who} is stretching your next piece` : `${who} is speeding up your drops`;
 }
-// Everyone in the current match, from this player's point of view.
+// Everyone in the current match, from this player's point of view. tg: who that player is aiming at ('me' is you).
 function battlers() {
   if (!versusMode()) return [];
-  const out = [{ ...ME, name: game.mode === 'online' ? (net.nick || 'You') : 'You', score: game.me.total(), alive: game.me.phase !== 'over', str: game.me.encode() }];
-  for (const b of game.bots) out.push({ id: b.id, name: b.name, kind: 'bot', score: b.board.total(), alive: b.board.phase !== 'over', str: b.board.encode(), bot: b });
+  const out = [{ ...ME, name: game.mode === 'online' ? (net.nick || 'You') : 'You', score: game.me.total(), alive: game.me.phase !== 'over', str: game.me.encode(), tg: game.vs ? game.vs.tgt : null }];
+  for (const b of game.bots) out.push({ id: b.id, name: b.name, kind: 'bot', score: b.board.total(), alive: b.board.phase !== 'over', str: b.board.encode(), bot: b, tg: b.tgt || null });
   if (game.mode === 'online' && net.match) {
-    for (const p of matchPeers()) out.push({ id: p.peer, name: peerNick(p), kind: 'peer', score: +p.presence.score || 0, alive: p.presence.st === 'play' && !p.lost, str: typeof p.presence.b === 'string' ? p.presence.b : '' });
+    const loc = t => typeof t === 'string' && t ? (t === net.myPeer ? 'me' : t.slice(0, 40)) : null;
+    for (const p of matchPeers()) out.push({ id: p.peer, name: peerNick(p), kind: 'peer', score: +p.presence.score || 0, alive: p.presence.st === 'play' && !p.lost, str: typeof p.presence.b === 'string' ? p.presence.b : '', tg: loc(p.presence.tg) });
     if (!isHost()) {
       const hostOk = hostBotsLive();
       for (const nb of net.match.bots) {
         const st = net.botStates.get(nb.id) || { s: 0, b: '', st: 'play' };
-        out.push({ id: nb.id, name: nb.name, kind: 'rbot', score: st.s, alive: hostOk && st.st === 'play', str: st.b });
+        out.push({ id: nb.id, name: nb.name, kind: 'rbot', score: st.s, alive: hostOk && st.st === 'play', str: st.b, tg: loc(st.t) });
       }
     }
   }
   return out;
 }
-// Attacks go to the leader: the highest score still standing, other than the sender.
-function leaderFor(fromId) {
-  let best = null;
-  for (const p of battlers()) if (p.alive && p.id !== fromId && (!best || p.score > best.score)) best = p;
-  return best;
+
+/* ----- Battles: targeting, knockouts and emotes ----- */
+// Who your attacks go to. Leader: the top score still playing. Attackers: whoever hit you last. KOs: whoever is
+// closest to topping out. Random: someone new every few seconds. Clicking a board locks on to that player instead.
+// Bots each have a favourite of these (their style), and a bot you taunt comes after you for a while.
+const TGT_MODES = ['leader', 'attackers', 'kos', 'random'];
+const TGT = {
+  leader: { name: 'Leader', what: 'the top score still playing' },
+  attackers: { name: 'Attackers', what: 'whoever hit you last' },
+  kos: { name: 'KOs', what: 'whoever is closest to topping out' },
+  random: { name: 'Random', what: 'someone new every few seconds' },
+};
+let tgtMode = TGT_MODES.includes(store.get('wordfall-tgt')) ? store.get('wordfall-tgt') : 'leader';
+const GRUDGE_MS = 20000;   // how long a hit (or a taunt) is remembered
+const KO_MS = 15000;       // the last hit within this long before someone tops out wins the knockout
+const RND_MS = 7000;       // Random keeps the same target this long
+const KO_BOOST_MAX = 2;    // each knockout adds a stone to your stone attacks, up to +2
+let vsTickAt = 0;          // when vsTick last ran (0: run it on the next frame)
+// A player's aim: a locked target (yours), the current random pick, who hit them lately, and a taunt to answer.
+const newAim = () => ({ lock: null, rnd: null, rndAt: 0, grudge: {}, taunt: null });
+// The match's own bookkeeping: your aim, the last hit on each player (for knockouts), knockouts so far, emote timing.
+function vsState() {
+  if (!game.vs) game.vs = { me: newAim(), last: {}, ko: {}, koSeen: {}, tgt: null, myEmoAt: -1e9, botEmoAt: -1e9, heard: {} };
+  return game.vs;
+}
+// The target for an attack from fromId, by mode, using that player's aim memory. all: battlers(), when already made.
+function pickTarget(fromId, mode, mem, all) {
+  const opp = (all || battlers()).filter(p => p.alive && p.id !== fromId);
+  if (!opp.length) return null;
+  const now = performance.now(), find = id => id ? opp.find(p => p.id === id) : null;
+  const lead = () => opp.reduce((a, p) => p.score > a.score ? p : a);
+  if (mem.lock) { const l = find(mem.lock); if (l) return l; mem.lock = null; }
+  if (mem.taunt && now < mem.taunt.until) { const t = find(mem.taunt.id); if (t) return t; }
+  if (mode === 'attackers') {
+    let best = null, at = 0;
+    for (const p of opp) { const g = mem.grudge[p.id]; if (g && now - g.at < GRUDGE_MS && g.at > at) { best = p; at = g.at; } }
+    return best || lead();
+  }
+  if (mode === 'kos') {
+    let best = null, bh = -1;
+    for (const p of opp) { const h = heightOf(p.str || ''); if (h > bh || (h === bh && p.score < best.score)) { best = p; bh = h; } }
+    return best;
+  }
+  if (mode === 'random') {
+    let t = find(mem.rnd);
+    if (!t || now > mem.rndAt) { t = opp[Math.floor(Math.random() * opp.length)]; mem.rnd = t.id; mem.rndAt = now + RND_MS; }
+    return t;
+  }
+  return lead();
+}
+const myTarget = all => pickTarget('me', tgtMode, vsState().me, all);
+const koBoost = id => Math.min(KO_BOOST_MAX, (game.vs && game.vs.ko[id]) || 0);
+// Remember who hit whom: knockout credit, and grudges for the Attackers target.
+function noteHit(victim, by) {
+  if (!victim || !by || victim === by) return;
+  const vs = vsState(), now = performance.now();
+  vs.last[victim] = { by, at: now };
+  const mem = victim === 'me' ? vs.me : (game.bots.find(b => b.id === victim) || {}).mem;
+  if (mem) { const g = mem.grudge[by] || (mem.grudge[by] = { n: 0, at: 0 }); g.n++; g.at = now; }
 }
 function deliver(t, k, n, src) {
-  if (t.kind === 'me') { game.me.receive(k, n); tlHit(); toast(hitMessage(src.name, k, n), 'bad'); return; }
+  const tid = t.kind === 'me' ? 'me' : t.id;
+  noteHit(tid, src.id);
+  if (t.kind === 'me') { game.me.receive(k, n); tlHit(); toast(hitMessage(src.name, k, n), 'bad'); atkFx(src.id, 'me', k); return; }
   if (t.kind === 'bot') {
     t.bot.board.receive(k, n);
     t.bot.board.lastEvent = `${ORB[k].icon} hit by ${src.kind === 'me' ? 'you' : src.name}`;
-    if (src.kind === 'me') toast(`${ORB[k].icon} Sent ${attackLabel(k, n)} to ${t.name}`, 'o');
+    if (src.kind === 'me') { toast(`${ORB[k].icon} Sent ${attackLabel(k, n)} to ${t.name}`, 'o'); botHit(t.bot); }
+    else atkFx(src.id, t.id, k);
     return;
   }
   netAttack(t, k, n, src.kind === 'bot' ? src.id : null);
+  if (src.kind === 'bot') atkFx(src.id, t.id, k);
 }
 function sendAttack(k, n, big) {
   if (!versusMode() || game.over || game.counting) return;
   if (game.tut) game.tut.sent = (game.tut.sent || 0) + 1;
-  const t = leaderFor('me');
+  const t = myTarget();
   if (!t) return;
   if (big) toast('💥 Big play!', 'f');
+  if (k === 'stones') n += koBoost('me');
   deliver(t, k, n, ME);
+  atkFx('me', t.id, k);
+}
+// A knockout goes to whoever hit the player last, if that was within KO_MS.
+function creditKO(victim) {
+  const vs = vsState(), h = vs.last[victim];
+  if (vs.koSeen[victim]) return null;
+  vs.koSeen[victim] = 1;
+  if (!h || performance.now() - h.at > KO_MS || h.by === victim) return null;
+  addKO(h.by, victim);
+  return h.by;
+}
+const nameOf = (id, all) => id === 'me' ? 'you' : ((all || battlers()).find(p => p.id === id) || {}).name || 'someone';
+function addKO(by, victim) {
+  const vs = vsState();
+  vs.ko[by] = (vs.ko[by] || 0) + 1;
+  const all = battlers();
+  if (by === 'me') {
+    const k = koBoost('me');
+    toast(`KO! You knocked out ${nameOf(victim, all)}${k ? ` · your stones +${k}` : ''}`, 'f');
+    sfx('ko');
+  } else if (victim === 'me') toast(`${nameOf(by, all)} knocked you out`, 'bad');
+  const txt = `KO by ${nameOf(by, all)}`, bot = game.bots.find(x => x.id === victim), v = oppViews.get(victim);
+  if (bot) bot.board.lastEvent = txt; else if (v) setText(v.ev, txt);
+}
+// You topped out: the knockout goes to whoever hit you last (online, everyone hears who).
+function meKO() {
+  const by = creditKO('me');
+  if (game.mode === 'online' && net.r && net.match) net.r.emit('attack', { kind: 'ko', by: by || '', m: net.match.mid }).catch(() => {});
+  const b = by && game.bots.find(x => x.id === by);
+  if (b) botSay(b, Math.random() < 0.7 ? 'gg' : 'wow', 700, 0.7, 'me');
+}
+// A bot topped out: the same, and it might say GG (to you, if you knocked it out).
+function botKO(b) {
+  const by = creditKO(b.id);
+  if (game.mode === 'online' && isHost() && net.r && net.match) net.r.emit('attack', { kind: 'ko', by: by === 'me' ? net.myPeer : by || '', v: b.id, m: net.match.mid }).catch(() => {});
+  botSay(b, Math.random() < 0.65 ? 'gg' : 'oops', 500, 0.6, by === 'me' ? 'me' : null);
+}
+function setTgt(m, quiet) {
+  if (!TGT[m]) return;
+  tgtMode = m; store.set('wordfall-tgt', m);
+  if (game && game.vs) { const a = game.vs.me; a.lock = null; a.rnd = null; a.rndAt = 0; }
+  vsTickAt = 0; syncTgtUi();
+  if (!quiet && versusMode()) { toast(`Target: ${TGT[m].name} · ${TGT[m].what}`, 'o'); sfx('blip'); }
+}
+const cycleTgt = () => setTgt(TGT_MODES[(TGT_MODES.indexOf(tgtMode) + 1) % TGT_MODES.length]);
+// Clicking a board: while you play it locks your attacks on that player (click again to let go); once you're out it watches them.
+function oppClick(id) {
+  if (!game || game.over || !versusMode()) return;
+  if (game.me.phase === 'over') { game.spec = id; return; }
+  if (game.variant === 'puzzle') return;
+  const a = vsState().me, all = battlers(), p = all.find(x => x.id === id);
+  if (!p || !p.alive) return;
+  if (a.lock === id) { a.lock = null; toast(`Target: ${TGT[tgtMode].name} again`, 'o'); }
+  else { a.lock = id; toast(`Locked on ${p.name} · click again to let go`, 'o'); }
+  vsTickAt = 0; sfx('blip');
+}
+// A few times a second: every bot's current target (for the markers), and yours (online, the room hears it).
+function vsTick(now) {
+  if (now - vsTickAt < 350) return;
+  vsTickAt = now;
+  const vs = vsState(), all = battlers();
+  for (const b of game.bots) { const t = b.board.phase !== 'over' ? pickTarget(b.id, b.style || 'leader', b.mem || (b.mem = newAim()), all) : null; b.tgt = t ? t.id : null; }
+  const t = game.me.phase !== 'over' && game.variant !== 'puzzle' ? myTarget(all) : null, id = t ? t.id : null;
+  if (vs.tgt !== id) { vs.tgt = id; if (game.mode === 'online' && net.r) net.r.presence({ tg: id || '' }).catch(() => {}); }
+}
+
+/* Emotes: six quick messages, each with a drawn icon. They pop up over the sender's board for a moment.
+   Bots send them too, and answer yours: a taunt makes that bot come after you. */
+const EMO_SVG = {
+  gg: '<path d="M3.6 1.2v13.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M4.2 1.8h8.6l-2.3 3.2 2.3 3.2H4.2z"/>',
+  nice: '<path d="M8 1.1l2.05 4.3 4.65.55-3.45 3.15 .95 4.6L8 11.4l-4.2 2.3.95-4.6L1.3 5.95l4.65-.55z"/>',
+  wow: '<path d="M7.2.6c.65 4.1 2.2 5.65 6.3 6.3-4.1.65-5.65 2.2-6.3 6.3-.65-4.1-2.2-5.65-6.3-6.3C5 6.25 6.55 4.7 7.2.6z"/><circle cx="13.3" cy="13.2" r="1.7"/>',
+  oops: '<path d="M8 .9C6.1 4.8 3.5 7.4 3.5 10.4a4.5 4.5 0 0 0 9 0C12.5 7.4 9.9 4.8 8 .9z"/>',
+  bring: '<path d="M9.8.5L2.6 9.3h4.6l-1.2 6.2 7.4-9.2H9z"/>',
+  thx: '<path d="M8 14.6S1.2 10.3 1.2 5.6A3.5 3.5 0 0 1 8 4.1a3.5 3.5 0 0 1 6.8 1.5c0 4.7-6.8 9-6.8 9z"/>',
+};
+const EMOTES = [{ id: 'gg', t: 'GG' }, { id: 'nice', t: 'Nice!' }, { id: 'wow', t: 'Wow' }, { id: 'oops', t: 'Oops' }, { id: 'bring', t: 'Bring it' }, { id: 'thx', t: 'Thanks' }];
+const EMO_KEYS = ['5', '6', '7', '8', '9', '0'];
+const EMO_MS = 2600, EMO_GAP = 1500, BOT_EMO_GAP = 2500, BOT_EMO_EACH = 10000;
+const emoIcon = id => `<svg class="emo-ic" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">${EMO_SVG[id] || ''}</svg>`;
+const emoText = id => (EMOTES.find(e => e.id === id) || {}).t || '';
+function popBubble(el, html, cls) {
+  el.innerHTML = html; el.className = 'emo-bub ' + cls;
+  void el.offsetWidth; el.classList.add('on');
+  clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), EMO_MS);
+}
+// Shows an emote: over the sender's board, and beside yours when it's yours or aimed at you.
+function showEmote(from, id, toMe, name) {
+  if (!game || !versusMode() || !EMO_SVG[id]) return;
+  if (from !== 'me' && !settings.emotes) return;
+  const body = `${emoIcon(id)}<span>${esc(emoText(id))}</span>`;
+  if (from === 'me' || toMe) popBubble(byId('emoMe'), (from === 'me' ? '' : `<b>${esc(name || '')}</b>`) + body, 'me e-' + id);
+  if (from !== 'me') { const v = oppViews.get(from); if (v) popBubble(v.bub, body, 'e-' + id); if (toMe) sfx('emote'); }
+}
+function sendEmote(id) {
+  if (!game || !versusMode() || !EMO_SVG[id]) return;
+  const vs = vsState(), now = performance.now();
+  if (now - vs.myEmoAt < EMO_GAP) return;
+  vs.myEmoAt = now;
+  const t = !game.over && game.me.phase !== 'over' ? myTarget() : null;
+  showEmote('me', id);
+  sfx('emote');
+  if (game.mode === 'online' && net.r && net.match) net.r.emit('attack', { kind: 'emote', e: id, m: net.match.mid, to: t ? t.id : '' }).catch(() => {});
+  botsHear('me', id, t ? t.id : null);
+}
+// Bots answer: GG with GG, praise with thanks, a taunt with one back (and that bot targets the taunter for a while).
+function botsHear(from, id, to) {
+  if (!game || !game.bots.length) return;
+  const aimed = to ? game.bots.find(b => b.id === to) : null;
+  if (id === 'bring') { if (aimed && aimed.board.phase !== 'over') { aimed.mem.taunt = { id: from, until: performance.now() + GRUDGE_MS }; botSay(aimed, Math.random() < 0.7 ? 'bring' : 'wow', 700, 0.85, from); } return; }
+  if (id === 'nice' || id === 'wow') { if (aimed) botSay(aimed, 'thx', 700, 0.7, from); return; }
+  if (id === 'thx') { if (aimed) botSay(aimed, Math.random() < 0.5 ? 'gg' : 'nice', 700, 0.45, from); return; }
+  if (id === 'gg') { shuffled(game.bots).slice(0, 2).forEach((b, i) => botSay(b, Math.random() < 0.75 ? 'gg' : 'thx', 700 + i * 1300, 0.8, from)); return; }
+  if (id === 'oops') { const b = shuffled(game.bots)[0]; if (b) botSay(b, 'oops', 900, 0.25, from); }
+}
+// A bot sends an emote after a short pause, unless it (or any bot) spoke very recently. to: who it's aimed at.
+function botSay(b, id, delay = 0, chance = 1, to = null) {
+  if (!game || !b || Math.random() >= chance || (game.mode === 'bot' && !settings.emotes)) return;
+  const g = game;
+  setTimeout(() => {
+    if (game !== g || !versusMode() || (b.board.phase === 'over' && !['gg', 'oops', 'thx'].includes(id))) return;
+    const vs = vsState(), now = performance.now();
+    if (now - (b.saidAt || -1e9) < BOT_EMO_EACH || now - vs.botEmoAt < BOT_EMO_GAP) return;
+    b.saidAt = now; vs.botEmoAt = now;
+    showEmote(b.id, id, to === 'me', b.name);
+    if (game.mode === 'online' && isHost() && net.r && net.match) net.r.emit('attack', { kind: 'emote', e: id, m: net.match.mid, bot: b.id, to: to === 'me' ? net.myPeer : to || '' }).catch(() => {});
+    if (id === 'bring' && to) b.mem.taunt = { id: to, until: now + GRUDGE_MS };
+  }, delay + Math.random() * 600);
+}
+// You hit a bot: now and then it grumbles, or (a hard bot) taunts you back and comes after you.
+function botHit(b) {
+  if (b.board.phase === 'over') return;
+  const hard = b.level === 'hard' && Math.random() < 0.5;
+  botSay(b, hard ? 'bring' : 'oops', 600, 0.16, 'me');
+}
+// Someone made a big play: now and then a bot cheers (or gasps).
+function cheer(id) {
+  if (!versusMode() || !game.bots.length) return;
+  const others = game.bots.filter(b => b.id !== id && b.board.phase !== 'over');
+  const b = others[Math.floor(Math.random() * others.length)];
+  if (b) botSay(b, Math.random() < 0.6 ? 'nice' : 'wow', 800, id === 'me' ? 0.3 : 0.1, id);
+}
+// Keys in a battle: T changes your target, 5 to 0 send the emotes (when those keys aren't bound to something else).
+function vsKey(k) {
+  if (!game || !versusMode() || game.over || game.tut) return false;
+  if (k === 't' && game.variant !== 'puzzle' && game.me.phase !== 'over') { cycleTgt(); return true; }
+  const i = EMO_KEYS.indexOf(k);
+  if (i >= 0) { sendEmote(EMOTES[i].id); return true; }
+  return false;
 }
 // What each mode changes about a board. vs: a battle (bots or online). Puzzle Box has no hazards, no power
 // letters and, in a battle, no attacks (same tiles, best box wins); it always plays at Slow and never speeds up.
@@ -5262,8 +5593,12 @@ function startSoloNow(mode, boot = false, opt = {}) {
     showModeGuide(v, () => { closeModal(); paused = false; });
   } else startCount(game, countFrom());
 }
+// Bots' favourite targets by skill: easy bots mostly pick at random; the others go for the leader, hit back, or
+// hunt knockouts.
+const BOT_STYLES = { easy: ['random', 'random', 'leader'], normal: ['leader', 'leader', 'attackers', 'kos', 'random'], hard: ['leader', 'attackers', 'kos', 'leader'] };
 function makeBot(id, name, level, seed) {
-  const b = { id, name, level: BOT_LEVELS[level] ? level : 'normal', board: null, ctl: { plan: null, piece: null, wait: 0 } };
+  const lv = BOT_LEVELS[level] ? level : 'normal', st = BOT_STYLES[lv];
+  const b = { id, name, level: lv, board: null, ctl: { plan: null, piece: null, wait: 0, held: -1 }, style: st[(seed >>> 0) % st.length], mem: newAim(), saidAt: -1e9, tgt: null };
   const v = game && game.variant;
   b.board = new Board({ seed: seed >>> 0, ...modeOpts(v, true), hooks: botHooks(b), variant: v, wotd: game && game.wotd, pace: game && game.pace, mseed: game && game.seed != null ? game.seed : seed });
   return b;
@@ -5291,8 +5626,9 @@ function botHooks(b) {
     const g = game;
     setTimeout(() => {
       if (game !== g || g.over || g.counting || b.board.phase === 'over') return;
-      const t = leaderFor(b.id);
+      const t = pickTarget(b.id, b.style || 'leader', b.mem || (b.mem = newAim()));
       if (!t) return;
+      if (k === 'stones') n += koBoost(b.id);
       deliver(t, k, n, { id: b.id, name: b.name, kind: 'bot' });
       b.board.lastEvent = `${ORB[k].icon} → ${t.kind === 'me' ? 'you' : t.name}`;
     }, BOT_LEVELS[b.level].attackDelay);
@@ -5300,7 +5636,7 @@ function botHooks(b) {
   return {
     over: () => onBotOut(b),
     attack: (k, pts) => fire(k, k === 'stones' ? stonesFor(pts) : 1),
-    bigplay: n => fire('stones', n),
+    bigplay: n => { fire('stones', n); cheer(b.id); },
     banned: w => netBan(w),   // a host's bots share their scored words with the room too
   };
 }
@@ -5340,34 +5676,141 @@ function botBountyValue(B, pl) {
   return v;
 }
 const stackHeight = g => { for (let y = 0; y < ROWS; y++) if (g[y].some(Boolean)) return ROWS - y; return 0; };
+// What a smarter bot sees in a placement on top of its points: the bonus word (it doubles the whole score), Amnesia's
+// forgotten letters (x1.5), power letters it would pick up, and attacks waiting in its meter that a word would block.
+const ORB_V = { stones: 70, stretch: 55, speed: 55, clear: 45, scramble: 30, ignite: 40 };
+const botScore = B => (grid, banked, cells, rev) => {
+  const g = grid.map(r => r.slice());
+  for (const c of cells) { if (c.y < 0) return null; g[c.y][c.x] = { ch: c.ch, id: simId--, ice: !!c.ice, orb: c.orb || null }; }
+  const old = new Map(banked.map(b => [b.key, b])), mem = B.variant === 'amnesia' && B.banned ? B.banned : null;
+  const wo = B.wotd && !B.wotdHit && B.variant !== 'puzzle' ? B.wotd : null, used = [];
+  const memX = hc => mem && hc.some(([x, y]) => g[y][x] && mem.includes(g[y][x].ch)) ? MEM_MULT : 1;
+  let pts = 0, word = '', bonus = 0, wot = false;
+  const nb = [];
+  for (const h of wordsAcross(g, rev)) {
+    if (old.has(h.key)) { h.val = old.get(h.key).val; nb.push(h); continue; }
+    const full = h.len === COLS;
+    h.val = Math.round((full ? FULL_POINTS : H_POINTS[h.len] || H_POINTS[5]) * memX(h.cells));
+    pts += h.val; used.push(...h.cells);
+    if (!full) nb.push(h);
+    if (wo && h.word.includes(wo)) wot = true;
+    if (h.len > word.length) word = h.word;
+  }
+  const v = wordDown(g, nb, rev);
+  if (v) {
+    const vc = Array.from({ length: v.len }, (_, i) => [v.x, v.y0 + i]);
+    pts += Math.round((v.len * V_PER_LETTER + v.crossed.reduce((s, h) => s + h.val, 0)) * v.crossed.length * memX(vc));
+    used.push(...vc); v.crossed.forEach(h => used.push(...h.cells));
+    if (wo && v.word.includes(wo)) wot = true;
+    word = v.word + ' ↓';
+  }
+  if (wot) bonus += B.score + 900;
+  const seen = new Set();
+  for (const [x, y] of used) {
+    const k = x + ',' + y, c = g[y][x];
+    if (seen.has(k) || !c || !c.orb) continue;
+    seen.add(k);
+    bonus += POWERS.includes(c.orb) && B.power ? 0 : ORB_V[c.orb] || 30;
+  }
+  if (pts > 0 && B.incoming.length) bonus += Math.min(B.incoming.reduce((s, it) => s + (it.kind === 'stones' ? it.n : 2), 0), stonesFor(pts)) * 40;
+  return { pts, word, g, bonus };
+};
+// A row on its way to spelling the bonus word (every letter in it in the right place): worth keeping open.
+function botWotdLine(B, g) {
+  const w = B.wotd;
+  if (!w || B.wotdHit || w.length !== COLS) return 0;
+  let v = 0;
+  for (let y = 0; y < ROWS; y++) {
+    let m = 0, bad = false;
+    for (let x = 0; x < COLS && !bad; x++) { const c = g[y][x]; if (!c) continue; if (c.stone || c.ice || c.ch !== w[x]) bad = true; else m++; }
+    if (!bad && m >= 3) v += 5 * m * m;
+  }
+  return v;
+}
+// The board after a placement once its words have cleared (one round, no chains): where the look-ahead plays the next piece.
+function botAfter(ev, banked, rev) {
+  const g = ev.g.map(r => r.slice()), rm = new Set();
+  let nb = [];
+  for (const h of wordsAcross(g, rev)) if (h.len === COLS) h.cells.forEach(([x, y]) => rm.add(x + ',' + y));
+  if (!rm.size) {
+    const old = new Map(banked.map(b => [b.key, b]));
+    nb = wordsAcross(g, rev).map(h => { h.val = old.has(h.key) ? old.get(h.key).val : H_POINTS[h.len] || H_POINTS[5]; return h; });
+    const v = wordDown(g, nb, rev);
+    if (!v) return { g, banked: nb };
+    for (let i = 0; i < v.len; i++) rm.add(v.x + ',' + (v.y0 + i));
+    v.crossed.forEach(h => h.cells.forEach(([x, y]) => rm.add(x + ',' + y)));
+  }
+  for (const k of rm) { const [x, y] = k.split(',').map(Number); g[y][x] = null; }
+  for (let x = 0; x < COLS; x++) { let w = ROWS - 1; for (let y = ROWS - 1; y >= 0; y--) if (g[y][x]) { const c = g[y][x]; g[y][x] = null; g[w][x] = c; w--; } }
+  return { g, banked: wordsAcross(g, rev).map(h => { h.val = H_POINTS[h.len] || H_POINTS[5]; return h; }) };
+}
+// Every spot for a piece, best first: the points, a tidy board, what the mode rewards and, for the hardest bots,
+// a look one piece ahead (the best few spots are re-ranked by where the next piece could go after them).
+function botPlan(B, piece, lvl, quick) {
+  if (B.variant === 'puzzle') return placements(B.grid, [], piece, true, false, puzzleScore(B)).sort((a, c) => c.value - a.value);
+  const rev = B.variant === 'chaos' && B.chaosOn('backwards'), score = lvl.smart ? botScore(B) : evaluate;
+  const list = placements(B.grid, B.banked, piece, true, rev, score);
+  for (const pl of list) {
+    let x = 0;
+    if (B.variant === 'rot') x += botRotValue(B, pl);
+    if (B.variant === 'bounty') x += botBountyValue(B, pl);
+    if (lvl.smart) x += botWotdLine(B, pl.ev.g);
+    pl.extra = x; pl.value += x;
+  }
+  list.sort((a, c) => c.value - a.value);
+  const nx = B.queue[0];
+  if (quick || !lvl.look || !nx || list.length < 2) return list;
+  const top = list.slice(0, lvl.look);
+  for (const pl of top) {
+    const af = botAfter(pl.ev, B.banked, rev);
+    let best = -2000;
+    for (const q of placements(af.g, af.banked, nx.b, true, rev, score)) if (q.value > best) best = q.value;
+    pl.ahead = pl.pts + pl.bonus + pl.extra + 0.85 * best;
+  }
+  top.sort((a, c) => c.ahead - a.ahead);
+  return top.concat(list.slice(top.length));
+}
 function botStep(b, dt) {
   const B = b.board, ctl = b.ctl, lvl = BOT_LEVELS[b.level];
   if (!B || B.phase !== 'play' || !B.cur) { ctl.plan = null; return; }
   if (ctl.piece !== B.cur) {
     ctl.piece = B.cur;
     ctl.wait = lvl.think * (0.7 + Math.random() * 0.6);
-    if (B.power === 'clear' && stackHeight(B.grid) >= 7 && Math.random() < lvl.clear) {
+    // At high speed a smarter bot decides faster, so the piece doesn't land before it has made up its mind.
+    if (lvl.smart) ctl.wait = Math.min(ctl.wait, B.interval() * ROWS * 0.45);
+    const h = stackHeight(B.grid), floorStones = B.grid[ROWS - 1].filter(c => c && c.stone).length;
+    if (B.power === 'clear' && (h >= (lvl.smart ? 8 : 7) || (lvl.smart && h >= 5 && floorStones >= 3)) && Math.random() < lvl.clear) {
       if (B.useClear()) B.lastEvent = '⌫ cleared its bottom row';
     }
-    if (B.power === 'scramble' && stackHeight(B.grid) >= 4 && Math.random() < lvl.clear) {
+    if (!lvl.smart && B.power === 'scramble' && h >= 4 && Math.random() < lvl.clear) {
       if (B.useScramble()) B.lastEvent = '🔀 scrambled its letters';
     }
     if (B.power === 'ignite' && ((B.season === 'winter' && B.grid.flat().filter(c => c && c.ice).length >= 2) || B.grid.flat().filter(c => c && (c.rubble || (!c.stone && c.rot > 0.3))).length >= 3) && Math.random() < lvl.clear + 0.3) {
       if (B.useIgnite()) B.lastEvent = '🔥 ignited a block';
     }
-    const rev = B.variant === 'chaos' && B.chaosOn('backwards');
-    const list = B.variant === 'puzzle' ? placements(B.grid, [], B.cur.b, true, false, puzzleScore(B)) : placements(B.grid, B.banked, B.cur.b, true, rev);
-    if (B.variant === 'rot') for (const pl of list) pl.value += botRotValue(B, pl);
-    if (B.variant === 'bounty') for (const pl of list) pl.value += botBountyValue(B, pl);
-    list.sort((a, c) => c.value - a.value);
+    if (h >= ROWS - 2) botSay(b, 'oops', 300, 0.05);
+    const list = botPlan(B, B.cur.b, lvl);
+    // Hold: a smarter bot checks whether the held piece (or the next one, with nothing held) has a better spot.
+    if (lvl.hold && list.length && ctl.held !== B.placed && Math.random() < lvl.hold) {
+      const alt = B.variant === 'puzzle' ? (B.holds.length >= PUZZLE_HOLDS ? B.holds[0] : B.queue[0]) : B.canHold ? (B.hold || B.queue[0]) : null;
+      if (alt) {
+        const l2 = botPlan(B, alt.b, lvl, true);
+        if (l2.length && l2[0].value > list[0].value + 30) { ctl.held = B.placed; B.holdPiece(); ctl.piece = null; ctl.plan = null; return; }
+      }
+    }
     // Easier bots sometimes just drop the piece wherever.
     const pool = Math.random() < lvl.blunder ? list.length : Math.min(lvl.pick, list.length);
     ctl.plan = list[Math.floor(Math.random() * pool)] || null;
   }
   ctl.wait -= dt;
   if (ctl.wait > 0) return;
-  const p = B.cur;
-  if (ctl.plan && fitsOn(B.grid, ctl.plan.b, ctl.plan.px, p.py)) { p.b = ctl.plan.b.map(o => ({ ...o })); p.px = ctl.plan.px; }
+  const p = B.cur, pl = ctl.plan;
+  if (pl && fitsOn(B.grid, pl.b, pl.px, p.py)) { p.b = pl.b.map(o => ({ ...o })); p.px = pl.px; }
+  // A smarter bot scrambles right before a drop that scores nothing, when there are letters there to mix.
+  if (lvl.smart && pl && !pl.pts && B.power === 'scramble' && Math.random() < lvl.clear) {
+    const area = B.scrambleArea() || [];
+    if (area.filter(([x, y]) => B.grid[y][x] && !B.grid[y][x].stone).length >= 4 && B.useScramble()) B.lastEvent = '🔀 scrambled its letters';
+  }
   ctl.plan = null;
   B.hardDrop();
 }
@@ -5377,6 +5820,7 @@ function onMeOver() {
   if (game.tut) { const g = game; setTimeout(() => { if (game === g) tutRescue(); }, 450); return; }
   if (versusMode()) {
     game.outAt.me = performance.now();
+    meKO();
     if (game.mode === 'online' && net.r) net.r.presence({ st: 'out', score: game.me.score, b: game.me.encode() }).catch(() => {});
     const left = battlers().filter(p => p.alive).length;
     if (left > 0) toast(`Knocked out with ${game.me.score.toLocaleString()} points. Watching the rest…`, 'bad');
@@ -5401,6 +5845,7 @@ function onMeOver() {
 function onBotOut(b) {
   if (!game || game.over) return;
   game.outAt[b.id] = performance.now();
+  botKO(b);
   if (game.mode === 'online') broadcastBots(true);
   const left = battlers().filter(p => p.alive).length;
   if (left > 1 && game.me.phase !== 'over') toast(`${b.name} is out · ${left} left`, '');
@@ -5573,7 +6018,7 @@ const TUTS = {
       { t: 'Take the lead', b: 'Drop <b>CA</b> and <b>TS</b> along the bottom to bank <b>CATS</b>, or score any word.', tgt: cells(11, [0, 1, 2, 3]), done: (B, s0) => B.score > s0.score || B.banked.length > s0.banked },
       { t: 'Attack letters', b: 'Glowing letters in versus are attacks: <span class="orbkey o-stretch">⇲</span> a stretched piece, <span class="orbkey o-stones">▦</span> stones, <span class="orbkey o-speed">⚡</span> fast drops. Score a word with one and it fires at the leader.', done: (B, s0) => (game.tut.sent || 0) > s0.sent },
       { t: 'Incoming!', b: 'Your rival just sent you <b>stones</b>. They wait in the red meter beside your board for 3 seconds: score any word to block them.', enter: () => { const b = game.bots[0]; if (b) deliver({ kind: 'me' }, 'stones', 2, { id: b.id, name: b.name, kind: 'bot' }); }, done: (B, s0, ms) => ms > 4000 && !B.incoming.length },
-      { t: 'Big plays fight back', b: 'A full row, or a word down through 3 or more gold words, sends stones to the leader. In big battles, knockouts raise rows of stone under everyone left: every two players out in a Battle of 8, more in bigger ones.' },
+      { t: 'Big plays fight back', b: 'A full row, or a word down through 3 or more gold words, sends stones to your target. In big battles, knockouts raise rows of stone under everyone left: every two players out in a Battle of 8, more in bigger ones.' },
       { t: 'Finish the duel', b: 'Play out the match or leave whenever you like. Nothing in a tutorial counts toward your stats.', end: true },
     ],
   },
@@ -5803,6 +6248,8 @@ function sfxPlay(kind) {
   if (kind === 'bounty') { [0, 4, 7, 12, 16, 19].forEach((n, i) => tone('square', mtof(76 + n), t + i * 0.045, 0.12, 0.045)); tone('triangle', mtof(100), t + 0.3, 0.45, 0.06); }
   if (kind === 'blip') { tone('triangle', mtof(88), t, 0.08, 0.04); tone('triangle', mtof(95), t + 0.07, 0.1, 0.04); }
   if (kind === 'chaos') { for (let i = 0; i < 6; i++) tone('sawtooth', mtof(60 + ((i * 7) % 12)), t + i * 0.06, 0.1, 0.05); noiseHit(t, 0.5, 0.1, 1500, 'bandpass'); }
+  if (kind === 'emote') { tone('triangle', mtof(86), t, 0.07, 0.035); tone('triangle', mtof(93), t + 0.06, 0.1, 0.035); }
+  if (kind === 'ko') { [0, 7, 12, 19].forEach((n, i) => tone('square', mtof(67 + n), t + i * 0.06, 0.16, 0.05)); noiseHit(t, 0.45, 0.12, 900, 'bandpass'); }
   if (kind === 'boom') { noiseHit(t, 0.7, 0.22, 250, 'lowpass'); tone('sine', 55, t, 0.6, 0.12); noiseHit(t + 0.04, 0.3, 0.1, 3000, 'highpass'); }
 }
 
@@ -6160,7 +6607,9 @@ function setLayout() {
   const versus = versusMode();
   document.body.classList.toggle('solo', !versus);
   document.body.classList.toggle('versus', versus);
-  document.body.classList.remove('finale', 'spectating', 'winter', 'summer', 'hot');
+  document.body.classList.remove('finale', 'spectating', 'winter', 'summer', 'hot', 'vs-side');
+  byId('oppPanel').classList.remove('emoting');
+  sideSig = ''; vsTickAt = 0; syncTgtUi();
   document.body.classList.toggle('rot', game.variant === 'rot');
   document.body.dataset.v = game.variant;
   document.body.dataset.chaos = '';
@@ -6207,50 +6656,176 @@ function drawMini(m, str) {
     if (el.textContent !== t) el.textContent = t;
   }
 }
-const heightOf = str => { for (let y = 0; y < ROWS; y++) if (/[^.]/.test(str.slice(y * COLS, y * COLS + COLS))) return ROWS - y; return 0; };
+// A mini board's stack height, counted up from the bottom to the first empty row (so the falling piece doesn't count).
+const heightOf = str => { let h = 0; for (let y = ROWS - 1; y >= 0 && /[^.]/.test(str.slice(y * COLS, y * COLS + COLS)); y--) h = ROWS - y; return h; };
 let oppViews = new Map();
+// Drawn icons for battles: the target modes, your target and anyone aiming at you, knockout badges, hiding emotes.
+const TG_SVG = {
+  leader: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12.2l1-7.8 3.6 3.1L8 2.4l1.9 5.1 3.6-3.1 1 7.8z" fill="currentColor"/><rect x="1.5" y="13.2" width="13" height="1.7" rx=".6" fill="currentColor"/></svg>',
+  attackers: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.4 2.4L2 6.8l4.4 4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.6 6.8H10a3.9 3.9 0 0 1 0 7.8H7.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  kos: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.7 2.3L6.4 6.6l3.1 1.8-2.3 5.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+  random: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="1.8" width="12.4" height="12.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="5.3" cy="5.3" r="1.25" fill="currentColor"/><circle cx="10.7" cy="10.7" r="1.25" fill="currentColor"/><circle cx="8" cy="8" r="1.25" fill="currentColor"/><circle cx="10.7" cy="5.3" r="1.25" fill="currentColor"/><circle cx="5.3" cy="10.7" r="1.25" fill="currentColor"/></svg>',
+};
+const MK_TGT = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="8" cy="8" r="1.7" fill="currentColor"/><path d="M8 .6v3M8 12.4v3M.6 8h3M12.4 8h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+const MK_ON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 3.4L7.6 8l-5.8 4.6zM8.4 3.4L14.2 8l-5.8 4.6z" fill="currentColor"/></svg>';
+const KO_SVG = '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 .5l1.35 2.75 3.05.45-2.2 2.15.5 3.05L5 7.45 2.3 8.9l.5-3.05L.6 3.7l3.05-.45z" fill="currentColor"/></svg>';
+const MUTE_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12v7.6H7.2L3.6 13.8v-3.2H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path class="sl" d="M2.2 1.6l11.6 12.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const CHAT_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.6h12v8.2H7.4l-3.8 3.2v-3.2H2z" fill="currentColor"/></svg>';
+const koPips = n => !n ? '' : n <= 3 ? KO_SVG.repeat(n) : `${KO_SVG}<b>${n}</b>`;
 function oppCard(id, name) {
   const wrap = document.createElement('div'); wrap.className = 'opp';
-  const m = miniBoard();
+  const m = miniBoard(), ob = document.createElement('div'); ob.className = 'ob';
+  ob.innerHTML = `<i class="mk mk-tgt" title="Your attacks go here">${MK_TGT}</i><i class="mk mk-on" title="Aiming at you">${MK_ON}</i>`;
+  ob.prepend(m.el);
   const meta = document.createElement('div'); meta.className = 'meta';
-  meta.innerHTML = '<div class="nm"></div><div class="sc">0</div><div class="st">Playing</div><div class="ev"></div>';
+  meta.innerHTML = '<div class="nm"></div><div class="sc">0</div><div class="kos"></div><div class="st">Playing</div><div class="ev"></div>';
   meta.querySelector('.nm').textContent = name;
-  wrap.append(m.el, meta);
-  wrap.onclick = () => { if (game && !game.over && game.me.phase === 'over') game.spec = id; };
-  const v = { wrap, m, nm: meta.querySelector('.nm'), sc: meta.querySelector('.sc'), st: meta.querySelector('.st'), ev: meta.querySelector('.ev') };
+  const bub = document.createElement('div'); bub.className = 'emo-bub';
+  wrap.append(ob, meta, bub);
+  wrap.onclick = () => oppClick(id);
+  const v = { wrap, m, nm: meta.querySelector('.nm'), sc: meta.querySelector('.sc'), st: meta.querySelector('.st'), ev: meta.querySelector('.ev'), kos: meta.querySelector('.kos'), bub, koN: -1, flags: '' };
   oppViews.set(id, v);
   return v;
 }
 function buildOpps() {
   oppViews = new Map();
   $('#opps').innerHTML = '';
+  for (const id of ['oppL', 'oppR']) byId(id).firstElementChild.innerHTML = '';
   $('#oppTitle').textContent = '';
+  sideSig = ''; tgLineKey = '';
 }
+// Wide screens: everyone else's boards line both sides of yours (Tetris 99 style), as big as the space allows.
+const SIDE_MQ = matchMedia('(min-width:1240px) and (min-height:600px) and (pointer:fine)');
+let sideSig = '';
+// The biggest cell size that fits n boards (with their name lines) in a W×H column, and how many across.
+function sideFit(n, W, H) {
+  let best = { cols: 1, cell: 3 };
+  const maxCell = n === 1 ? 26 : 22;
+  for (let cols = 1; cols <= n; cols++) {
+    const rows = Math.ceil(n / cols);
+    const cw = (W - (cols - 1) * 10) / cols - 14, chh = (H - (rows - 1) * 10) / rows - 40;
+    const cell = Math.floor(Math.min((cw - 8 - (COLS - 1)) / COLS, (chh - 8 - (ROWS - 1)) / ROWS, maxCell));
+    if (cell > best.cell) best = { cols, cell };
+  }
+  return best;
+}
+function layoutSides(list) {
+  const on = versusMode() && !game.tut && SIDE_MQ.matches && list.length > 0;
+  if (document.body.classList.contains('vs-side') !== on) document.body.classList.toggle('vs-side', on);
+  const box = $('#opps'), ids = list.map(p => p.id).join(',');
+  const sig = on ? `${ids}|${innerWidth}x${innerHeight}|${COLS}x${ROWS}` : 'off|' + ids;
+  if (sig === sideSig) return;
+  sideSig = sig;
+  if (!on) { for (const p of list) { const v = oppViews.get(p.id); if (v && v.wrap.parentNode !== box) box.appendChild(v.wrap); } return; }
+  // One opponent sits on the right; otherwise the first half on the left, the rest on the right.
+  const nL = list.length === 1 ? 0 : Math.ceil(list.length / 2);
+  const sides = [[byId('oppL'), list.slice(0, nL)], [byId('oppR'), list.slice(nL)]];
+  for (const [el, part] of sides) for (const p of part) { const v = oppViews.get(p.id); if (v) el.firstElementChild.appendChild(v.wrap); }
+  for (const [el, part] of sides) {
+    const r = el.getBoundingClientRect(), f = sideFit(Math.max(1, part.length), r.width, r.height);
+    el.style.setProperty('--mc', f.cell + 'px'); el.style.setProperty('--sc', f.cols);
+    el.classList.toggle('os-tiny', f.cell < 9); el.classList.toggle('os-big', f.cell >= 15);
+  }
+}
+if (typeof ResizeObserver === 'function') { const ro = new ResizeObserver(() => { sideSig = ''; }); ro.observe(byId('oppL')); ro.observe(byId('oppR')); }
 function renderOpps(specId) {
-  const box = $('#opps'), list = battlers().filter(p => p.kind !== 'me');
+  const box = $('#opps'), all = battlers(), list = all.filter(p => p.kind !== 'me');
   box.classList.toggle('many', list.length > 2); box.classList.toggle('lots', list.length > 8);
   const ids = new Set(list.map(p => p.id));
-  for (const [id, v] of oppViews) if (!ids.has(id)) { v.wrap.remove(); oppViews.delete(id); }
+  for (const [id, v] of oppViews) if (!ids.has(id)) { v.wrap.remove(); oppViews.delete(id); sideSig = ''; }
   const emptyEl = box.querySelector('.empty');
   if (!list.length) { if (!emptyEl) box.innerHTML = '<p class="empty">Waiting for the other players…</p>'; }
   else if (emptyEl) emptyEl.remove();
+  for (const p of list) if (!oppViews.has(p.id)) { box.appendChild(oppCard(p.id, p.name).wrap); sideSig = ''; }
+  layoutSides(list);
+  const vs = vsState(), atk = game.me.phase !== 'over' && !game.over && game.variant !== 'puzzle';
   for (const p of list) {
-    let v = oppViews.get(p.id);
-    if (!v) { v = oppCard(p.id, p.name); box.appendChild(v.wrap); }
+    const v = oppViews.get(p.id);
     if (!p.alive && !game.outAt[p.id] && !game.over) game.outAt[p.id] = performance.now();
     drawMini(v.m, p.str);
     setText(v.nm, p.name);
     setText(v.sc, p.score.toLocaleString());
     setText(v.st, !p.alive ? 'Out' : game.over ? 'Finished' : 'Playing');
-    v.st.classList.toggle('out', !p.alive);
-    v.wrap.classList.toggle('out', !p.alive);
-    v.m.el.classList.toggle('out', !p.alive);
-    v.m.el.classList.toggle('danger', p.alive && heightOf(p.str || '') >= 9);
-    v.wrap.classList.toggle('spec', p.id === specId);
+    const f = [p.alive, p.alive && game.variant !== 'puzzle' && heightOf(p.str || '') >= ROWS - 3, p.id === specId, atk && p.alive && p.id === vs.tgt, atk && p.alive && p.tg === 'me', atk && p.id === vs.me.lock].map(Number).join('');
+    if (v.flags !== f) {
+      v.flags = f;
+      v.st.classList.toggle('out', !p.alive); v.wrap.classList.toggle('out', !p.alive); v.m.el.classList.toggle('out', !p.alive);
+      v.m.el.classList.toggle('danger', f[1] === '1');
+      v.wrap.classList.toggle('spec', f[2] === '1');
+      v.wrap.classList.toggle('tgt', f[3] === '1');
+      v.wrap.classList.toggle('onme', f[4] === '1');
+      v.wrap.classList.toggle('lock', f[5] === '1');
+    }
+    const ko = vs.ko[p.id] || 0;
+    if (v.koN !== ko) { v.koN = ko; v.kos.innerHTML = koPips(ko); v.kos.title = ko ? `${ko} knockout${ko > 1 ? 's' : ''}` : ''; }
     if (p.bot) setText(v.ev, p.bot.board.lastEvent || '');
   }
   const alive = list.filter(p => p.alive).length + (game.me.phase !== 'over' ? 1 : 0);
   setText($('#oppTitle'), `${alive}/${list.length + 1} left` + (game.mode === 'online' && net.code ? ' · ' + net.code.toUpperCase() : ''));
+  renderTgLine(all, list);
+}
+// The line under the target buttons: who you're aiming at, how many are aiming at you, and your knockouts.
+let tgLineKey = '';
+function renderTgLine(all, list) {
+  const vs = vsState(), el = byId('tgLine');
+  const t = vs.tgt ? all.find(p => p.id === vs.tgt) : null, on = list.filter(p => p.alive && p.tg === 'me').length, ko = vs.ko.me || 0, out = game.me.phase === 'over';
+  const key = `${t ? t.name : ''}|${vs.me.lock ? 1 : 0}|${on}|${ko}|${out}|${game.over}`;
+  if (key === tgLineKey) return;
+  tgLineKey = key;
+  el.innerHTML = out || game.over ? (ko ? `<span class="kon">${KO_SVG} ${ko} KO</span>` : '') + (out && !game.over ? `${ko ? ' · ' : ''}You’re out · click a board to watch` : '')
+    : `${t ? `Aiming at <b>${esc(t.name)}</b>${vs.me.lock ? ' (locked)' : ''}` : 'No one to aim at'}${on ? ` · <span class="onme">${on} aiming at you</span>` : ''}${ko ? ` · <span class="kon">${KO_SVG} ${ko} KO</span>` : ''}`;
+}
+function syncTgtUi() {
+  for (const b of document.querySelectorAll('#tgModes [data-tg]')) b.setAttribute('aria-pressed', String(b.dataset.tg === tgtMode));
+  setText(byId('tgCycle').querySelector('span'), TGT[tgtMode].name);
+  byId('emoMute').setAttribute('aria-pressed', String(!settings.emotes));
+  byId('emoMute').title = settings.emotes ? 'Hide other players’ emotes' : 'Show other players’ emotes';
+  tgLineKey = '';
+}
+// The battle buttons: target modes and emotes beside the board (desktop), or in the opponents strip (phones).
+(function initVsUi() {
+  const modes = byId('tgModes');
+  modes.innerHTML = TGT_MODES.map(m => `<button type="button" data-tg="${m}" aria-pressed="${m === tgtMode}" title="${TGT[m].name}: ${TGT[m].what}">${TG_SVG[m]}<span>${TGT[m].name}</span></button>`).join('');
+  modes.onclick = e => { const b = e.target.closest('[data-tg]'); if (b) setTgt(b.dataset.tg); };
+  const emos = EMOTES.map((e, i) => `<button type="button" class="e-${e.id}" data-emo="${e.id}" title="${e.t} (key ${EMO_KEYS[i]})">${emoIcon(e.id)}<span>${e.t}</span></button>`).join('');
+  byId('emoBar').innerHTML = emos; byId('emoStrip').innerHTML = emos;
+  const pick = e => { const b = e.target.closest('[data-emo]'); if (b) { sendEmote(b.dataset.emo); byId('oppPanel').classList.remove('emoting'); } };
+  byId('emoBar').onclick = pick; byId('emoStrip').onclick = pick;
+  byId('emoMute').innerHTML = MUTE_SVG;
+  byId('emoMute').onclick = () => { settings.emotes = !settings.emotes; saveSettings(); syncTgtUi(); toast(settings.emotes ? 'Emotes from other players are on' : 'Emotes from other players are hidden', 'o'); };
+  byId('tgCycle').innerHTML = `${MK_TGT}<span>${TGT[tgtMode].name}</span>`;
+  byId('tgCycle').onclick = () => cycleTgt();
+  byId('emoOpen').innerHTML = CHAT_SVG;
+  byId('emoOpen').onclick = () => byId('oppPanel').classList.toggle('emoting');
+})();
+// Attacks fly: a spark from the sender's board to the target's, then the target flashes.
+const atkLayer = document.createElement('div'); atkLayer.className = 'atk-fx'; atkLayer.setAttribute('aria-hidden', 'true'); document.body.appendChild(atkLayer);
+function fxPoint(id) {
+  let el = id === 'me' ? wellBox : (oppViews.get(id) || {}).wrap;
+  if (!el || !el.isConnected) return null;
+  if (id !== 'me') { const mw = el.querySelector('.mw'); if (mw && mw.getClientRects().length) el = mw; }
+  const r = el.getBoundingClientRect();
+  return r.width ? { x: r.left + r.width / 2, y: r.top + r.height * (id === 'me' ? 0.3 : 0.45) } : null;
+}
+function atkFx(from, to, k) {
+  if (!versusMode() || fxCalm() || document.hidden || atkLayer.childElementCount > 10) return;
+  const a = fxPoint(from), b = fxPoint(to);
+  if (!a || !b) return;
+  const el = document.createElement('i'); el.className = 'o-' + k; atkLayer.appendChild(el);
+  const dx = b.x - a.x, dy = b.y - a.y, lift = -Math.min(110, Math.hypot(dx, dy) * 0.22);
+  const an = el.animate([
+    { transform: `translate(${a.x}px,${a.y}px) scale(.35)`, opacity: 0 },
+    { transform: `translate(${a.x + dx * 0.5}px,${a.y + dy * 0.5 + lift}px) scale(1.1)`, opacity: 1, offset: 0.45 },
+    { transform: `translate(${b.x}px,${b.y}px) scale(.7)`, opacity: 0.95 },
+  ], { duration: 520 + Math.min(260, Math.hypot(dx, dy) * 0.25), easing: 'cubic-bezier(.35,.1,.3,1)' });
+  an.onfinish = () => { el.remove(); hitFlash(to); };
+  an.oncancel = () => el.remove();
+}
+function hitFlash(id) {
+  const el = id === 'me' ? wellBox : (oppViews.get(id) || {}).wrap;
+  if (!el) return;
+  el.classList.remove('hitfx'); void el.offsetWidth; el.classList.add('hitfx');
+  clearTimeout(el._hitT); el._hitT = setTimeout(() => el.classList.remove('hitfx'), 480);
 }
 
 // Stones arrive by lightning: a bolt per stone, one after another, then sparks.
@@ -6940,7 +7515,7 @@ const rgArt = rows => rows.map(r => r[0] === '>' ? `<div class="rg-cap">${r.slic
 // One line about each newer mode, shown as a battle in it starts.
 const MODE_TIP = {
   amnesia: 'A letter is forgotten every 30s · forgotten letters on your board score ×1.5',
-  bounty: 'Spell the bounty words · each one claimed raises your multiplier and stones the leader',
+  bounty: 'Spell the bounty words · each one claimed raises your multiplier and stones your target',
   puzzle: 'Nothing clears · long words and combos score big · bonus words ×1.5 each at the end · 5:00',
   chaos: 'A new rule takes over every 35 seconds · watch the panel above your board',
 };
@@ -6972,7 +7547,7 @@ const BOUNTY_GUIDE = [
   { t: 'Build your multiplier', art: `<div class="rg-season col"><span class="bt1">🎯 ×1<small>to start</small></span><b>claim CAT · +0.5</b><span class="bt2">🎯 ×1.5</span><b>claim STARE · +1</b><span class="bt3">🎯 ×2.5</span></div>`,
     p: `<p>The claiming word scores <b>×2</b> (3 letters), <b>×3</b> (4) or <b>×4</b> (5).</p><p>Every claim also raises your <b>bounty multiplier</b> by 0.5 (or 1 for five letters), and it counts on every point you score after. Let a bounty run out and it drops by 0.5. Keep claiming and it gets huge.</p>` },
   { t: 'Lucky letters', art: rgArt(['s:tg t:tg a:tg r:tg', '>bounty: STAR', '_ s:fall t:fall _', '>next piece: S T']),
-    p: `<p>Pieces often come <b>straight out of a bounty word</b>, so watch Next for the letters you need.</p><p>In a battle everyone gets the same bounties, and claiming one sends <b>stones</b> to the leader.</p>` },
+    p: `<p>Pieces often come <b>straight out of a bounty word</b>, so watch Next for the letters you need.</p><p>In a battle everyone gets the same bounties, and claiming one sends <b>stones</b> to your target.</p>` },
 ];
 const PUZZLE_GUIDE = [
   { t: 'Fill the box', art: rgArt(['s:lit k:lit y:lit _ _ _', 'c:lit a:lit t:lit _ _ _', 'w:lit o:lit r:lit d:lit _ _', '>words light up and stay']),
@@ -7034,11 +7609,11 @@ const HOWTO_HTML = `
       <li><b>A word down</b> through gold words cashes them all in, multiplied by how many it crossed.</li>
       <li><b>Every fifth piece has a glowing letter.</b> Score a word with it:
         <span class="orbkey o-clear">⌫</span> earns a Clear that wipes your bottom row (no points), and <span class="orbkey o-scramble">🔀</span> earns a Scramble that shuffles the 3×3 patch where your piece is about to land (dashed outline), hunting for new words. You hold one power at a time: press <b>F</b> (or <b>1</b>) to use it. After using a power, the next one needs a <b>3 second</b> cooldown. In versus, attack letters fire at your rival as you score, taking turns:
-        <span class="orbkey o-stretch">⇲</span> their next piece grows one hard letter, <span class="orbkey o-stones">▦</span> 1–4 stones land on them (bigger words, more stones), <span class="orbkey o-speed">⚡</span> their drops speed up for 12s. Attacks always go to the leader. Stones crumble when a word clears next to them.</li>
+        <span class="orbkey o-stretch">⇲</span> their next piece grows one hard letter, <span class="orbkey o-stones">▦</span> 1–4 stones land on them (bigger words, more stones), <span class="orbkey o-speed">⚡</span> their drops speed up for 12s. Attacks go to your <b>target</b>: the leader, unless you switch (press <b>T</b> or use the Target buttons) to whoever is attacking you, whoever is closest to topping out, or someone at random. Click a board to lock on to that player. Knock someone out (they top out within 15 seconds of your hit) to earn a <b>KO badge</b>: each one adds a stone to your stone attacks, up to +2. Send emotes with the buttons beside your board or keys 5 to 0. Stones crumble when a word clears next to them.</li>
       <li><b>Pick a speed on the play card with − and +.</b> All three climb to the same top speed. <b>Slow</b> starts at half speed and eases in, <b>Normal</b> is the classic game, and <b>Fast</b> starts at double speed. Points get a bonus for the speed you pick: Slow ×0.8, Normal ×1, Fast ×1.25.</li>
       <li><b>Every 10 blocks you place, the game gets 1.25× faster</b> (Slow’s first three speed-ups take 20), up to about ×9.3. Once you’re past Normal’s starting speed, <b>word points go up</b> with each speed-up, up to 3 times as much at the top. The Speed and Points chips under your score show where you are.</li>
       <li><b>Incoming attacks wait in the meter</b> beside your board for 3 seconds. Score any word to block them: bigger words block more.</li>
-      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to the leader.</li>
+      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target.</li>
       <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Every 2 players knocked out (a few more in battles bigger than 8), a row of stone rises under everyone still playing. Battles have hazards too, the same for everyone: every 12 blocks at first, then faster at 0:45, 1:30 and 2:15. In the last minute, or when only two are left, everything speeds up. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
       <li><b>⭐ Word of the day:</b> every game shows a six-letter bonus word above the board (Today's drop shares one word for everyone; practice and battles roll a random one). Spell it across (it fills the whole row, so it clears too) or down and your <b>final score doubles</b>.</li>
       <li><b>History</b> on the menu keeps your last 50 games with their stats (Runs) and every word you've ever scored (Wordstistics).</li>
@@ -11252,7 +11827,7 @@ function showBattleEnd(ranked, place, reason, unlocked) {
   showEnd({
     kind: 'battle', mode: game.mode, royale: !!game.royale, online, rot: game.variant === 'rot', v: game.variant, rec: game.recorded, score: me.score, words: me.words,
     time: me.elapsed, best: game.best, newBest: false, unlocked, quests: questNews(), head, why, place, n, win: place === 1 && !draw,
-    stand: ranked.map(r => ({ name: r.name, score: r.score, alive: r.alive, me: r.kind === 'me', bot: r.kind === 'bot' || r.kind === 'rbot' })),
+    stand: ranked.map(r => ({ name: r.name, score: r.score, alive: r.alive, me: r.kind === 'me', bot: r.kind === 'bot' || r.kind === 'rbot', ko: (game.vs && game.vs.ko[r.id]) || 0 })),
     share: `Wordfall ${online ? 'online' : game.royale ? `Battle of ${n}` : 'duel'} · #${place}/${n} · ${me.score.toLocaleString()} pts`,
   });
 }
@@ -11397,7 +11972,7 @@ function endHero(c) {
   return `<h2 class="es-head" ${d()}>${esc(c.head)}</h2>${score}<p class="es-sub" ${d()}>${sub}</p>`
     + (c.why ? `<p class="es-sub" ${d()}>${esc(c.why)}</p>` : '')
     + (chips.length ? `<div class="es-chips" ${d()}>${chips.join('')}</div>` : '')
-    + (c.stand ? `<ol class="es-stand" ${d()}>${c.stand.map((p, k) => `<li class="${p.me ? 'me' : ''}"><i>${k + 1}</i><span>${esc(p.name)}${p.me && p.name !== 'You' ? ' (you)' : p.bot ? ' · bot' : ''}</span><b>${n0(p.score)}${p.alive ? '' : ' · out'}</b></li>`).join('')}</ol>` : '');
+    + (c.stand ? `<ol class="es-stand" ${d()}>${c.stand.map((p, k) => `<li class="${p.me ? 'me' : ''}"><i>${k + 1}</i><span>${esc(p.name)}${p.me && p.name !== 'You' ? ' (you)' : p.bot ? ' · bot' : ''}</span><b>${n0(p.score)}${p.ko ? ` · ${p.ko} KO` : ''}${p.alive ? '' : ' · out'}</b></li>`).join('')}</ol>` : '');
 }
 function endModeName(c) {
   return c.mode === 'daily' ? "Today's drop" : c.mode === 'practice' ? 'Practice' : c.mode === 'online' ? 'Online' : c.royale ? `Battle of ${(c.stand && c.stand.length) || 8}` : 'Duel';
@@ -11555,7 +12130,7 @@ async function supabaseRooms() {
       async presence(patch) {
         let status = false;
         for (const [k, v] of Object.entries(patch || {})) {
-          if (!['score', 'b', 'hb'].includes(k)) status = true;
+          if (!['score', 'b', 'hb', 'tg'].includes(k)) status = true;
           if (v === null) delete mine[k]; else mine[k] = v;
         }
         if (status || needTrack) track();
@@ -11754,7 +12329,7 @@ function broadcastBots(force) {
   const now = performance.now();
   if (!force && now - botCastAt < 500) return;
   botCastAt = now;
-  net.r.emit('bots', { m: net.match.mid, list: game.bots.map(b => ({ id: b.id, s: b.board.total(), b: b.board.encode(), st: b.board.phase === 'over' ? 'out' : 'play' })) }).catch(() => {});
+  net.r.emit('bots', { m: net.match.mid, list: game.bots.map(b => ({ id: b.id, s: b.board.total(), b: b.board.encode(), st: b.board.phase === 'over' ? 'out' : 'play', t: b.tgt === 'me' ? net.myPeer : b.tgt || '' })) }).catch(() => {});
 }
 function onNetBots(msg) {
   const d = msg.data || {};
@@ -11762,7 +12337,7 @@ function onNetBots(msg) {
   net.match.botsAt = performance.now();
   for (const x of d.list.slice(0, 12)) {
     if (!x || !net.match.bots.some(b => b.id === x.id)) continue;
-    net.botStates.set(x.id, { s: cleanScore(x.s), b: typeof x.b === 'string' ? x.b.slice(0, ROWS * COLS) : '', st: x.st === 'out' ? 'out' : 'play' });
+    net.botStates.set(x.id, { s: cleanScore(x.s), b: typeof x.b === 'string' ? x.b.slice(0, ROWS * COLS) : '', st: x.st === 'out' ? 'out' : 'play', t: typeof x.t === 'string' ? x.t.slice(0, 40) : '' });
   }
 }
 function netAttack(target, kind, n, botId) {
@@ -11786,22 +12361,48 @@ function onNetAttack(msg) {
     if (game.bans && d.m === net.match.mid && typeof d.w === 'string' && /^[a-z]{3,8}$/.test(d.w)) game.bans.add(d.w);
     return;
   }
+  // Emotes and knockouts ride on the attack topic too (older copies of the game ignore kinds they don't know).
+  const hostBot = typeof d.bot === 'string' && d.bot && msg.peer === net.match.host ? net.match.bots.find(b => b.id === d.bot) : null;
+  if (d.kind === 'emote') {
+    if (d.m !== net.match.mid || typeof d.e !== 'string' || !EMO_SVG[d.e] || (d.bot && !hostBot)) return;
+    const from = hostBot ? hostBot.id : msg.peer, vs = vsState(), now = performance.now();
+    if (now - (vs.heard[from] || 0) < 900) return;
+    vs.heard[from] = now;
+    showEmote(from, d.e, d.to === net.myPeer, hostBot ? hostBot.name : peerNick(net.peers.find(p => p.peer === msg.peer)));
+    if (isHost() && !hostBot) botsHear(msg.peer, d.e, typeof d.to === 'string' ? d.to : null);
+    return;
+  }
+  if (d.kind === 'ko') {
+    if (d.m !== net.match.mid) return;
+    const victim = d.v ? (msg.peer === net.match.host && net.match.bots.some(b => b.id === d.v) ? d.v : null) : msg.peer;
+    if (!victim) return;
+    const vs = vsState();
+    if (vs.koSeen[victim]) return;
+    vs.koSeen[victim] = 1;
+    const by = d.by === net.myPeer ? 'me' : typeof d.by === 'string' ? d.by.slice(0, 40) : '';
+    if (by && by !== victim) addKO(by, victim);
+    return;
+  }
   if (!ATTACKS.includes(d.kind)) return;
-  const n = Math.max(1, Math.min(4, Math.floor(+d.n) || 1));
+  const n = Math.max(1, Math.min(6, Math.floor(+d.n) || 1));
   const nb = d.bot ? net.match.bots.find(b => b.id === d.bot) : null;
-  const who = nb ? nb.name : peerNick(net.peers.find(p => p.peer === msg.peer));
+  const who = nb ? nb.name : peerNick(net.peers.find(p => p.peer === msg.peer)), from = nb ? nb.id : msg.peer;
   if (d.to === net.myPeer) {
     if (game.me.phase === 'over') return;
     game.me.receive(d.kind, n);
+    noteHit('me', from);
     tlHit();
     toast(hitMessage(who, d.kind, n), 'bad');
-    const v = oppViews.get(nb ? nb.id : msg.peer); if (v) v.ev.textContent = `${ORB[d.kind].icon} sent you ${attackLabel(d.kind, n)}`;
+    atkFx(from, 'me', d.kind);
+    const v = oppViews.get(from); if (v) v.ev.textContent = `${ORB[d.kind].icon} sent you ${attackLabel(d.kind, n)}`;
     return;
   }
   if (isHost()) {
     const b = game.bots.find(x => x.id === d.to);
-    if (b && b.board.phase !== 'over') { b.board.receive(d.kind, n); b.board.lastEvent = `${ORB[d.kind].icon} hit by ${who}`; }
+    if (b && b.board.phase !== 'over') { b.board.receive(d.kind, n); noteHit(b.id, from); b.board.lastEvent = `${ORB[d.kind].icon} hit by ${who}`; }
   }
+  // Attacks between other players fly across the screen too.
+  if (typeof d.to === 'string') atkFx(from, d.to, d.kind);
 }
 
 /* ================= Input ================= */
@@ -11846,6 +12447,7 @@ document.addEventListener('keydown', e => {
   }
   if (titleShown()) return;
   if (k === 'p' || k === 'Escape') { e.preventDefault(); pauseGame(); return; }
+  if (!KEYMAP[k] && !e.repeat && vsKey(k)) { e.preventDefault(); return; }
   const a = KEYMAP[k];
   if (!a) return;
   e.preventDefault();
@@ -11918,6 +12520,7 @@ settings.arr = Number.isFinite(+settings.arr) ? Math.max(0, Math.min(ARR_MAX, Ma
 const SOFT_MIN = 20, SOFT_MAX = 300, SOFT_DEF = 80;
 settings.soft = Number.isFinite(+settings.soft) ? Math.max(SOFT_MIN, Math.min(SOFT_MAX, Math.round(+settings.soft / 10) * 10)) : SOFT_DEF;
 settings.softHold = settings.softHold !== false;
+settings.emotes = settings.emotes !== false;   // other players' emotes (bots stay quiet too when off)
 const saveSettings = () => store.set('wordfall-settings', JSON.stringify(settings));
 const volGain = v => 1.25 * Math.pow(v / 100, 1.6);
 function applyVolumes() {
@@ -12559,7 +13162,7 @@ function frame(t) {
     if (game.me.phase !== 'over') { holdTick(dt); game.me.tick(dt); }
     for (const b of game.bots) if (!game.over && b.board.phase !== 'over') { b.board.tick(dt); botStep(b, dt); }
     if (game.tut) tutTick(); else if (!coachEl.hidden) { coachEl.hidden = true; document.body.classList.remove('tutoring'); }
-    if (versusMode() && !game.over) { tlSample(false); updateRise(); updateFinale(); broadcastBots(false); checkBattleEnd(); }
+    if (versusMode() && !game.over) { vsTick(t); tlSample(false); updateRise(); updateFinale(); broadcastBots(false); checkBattleEnd(); }
     else if (!game.over && !game.tut) tlSample(false);
   }
   musicTick();
