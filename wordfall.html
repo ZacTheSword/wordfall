@@ -902,6 +902,11 @@ html:not(.ingame) #app{content-visibility:hidden}
 .dif{--dc:#62d68a;display:inline-flex;align-items:center;gap:6px;height:20px;box-sizing:border-box;padding:0 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--dc) 55%,transparent);background:color-mix(in srgb,var(--dc) 13%,#0d0b1f);color:var(--dc);font:800 9.5px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .dif[data-d="mid"]{--dc:#ffb547}.dif[data-d="hard"]{--dc:#ff5f6d}
 .gm-dif{display:grid;place-items:center;height:20px}
+.gm-mix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 10px}
+.gm-mx{display:flex;align-items:center;gap:7px;min-width:0;font:700 12px var(--f-ui);color:var(--fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-mx .mi{width:22px;height:22px;border-radius:5px;font-size:12px}
+.gm-mx.out{opacity:.4}.gm-mx.out .mi{filter:grayscale(1)}
+.gm-pz .tc-k b{margin-left:6px;color:var(--muted);font-weight:600}
 #gmCards.tight .gm-dif .dif{padding:0 5px;letter-spacing:.02em;font-size:8.5px}
 /* SEED: type words to pin the pieces and bonus word; empty means a random seed each game. */
 .pc-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:center}
@@ -2312,7 +2317,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .gmw-ban{position:absolute;left:7%;right:7%;top:9%;display:grid;justify-items:center;gap:2px;padding:7px 4px 6px;border-radius:10px;background:#0d0b1feb;border:1.5px solid var(--bc,var(--rc));box-shadow:0 0 22px -4px var(--bc,var(--rc));animation:gmwban 1.6s ease forwards}
 .gmw-ban b{font:400 max(15px,calc(var(--c) * .78))/1.05 var(--f-display);color:var(--bc,var(--rc));text-align:center;letter-spacing:.03em;text-transform:uppercase}
 .gmw-ban small{font:800 max(8.5px,calc(var(--c) * .36))/1.3 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:#dcd8f6;text-align:center}
-.gmw-ban.haz{--bc:#ff6b6b}.gmw-ban.frz{--bc:#bfe9ff}.gmw-ban.thaw{--bc:#ffb347}.gmw-ban.chs{--bc:#ff4f9a}.gmw-ban.bnt{--bc:#ffc94a}.gmw-ban.amn{--bc:#b8a7ff}.gmw-ban.pz{--bc:#6fe3c4}.gmw-ban.rk{--bc:#d7defa}
+.gmw-ban.rnd{--bc:#ff7ad9}.gmw-ban.haz{--bc:#ff6b6b}.gmw-ban.frz{--bc:#bfe9ff}.gmw-ban.thaw{--bc:#ffb347}.gmw-ban.chs{--bc:#ff4f9a}.gmw-ban.bnt{--bc:#ffc94a}.gmw-ban.amn{--bc:#b8a7ff}.gmw-ban.pz{--bc:#6fe3c4}.gmw-ban.rk{--bc:#d7defa}
 .gmw-ban.amn b{text-decoration:line-through;text-decoration-thickness:3px}
 @keyframes gmwban{0%{opacity:0;transform:scale(.86)}12%{opacity:1;transform:scale(1.04)}22%{transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 .gmw-boom{position:absolute;left:calc(var(--px) + var(--cx) * (var(--c) + var(--g)));bottom:calc(var(--p) + var(--cy) * (var(--c) + var(--g)));width:calc(var(--c) * 3.4);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 14%,#ffd34d 30%,#ff4f9a 52%,transparent 70%);transform:translate(-50%,50%);animation:gmwboom .6s ease-out forwards}
@@ -2857,6 +2862,7 @@ body.vs-side .opp-side .mw i{font-size:calc(var(--mc,10px) * .6);line-height:var
 .rg-season .bz2{background:#c8f56022;color:#d8ff8a;border:1px solid #c8f56088}
 .rg-season .bz3{background:#c8f56038;color:#c8f560;border:1px solid #c8f560;box-shadow:0 0 16px -4px #c8f560}
 :is(.mi,.pm-ic)[data-i="dig"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.6 21.8l1.5-5.2 3.7-2.4 4.4.5 3.4-1.9 4.7 1.4 1.8 2.9v4.7z' fill='%235a361c'/%3E%3Cpath d='M6.6 19.8l1.7-2.3 2.9-.4 2 1.7-.4 2.4-2.9.8-2.5-.4z' fill='%23ffd34d' stroke='%237a4a00' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M8.5 18.4l1.3-.2' stroke='%23fff6c8' stroke-width='.7' stroke-linecap='round'/%3E%3Cpath d='M20 16.6L11.6 6.4' stroke='%233b2414' stroke-width='3.3' stroke-linecap='round'/%3E%3Cpath d='M20 16.6L11.6 6.4' stroke='%23d8a060' stroke-width='1.7' stroke-linecap='round'/%3E%3Cpath d='M6.8 10.4Q8.6 3.2 16.4 2.5Q11.3 5.9 6.8 10.4z' fill='%23eef2f7' stroke='%2333363f' stroke-width='.9' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(160deg,#e8b07a,#b0703e 55%,#7a4a26);box-shadow:inset 0 -.2em 0 #4e2e16}
+:is(.mi,.pm-ic)[data-i="random"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3.6' y='3.6' width='16.8' height='16.8' rx='4' fill='%23fff4fb' stroke='%235a1050' stroke-width='1.3'/%3E%3Ccircle cx='8.4' cy='8.4' r='1.7' fill='%23c2369f'/%3E%3Ccircle cx='12' cy='12' r='1.7' fill='%23c2369f'/%3E%3Ccircle cx='15.6' cy='15.6' r='1.7' fill='%23c2369f'/%3E%3Ccircle cx='15.6' cy='8.4' r='1.7' fill='%23c2369f'/%3E%3Ccircle cx='8.4' cy='15.6' r='1.7' fill='%23c2369f'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(160deg,#ffc2ef,#ff7ad9 55%,#c2369f);box-shadow:inset 0 -.2em 0 #8a1f72}
 :is(.mi,.pm-ic)[data-i="blitz"]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9.5' y='1.4' width='5' height='2.8' rx='1' fill='%2322320a'/%3E%3Ccircle cx='12' cy='13.3' r='8.7' fill='%2322320a'/%3E%3Ccircle cx='12' cy='13.3' r='6.9' fill='none' stroke='%23c8f560' stroke-width='1.1' stroke-dasharray='1.1 2.5' opacity='.85'/%3E%3Cpath d='M13.5 6.2L8.1 14.3h3.4l-1.3 5.7 5.7-8.4h-3.4l1-5.4z' fill='%23f4ffd0' stroke='%2322320a' stroke-width='.6' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat,linear-gradient(160deg,#f1ffc8,#c8f560 55%,#8cc21c);box-shadow:inset 0 -.2em 0 #5f8a0e}
 .t-card.play-card[data-v="dig"]{--mc:#ff9a4d;background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 22%,transparent),transparent 55%),radial-gradient(circle at 10% 92%,#ffd34d1c,transparent 38%),repeating-linear-gradient(176deg,#ff9a4d0a 0 14px,transparent 14px 34px),color-mix(in srgb,var(--panel) 92%,transparent)}
 .t-card.play-card[data-v="blitz"]{--mc:#c8f560;background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 22%,transparent),transparent 55%),repeating-linear-gradient(115deg,#c8f5600b 0 9px,transparent 9px 26px),color-mix(in srgb,var(--panel) 92%,transparent)}
@@ -3914,7 +3920,7 @@ const normSeed = t => String(t || '').replace(/[\u0000-\u001f\u007f-\u009f​-�
 let seedWords = normSeed(store.get('wordfall-seed'));
 // "#1234567890" in the seed box replays that exact seed (the copy-seed buttons hand these out).
 const seedNum = w => { const m = /^#(\d{1,10})$/.exec(String(w || '').trim()); return m && +m[1] < 2 ** 32 ? +m[1] >>> 0 : null; };
-const pickSeed = () => { const n = seedNum(seedWords); return n != null ? n : seedWords ? hashStr('wordfall-seed:' + seedWords) : (Math.random() * 2 ** 32) >>> 0; };
+const pickSeed = () => { const sw = runSeed(), n = seedNum(sw); return n != null ? n : sw ? hashStr('wordfall-seed:' + sw) : (Math.random() * 2 ** 32) >>> 0; };
 const dayOf = t => { const d = new Date(+t || 0); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
 // A copied Today's drop seed brings back that day's word of the day too.
 function dailyDayOf(seed) {
@@ -5592,6 +5598,12 @@ const BOTS_MAX = 16, clampBots = (n, lo = 1) => Math.max(lo, Math.min(BOTS_MAX, 
 let botCount = clampBots(+store.get('wordfall-botcount') || 1);
 let variant = (v => VARIANTS[v] && MODES[v] && !MODES[v].soon ? v : 'classic')(store.get('wordfall-variant'));
 let pickMode = variant; // the mode the play card shows; a coming-soon pick is never saved
+// Random: each Practice or Vs game plays a mode picked at random from the ones you've unlocked (never Today's drop or
+// Ranked), always on a random seed. Speed is for every mode but Puzzle Box, which plays at the box size you pick.
+let randomPick = store.get('wordfall-random') === '1';
+const randPool = () => MODE_KEYS.filter(k => !isSoon(k) && has(k));
+const runSeed = () => randomPick ? '' : seedWords;   // Random games never use the seed box
+let randLast = '';   // the mode Random picked last, so the next pick is a different one
 const PLAY_MODES = ['daily', 'practice', 'bot', 'online', 'ranked'];
 // Solo or VS: what picking a game mode on the Change mode tile plays it as.
 let playVs = store.get('wordfall-vs') === '1';
@@ -5960,7 +5972,7 @@ function startSoloNow(mode, boot = false, opt = {}) {
   const day = todayStr();
   const seed = mode === 'daily' ? hashStr('wordfall3:' + day) : pickSeed();
   const v = mode === 'daily' ? dailyVariant(day) : variant;
-  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : seedWords, seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
+  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : runSeed(), seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
   game.wotd = mode === 'daily' ? dailyWord(day) : runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   game.best = +(store.get('wordfall-best') || 0);
@@ -5991,7 +6003,7 @@ function startBotNow(level, count = botCount) {
   botLevel = BOT_LEVELS[level] ? level : 'normal'; store.set('wordfall-bot', botLevel);
   botCount = clampBots(count); store.set('wordfall-botcount', String(botCount));
   const seed = pickSeed();
-  hideEnd(); game = { mode: 'bot', royale: botCount > 1, variant, pzSize, me: null, bots: [], over: false, outAt: {}, finale: false, seedWords, seed, pace: paceFor(variant, paceOk(pace)), bans: variant === 'puzzle' ? new Set() : null };
+  hideEnd(); game = { mode: 'bot', royale: botCount > 1, variant, pzSize, me: null, bots: [], over: false, outAt: {}, finale: false, seedWords: runSeed(), seed, pace: paceFor(variant, paceOk(pace)), bans: variant === 'puzzle' ? new Set() : null };
   game.wotd = runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(variant, true), hooks: myHooks(), variant, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   const names = shuffled(BOT_NAMES);
@@ -7873,11 +7885,16 @@ function renderQuestTile() {
 // Picking a mode while on Today's drop or Ranked plays it the way you last picked (Solo or VS).
 const QS_LATER = ['dig', 'blitz'];   // the newest modes: on the Change mode page, not the quick switch (yet)
 const QS = ['daily', ...MODE_KEYS.slice(0, 3), 'ranked', ...MODE_KEYS.slice(3).filter(k => !QS_LATER.includes(k))];
-const GM_ORDER = ['daily', 'ranked', ...MODE_KEYS];
-const QS_NAME = { daily: "Today's drop", ranked: 'Ranked' };
+const GM_ORDER = ['daily', 'ranked', ...MODE_KEYS, 'random'];
+const QS_NAME = { daily: "Today's drop", ranked: 'Ranked', random: 'Random' };
 const QS_SHORT = { daily: 'Daily', classic: 'Classic', rot: 'Rot & Thaw', puzzle: 'Puzzle', chaos: 'Chaos', amnesia: 'Amnesia', bounty: 'Bounty', dig: 'Gold Rush', blitz: 'Blitz', ranked: 'Ranked' };
 function quickPick(k) {
   if (k === 'daily' || k === 'ranked') { setPlayTab(k); return; }
+  if (k === 'random') {
+    randomPick = true; store.set('wordfall-random', '1');
+    if (playTab === 'daily' || playTab === 'ranked') setPlayTab(playVs ? 'bot' : 'practice'); else syncVariant();
+    return;
+  }
   setVariant(k);
   if (playTab === 'daily' || playTab === 'ranked') setPlayTab(playVs ? 'bot' : 'practice');
 }
@@ -8156,7 +8173,7 @@ async function roomStart(nBots) {
   if (ids.length < (nBots ? 1 : 2)) return 'Waiting for at least one more player.';
   const names = shuffled(BOT_NAMES);
   const bots = Array.from({ length: clampBots(nBots, 0) }, (_, i) => ({ id: 'bot-' + i, name: names[i], level: botLevel }));
-  try { await net.r.emit('start', { seed: seedWords ? pickSeed() : (Math.random() * 2 ** 31) | 0, mid: (Math.random() * 2 ** 31) | 0, sw: seedWords, ids, host: net.myPeer, bots, variant, pz: pzSize, pace: paceOk(pace) }); return ''; }
+  try { await net.r.emit('start', { seed: runSeed() ? pickSeed() : (Math.random() * 2 ** 31) | 0, mid: (Math.random() * 2 ** 31) | 0, sw: runSeed(), ids, host: net.myPeer, bots, variant, pz: pzSize, pace: paceOk(pace) }); return ''; }
   catch (e) { return e && e.code === 'not_permitted' ? "Your access can't start matches. Ask the owner to share the page with edit access." : "Couldn't start. Try again."; }
 }
 function roomChanged() {
@@ -8230,6 +8247,10 @@ $('#tPlay').onclick = () => {
   const lk = playLock();
   if (lk) { openPage('quests', { q: LOCK_Q[lk] }); return; }
   if (playTab === 'ranked') return;
+  if (randomPick && (playTab === 'practice' || playTab === 'bot')) {
+    const pool = randPool(), fresh = pool.length > 1 ? pool.filter(k => k !== randLast) : pool;
+    if (fresh.length) { variant = fresh[Math.floor(Math.random() * fresh.length)]; randLast = variant; }
+  }
   if (playTab === 'bot' && roomOthers().length) { roomStart(botCount).then(err => { if (err) vrNote(err); }); return; }
   if (playTab === 'online') showOnline(); else if (playTab === 'bot') startBot(botLevel, clampBots(botCount)); else startSolo(playTab);
 };
@@ -8264,8 +8285,8 @@ function closeOv(silent) {
 })();
 /* ---------- Change mode page ---------- */
 const GM_TAG = { daily: 'One board for everyone', classic: 'Spell across, cash in down', rot: 'Winter and summer at war', puzzle: 'Five minutes, fill the box',
-  chaos: 'New rules every 35 seconds', amnesia: 'Your letters slip away', bounty: 'Hunt the wanted words', dig: 'Dig deep, strike gold', blitz: 'Race the clock', ranked: 'Climb the tiers' };
-const gmCol = k => k === 'daily' ? DAILY_COL : k === 'ranked' ? '#9d8bff' : modeCol(k);
+  chaos: 'New rules every 35 seconds', amnesia: 'Your letters slip away', bounty: 'Hunt the wanted words', dig: 'Dig deep, strike gold', blitz: 'Race the clock', ranked: 'Climb the tiers', random: 'A surprise mode every game' };
+const gmCol = k => k === 'daily' ? DAILY_COL : k === 'ranked' ? '#9d8bff' : k === 'random' ? '#ff7ad9' : modeCol(k);
 // Each card: an empty well with the mode's emblem in the middle. The picked card plays a short preview (gmpPlay).
 // Drawn emblems for five modes. svg() is the 64×64 drawing; f(svg, ms, on, loopMs) sets one frame: on is the picked card
 // with its preview running (ms since the preview started), off is the still frame. Timings follow GMP_SCRIPT.
@@ -8444,6 +8465,30 @@ const GM_EMB = (() => {
       el.style.filter = fl > 0.1 ? `${SH} drop-shadow(0 0 10px #c8f560cc)` : '';
     }
   };
+  // Random: a die that tumbles and lands on a new face each time the preview picks a mode.
+  const PIP = [[20, 20], [32, 20], [44, 20], [20, 32], [32, 32], [44, 32], [20, 44], [32, 44], [44, 44]];
+  const FACE = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  E.random = {
+    svg: () => `<g class="dc"><rect x="9" y="9" width="46" height="46" rx="11" fill="#fff4fb" stroke="${D}" stroke-width="2.6"/>
+      <rect x="13" y="13" width="38" height="38" rx="8" fill="none" stroke="#ffc2ef" stroke-width="1.6"/><path d="M14 46q0 5 5 5h26" fill="none" stroke="#f0b3df" stroke-width="2.4" stroke-linecap="round"/>
+      ${PIP.map(([x, y], i) => `<circle class="p${i}" cx="${x}" cy="${y}" r="4.6" fill="#c2369f" stroke="${D}" stroke-width="1.2"/>`).join('')}</g>
+      <path class="sp" d="M53 6l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z" fill="${'#ff7ad9'}" stroke="${D}" stroke-width="1.2" opacity="0"/>`,
+    f(el, t, on) {
+      const EV = [400, 2100, 3800], LAND = [3, 5, 6];
+      let face = 5, a = 0, hop = 0, fl = 0;
+      if (on) {
+        const k = EV.filter(e => t >= e).length;
+        if (k) { const dt = t - EV[k - 1];
+          if (dt < 520) { face = 1 + (Math.floor(dt / 70) + k * 2) % 6; a = 360 * eo(dt / 520); hop = Math.sin(Math.PI * cl(dt / 520)) * 9; } else face = LAND[k - 1];
+          fl = dt >= 520 && dt < 1100 ? 1 - (dt - 520) / 580 : 0; }
+        else face = 2;
+      }
+      PIP.forEach((_, i) => q(el, '.p' + i).setAttribute('opacity', FACE[face].includes(i) ? 1 : 0));
+      q(el, '.dc').setAttribute('transform', `translate(0 ${(-hop).toFixed(1)}) rotate(${a.toFixed(1)} 32 32)`);
+      q(el, '.sp').setAttribute('opacity', fl.toFixed(2));
+      el.style.filter = fl > 0.1 ? `${SH} drop-shadow(0 0 10px #ff7ad9cc)` : '';
+    }
+  };
   return E;
 })();
 const gmEmbFrame = (em, t, on, L) => { const e = GM_EMB[em.dataset.e], svg = em.firstElementChild; if (e && svg) e.f(svg, t, on, L); };
@@ -8574,6 +8619,12 @@ const GMP_OPS = {
   },
 };
 const GMP_SCRIPT = {
+  // Random: the die rolls three times, each landing on a different mode, while a couple of words go down.
+  random: () => { const p = shuffled(randPool().length > 2 ? randPool() : MODE_KEYS).slice(0, 3).map(k => MODES[k].name);
+    return [[0, 'd', 'a', 0, 'di'], [170, 'd', 'b', 2, 'e'], [400, 'g'], [450, 'b', p[0], 'rnd', 'This time'],
+      [1000, 'w', ['a0', 'a1', 'b0'], 'b', 30, 'Banked'], [1700, 'd', 'c', 0, 'ro'], [1850, 'd', 'd', 2, 'll'], [2100, 'g'], [2150, 'b', p[1], 'rnd', 'Next time'],
+      [2700, 'w', ['c0', 'c1', 'd0', 'd1'], 'b', 40, 'Banked'], [3400, 'd', 'e', 1, 'ag'], [3550, 'd', 'f', 3, 'ain'], [3800, 'g'], [3850, 'b', p[2], 'rnd', 'And after that'],
+      [4500, 'w', ['e0', 'e1', 'f0', 'f1', 'f2'], 'b', 60, 'Banked']]; },
   daily: () => { const day = todayStr(), w = dailyWord(day).slice(0, 6), n = w.length, pz = dailyVariant(day) === 'puzzle';
     return [...[0, 1, 2].filter(i => w.slice(i * 2, i * 2 + 2)).map(i => [i * 170, 'd', 'abc'[i], i * 2, w.slice(i * 2, i * 2 + 2)]), [500, 'g'],
       [1100, 'w', ['a0', 'a1', 'b0', 'b1', 'c0', 'c1'].slice(0, n), 'b w', 240, pz ? 'Bonus word ×1.5' : 'Word of the day ×2'],
@@ -8661,7 +8712,7 @@ function gmpSync() {
   if ($('#modesPage').hidden || !on) { if (GMP.w) gmpStop(); return; }
   if (GMP.k !== on.dataset.q || !GMP.w || !GMP.w.isConnected) gmpPlay(on);
 }
-const gmCur = () => playTab === 'daily' || playTab === 'ranked' ? playTab : pickMode;
+const gmCur = () => playTab === 'daily' || playTab === 'ranked' ? playTab : randomPick ? 'random' : pickMode;
 const fixedNow = () => playTab === 'daily' || playTab === 'ranked';
 function showModesPage() {
   showOv($('#modesPage'), $('#gmBack'));
@@ -8716,6 +8767,9 @@ function gmMore(k) {
   const dv = dailyVariant(todayStr()), m = k === 'daily' ? dv : k;
   const desc = k === 'ranked' ? 'Rated matches against other players and ranked bots, with tiers to climb each season.'
     : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces and bonus word for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
+  if (k === 'random') { const pool = randPool();
+    return `<span class="gm-mh">Random</span><span class="gm-mt">${esc(GM_TAG.random)}</span><span class="gm-md">${esc(RANDOM_DESC)}</span>
+    <span class="gm-bl"><span class="gm-bh">In the mix · ${pool.length} mode${pool.length === 1 ? '' : 's'}</span><span class="gm-mix">${MODE_KEYS.filter(q => !isSoon(q)).map(q => `<span class="gm-mx${pool.includes(q) ? '' : ' out'}" title="${esc(pool.includes(q) ? MODES[q].name : lockMsg(q))}"><i class="mi" data-i="${q}" aria-hidden="true"></i>${esc(QS_SHORT[q] || MODES[q].name)}</span>`).join('')}</span></span>`; }
   const bl = GM_BLOCKS[m] || [];
   return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}${k === 'ranked' ? '' : diffTag(m)}</span><span class="gm-md">${esc(desc)}</span>
     ${bl.length ? `<span class="gm-bl"><span class="gm-bh">${k === 'daily' ? `${esc(MODES[m].name)}: blocks and powers` : 'Blocks and powers'}</span>${bl.map(([t, n, d]) => `<span class="gm-br">${gmTile(t)}<span><b>${esc(n)}</b><em>${esc(d)}</em></span></span>`).join('')}</span>` : ''}`;
@@ -8748,7 +8802,7 @@ function renderModesPage(full) {
   const cur = gmCur(), bests = modeBests(), cards = $('#gmCards'), vs = playTab === 'bot' || playTab === 'online', fixed = fixedNow();
   if (full || cards.children.length !== GM_ORDER.length) {
     const c0 = GM_ORDER.indexOf(cur), N = GM_ORDER.length;
-    cards.innerHTML = GM_ORDER.map((k, i) => `<button class="gm-card" type="button" role="option" data-q="${k}" style="--rc:${gmCol(k)};--mc:${gmCol(k)};${k === 'rot' ? '--rs:linear-gradient(90deg,#8fdcff 50%,#e0736a 50%);' : ''}--i:${Math.min((i - c0 + N) % N, (c0 - i + N) % N)}">
+    cards.innerHTML = GM_ORDER.map((k, i) => `<button class="gm-card" type="button" role="option" data-q="${k}" style="--rc:${gmCol(k)};--mc:${gmCol(k)};${k === 'rot' ? '--rs:linear-gradient(90deg,#8fdcff 50%,#e0736a 50%);' : k === 'random' ? `--rs:linear-gradient(90deg,${MODE_KEYS.map(modeCol).join(',')});` : ''}--i:${Math.min((i - c0 + N) % N, (c0 - i + N) % N)}">
       <span class="gm-main"><span class="gm-art" aria-hidden="true">${gmArt(k)}</span>
       <span class="gm-lbl"><i class="mi" data-i="${k}" aria-hidden="true"></i><em class="gm-lock" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="7" width="10" height="7.6" rx="2" fill="currentColor"/></svg></em><b>${esc(QS_NAME[k] || MODES[k].name)}</b><span class="gm-best"></span></span></span><span class="gm-more">${gmMore(k)}</span></button>`).join('');
     cards.querySelectorAll('.gm-card').forEach(b => { b.onclick = () => { if (performance.now() - (gmCarFit.swiped || 0) < 300) return; quickPick(b.dataset.q); b.focus({ preventScroll: true }); }; });
@@ -8769,7 +8823,8 @@ function renderModesPage(full) {
       <div class="gm-o gm-vs gm-bots"><span class="tc-k">Bots <b id="gmBotsN"></b></span><div class="vs-range"><span aria-hidden="true">1</span><input type="range" id="gmBots" min="1" max="16" step="1" aria-label="Number of bots"><span aria-hidden="true">16</span></div></div>
       <div class="gm-o gm-vs gm-sk"><span class="tc-k">Bot skill</span><div class="t-lv" id="gmLv" role="group" aria-label="Bot skill">${['easy', 'normal', 'hard'].map(l => `<button type="button" data-l="${l}">${BOT_LEVELS[l].label}</button>`).join('')}</div></div>
       <div class="gm-o gm-sd"><span class="tc-k">Seed</span>${seedField('gmSeed')}</div>
-      <div class="gm-o gm-pc"><span class="tc-k">${variant === 'puzzle' ? 'Box size' : 'Speed'}</span>${paceSeg()}</div></div>
+      <div class="gm-o gm-pc"><span class="tc-k">${variant === 'puzzle' && gmCur() !== 'random' ? 'Box size' : 'Speed'}</span>${paceSeg(gmCur() === 'random' ? 'classic' : variant)}</div>
+      <div class="gm-o gm-pz"${gmCur() === 'random' ? '' : ' hidden'}><span class="tc-k">Box size <b>Puzzle Box</b></span>${paceSeg('puzzle')}</div></div>
       <div class="gm-go"><button class="t-play gm-play" id="gmPlay" type="button">Play</button></div>`;
     $('#gmOpts').querySelectorAll('.gm-way button').forEach(b => { b.onclick = () => {
       const w = b.dataset.w === 'vs';
@@ -8787,18 +8842,19 @@ function renderModesPage(full) {
   }
   const tb = $('#tBest') ? $('#tBest').textContent.trim() : '';
   cards.querySelectorAll('.gm-card').forEach(b => {
-    const k = b.dataset.q, on = k === cur, soon = k === 'ranked' || isSoon(k), lock = !soon && !has(k), best = bests[k];
+    const k = b.dataset.q, on = k === cur, soon = k === 'ranked' || isSoon(k), lock = !soon && !has(k), best = bests[k], rk = k === 'random';
     b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
     b.classList.toggle('qlock', lock); b.classList.toggle('soon', soon);
-    setText(b.querySelector('.gm-best'), soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
+    setText(b.querySelector('.gm-best'), rk ? `${randPool().length} modes in the mix` : soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
     const lk = b.querySelector('.gm-lock'); lk.hidden = !soon && !lock; lk.classList.toggle('q', lock);
     if (lock) b.title = lockMsg(k); else b.removeAttribute('title');
   });
   const dv = dailyVariant(todayStr());
   $('#gmDesc').innerHTML = cur === 'ranked' ? '<b>Ranked</b>Rated matches against other players and ranked bots, with tiers to climb each season. Coming soon.'
     : cur === 'daily' ? `<b>Today's drop · ${esc(MODES[dv].name)}</b>The same board, pieces and bonus word for everyone today, so scores compare fairly on the leaderboard.`
+    : cur === 'random' ? `<b>Random</b>${RANDOM_DESC}`
     : `<b>${esc(MODES[cur].name)}</b>${VDESC[cur] || ''}`;
-  setText($('#gmNow'), cur === 'daily' ? "Today's drop · Solo" : cur === 'ranked' ? 'Ranked · coming soon' : `${MODES[cur].name} · ${vs ? 'VS' : 'Solo'}`);
+  setText($('#gmNow'), cur === 'daily' ? "Today's drop · Solo" : cur === 'ranked' ? 'Ranked · coming soon' : `${cur === 'random' ? 'Random' : MODES[cur].name} · ${vs ? 'VS' : 'Solo'}`);
   // Options: Solo / VS (Today's drop and Ranked choose for you), bots for VS, a seed for your own games.
   const opts = $('#gmOpts');
   el.style.setProperty('--mc', gmCol(cur));
@@ -8811,8 +8867,12 @@ function renderModesPage(full) {
   setText($('#gmBotsN'), $('#tBotsN').textContent);
   $('#gmLv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === botLevel)));
   const sd = opts.querySelector('.gm-sd'), si = $('#gmSeed');
-  sd.classList.toggle('off', fixed); sd.inert = fixed; si.placeholder = cur === 'daily' ? 'Fixed for today' : cur === 'ranked' ? 'Set by Ranked' : 'Random seed';
+  const rnd = cur === 'random';
+  // Random always plays a random seed, so its seed box steps aside and the Puzzle Box size takes its place (same row).
+  sd.classList.toggle('off', fixed); sd.inert = fixed || rnd; sd.hidden = rnd; si.placeholder = cur === 'daily' ? 'Fixed for today' : cur === 'ranked' ? 'Set by Ranked' : 'Random seed';
   const pcx = opts.querySelector('.gm-pc'); pcx.classList.toggle('off', cur === 'ranked'); pcx.inert = cur === 'ranked';
+  opts.querySelector('.gm-pz').hidden = !rnd;
+  if (opts._rnd !== rnd) { opts._rnd = rnd; drawPace(); }
   const tp = $('#tPlay'), gp = $('#gmPlay');
   gp.textContent = tp.textContent; gp.disabled = tp.disabled; gp.classList.toggle('locked', tp.classList.contains('locked'));
   if (tp.title) gp.title = tp.title; else gp.removeAttribute('title');
@@ -8941,6 +9001,7 @@ $('#tModes').onclick = () => {
 $('#tModes').closest('.m-modes').addEventListener('click', e => { if (!e.target.closest('button,input,a,.pc-seed,.seg')) $('#tModes').click(); });
 $('#tLb').onclick = () => openPage('lb');
 for (const id of ['#picker']) $(id).addEventListener('click', e => { if (e.target === e.currentTarget || e.target.classList.contains('ov-in')) closeOv(); });
+const RANDOM_DESC = "A surprise every game: a mode picked at random from the ones you've unlocked, on a random seed. Speed counts for every mode but Puzzle Box, which plays at your box size.";
 const VDESC = {
   classic: 'Spell across to bank points, then spell down through them to cash in for a multiplier. Hazards hit every few blocks, faster the longer you last.',
   puzzle: 'Score as many words as you can in a limited space. Use gems and powerups to boost your score to new levels!',
@@ -9029,6 +9090,7 @@ const MODE_BOARDS = {
 };
 const modeBoard = (k, cells) => `<span class="ha-board" data-for="${k}" aria-hidden="true">${cells.trim().split(/\s+/).map(t => { const [c, l = ''] = t.split('.'); return c === 'p' ? `<i>${l}</i>` : `<i class="${c.replace(/\+/g, ' ')}">${l}</i>`; }).join('')}</span>`;
 function setVariant(v) {
+  if (randomPick) { randomPick = false; store.set('wordfall-random', '0'); }
   pickMode = MODES[v] ? v : 'classic';
   if (!isSoon(pickMode)) { variant = pickMode; store.set('wordfall-variant', variant); }
   syncVariant();
@@ -9080,7 +9142,7 @@ function bindSeed(f) {
   f.onclick = e => { if (e.target === f || e.target.classList.contains('ps-ic')) inp.focus(); };
 }
 function syncSeedText() {
-  document.querySelectorAll('#playCard .pm-k').forEach(k => { k.textContent = `${k.dataset.play} · ${seedWords ? 'seed: ' + seedWords : 'random seed'}`; });
+  document.querySelectorAll('#playCard .pm-k').forEach(k => { k.textContent = `${k.dataset.play} · ${randomPick ? 'random mode' : seedWords ? 'seed: ' + seedWords : 'random seed'}`; });
 }
 // Scale each card's art to fit the room its pane leaves it (the box sizes never change).
 // Every card's art grows to fill its art box, on every screen.
@@ -9108,17 +9170,20 @@ function fitArt() {
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitArt()); document.querySelectorAll('.pd-art').forEach(a => ro.observe(a)); }
 function syncVariant() {
   document.querySelectorAll('.mtiles').forEach(el => drawModePicker(el));
-  const pc = $('#playCard'), dv = dailyVariant(todayStr()), tc = tutCard(), shown = tc || playTab === 'ranked' ? 'classic' : playTab === 'daily' ? dv : pickMode, soon = isSoon(shown);
+  const rnd = randomPick && !tutCard() && playTab !== 'daily' && playTab !== 'ranked';
+  const pc = $('#playCard'), dv = dailyVariant(todayStr()), tc = tutCard(), shown = tc || playTab === 'ranked' ? 'classic' : playTab === 'daily' ? dv : rnd ? 'random' : pickMode, soon = !rnd && isSoon(shown);
   pc.dataset.v = shown;
-  pc.querySelectorAll('.pm-var').forEach(el => { el.textContent = MODES[pickMode].name; el.style.setProperty('--len', MODES[pickMode].name.length); });
+  const pmN = rnd ? 'Random' : MODES[pickMode].name;
+  pc.querySelectorAll('.pm-var').forEach(el => { el.textContent = pmN; el.style.setProperty('--len', pmN.length); });
   setText($('#tcMode'), MODES[dv].name); $('#tcMode').style.setProperty('--len', MODES[dv].name.length);
   // The mode's description shows in the Change mode sheet: today's mode for the daily, else the picked one.
-  const dk = playTab === 'daily' ? dv : pickMode;
-  const vd = Object.entries(VDESC).map(([k, t]) => `<span${k === dk ? '' : ' class="off"'}>${t}</span>`).join('');
+  const dk = playTab === 'daily' ? dv : rnd ? 'random' : pickMode;
+  const vd = Object.entries({ ...VDESC, random: RANDOM_DESC }).map(([k, t]) => `<span${k === dk ? '' : ' class="off"'}>${t}</span>`).join('');
   document.querySelectorAll('.pm-vdesc').forEach(el => { el.innerHTML = vd; });
   renderModesTile();
   // Practice, Vs and Online show the mode's own icon (Rot & Thaw's cards keep their netherrack tile, in CSS).
-  pc.querySelectorAll(':is([data-p="practice"],[data-p="bot"],[data-p="online"]) .pm-ic').forEach(ic => { ic.dataset.i = pickMode; ic.textContent = ''; });
+  pc.querySelectorAll(':is([data-p="practice"],[data-p="bot"],[data-p="online"]) .pm-ic').forEach(ic => { ic.dataset.i = rnd ? 'random' : pickMode; ic.textContent = ''; });
+  syncSeedText();
   pc.classList.toggle('rotframe', shown === 'rot');
   // The stack along the bottom: the mode's own; a Classic daily gets the gold daily one; none on the tutorial card.
   pc.dataset.deco = tc ? '' : shown === 'classic' && playTab === 'daily' ? 'daily' : shown;
@@ -9210,7 +9275,7 @@ function paceLock(k) { return k === 'slow' || has(k) ? '' : k === 'normal' ? 'Af
 // What still locks the play card's pick: the way to play, or its game mode.
 function playLock() {
   if (!has(playTab)) return playTab;
-  if (playTab !== 'daily' && !isSoon(pickMode) && !has(pickMode)) return pickMode;
+  if (playTab !== 'daily' && !randomPick && !isSoon(pickMode) && !has(pickMode)) return pickMode;
   return '';
 }
 const playTabOk = () => has(playTab) ? playTab : PLAY_MODES.find(m => has(m)) || playTab;
@@ -9375,9 +9440,11 @@ function paceSeg(v = variant, daily = false) {
 }
 function drawPace() {
   // The play card's picker follows the mode the card shows (today's mode on the Today's drop tab).
-  document.querySelectorAll('.pace-step').forEach(el => { const card = !!el.closest('#tPace'); el.outerHTML = paceSeg(card ? $('#playCard').dataset.v || variant : variant, card && playTab === 'daily'); });
+  const rnd = randomPick && playTab !== 'daily' && playTab !== 'ranked';
+  document.querySelectorAll('.pace-step').forEach(el => { const card = !!el.closest('#tPace');
+    el.outerHTML = paceSeg(card ? $('#playCard').dataset.v || variant : el.closest('.gm-pz') ? 'puzzle' : el.closest('.gm-pc') && rnd ? 'classic' : variant, card && playTab === 'daily'); });
   // The game modes page names the picker for what it sets.
-  document.querySelectorAll('.gm-pc > .tc-k').forEach(el => setText(el, variant === 'puzzle' ? 'Box size' : 'Speed'));
+  document.querySelectorAll('.gm-pc > .tc-k').forEach(el => setText(el, variant === 'puzzle' && !rnd ? 'Box size' : 'Speed'));
 }
 function setPace(k, btn) {
   if (!PACES[k] || paceLock(k)) return;
@@ -9392,7 +9459,7 @@ document.addEventListener('click', e => {
   pzSize = k; store.set('wordfall-pzsize', k);
   const inLobby = !!b.closest('.pc-field');
   drawPace();
-  const nb = document.querySelector(`${inLobby ? '.pc-field ' : b.closest('#tPace') ? '#tPace ' : '.gm-pc '}.pace-step [data-pz-step="${d}"]`);
+  const nb = document.querySelector(`${inLobby ? '.pc-field ' : b.closest('#tPace') ? '#tPace ' : b.closest('.gm-pz') ? '.gm-pz ' : '.gm-pc '}.pace-step [data-pz-step="${d}"]`);
   if (nb) nb.focus({ preventScroll: true });
 });
 document.addEventListener('click', e => {
