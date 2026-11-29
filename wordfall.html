@@ -10531,8 +10531,9 @@ function renderSettingsPage() {
       <label class="set-row"><span>Step gap</span><input type="range" id="sArr" min="0" max="${ARR_MAX}" step="5" value="${settings.arr}"><b id="sArrV">${settings.arr}ms</b></label>
       <p class="set-note">How long you hold before the piece starts sliding, then the time between each step. A step gap of 0 slides straight to the wall.</p>
       <h3>Holding down</h3>
-      <label class="set-row"><span>Drop speed</span><input type="range" id="sSoft" min="${SOFT_MIN}" max="${SOFT_MAX}" step="5" value="${settings.soft}"><b id="sSoftV">${settings.soft}ms</b></label>
-      <p class="set-note">The time between each row while you hold soft drop. Drag left to drop faster, right to drop slower.</p>`;
+      <label class="set-tog"><input type="checkbox" id="sSoftHold"${settings.softHold ? ' checked' : ''}><span><b>Hold to keep dropping</b><small>Off: each press of soft drop moves the piece down one row, however long you hold it.</small></span></label>
+      <div id="sSoftWrap"${settings.softHold ? '' : ' style="display:none"'}><label class="set-row"><span>Drop speed</span><input type="range" id="sSoft" min="${SOFT_MIN}" max="${SOFT_MAX}" step="10" value="${settings.soft}"><b id="sSoftV">${settings.soft}ms</b></label>
+      <p class="set-note">The time between each row while you hold soft drop. Drag left to drop faster, right to drop slower. A quick tap always moves just one row.</p></div>`;
   }
   pgBody.innerHTML = `<div class="pg-side set-page"><nav class="pg-nav" aria-label="Settings sections">${SET_SECS.map(([id, n]) => `<button type="button" data-s="${id}" aria-current="${id === setSec ? 'true' : 'false'}"><span>${n}</span></button>`).join('')}</nav>
     <section class="pg-card set-sec"><h3>${SET_SECS.find(s => s[0] === setSec)[1]}</h3>${body}</section></div>`;
@@ -10574,9 +10575,10 @@ function renderSettingsPage() {
     pq('#sCalm').onchange = e => { settings.calm = e.target.checked; saveSettings(); document.documentElement.classList.toggle('calm', settings.calm); };
   } else {
     pq('#kbReset').onclick = () => { Object.keys(KEYMAP).forEach(k => delete KEYMAP[k]); Object.assign(KEYMAP, KEY_DEFAULTS); store.set('wordfall-keys', ''); keyCap = null; kbMsg = 'Controls are back to the defaults.';
-      settings.das = 150; settings.arr = 35; settings.soft = SOFT_DEF; saveSettings();
+      settings.das = 150; settings.arr = 35; settings.soft = SOFT_DEF; settings.softHold = true; pq('#sSoftHold').checked = true; pq('#sSoftWrap').style.display = ''; saveSettings();
       for (const [id, k] of [['sDas', 'das'], ['sArr', 'arr'], ['sSoft', 'soft']]) { pq('#' + id).value = settings[k]; setText(pq('#' + id + 'V'), settings[k] + 'ms'); }
       drawKeys(); };
+    pq('#sSoftHold').onchange = e => { settings.softHold = e.target.checked; pq('#sSoftWrap').style.display = settings.softHold ? '' : 'none'; saveSettings(); if (!settings.softHold && held.act === 'soft') holdEnd([...held.keys].find(([, a]) => a === 'soft')?.[0]); };
     for (const [id, key] of [['sDas', 'das'], ['sArr', 'arr'], ['sSoft', 'soft']]) {
       const r = pq('#' + id);
       r.oninput = () => { settings[key] = +r.value; setText(pq('#' + id + 'V'), r.value + 'ms'); };
@@ -11304,14 +11306,14 @@ document.addEventListener('keydown', e => {
   e.preventDefault();
   if (e.repeat) return;               // held keys repeat on our own timer (holdTick), not the system's
   act(a);
-  if (HOLD_ACTS.has(a)) holdStart(k, a);
+  if (HOLD_ACTS.has(a) && (a !== 'soft' || settings.softHold)) holdStart(k, a);
 });
 document.addEventListener('keyup', e => holdEnd(e.key.length === 1 ? e.key.toLowerCase() : e.key));
 // Held keys: left, right and soft drop repeat on the game clock instead of the system's key repeat, which waits
 // about half a second and then runs at whatever rate the computer is set to. The last direction pressed wins;
 // let go of it while still holding the other one and that one takes over.
 const HOLD_ACTS = new Set(['left', 'right', 'soft']);
-const SOFT_DAS = 80;  // soft drop: a short wait, then steps at the Drop speed setting
+const SOFT_DAS = 220;  // soft drop: a tap moves one row; hold past this and it steps at the Drop speed setting
 const held = { keys: new Map(), act: null, t: 0, armed: false };
 function holdStart(k, a) { held.keys.delete(k); held.keys.set(k, a); held.act = a; held.t = 0; held.armed = false; }
 function holdEnd(k) {
@@ -11342,7 +11344,7 @@ document.querySelectorAll('#pad button').forEach(b => {
   b.addEventListener('pointerdown', e => {
     e.preventDefault();
     const a = b.dataset.act; act(a); stopRep();
-    if (a === 'left' || a === 'right' || a === 'soft') repT = setTimeout(() => { repT = setInterval(() => act(a), a === 'soft' ? settings.soft : 75); }, 170);
+    if (a === 'left' || a === 'right' || (a === 'soft' && settings.softHold)) repT = setTimeout(() => { repT = setInterval(() => act(a), a === 'soft' ? settings.soft : 75); }, a === 'soft' ? SOFT_DAS : 170);
   });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stopRep));
 });
@@ -11368,8 +11370,9 @@ const DAS_MIN = 50, DAS_MAX = 300, ARR_MAX = 100;
 settings.das = Number.isFinite(+settings.das) ? Math.max(DAS_MIN, Math.min(DAS_MAX, Math.round(+settings.das))) : 150;
 settings.arr = Number.isFinite(+settings.arr) ? Math.max(0, Math.min(ARR_MAX, Math.round(+settings.arr))) : 35;
 // Held soft drop: ms between each row it moves down (lower is faster).
-const SOFT_MIN = 10, SOFT_MAX = 200, SOFT_DEF = 35;
-settings.soft = Number.isFinite(+settings.soft) ? Math.max(SOFT_MIN, Math.min(SOFT_MAX, Math.round(+settings.soft / 5) * 5)) : SOFT_DEF;
+const SOFT_MIN = 20, SOFT_MAX = 300, SOFT_DEF = 80;
+settings.soft = Number.isFinite(+settings.soft) ? Math.max(SOFT_MIN, Math.min(SOFT_MAX, Math.round(+settings.soft / 10) * 10)) : SOFT_DEF;
+settings.softHold = settings.softHold !== false;
 const saveSettings = () => store.set('wordfall-settings', JSON.stringify(settings));
 const volGain = v => 1.25 * Math.pow(v / 100, 1.6);
 function applyVolumes() {
