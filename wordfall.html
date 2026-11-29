@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Bungee&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Bungee&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen:wght@400;700&family=Russo+One&family=Rajdhani:wght@500;600;700&family=Gochi+Hand&family=Patrick+Hand&family=Press+Start+2P&family=Yuji+Syuku&family=Shippori+Mincho:wght@500;700;800&display=swap">
 <style>
 /* Layout: arcade cabinet. Hold / next / stats / powers rail | 6-wide well | opponents + word log + scoring. Stacks on phones with a touch pad below. */
 :root{
@@ -22,13 +22,11 @@
 
 /* Themes (unlockable). Every skin restates the same tokens so previews can scope them. */
 [data-skin="classic"]{--bg:#14122a;--glow:#2a2556;--panel:#1d1a3a;--line:#322e5c;--line2:#4a4585;--well:#0d0b1f;--empty:#18153090;--tile:#f2e9d6;--ink:#1b1930;--fg:#ece8ff;--muted:#9a95c6;--bank:#f1cf74;--bankedge:#b88a1c;--vert:#ff8d5e;--full:#4e9f5f;--accent:#ff8d5e;--sky1:#100e24;--sky2:#1b1440;--sky3:#2c1745;--sun1:#f1cf74;--sun2:#ff8d5e;--sun3:#e2566c;--gridc:#c48bff}
-[data-skin="neon"]{--bg:#07060f;--glow:#1b0b3a;--panel:#100d22;--line:#24204a;--line2:#3b357a;--well:#05040b;--empty:#14112a90;--tile:#e9fbff;--ink:#0b0a1a;--fg:#f0f4ff;--muted:#8f93c9;--bank:#3cf2ff;--bankedge:#0a9fb0;--vert:#ff3cac;--full:#2fd96b;--accent:#ff3cac;--sky1:#05040d;--sky2:#120a2e;--sky3:#2a0b3d;--sun1:#3cf2ff;--sun2:#ff3cac;--sun3:#7b2cff;--gridc:#3cf2ff}
-[data-skin="pocket"]{--bg:#0f1a0f;--glow:#1f3a1f;--panel:#162616;--line:#2a442a;--line2:#3f633f;--well:#0b140b;--empty:#18291890;--tile:#c7e39b;--ink:#0f2a0f;--fg:#e4f5d4;--muted:#93b593;--bank:#8bbd4a;--bankedge:#4f7a1e;--vert:#e3f59c;--full:#5c9c3a;--accent:#b5d96a;--sky1:#0a120a;--sky2:#142414;--sky3:#1f3a1f;--sun1:#e3f59c;--sun2:#8bbd4a;--sun3:#3f633f;--gridc:#8bbd4a}
-[data-skin="vapor"]{--bg:#1a1030;--glow:#3d1f5c;--panel:#22163d;--line:#3a2a5e;--line2:#56408a;--well:#120a24;--empty:#22163d90;--tile:#fff3fb;--ink:#241238;--fg:#fdeeff;--muted:#b9a3d9;--bank:#ff9ad5;--bankedge:#c2549a;--vert:#7ef9ff;--full:#a77bff;--accent:#ff9ad5;--sky1:#160c2c;--sky2:#3a1c5c;--sky3:#6a2c6e;--sun1:#ffe17a;--sun2:#ff7ad9;--sun3:#8a5cff;--gridc:#ff7ad9}
-[data-skin="frost"]{--bg:#0b1624;--glow:#173352;--panel:#10213a;--line:#21405f;--line2:#36618a;--well:#07111d;--empty:#12253c90;--tile:#eef8ff;--ink:#12304d;--fg:#eaf6ff;--muted:#8fb3cf;--bank:#9fdcff;--bankedge:#4f9fd1;--vert:#5fb8ff;--full:#5fd1c4;--accent:#9fdcff;--sky1:#07111d;--sky2:#10243d;--sky3:#1d3b5e;--sun1:#eaf6ff;--sun2:#9fdcff;--sun3:#4f7fd1;--gridc:#9fdcff}
-[data-skin="ember"]{--bg:#170907;--glow:#3d130b;--panel:#21100b;--line:#3d1d14;--line2:#63301f;--well:#0f0504;--empty:#25110b90;--tile:#ffe9d9;--ink:#2b0f06;--fg:#ffeee2;--muted:#c49783;--bank:#ff9d3c;--bankedge:#b8520e;--vert:#ffd36b;--full:#ff5a3c;--accent:#ff7a3c;--sky1:#0f0504;--sky2:#2b0d07;--sky3:#5a1c0c;--sun1:#ffd36b;--sun2:#ff7a3c;--sun3:#c4261c;--gridc:#ff7a3c}
-[data-skin="royal"]{--bg:#120a24;--glow:#2c1652;--panel:#1a1033;--line:#33215e;--line2:#4d3489;--well:#0b0617;--empty:#1d123690;--tile:#fbf3ff;--ink:#22103d;--fg:#f6ecff;--muted:#ab98cf;--bank:#ffd34d;--bankedge:#b8860b;--vert:#c39bff;--full:#7fe0a8;--accent:#ffd34d;--sky1:#0b0617;--sky2:#22104a;--sky3:#43207a;--sun1:#ffe9a8;--sun2:#ffd34d;--sun3:#9d6bff;--gridc:#c39bff}
-[data-skin="gold"]{--bg:#140f05;--glow:#3a2a08;--panel:#1f1808;--line:#3a2f12;--line2:#5c4a1c;--well:#0d0a03;--empty:#1f180890;--tile:#fff6dc;--ink:#231a05;--fg:#fff6dc;--muted:#b9a57a;--bank:#ffd34d;--bankedge:#b8860b;--vert:#fff1a8;--full:#e0a72e;--accent:#ffd34d;--sky1:#0d0a03;--sky2:#2a1e06;--sky3:#4a340c;--sun1:#fff1a8;--sun2:#ffd34d;--sun3:#b8860b;--gridc:#ffd34d}
+[data-skin="dive"]{--bg:#07141f;--glow:#0f3550;--panel:#0a1d2c;--line:#1d4a63;--line2:#2a6a88;--well:#061019;--empty:#0b1e2c90;--tile:#eaf6fb;--ink:#0a1d2c;--fg:#d9f4ff;--muted:#86b3cc;--bank:#ffcf5a;--bankedge:#b8901a;--vert:#ff6f91;--full:#39c6ef;--accent:#39c6ef;--sky1:#8fc7e8;--sky2:#cfe9f5;--sky3:#123a55;--sun1:#ffcf5a;--sun2:#ff6f91;--sun3:#39c6ef;--gridc:#39c6ef}
+[data-skin="arena"]{--bg:#06071c;--glow:#2a1f8a;--panel:#0c1050;--line:#1d2a8a;--line2:#3a50d8;--well:#070a30;--empty:#0d146090;--tile:#ffffff;--ink:#0c1050;--fg:#e8f6ff;--muted:#93acd9;--bank:#ffe14a;--bankedge:#b89a10;--vert:#39e1ff;--full:#ff3b6b;--accent:#ffe14a;--sky1:#06071c;--sky2:#0d0f3c;--sky3:#2a1f8a;--sun1:#ffe14a;--sun2:#39e1ff;--sun3:#3a50d8;--gridc:#39e1ff}
+[data-skin="note"]{--bg:#1b2140;--glow:#2c3566;--panel:#232a4e;--line:#36406e;--line2:#4d5a92;--well:#151a33;--empty:#20274a90;--tile:#fffdf5;--ink:#23305e;--fg:#f3efe2;--muted:#a9b0cf;--bank:#fff17a;--bankedge:#c9b42a;--vert:#ff8fae;--full:#7ce0a0;--accent:#fff17a;--sky1:#f7f1de;--sky2:#f7f1de;--sky3:#b9cfea;--sun1:#fff17a;--sun2:#ffc2d4;--sun3:#e86a6a;--gridc:#b9cfea}
+[data-skin="crt"]{--bg:#050806;--glow:#0f2a18;--panel:#0a120c;--line:#1b3a24;--line2:#1b6b3e;--well:#030503;--empty:#0b1a1090;--tile:#d8ffe8;--ink:#052010;--fg:#d8ffe8;--muted:#86b896;--bank:#ffe14a;--bankedge:#b89a10;--vert:#ff4fd8;--full:#39ff88;--accent:#39ff88;--sky1:#050806;--sky2:#0a120c;--sky3:#1b0a1a;--sun1:#ffe14a;--sun2:#ff4fd8;--sun3:#39ff88;--gridc:#ff4fd8}
+[data-skin="lantern"]{--bg:#0f1730;--glow:#24305e;--panel:#1a1520;--line:#3a2c22;--line2:#8a6a3a;--well:#120e16;--empty:#1d172490;--tile:#f3e6c4;--ink:#2a1c12;--fg:#f3e6c4;--muted:#bba78a;--bank:#e0a84a;--bankedge:#8a5a1a;--vert:#e0453a;--full:#7fbf8a;--accent:#e0a84a;--sky1:#0d1430;--sky2:#1a2550;--sky3:#2b2a4a;--sun1:#f6ead0;--sun2:#e0a84a;--sun3:#b5523a;--gridc:#8a6a3a}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -2616,6 +2614,193 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .pzm i.t.sel{outline:2px solid #ffc94a;outline-offset:1px;z-index:1}
 .pzm i.t:focus-visible{outline:2px solid #ffc94a;outline-offset:1px}
 @media (max-width:600px){.pzm-box{padding:12px}}
+/* ================= Themes: full menu reskins (Classic keeps the sun and grid floor). =================
+   Each theme swaps the menu background scene (#tScene), the panels, buttons, logo tiles and menu fonts.
+   The game-mode icons keep their own art in every theme. */
+.t-scene{position:absolute;inset:0;overflow:hidden}
+.t-scene *{position:absolute}
+:root:not([data-skin="classic"]) :is(.t-sun,.t-floor,.t-horizon,.t-rain){display:none}
+:root:not([data-skin="classic"]) .m-modes .ht-art{--f-ui:'Archivo',system-ui,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,monospace;--f-display:'Bungee',sans-serif}
+.calm .t-scene *,.calm .title::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){.t-scene *{animation:none!important}}
+
+/* Wider theme fonts on phones: keep the season title and quest count on as few lines as Classic. */
+@media (max-width:620px){
+  [data-skin="dive"] .tt-season,[data-skin="crt"] .tt-season{font-size:13px}
+  [data-skin="note"] .tt-season{font-size:21px}
+  [data-skin="arena"] .tt-season,[data-skin="lantern"] .tt-season{font-size:18px}
+  :is([data-skin="dive"],[data-skin="crt"]) .hb-lvk{font-size:8.5px;letter-spacing:.04em}
+  :is([data-skin="dive"],[data-skin="crt"]) .hb-q{font:600 10px 'IBM Plex Mono',monospace}
+}
+/* ---------- Deep Dive: a pixel dive from the surface into the deep ---------- */
+[data-skin="dive"] :is(.title,.t-page,.t-ov){--f-display:'Silkscreen','Bungee',sans-serif;--f-mono:'Silkscreen','IBM Plex Mono',monospace}
+[data-skin="dive"] .title{background:#07141f}
+[data-skin="dive"] .sc-sky{left:0;right:0;top:0;height:34%;background:linear-gradient(#8fc7e8,#cfe9f5 85%,#eaf6fb)}
+[data-skin="dive"] .sc-cloud{width:40px;height:16px;background:#fff;box-shadow:16px -12px 0 #fff,32px 0 0 #fff,48px -8px 0 #fff,-16px 0 0 #fff;opacity:.95}
+[data-skin="dive"] .sc-sea{left:0;right:0;top:34%;bottom:0;background:linear-gradient(#123a55 0,#0b2234 22%,#06121c 100%)}
+[data-skin="dive"] .sc-wave{left:0;right:0;top:calc(34% - 6px);height:12px;background:repeating-linear-gradient(90deg,#eaf6fb 0 16px,#5aa8cf 16px 32px)}
+[data-skin="dive"] .sc-ray{top:34%;width:70px;height:60%;background:linear-gradient(#bfe9ff1f,transparent);transform:skewX(-14deg)}
+[data-skin="dive"] .sc-boat{left:58%;top:calc(34% - 38px);image-rendering:pixelated}
+[data-skin="dive"] .sc-bub{bottom:-12px;width:8px;height:8px;border:2px solid #7fd8ff88;animation:scRise linear infinite}
+@keyframes scRise{from{transform:translateY(0)}to{transform:translateY(-62vh);opacity:0}}
+[data-skin="dive"] .sc-krill{left:0;animation:scSwim linear infinite}
+@keyframes scSwim{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 80px))}}
+[data-skin="dive"] .t-wrap.home :is(.t-bar,.t-top,.t-card,.h2t,.t-lbr,.hc-bar),[data-skin="dive"] .pg-card{background:#0a1d2cd9;border:3px solid #39c6ef;border-radius:0;box-shadow:0 0 0 3px #07141f,6px 6px 0 #0007;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-skin="dive"] :is(.t-icb,.hb-pill,.hb-lv,.lbr-all){border-radius:0;border:2px solid #2a6a88;background:#07141f}
+[data-skin="dive"] :is(.pd-stats>div,.pc-best,.lbr-row,.lbr-tabs,.lbr-tabs button){border-radius:0;background:#07141f}
+[data-skin="dive"] .h2t .ht-cap{background:#07141f;border-top:3px solid #2a6a88}
+[data-skin="dive"] .t-play{border-radius:0;background:#07141f;border:3px solid #39c6ef;color:#eaf6fb;box-shadow:0 0 0 3px #07141f,0 0 18px #39c6ef77;letter-spacing:.12em}
+[data-skin="dive"] .t-logo span{border-radius:2px;box-shadow:-3px 0 0 #ff6f91,3px 0 0 #39c6ef,0 6px 0 #5aa8cf}
+[data-skin="dive"] .tt-season{color:#7fe2ff;text-shadow:-2px 0 #ff6f9188,2px 0 #39c6ef88}
+[data-skin="dive"] .pm-name{text-shadow:-2px 0 #ff6f91,2px 0 #39c6ef}
+[data-skin="dive"] .t-page{background:linear-gradient(#0b2234f2,#06121cf8 40%)}
+[data-skin="dive"] .t-ov{background:radial-gradient(ellipse at 50% 25%,#123a55f0,#06121cf7 72%)}
+
+/* ---------- Arena: you against a packed crowd ---------- */
+[data-skin="arena"] :is(.title,.t-page,.t-ov){--f-display:'Russo One','Bungee',sans-serif;--f-ui:'Rajdhani','Archivo',sans-serif;--f-mono:'Rajdhani','IBM Plex Mono',monospace}
+[data-skin="arena"] .title{background:radial-gradient(ellipse at 50% 55%,#2a1f8a 0,#0d0f3c 45%,#06071c 75%)}
+[data-skin="arena"] .sc-star{width:2px;height:2px;background:#fff}
+[data-skin="arena"] .sc-ring{left:50%;top:52%;width:min(130vw,1300px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #3a50d833;border-radius:50%}
+[data-skin="arena"] .sc-ring.b{width:min(90vw,880px);border-color:#39e1ff22}
+[data-skin="arena"] .sc-crowd{top:12%;display:grid;grid-template-columns:repeat(2,18px);gap:6px 5px}
+[data-skin="arena"] .sc-crowd.l{left:10px}[data-skin="arena"] .sc-crowd.r{right:10px}
+[data-skin="arena"] .sc-crowd i{position:relative;width:18px;height:30px;border:1px solid #3a50d8;background:#0d1460}
+[data-skin="arena"] .sc-crowd i::after{content:'';position:absolute;left:3px;right:3px;bottom:3px;height:var(--h,40%);background:#3f6bff88}
+[data-skin="arena"] .sc-crowd i.ko{border-color:#ff3b6b;background:#3a0a1a}
+[data-skin="arena"] .sc-crowd i.ko::after{content:'KO';inset:0;height:auto;background:none;display:grid;place-items:center;color:#ff3b6b;font:700 9px/1 'Rajdhani',sans-serif}
+[data-skin="arena"] .sc-crowd i.hit{animation:scKo 2.6s steps(2) infinite}
+@keyframes scKo{50%{border-color:#ffe14a;box-shadow:0 0 8px #ffe14a}}
+@media (max-width:1400px){[data-skin="arena"] .sc-crowd{display:none}}
+[data-skin="arena"] .t-wrap.home :is(.t-bar,.t-top,.t-card,.h2t,.t-lbr,.hc-bar),[data-skin="arena"] .pg-card{background:#0c1050eb;border:2px solid #39e1ff;border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-skin="arena"] :is(.t-icb,.hb-pill,.lbr-all){border-radius:0;border:0;background:#141a78;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);padding-inline:16px}
+[data-skin="arena"] :is(.pd-stats>div,.pc-best,.lbr-row,.lbr-tabs){border-radius:0;background:#141a78;border-color:#3a50d8}
+[data-skin="arena"] .lbr-tabs button{border-radius:0}
+[data-skin="arena"] .h2t .ht-cap{background:#39e1ff;border-top:0}
+[data-skin="arena"] .h2t .ht-cap :is(b,.h2-go){color:#06071c;font-style:italic}
+[data-skin="arena"] .h2t .ha-k{text-shadow:none}
+[data-skin="arena"] .t-play{border-radius:0;border:0;background:#ffe14a;color:#1a1400;font-style:italic;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);box-shadow:none}
+[data-skin="arena"] .t-logo span{border-radius:0;background:#fff;color:#0c1050;clip-path:polygon(5px 0,100% 0,calc(100% - 5px) 100%,0 100%);box-shadow:none}
+[data-skin="arena"] .tt-season{color:#fff;text-shadow:none;font-style:italic}
+[data-skin="arena"] .pm-name{font-style:italic}
+[data-skin="arena"] .t-page{background:linear-gradient(#0d0f3cf2,#06071cf8 40%)}
+[data-skin="arena"] .t-ov{background:radial-gradient(ellipse at 50% 25%,#2a1f8af0,#06071cf7 72%)}
+
+/* ---------- Notebook: doodled on graph paper ---------- */
+[data-skin="note"] :is(.title,.t-page,.t-ov){--f-display:'Gochi Hand','Bungee',cursive;--f-ui:'Patrick Hand','Archivo',sans-serif;--f-mono:'Patrick Hand','IBM Plex Mono',monospace}
+[data-skin="note"] .title{background:#f7f1de;background-image:linear-gradient(#b9cfea 1px,transparent 1px),linear-gradient(90deg,#b9cfea 1px,transparent 1px);background-size:22px 22px}
+[data-skin="note"] .sc-margin{left:64px;top:0;bottom:0;width:2px;background:#e86a6a}
+[data-skin="note"] .sc-hole{left:20px;width:20px;height:20px;border-radius:50%;background:#ddd3b6;box-shadow:inset 0 2px 3px #0003}
+[data-skin="note"] .sc-doodle{fill:none;stroke:#23305e;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.5}
+[data-skin="note"] .t-wrap.home{--fg:#23305e;--muted:#5d6890;--panel:#fffdf5;--well:#fffdf5;--line:#23305e40;--line2:#23305e;--ink:#23305e;color:#23305e}
+[data-skin="note"] .t-wrap.home :is(.t-bar,.t-top,.t-card,.h2t,.t-lbr,.hc-bar){background:#fffdf5;border:2px solid #23305e;border-radius:4px 12px 6px 14px/12px 4px 14px 6px;box-shadow:3px 4px 0 #23305e22;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-skin="note"] .t-wrap.home .t-card.play-card{background:#fff6a8;transform:rotate(-.5deg)}
+[data-skin="note"] .t-wrap.home :is(.t-icb,.hb-pill,.lbr-all){background:#fffdf5;border:2px solid #23305e;border-radius:12px 6px 10px 5px;color:#23305e}
+[data-skin="note"] .t-wrap.home :is(.pd-stats>div,.pc-best,.lbr-row,.lbr-tabs,.ps-lock){background:transparent;border:2px dashed #23305e66;border-radius:8px;color:#23305e}
+[data-skin="note"] .t-wrap.home .lbr-tabs button[aria-selected="true"]{background:#fff17a;box-shadow:inset 0 0 0 2px #23305e}
+[data-skin="note"] .h2t .ht-cap{background:transparent;border-top:2px dashed #23305e55}
+[data-skin="note"] .h2t .ht-cap :is(b,.h2-go){color:#23305e;font-size:22px}
+[data-skin="note"] .h2t .ha-k{color:#e86a6a;text-shadow:none}
+[data-skin="note"] .t-play{background:#7ce0a0;border:3px solid #23305e;color:#23305e;border-radius:40px 12px 36px 10px/14px 36px 12px 40px;box-shadow:3px 4px 0 #23305e33;font-size:30px}
+[data-skin="note"] .t-logo span{background:#fffdf5;color:#23305e;border:2px solid #23305e;box-shadow:none}
+[data-skin="note"] .t-logo span:nth-child(-n+4){background:#fff17a}[data-skin="note"] .t-logo span:nth-child(6){background:#ffc2d4}[data-skin="note"] .t-logo span:nth-child(8){background:#bfe8c4;color:#23305e}
+[data-skin="note"] .t-logo span:nth-child(odd){rotate:-3deg}[data-skin="note"] .t-logo span:nth-child(even){rotate:3deg}
+[data-skin="note"] .tt-season{color:#23305e;text-shadow:none;font-size:26px}
+[data-skin="note"] .tt-k,[data-skin="note"] .t-wrap.home .tc-k{color:#e86a6a}
+[data-skin="note"] .t-wrap.home .pm-name{color:#23305e;text-shadow:none;font-size:34px}
+[data-skin="note"] .t-wrap.home{--bank:#b8730e}
+[data-skin="note"] .t-wrap.home .ht-art{--well:#151a33;--fg:#f3efe2;--muted:#c3c8e0;--bank:#fff17a;color:#f3efe2}
+[data-skin="note"] .t-wrap.home :is(.pm-desc,.t-tag){color:#23305e}
+[data-skin="note"] .t-wrap.home .t-tag{color:#e86a6a;text-shadow:none}
+[data-skin="note"] .t-wrap.home .t-top .tt-k{font-size:13px;color:#e86a6a}
+[data-skin="note"] .t-page{background:#1b2140f2;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:22px 22px}
+[data-skin="note"] .t-ov{background:#1b2140f0}
+
+/* ---------- Arcade CRT: an old cabinet screen ---------- */
+[data-skin="crt"] :is(.title,.t-page,.t-ov){--f-display:'Press Start 2P','Bungee',monospace;--f-ui:'Silkscreen','Archivo',sans-serif;--f-mono:'Silkscreen','IBM Plex Mono',monospace}
+[data-skin="crt"] .title{background:#050806}
+[data-skin="crt"] .title::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:40;background:repeating-linear-gradient(#ffffff07 0 2px,transparent 2px 4px)}
+[data-skin="crt"] .sc-pgrid{left:-20%;right:-20%;bottom:0;height:38%;background:repeating-linear-gradient(90deg,#ff4fd833 0 2px,transparent 2px 48px),repeating-linear-gradient(#ff4fd833 0 2px,transparent 2px 24px);transform:perspective(260px) rotateX(60deg);transform-origin:bottom}
+[data-skin="crt"] .sc-vig{inset:0;box-shadow:inset 0 0 160px 40px #000}
+[data-skin="crt"] .sc-bezel{inset:0;border:12px solid #232327;border-radius:28px}
+[data-skin="crt"] .t-wrap.home :is(.t-bar,.t-top,.t-card,.h2t,.t-lbr,.hc-bar),[data-skin="crt"] .pg-card{background:#050806f2;border:4px solid #39ff88;border-radius:0;box-shadow:inset 0 0 0 4px #050806,inset 0 0 0 6px #1b6b3e;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-skin="crt"] :is(.t-icb,.hb-pill,.hb-lv,.lbr-all){border-radius:0;border:3px solid #2b2b33;background:#050806}
+[data-skin="crt"] :is(.pd-stats>div,.pc-best,.lbr-row,.lbr-tabs,.lbr-tabs button){border-radius:0;background:#050806}
+[data-skin="crt"] .lbr-row{border:0;border-bottom:2px dotted #1b6b3e}
+[data-skin="crt"] .h2t .ht-cap{background:#050806;border-top:4px solid #1b6b3e}
+[data-skin="crt"] .h2t .ht-cap :is(b,.h2-go){color:#39ff88;font-size:13px}
+[data-skin="crt"] .h2t .ha-k{font-size:12px;text-shadow:none}
+[data-skin="crt"] .t-play{border-radius:0;border:0;background:#ff4fd8;color:#050806;box-shadow:0 6px 0 #8a2070;font-size:17px}
+[data-skin="crt"] .t-logo span{border-radius:0;box-shadow:none;font-size:clamp(14px,3.2vw,28px)}
+[data-skin="crt"] .tt-season{color:#39ff88;text-shadow:3px 3px 0 #1b6b3e;font-size:14px;line-height:1.5}
+[data-skin="crt"] .pm-name{font-size:19px;line-height:1.35;text-shadow:3px 3px 0 #0008}
+[data-skin="crt"] :is(.pd-stats b,.lbr-rk){font-size:14px}
+[data-skin="crt"] :is(.lbr-h,.lbr-pl){font-size:12px;line-height:1.4}
+[data-skin="crt"] .t-page{background:#050806f5}
+[data-skin="crt"] .t-ov{background:#050806f2}
+
+/* ---------- Lantern Garden: ink hills under paper lanterns ---------- */
+[data-skin="lantern"] :is(.title,.t-page,.t-ov){--f-display:'Yuji Syuku','Bungee',serif;--f-ui:'Shippori Mincho','Archivo',serif;--f-mono:'Shippori Mincho','IBM Plex Mono',serif}
+[data-skin="lantern"] .title{background:linear-gradient(#0d1430,#1a2550 55%,#2b2a4a)}
+[data-skin="lantern"] .sc-moon{right:24%;top:6%;width:90px;height:90px;border-radius:50%;background:#f6ead0;box-shadow:0 0 60px #f6ead055}
+[data-skin="lantern"] .sc-hills{left:0;right:0;bottom:0;width:100%;height:42%}
+[data-skin="lantern"] .sc-string{left:0;top:0;width:100%;height:90px}
+[data-skin="lantern"] .sc-lant{transform-origin:top center;animation:scSway 4s ease-in-out infinite alternate}
+@keyframes scSway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+[data-skin="lantern"] .sc-petal{top:-20px;width:9px;height:7px;background:#ffb7c8;border-radius:70% 0 70% 0;animation:scFall linear infinite}
+@keyframes scFall{from{transform:translate(0,0) rotate(0)}to{transform:translate(-160px,110vh) rotate(540deg)}}
+[data-skin="lantern"] .t-wrap.home :is(.t-bar,.t-top,.t-card,.h2t,.t-lbr,.hc-bar),[data-skin="lantern"] .pg-card{background:#1a1520d9;border:2px solid #8a6a3a;border-radius:4px;box-shadow:inset 0 0 0 4px #1a1520,inset 0 0 0 5px #5a4428,0 20px 40px -20px #000;-webkit-backdrop-filter:none;backdrop-filter:none}
+[data-skin="lantern"] .t-wrap.home .t-card.play-card{--fg:#2a1c12;--muted:#6b5440;--line:#b5523a55;--line2:#b5523a;color:#2a1c12;background:#f3e6c4;background-image:radial-gradient(#e2d0a4 1px,transparent 1px);background-size:9px 9px;border-color:#6b2a1c;box-shadow:inset 0 0 0 5px #f3e6c4,inset 0 0 0 6px #b5523a,0 20px 40px -20px #000}
+[data-skin="lantern"] .t-wrap.home .play-card :is(.pd-stats>div,.pc-best,.ps-lock){background:#fffaf0aa;border:1px solid #b5523a66}
+[data-skin="lantern"] .t-wrap.home .play-card{--tile:#fffaf0;--ink:#2a1c12}
+[data-skin="lantern"] .t-wrap.home .play-card .pm-desc{color:#4a3626}
+[data-skin="lantern"] .t-wrap.home .play-card .pm-name{color:#8a2a1a;text-shadow:none}
+[data-skin="lantern"] :is(.t-icb,.hb-pill,.hb-lv,.lbr-all){background:#3a2a1e;border:1px solid #8a6a3a;border-radius:3px}
+[data-skin="lantern"] :is(.lbr-row,.lbr-tabs){background:#120e16b3;border-color:#5a4428;border-radius:3px}
+[data-skin="lantern"] .h2t .ht-cap{background:#3a2a1e;background-image:repeating-linear-gradient(90deg,#00000014 0 2px,transparent 2px 7px);border-top:2px solid #8a6a3a}
+[data-skin="lantern"] .h2t .ht-cap b{letter-spacing:.12em}
+[data-skin="lantern"] .t-play{border-radius:4px;background:#b5523a;color:#fff3dc;border:2px solid #6b2a1c;box-shadow:inset 0 0 0 3px #b5523a,inset 0 0 0 4px #f3c08a;letter-spacing:.2em}
+[data-skin="lantern"] .t-logo span{border-radius:2px;background:#f3e6c4;color:#2a1c12;box-shadow:inset 0 -4px 0 #c9b28a,0 0 0 1px #6b2a1c}
+[data-skin="lantern"] .t-logo span:nth-child(-n+4){background:#e8d3a2}[data-skin="lantern"] .t-logo span:nth-child(6){background:#b5523a;color:#fff3dc}[data-skin="lantern"] .t-logo span:nth-child(8){background:#7fbf8a;color:#14301c}
+[data-skin="lantern"] .tt-season{color:#f3e6c4;text-shadow:none}
+[data-skin="lantern"] .t-page{background:linear-gradient(#0d1430f2,#1a1520f8 40%)}
+[data-skin="lantern"] .t-ov{background:radial-gradient(ellipse at 50% 25%,#24305ef0,#0d1430f7 72%)}
+
+/* Shop theme pictures: a tiny version of each theme's menu. */
+.th-thumb{position:relative;display:block;width:100%;height:62px;border-radius:7px;overflow:hidden;background:var(--bg)}
+.skin.big .th-thumb{width:220px;height:120px;border-radius:10px}
+.th-thumb i{position:absolute;display:block}
+.th-thumb .tb-p{left:14%;right:14%;top:30%;bottom:16%;display:flex;align-items:center;justify-content:center;gap:5%}
+.th-thumb .tb-p i{position:static;width:16%;aspect-ratio:1;background:var(--tile);border-radius:3px}
+.th-thumb .tb-p i:nth-child(3){background:var(--vert)}
+.th-thumb[data-skin="classic"]{background:linear-gradient(#100e24,#1b1440 55%,#2c1745)}
+.th-thumb[data-skin="classic"] .tb-a{left:50%;bottom:-30%;width:70%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:linear-gradient(#f1cf74,#ff8d5e 52%,#e2566c);opacity:.55}
+.th-thumb[data-skin="classic"] .tb-b{left:-20%;right:-20%;bottom:0;height:30%;background:linear-gradient(#c48bff 1px,transparent 1px) 0 0/100% 6px,linear-gradient(90deg,#c48bff 1px,transparent 1px) 0 0/12px 100%;opacity:.5}
+.th-thumb[data-skin="classic"] .tb-p{background:#1d1a3ae6;border:1px solid #4a4585;border-radius:6px}
+.th-thumb[data-skin="dive"]{background:linear-gradient(#8fc7e8 0 38%,#123a55 38%,#06121c)}
+.th-thumb[data-skin="dive"] .tb-a{left:0;right:0;top:calc(38% - 2px);height:4px;background:repeating-linear-gradient(90deg,#eaf6fb 0 6px,#5aa8cf 6px 12px)}
+.th-thumb[data-skin="dive"] .tb-b{left:16%;bottom:10%;width:5px;height:5px;border:1px solid #7fd8ff;box-shadow:30px -14px 0 -1px #7fd8ff,70px -4px 0 -1px #7fd8ff}
+.th-thumb[data-skin="dive"] .tb-p{background:#0a1d2cd9;border:2px solid #39c6ef;border-radius:0}
+.th-thumb[data-skin="dive"] .tb-p i{border-radius:1px;box-shadow:-2px 0 0 #ff6f91,2px 0 0 #39c6ef}
+.th-thumb[data-skin="arena"]{background:radial-gradient(ellipse at 50% 60%,#2a1f8a,#06071c 75%)}
+.th-thumb[data-skin="arena"] :is(.tb-a,.tb-b){top:12%;bottom:12%;width:9%;background:repeating-linear-gradient(#3a50d8 0 1px,#0d1460 1px 9px,#06071c 9px 11px)}
+.th-thumb[data-skin="arena"] .tb-a{left:2%}.th-thumb[data-skin="arena"] .tb-b{right:2%}
+.th-thumb[data-skin="arena"] .tb-p{background:#0c1050;border:1.5px solid #39e1ff;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.th-thumb[data-skin="arena"] .tb-p i{border-radius:0;transform:skewX(-10deg)}.th-thumb[data-skin="arena"] .tb-p i:nth-child(3){background:#ffe14a}
+.th-thumb[data-skin="note"]{background:#f7f1de linear-gradient(#b9cfea 1px,transparent 1px) 0 0/8px 8px}
+.th-thumb[data-skin="note"] .tb-a{left:12px;top:0;bottom:0;width:1.5px;background:#e86a6a}
+.th-thumb[data-skin="note"] .tb-p{background:#fff6a8;border:1.5px solid #23305e;border-radius:3px 7px 4px 8px;transform:rotate(-2deg)}
+.th-thumb[data-skin="note"] .tb-p i{background:#fffdf5;border:1.5px solid #23305e}.th-thumb[data-skin="note"] .tb-p i:nth-child(3){background:#ffc2d4}
+.th-thumb[data-skin="crt"]{background:#050806;border:3px solid #232327}
+.th-thumb[data-skin="crt"] .tb-a{inset:0;background:repeating-linear-gradient(#ffffff0a 0 1px,transparent 1px 3px);z-index:2}
+.th-thumb[data-skin="crt"] .tb-b{left:-10%;right:-10%;bottom:0;height:28%;background:linear-gradient(#ff4fd844 1px,transparent 1px) 0 0/100% 5px,linear-gradient(90deg,#ff4fd844 1px,transparent 1px) 0 0/10px 100%}
+.th-thumb[data-skin="crt"] .tb-p{background:#050806;border:2px solid #39ff88;border-radius:0}
+.th-thumb[data-skin="crt"] .tb-p i{border-radius:0;background:#39ff88}.th-thumb[data-skin="crt"] .tb-p i:nth-child(3){background:#ff4fd8}
+.th-thumb[data-skin="lantern"]{background:linear-gradient(#0d1430,#1a2550 60%,#2b2a4a)}
+.th-thumb[data-skin="lantern"] .tb-a{right:12%;top:8%;width:16%;aspect-ratio:1;border-radius:50%;background:#f6ead0}
+.th-thumb[data-skin="lantern"] .tb-b{left:6%;top:0;width:8%;height:24%;border-radius:0 0 40% 40%/0 0 50% 50%;background:#e0453a;box-shadow:inset 0 3px 0 #3a2a1a}
+.th-thumb[data-skin="lantern"] .tb-p{background:#1a1520;border:1.5px solid #8a6a3a;border-radius:2px}
+.th-thumb[data-skin="lantern"] .tb-p i{border-radius:1px}.th-thumb[data-skin="lantern"] .tb-p i:nth-child(3){background:#b5523a}
+.skin{width:100%}
 </style>
 
 <div class="app" id="app">
@@ -2726,6 +2911,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
     <div class="t-floor"><div class="t-grid"></div></div>
     <div class="t-horizon"></div>
     <div class="t-rain" id="tRain"></div>
+    <div class="t-scene" id="tScene"></div>
   </div>
   <div class="t-wrap home ha">
   <div class="t-bar">
@@ -6405,7 +6591,7 @@ function nextDropIn() {
 // The Shop tile: a still pile of things from the shop. Board themes at the back, profile icons on them, letter tiles
 // in front and one tumbled on top. [id, x, y, turn] on a 260 x 160 plan that scales with the tile.
 const SHOP_PILE = {
-  themes: [['vapor', 22, 2, -20], ['neon', 95, -6, 3], ['ember', 166, 0, 17]],
+  themes: [['dive', 22, 2, -20], ['arena', 95, -6, 3], ['lantern', 166, 0, 17]],
   icons: [['flame', 12, 92, -16], ['crown', 52, 68, -9], ['nova', 120, 54, 7, 1], ['gem', 184, 78, 14]],
   tiles: [['ink', 'x', 50, 118, 10], ['gilt', 'q', 88, 108, -8], ['frost', 'z', 124, 117, 6], ['poster', 'w', 160, 109, -14], ['quill', 'k', 198, 120, 12], ['mint', 'a', 224, 98, -20], ['coral', 'j', 96, 82, 22]],
 };
@@ -7567,7 +7753,7 @@ const QUESTS = [
     parts: r => [['FIT', said(r, 'fit') ? 1 : 0, 1], ['TIME', said(r, 'time') ? 1 : 0, 1], ['Points', r.score, 5000]] },
   { id: 'bounty', path: true, icon: '🎯', mode: 'bounty', name: 'Bounty', desc: 'Spell HUNT and LOOT and score 6,000, all in one run.', gems: 150, unlock: ['bounty'],
     parts: r => [['HUNT', said(r, 'hunt') ? 1 : 0, 1], ['LOOT', said(r, 'loot') ? 1 : 0, 1], ['Points', r.score, 6000]] },
-  { id: 'rot', path: true, icon: '❄', mode: 'rot', name: 'Rot & Thaw', desc: 'Spell ROT and THAW and score 10,000, all in one run.', gems: 250, unlock: ['rot'], theme: 'frost', tile: 'frost',
+  { id: 'rot', path: true, icon: '❄', mode: 'rot', name: 'Rot & Thaw', desc: 'Spell ROT and THAW and score 10,000, all in one run.', gems: 250, unlock: ['rot'], theme: 'dive', tile: 'frost',
     parts: r => [['ROT', said(r, 'rot') ? 1 : 0, 1], ['THAW', said(r, 'thaw') ? 1 : 0, 1], ['Points', r.score, 10000]] },
   { id: 'chaos', path: true, icon: '🌀', mode: 'chaos', name: 'Chaos Carnage', desc: 'Spell RIOT and MESS and score 10,000, all in one run.', gems: 250, unlock: ['chaos'],
     parts: r => [['RIOT', said(r, 'riot') ? 1 : 0, 1], ['MESS', said(r, 'mess') ? 1 : 0, 1], ['Points', r.score, 10000]] },
@@ -7585,11 +7771,11 @@ const QUESTS = [
     parts: r => [['Minutes', Math.floor((+r.time || 0) / 60000), 6]] },
   { id: 'streak', icon: '🔥', name: 'On a roll', desc: "Play Today's drop 3 days in a row.", gems: 150, needs: 'daily',
     parts: () => [['Days in a row', getStats().maxStreak, 3]] },
-  { id: 'speed', icon: '🚀', name: 'Speed demon', desc: 'Score 12,000 in one run on Fast.', gems: 300, theme: 'ember', needs: 'fast',
+  { id: 'speed', icon: '🚀', name: 'Speed demon', desc: 'Score 12,000 in one run on Fast.', gems: 300, theme: 'crt', needs: 'fast',
     parts: r => [['Points on Fast', r.pace === 'fast' ? r.score : 0, 12000]] },
   { id: 'champ', icon: '🏆', name: 'Champion', desc: 'Win a battle of 8 or more players.', gems: 300, needs: 'bot',
     parts: r => [['Battle of 8+ win', r.royale && r.place === 1 && (+r.players || 8) >= 8 ? 1 : 0, 1]] },
-  { id: 'master', icon: '👑', name: 'Grandmaster', desc: 'Score 25,000 in one run on Normal or Fast.', gems: 500, theme: 'royal', tile: 'gilt', needs: 'normal',
+  { id: 'master', icon: '👑', name: 'Grandmaster', desc: 'Score 25,000 in one run on Normal or Fast.', gems: 500, theme: 'lantern', tile: 'gilt', needs: 'normal',
     parts: r => [['Points on Normal or Fast', r.pace !== 'slow' ? r.score : 0, 25000]] },
 ];
 const themeName = id => (THEMES.find(t => t.id === id) || { name: id }).name;
@@ -9601,16 +9787,16 @@ function getStats() {
 }
 const putStats = x => store.set('wordfall-stats', JSON.stringify(x));
 const THEMES = [
-  { id: 'classic', name: 'Classic', need: 'Yours from the start', ok: () => true, prog: () => '' },
-  { id: 'vapor', name: 'Vapor', need: 'Score 3,000 in one game', ok: x => x.best >= 3000, prog: x => `best so far ${x.best.toLocaleString()}` },
-  { id: 'pocket', name: 'Pocket', need: 'Play Today\'s drop 3 days in a row', ok: x => x.maxStreak >= 3, prog: x => `streak ${x.streak}` },
-  { id: 'neon', name: 'Neon', need: 'Win a bot or online battle', ok: x => x.wins >= 1, prog: () => 'no wins yet' },
-  { id: 'gold', name: 'Gold', need: 'Win a battle of 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'not yet' },
-  // Quest rewards, or bought with gems in the Shop.
-  { id: 'frost', name: 'Frostbite', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => !!prog().own['theme:frost'], prog: () => '' },
-  { id: 'ember', name: 'Ember', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => !!prog().own['theme:ember'], prog: () => '' },
-  { id: 'royal', name: 'Royal', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => !!prog().own['theme:royal'], prog: () => '' },
+  { id: 'classic', blurb: 'A synthwave sunset over a glowing grid.', name: 'Classic', need: 'Yours from the start', ok: () => true, prog: () => '' },
+  { id: 'arena', blurb: 'You against a packed crowd of rival boards.', name: 'Arena', need: 'Win a bot or online battle', ok: x => x.wins >= 1, prog: () => 'no wins yet' },
+  { id: 'note', blurb: 'Doodles and sticky notes on graph paper.', name: 'Notebook', need: 'Play Today\'s drop 3 days in a row', ok: x => x.maxStreak >= 3, prog: x => `streak ${x.streak}` },
+  // Quest rewards, or bought with gems in the Shop. Old theme keys (frost, ember, royal) carry over to their replacements.
+  { id: 'dive', blurb: 'A pixel dive from the surface into the deep.', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
+  { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
+  { id: 'lantern', blurb: 'Ink hills and paper lanterns under the moon.', name: 'Lantern Garden', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
 ];
+const themeThumb = id => `<span class="th-thumb" data-skin="${id}" aria-hidden="true"><i class="tb-a"></i><i class="tb-b"></i><i class="tb-p"><i></i><i></i><i></i><i></i></i></span>`;
+function ownTheme(id, was) { const o = prog().own; return !!(o['theme:' + id] || o['theme:' + was]); }
 const fullStats = () => ({ ...getStats(), best: cleanScore(store.get('wordfall-best')) });
 const unlockedIds = () => { const x = fullStats(); return THEMES.filter(t => t.ok(x)).map(t => t.id); };
 const newlyUnlocked = before => { const now = unlockedIds(); return THEMES.filter(t => now.includes(t.id) && !before.includes(t.id)).map(t => t.name + ' theme'); };
@@ -9628,10 +9814,49 @@ function recordDaily() {
   x.lastDaily = today;
   putStats(x);
 }
+const SKIN_WAS = { frost: 'dive', ember: 'crt', royal: 'lantern', neon: 'arena', pocket: 'note' };
 function applySkin(id) {
+  id = SKIN_WAS[id] || id;
   if (!THEMES.some(t => t.id === id) || !unlockedIds().includes(id)) id = 'classic';
+  const was = document.documentElement.dataset.skin;
   document.documentElement.dataset.skin = id;
   store.set('wordfall-skin', id);
+  if (was !== id || !byId('tScene').childElementCount) byId('tScene').innerHTML = themeScene(id);
+}
+// Each theme's menu background, drawn behind the home screen and the menu pages. Classic keeps the sun and grid floor.
+function themeScene(id) {
+  const R = mulberry32(7), r = (a, b) => a + R() * (b - a), n = k => Array.from({ length: k }, (_, i) => i);
+  if (id === 'dive') {
+    const kr = c => `<svg width="44" height="24" viewBox="0 0 11 6" shape-rendering="crispEdges"><rect x="1" y="2" width="7" height="2" fill="${c}"/><rect x="3" y="1" width="4" height="1" fill="${c}"/><rect x="8" y="2" width="2" height="1" fill="${c}"/><rect x="7" y="2" width="1" height="1" fill="#07141f"/><rect x="0" y="3" width="1" height="2" fill="${c}"/><rect x="2" y="4" width="1" height="2" fill="#ffb3c4"/><rect x="4" y="4" width="1" height="2" fill="#ffb3c4"/><rect x="6" y="4" width="1" height="2" fill="#ffb3c4"/><rect x="9" y="0" width="1" height="2" fill="${c}"/></svg>`;
+    return `<div class="sc-sky"></div>${n(5).map(i => `<i class="sc-cloud" style="left:${8 + i * 21}%;top:${4 + (i % 3) * 5}%"></i>`).join('')}<div class="sc-sea"></div>`
+      + n(5).map(i => `<i class="sc-ray" style="left:${10 + i * 19}%"></i>`).join('') + '<div class="sc-wave"></div>'
+      + `<svg class="sc-boat" width="64" height="40" viewBox="0 0 16 10" shape-rendering="crispEdges"><rect x="7" y="0" width="1" height="6" fill="#2a2a2a"/><rect x="8" y="0" width="3" height="2" fill="#ff6f91"/><rect x="2" y="6" width="12" height="2" fill="#1d2a36"/><rect x="3" y="8" width="10" height="1" fill="#1d2a36"/></svg>`
+      + n(18).map(i => `<i class="sc-bub" style="left:${r(2, 98).toFixed(1)}%;animation-duration:${r(7, 14).toFixed(1)}s;animation-delay:-${r(0, 14).toFixed(1)}s"></i>`).join('')
+      + [['#ff6f91', 46], ['#ffa24a', 64], ['#ff6f91', 82]].map(([c, y], i) => `<span class="sc-krill" style="top:${y}%;animation-delay:-${i * 7}s;animation-duration:${22 + i * 5}s">${kr(c)}</span>`).join('');
+  }
+  if (id === 'arena') {
+    const col = side => `<div class="sc-crowd ${side}">${n(40).map(i => { const ko = R() < .1, hit = !ko && R() < .08;
+      return `<i class="${ko ? 'ko' : hit ? 'hit' : ''}" style="--h:${Math.round(r(15, 85))}%;animation-delay:-${r(0, 3).toFixed(1)}s"></i>`; }).join('')}</div>`;
+    return n(70).map(() => `<i class="sc-star" style="left:${r(0, 100).toFixed(1)}%;top:${r(0, 100).toFixed(1)}%;opacity:${r(.2, .9).toFixed(2)}"></i>`).join('')
+      + '<div class="sc-ring"></div><div class="sc-ring b"></div>' + col('l') + col('r');
+  }
+  if (id === 'note') {
+    const d = (x, y, w, h, path) => `<svg class="sc-doodle" style="left:${x};top:${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path d="${path}"/></svg>`;
+    return '<div class="sc-margin"></div>' + [14, 50, 86].map(y => `<i class="sc-hole" style="top:${y}%"></i>`).join('')
+      + d('3%', '88%', 50, 50, 'M25 5c8 6 10 18 6 30H19C15 23 17 11 25 5zM19 35l-6 8h8M31 35l6 8h-8')
+      + d('93%', '18%', 40, 40, 'M20 4l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z')
+      + d('46%', '94%', 90, 40, 'M5 30c20-20 40 10 60-8M58 14l8 8-10 4')
+      + d('94%', '70%', 44, 44, 'M6 22a16 16 0 1032 0a16 16 0 10-32 0M16 18h.1M28 18h.1M15 28c4 4 10 4 14 0');
+  }
+  if (id === 'crt') return '<div class="sc-pgrid"></div><div class="sc-scan"></div><div class="sc-vig"></div><div class="sc-bezel"></div>';
+  if (id === 'lantern') {
+    const L = [[6, 2, '#e0453a'], [17, 6, '#ff7a4a'], [29, 3, '#ffb04a'], [71, 3, '#e0453a'], [83, 6, '#ff7a4a'], [94, 2, '#e0453a']];
+    return `<div class="sc-moon"></div><svg class="sc-hills" viewBox="0 0 1200 320" preserveAspectRatio="none"><path d="M0 320V150l120-70 110 60 140-110 160 120 110-50 170 90 130-80 140 70 120-40v180z" fill="#1d2848"/><path d="M0 320V220l180-60 160 50 200-80 220 90 160-40 280 50v90z" fill="#27325a"/><path d="M0 320v-50l260-30 300 30 330-40 310 40v50z" fill="#30304f"/></svg>`
+      + '<svg class="sc-string" viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 8Q300 70 600 20T1200 12" stroke="#8a7a5a" stroke-width="2" fill="none"/></svg>'
+      + L.map(([x, y, c], i) => `<svg class="sc-lant" style="left:${x}%;top:${y}%;animation-delay:-${(i * .7).toFixed(1)}s" width="30" height="56" viewBox="0 0 30 56"><path d="M15 0v8" stroke="#8a7a5a" stroke-width="1.5"/><rect x="11" y="8" width="8" height="3" fill="#3a2a1a"/><ellipse cx="15" cy="27" rx="18" ry="20" fill="${c}" opacity=".14"/><rect x="2" y="11" width="26" height="32" rx="12" fill="${c}"/><path d="M4 19h22M4 27h22M4 35h22" stroke="#00000033" stroke-width="1.2"/><rect x="11" y="43" width="8" height="3" fill="#3a2a1a"/><path d="M15 46v8" stroke="${c}" stroke-width="2"/></svg>`).join('')
+      + n(12).map(i => `<i class="sc-petal" style="left:${r(10, 100).toFixed(1)}%;animation-duration:${r(10, 18).toFixed(1)}s;animation-delay:-${r(0, 18).toFixed(1)}s"></i>`).join('');
+  }
+  return '';
 }
 applySkin(store.get('wordfall-skin') || 'classic');
 /* ================= Letter tiles: shop & your letters ================= */
@@ -10345,11 +10570,11 @@ function renderShopPage() {
     if (!THEMES.some(t => t.id === shopPick.themes)) shopPick.themes = cur;
     main = `<div class="skins">${THEMES.map(t => { const ok = t.ok(x);
         return `<button class="skin${t.id === shopPick.themes ? ' on' : ''}" data-skin="${t.id}" data-id="${t.id}" type="button">
-        <span class="sw"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span><b>${t.name}</b>
+        ${themeThumb(t.id)}<b>${t.name}</b>
         <span class="sk-st">${ok ? (t.id === cur ? 'In use' : 'Unlocked') : t.price ? '💎 ' + n0(t.price) : '🔒 Locked'}</span></button>`; }).join('')}</div>`;
     const t = THEMES.find(q => q.id === shopPick.themes), ok = t.ok(x);
-    side = `<div class="sh-prev"><span class="tc-k">Board theme</span><span class="skin big" data-skin="${t.id}"><span class="sw"><i class="a"></i><i class="b"></i><i class="c"></i><i class="d"></i></span></span>
-      <b class="sh-pn">${t.name}</b><p class="set-note">${ok ? 'Changes the colours of the whole game.' : `Unlock it: ${esc(t.need)}${t.prog(x) ? ` (${esc(t.prog(x))})` : ''}.`}</p>
+    side = `<div class="sh-prev"><span class="tc-k">Board theme</span><span class="skin big" data-skin="${t.id}">${themeThumb(t.id)}</span>
+      <b class="sh-pn">${t.name}</b><p class="set-note">${ok ? `${esc(t.blurb)} Reskins the menus and recolours the game.` : `Unlock it: ${esc(t.need)}${t.prog(x) ? ` (${esc(t.prog(x))})` : ''}.`}</p>
       ${t.id === cur ? '<p class="set-note ok">✓ In use</p>' : ok ? '<button class="btn" id="shTheme" type="button">Use this theme</button>'
         : t.price ? `<button class="btn" id="shBuyTheme" type="button"${gems < t.price ? ' disabled' : ''}>Get · 💎 ${n0(t.price)}</button><p class="set-note">You have 💎 ${n0(gems)}.${gems < t.price ? ' Earn more in Quests.' : ''}</p>` : ''}</div>`;
   } else {
