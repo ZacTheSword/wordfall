@@ -2358,6 +2358,16 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .gm-lock[hidden]{display:none}
 .gm-desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.9em;flex:none;margin:0;font-size:14px;line-height:1.45;color:#dcd8f6}
 .gm-desc b{color:var(--mc);margin-right:10px;font:400 16px var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.gm-dmix{display:none}
+.gm-desc.rnd{display:flex;flex-direction:column;-webkit-line-clamp:unset}
+.gm-desc.rnd .gm-dtx{display:none}
+.gm-desc.rnd .gm-dmix{display:flex;flex-direction:column;gap:6px;min-height:0}
+.gm-dmh{font:600 12px/1.3 var(--f-ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gm-dmh b{font-size:14px;margin-right:8px}.gm-dmh b.gm-mixn{font:700 12px var(--f-ui);margin:0;color:var(--fg);text-transform:none;letter-spacing:0}
+.gm-dmix .gm-mix{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:2px}
+.gm-dmix .gm-mix::-webkit-scrollbar{display:none}
+.gm-dmix .gm-mx{flex:none;gap:6px;padding:4px 9px 4px 4px;font-size:12.5px;border-radius:8px}
+.gm-dmix .gm-mx .mi{width:24px;height:24px;border-radius:6px;font-size:12px}
 .gm-opts{flex:none;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 20px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid color-mix(in srgb,var(--mc) 30%,var(--line2))}
 .gm-ol{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;min-width:0}
 .gm-o{display:grid;gap:7px;min-width:0;transition:opacity .15s}
@@ -8774,6 +8784,8 @@ const GM_BLOCKS = {
 const gmTile = t => `<span class="rg-art gm-tl" aria-hidden="true">${rgArt([t]).replace(/^<div class="rg-row">|<\/div>$/g, '')}</span>`;
 // The details beside the picked card's well.
 const gmMixN = n => `${n} mode${n === 1 ? '' : 's'}`;
+const gmMixChips = () => MODE_KEYS.filter(q => !isSoon(q)).map(q => { const lk = !has(q), off = randOff.has(q);
+  return `<span class="gm-mx${lk ? ' lk' : off ? ' off' : ''}" data-mx="${q}" role="checkbox" aria-checked="${!lk && !off}"${lk ? ' aria-disabled="true"' : ''} tabindex="0" title="${esc(lk ? lockMsg(q) : off ? `${MODES[q].name} is left out. Click to put it back.` : `Click to leave ${MODES[q].name} out`)}"><i class="mi" data-i="${q}" aria-hidden="true"></i><span>${esc(QS_SHORT[q] || MODES[q].name)}</span></span>`; }).join('');
 // Random's details: clicking a mode leaves it out of the mix (or puts it back). At least one mode always stays in.
 function gmMixToggle(el) {
   const q = el.dataset.mx; if (!q || el.classList.contains('lk')) { nope(el); return; }
@@ -8781,8 +8793,8 @@ function gmMixToggle(el) {
   if (randOff.has(q)) randOff.delete(q); else randOff.add(q);
   store.set('wordfall-random-off', JSON.stringify([...randOff]));
   const off = randOff.has(q);
-  el.classList.toggle('off', off); el.setAttribute('aria-checked', String(!off));
-  el.title = off ? `${MODES[q].name} is left out. Click to put it back.` : `Click to leave ${MODES[q].name} out`;
+  document.querySelectorAll(`#modesPage .gm-mx[data-mx="${q}"]`).forEach(c => { c.classList.toggle('off', off); c.setAttribute('aria-checked', String(!off));
+    c.title = off ? `${MODES[q].name} is left out. Click to put it back.` : `Click to leave ${MODES[q].name} out`; });
   const n = randPool().length; document.querySelectorAll('.gm-mixn').forEach(b => setText(b, gmMixN(n)));
   sfx('blip');
   renderModesPage();
@@ -8793,8 +8805,7 @@ function gmMore(k) {
     : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces and bonus word for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
   if (k === 'random') { const pool = randPool();
     return `<span class="gm-mh">Random</span><span class="gm-mt">${esc(GM_TAG.random)}</span><span class="gm-md">${esc(RANDOM_DESC)}</span>
-    <span class="gm-bl"><span class="gm-bh">In the mix · <b class="gm-mixn">${gmMixN(pool.length)}</b><small>Click a mode to leave it out</small></span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${MODE_KEYS.filter(q => !isSoon(q)).map(q => { const lk = !has(q), off = randOff.has(q);
-      return `<span class="gm-mx${lk ? ' lk' : off ? ' off' : ''}" data-mx="${q}" role="checkbox" aria-checked="${!lk && !off}"${lk ? ' aria-disabled="true"' : ''} tabindex="0" title="${esc(lk ? lockMsg(q) : off ? `${MODES[q].name} is left out. Click to put it back.` : `Click to leave ${MODES[q].name} out`)}"><i class="mi" data-i="${q}" aria-hidden="true"></i><span>${esc(QS_SHORT[q] || MODES[q].name)}</span></span>`; }).join('')}</span></span>`; }
+    <span class="gm-bl"><span class="gm-bh">In the mix · <b class="gm-mixn">${gmMixN(pool.length)}</b><small>Click a mode to leave it out</small></span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${gmMixChips()}</span></span>`; }
   const bl = GM_BLOCKS[m] || [];
   return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}${k === 'ranked' ? '' : diffTag(m)}</span><span class="gm-md">${esc(desc)}</span>
     ${bl.length ? `<span class="gm-bl"><span class="gm-bh">${k === 'daily' ? `${esc(MODES[m].name)}: blocks and powers` : 'Blocks and powers'}</span>${bl.map(([t, n, d]) => `<span class="gm-br">${gmTile(t)}<span><b>${esc(n)}</b><em>${esc(d)}</em></span></span>`).join('')}</span>` : ''}`;
@@ -8878,9 +8889,13 @@ function renderModesPage(full) {
     if (lock) b.title = lockMsg(k); else b.removeAttribute('title');
   });
   const dv = dailyVariant(todayStr());
+  $('#gmDesc').classList.toggle('rnd', cur === 'random');
+  if (!$('#gmDesc')._mx) { const gd = $('#gmDesc'); gd._mx = true;
+    gd.addEventListener('click', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (m) gmMixToggle(m); });
+    gd.addEventListener('keydown', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gmMixToggle(m); } }); }
   $('#gmDesc').innerHTML = cur === 'ranked' ? '<b>Ranked</b>Rated matches against other players and ranked bots, with tiers to climb each season. Coming soon.'
     : cur === 'daily' ? `<b>Today's drop · ${esc(MODES[dv].name)}</b>The same board, pieces and bonus word for everyone today, so scores compare fairly on the leaderboard.`
-    : cur === 'random' ? `<b>Random</b>${RANDOM_DESC}`
+    : cur === 'random' ? `<span class="gm-dtx"><b>Random</b>${RANDOM_DESC}</span><span class="gm-dmix"><span class="gm-dmh"><b>Random</b>Tap a mode to leave it out · <b class="gm-mixn">${gmMixN(randPool().length)}</b> in</span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${gmMixChips()}</span></span>`
     : `<b>${esc(MODES[cur].name)}</b>${VDESC[cur] || ''}`;
   setText($('#gmNow'), cur === 'daily' ? "Today's drop · Solo" : cur === 'ranked' ? 'Ranked · coming soon' : `${cur === 'random' ? 'Random' : MODES[cur].name} · ${vs ? 'VS' : 'Solo'}`);
   // Options: Solo / VS (Today's drop and Ranked choose for you), bots for VS, a seed for your own games.
