@@ -7401,6 +7401,7 @@ const HQ_SVG = {
 const HQ_RING = '<svg class="hq-r" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" pathLength="100"/><circle class="fg" cx="18" cy="18" r="15.5" pathLength="100"/></svg>';
 const hqIcon = k => `<svg class="hq-ic" viewBox="0 0 16 16" aria-hidden="true">${HQ_SVG[k] || ''}</svg>`;
 const HQ_SLOTS = 8;
+const HQ_NEAR = 3;   // solo: blocks away a coming hazard first shows on the board
 let hqSig = '';
 // Battles always; solo whenever its hazards are on (not in the tutorial, which keeps its own words).
 function hqOn() { return !!game && !!game.me && ((versusMode() && game.variant !== 'puzzle') || (!!game.me.hazards && !game.tut)); }
@@ -7420,8 +7421,9 @@ function hqTick() {
   if (!panel || !panel.classList.contains('q') || !game || !game.me) return;
   const B = game.me, live = B.phase !== 'over' && !game.over, inc = live ? B.incoming : [];
   const rush = live ? (B.rush > 0 ? B.rush : B.rushSoft) : 0, st = live ? B.queue.find(p => p.stretched) : null, pend = live ? B.pending.stones : 0;
-  // Solo: after what's already on its way, the slots fill with the hazards still to come on the block beat.
-  const solo = !!B.hazards, plan = solo && live ? hqPlan(B, Math.max(0, HQ_SLOTS - inc.length)) : [];
+  // Solo: after what's already on its way, a hazard still to come on the block beat shows up once it's
+  // HQ_NEAR blocks away or closer (any further ahead was too much to look at).
+  const solo = !!B.hazards, plan = solo && live ? hqPlan(B, Math.max(0, HQ_SLOTS - inc.length)).filter(pl => pl.left <= HQ_NEAR) : [];
   const sig = inc.map(it => it.kind + it.n).join(',') + '|' + pend + '|' + (rush > 0) + '|' + (st ? (st.cracked ? 'c' : 's') : '')
     + (solo ? `|${B.dropped},${B.hazardAt},${B.hazardIdx},${B.hzLevel}` : '');
   const grid = byId('hqGrid'), fx = byId('hqFx');
@@ -7433,7 +7435,7 @@ function hqTick() {
       const j = i - inc.length, pl = plan[j];
       if (!pl) return '<i class="hq-s"></i>';
       // A planned hazard: its ring closes block by block as it comes due.
-      const k = Math.max(0, Math.min(1, 1 - pl.left / (gap * (j + 1))));
+      const k = Math.max(0, Math.min(1, 1 - pl.left / (HQ_NEAR + 1)));
       return `<i class="hq-s on plan o-${pl.kind}${!inc.length && j === 0 ? ' head' : ''}${pl.left <= 2 ? ' near' : ''}" title="${esc(`${attackLabel(pl.kind, pl.n)} in ${pl.left} block${pl.left > 1 ? 's' : ''}`)}">${HQ_RING.replace('class="fg"', `class="fg" style="stroke-dashoffset:${(100 * (1 - k)).toFixed(1)}"`)}${hqIcon(pl.kind)}${pl.kind === 'stones' ? `<b class="hq-n">${pl.n}</b>` : ''}<small class="hq-t">${pl.left} blk</small></i>`;
     }).join('');
     fx.innerHTML = `<span class="hq-e o-stones${pend ? ' on' : ''}" title="Stones that land after your next drop">${hqIcon('stones')}<small>${pend ? pend + (pend > 1 ? ' stones' : ' stone') : 'Stones'}</small></span>`
