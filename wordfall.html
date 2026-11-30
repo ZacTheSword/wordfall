@@ -162,6 +162,8 @@ body.solo .vs-only{display:none!important}
 .bolts .spark{position:absolute;width:3px;height:9px;margin:-4px 0 0 -1px;border-radius:2px;background:#fff;box-shadow:0 0 6px #6fe3ff,0 0 10px #b06bff;transform:rotate(var(--a)) translateY(0);animation:spark .5s ease-out forwards}
 @keyframes spark{to{transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scaleY(.4);opacity:0}}
 .c.stone.zap{z-index:3;animation:stonezap .75s ease-out}
+/* Overtime bedrock: darker and heavier than stone; no word crumbles it */
+.c.stone.bed{background:#1d2133;background-image:linear-gradient(#ffffff0d,#0000 40%),repeating-linear-gradient(45deg,transparent 0 4px,#0000004d 4px 5px),repeating-linear-gradient(-45deg,transparent 0 4px,#0000004d 4px 5px);box-shadow:inset 0 2px 0 #ffffff1f,inset 0 -4px 0 #0009,inset 0 0 0 1px #00000080}
 /* Puzzle Box's stones: solid carved blocks that stand on the floor; the cells of one shape join into one piece. */
 .c.stone.rock{--rk:#6d6791;--it:inset 0 2px 0 #ffffff33;--ib:inset 0 -3px 0 #0000005c;--xe:0 0 #0000;--xs:0 0 #0000;border-radius:5px;background-color:var(--rk);
   background-image:linear-gradient(160deg,#ffffff1a,transparent 55%),radial-gradient(ellipse at 70% 72%,#0000001f 0 18%,transparent 30%);
@@ -3834,6 +3836,7 @@ const FULL_POINTS = 600, V_PER_LETTER = 25;
 const MATCH_MS = 480000;          // battles (not Puzzle Box): 8 minutes, then overtime at top speed until someone wins
 const RISE_AT = [240000, 420000]; // ...with stone rising under everyone at 4:00 and 7:00
 const RISE_ROWS = [1, 2];          // rows that rise at each: one at halftime, two in the last minute
+const OT_RISE_MS = 30000;         // ...and in overtime, a row of bedrock every 30s until the match is decided
 const QUEUE_GAP_MS = 1500;        // queued attacks land one by one, this far apart
 const ORB_EVERY = 5;
 const L_CHANCE = 0.12;
@@ -4817,7 +4820,7 @@ class Board {
     let crumbled = 0;
     for (const [x, y] of cells) for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
       const nx = x + dx, ny = y + dy;
-      if (nx >= 0 && nx < COLS && ny >= 0 && ny < ROWS && this.grid[ny][nx]?.stone && !this.grid[ny][nx].dig && !rm.has(nx + ',' + ny)) { rm.add(nx + ',' + ny); crumbled++; }
+      if (nx >= 0 && nx < COLS && ny >= 0 && ny < ROWS && this.grid[ny][nx]?.stone && !this.grid[ny][nx].dig && !this.grid[ny][nx].bed && !rm.has(nx + ',' + ny)) { rm.add(nx + ',' + ny); crumbled++; }
     }
     for (const k of rm) { const [x, y] = k.split(',').map(Number); this.grid[y][x] = null; }
     for (let x = 0; x < COLS; x++) {
@@ -5575,10 +5578,11 @@ class Board {
     this.h('toast', `🛡 Blocked ${parts.join(' + ')}`, 'o');
   }
   // Clear power: wipe the bottom row for no points; everything above drops one row.
-  riseStone() { if (this.phase !== 'over') this.riseQ++; }
+  // bed: overtime's bedrock, which no word crumbles and Clear can't lift.
+  riseStone(bed) { if (this.phase !== 'over') { this.riseQ++; (this.riseKind || (this.riseKind = [])).push(!!bed); } }
   doRise() {
-    const top = this.grid.shift();
-    const row = Array.from({ length: COLS }, () => this.variant === 'dig' ? digRock(this) : { stone: true, ch: '', id: this.uid++ });
+    const top = this.grid.shift(), bed = !!(this.riseKind && this.riseKind.shift());
+    const row = Array.from({ length: COLS }, () => this.variant === 'dig' && !bed ? digRock(this) : bed ? { stone: true, bed: true, ch: '', id: this.uid++ } : { stone: true, ch: '', id: this.uid++ });
     this.grid.push(row);
     this.banked = this.banked.filter(h => h.y > 0);
     for (const h of this.banked) { h.y--; h.cells = h.cells.map(([x, y]) => [x, y - 1]); }
@@ -5593,6 +5597,7 @@ class Board {
     if (this.power !== 'clear' || this.phase !== 'play' || this.powerCool() > 0) return false;
     const y0 = ROWS - 1;
     if (!this.grid[y0].some(Boolean)) { this.h('toast', 'Bottom row is already empty', ''); return false; }
+    if (this.grid[y0].some(c => c && c.bed)) { this.h('toast', 'Bedrock can’t be cleared', ''); return false; }
     this.spendPower('clear');
     if (this.variant === 'dig') this.digClearPay(this.grid[y0]);
     this.banked = this.banked.filter(h => h.y !== y0);
@@ -5842,9 +5847,11 @@ const BOT_LEVELS = {
   // Bots play by keys like you do: a press every `key` ms to rotate or start a step, then held steps every `rep` ms
   // (like holding an arrow), and a row every `soft` ms holding down.
   // Only one piece in `instant` (Hard 3, Normal 6) may be hard-dropped straight to its spot (0: never).
-  easy:   { label: 'Easy',   think: 2600, pick: 12, clear: 0,   attackDelay: 3500, blunder: 0.3,  look: 0, hold: 0,   smart: false, key: 190, rep: 70, soft: 90, instant: 0 },
-  normal: { label: 'Normal', think: 1600, pick: 4,  clear: 0.6, attackDelay: 2200, blunder: 0.08, look: 0, hold: 0.6, smart: true,  key: 120, rep: 50, soft: 60, instant: 6 },
-  hard:   { label: 'Hard',   think: 950,  pick: 2,  clear: 1,   attackDelay: 1300, blunder: 0,    look: 4, hold: 1,   smart: true,  key: 80,  rep: 35, soft: 40, instant: 3 },
+  // Speed gets to them like it does to you: a smarter bot thinks faster as drops speed up, but never under `rush` of
+  // its usual time, and `panic` is the chance at top speed that it fumbles a piece into a worse spot.
+  easy:   { label: 'Easy',   think: 2600, pick: 12, clear: 0,   attackDelay: 3500, blunder: 0.3,  look: 0, hold: 0,   smart: false, key: 190, rep: 70, soft: 90, instant: 0, rush: 1,    panic: 0.3 },
+  normal: { label: 'Normal', think: 1600, pick: 4,  clear: 0.6, attackDelay: 2200, blunder: 0.08, look: 0, hold: 0.6, smart: true,  key: 120, rep: 50, soft: 60, instant: 6, rush: 0.5,  panic: 0.25 },
+  hard:   { label: 'Hard',   think: 950,  pick: 2,  clear: 1,   attackDelay: 1300, blunder: 0,    look: 4, hold: 1,   smart: true,  key: 80,  rep: 35, soft: 40, instant: 3, rush: 0.55, panic: 0.18 },
 };
 let botLevel = store.get('wordfall-bot') || 'normal';
 if (!BOT_LEVELS[botLevel]) botLevel = 'normal';
@@ -6473,8 +6480,9 @@ function botStep(b, dt) {
   if (ctl.piece !== B.cur) {
     ctl.piece = B.cur; ctl.keys = null;
     ctl.wait = lvl.think * (0.7 + Math.random() * 0.6);
-    // At high speed a smarter bot decides faster, so the piece doesn't land before it has made up its mind.
-    if (lvl.smart) ctl.wait = Math.min(ctl.wait, B.interval() * ROWS * 0.45);
+    // At high speed a smarter bot decides faster, but only so much faster: near top speed it may still be making up
+    // its mind as the piece comes down, like a player.
+    if (lvl.smart) ctl.wait = Math.max(Math.min(ctl.wait, B.interval() * ROWS * 0.45), lvl.think * lvl.rush);
     const h = stackHeight(B.grid), floorStones = B.grid[ROWS - 1].filter(c => c && c.stone).length;
     if (B.power === 'clear' && (h >= (lvl.smart ? 8 : 7) || (lvl.smart && h >= 5 && floorStones >= 3)) && Math.random() < lvl.clear) {
       if (B.useClear()) B.lastEvent = '⌫ cleared its bottom row';
@@ -6499,8 +6507,10 @@ function botStep(b, dt) {
         if (l2.length && l2[0].value > list[0].value + 30) { ctl.held = B.placed; B.holdPiece(); ctl.piece = null; ctl.plan = null; return; }
       }
     }
-    // Easier bots sometimes just drop the piece wherever.
-    const pool = Math.random() < lvl.blunder ? list.length : Math.min(lvl.pick, list.length);
+    // Easier bots sometimes just drop the piece wherever, and any bot can fumble at speed: from halfway up the speed
+    // ladder, a growing chance (lvl.panic at top speed) that it settles for one of its dozen or so best-looking spots.
+    const fast = Math.max(0, Math.min(1, (B.rung() - TOP_RUNG / 2) / (TOP_RUNG / 2)));
+    const pool = Math.random() < lvl.blunder ? list.length : Math.random() < lvl.panic * fast ? Math.min(12, list.length) : Math.min(lvl.pick, list.length);
     ctl.plan = list[Math.floor(Math.random() * pool)] || null;
   }
   ctl.wait -= dt;
@@ -6653,12 +6663,23 @@ function updateRise() {
     else announce('LAST MINUTE', 'Two more rows of stone rise · drops speed up · overtime at 8:00', 'rise');
   }
 }
+// Overtime: a row of bedrock (no word crumbles it, Clear can't lift it) rises under everyone still playing every 30s,
+// so the box keeps shrinking and every match ends.
+function updateOvertimeRise() {
+  if (!versusMode() || !game.overtime || game.over || game.counting || game.variant === 'puzzle' || !game.roundEndAt) return;
+  const due = Math.floor((performance.now() - game.roundEndAt) / OT_RISE_MS);
+  if (due <= (game.otRisen || 0)) return;
+  game.otRisen = due;
+  if (game.me.phase !== 'over') game.me.riseStone(true);
+  for (const b of game.bots) if (b.board.phase !== 'over') b.board.riseStone(true);
+  if (game.me.phase !== 'over') { toast('Overtime · a row of bedrock rises', 'bad'); sfx('hazard'); }
+}
 // 8:00: overtime. Everyone still playing goes to top speed until the match is decided.
 function startOvertime() {
   game.overtime = true;
   game.me.overtime = true;
   for (const b of game.bots) b.board.overtime = true;
-  if (game.me.phase !== 'over') { announce('OVERTIME', 'Top speed until someone wins', 'haz'); sfx('hazard'); }
+  if (game.me.phase !== 'over') { announce('OVERTIME', 'Top speed · a row of bedrock rises every 30s until someone wins', 'haz'); sfx('hazard'); }
 }
 function updateFinale() {
   if (!versusMode() || game.over || game.counting || game.finale || game.variant === 'puzzle') return;
@@ -6760,7 +6781,7 @@ const TUTS = {
     name: 'Vs bot', icon: '🤖', desc: 'A slow duel against an easy bot: attacks, blocking and the clock.',
     variant: 'classic', versus: true, script: ['ca', 'ts'],
     steps: [
-      { t: 'Your rival', b: 'The board on the right is your rival’s. Whoever has the <b>highest score</b> wins. After 8 minutes it’s overtime: top speed until the match is decided. Topping out ends your run in a real match; here your board just clears.' },
+      { t: 'Your rival', b: 'The board on the right is your rival’s. Whoever has the <b>highest score</b> wins. After 8 minutes it’s overtime: top speed, and a row of bedrock rises every 30 seconds until the match is decided. Topping out ends your run in a real match; here your board just clears.' },
       { t: 'Take the lead', b: 'Drop <b>CA</b> and <b>TS</b> along the bottom to bank <b>CATS</b>, or score any word.', tgt: cells(11, [0, 1, 2, 3]), done: (B, s0) => B.score > s0.score || B.banked.length > s0.banked },
       { t: 'Powers attack', b: 'In versus, every glowing power letter you score also fires an attack at your target, taking turns: <span class="orbkey o-stretch">⇲</span> a stretched piece, <span class="orbkey o-stones">▦</span> stones, <span class="orbkey o-speed">⚡</span> fast drops.', done: (B, s0) => (game.tut.sent || 0) > s0.sent },
       { t: 'Incoming!', b: 'Your rival just sent you <b>stones</b>. They wait in the red meter beside your board for 3 seconds: score any word to block them.', enter: () => { const b = game.bots[0]; if (b) deliver({ kind: 'me' }, 'stones', 2, { id: b.id, name: b.name, kind: 'bot' }); }, done: (B, s0, ms) => ms > 4000 && !B.incoming.length },
@@ -7093,6 +7114,7 @@ function render(now) {
         else if (c.stone) {
           const z = B.zap && B.zap.get(k);
           cls = z && now < z ? 'c' : z && now < z + ZAP_MS ? 'c stone zap' : 'c stone';
+          if (c.bed && cls !== 'c') cls += ' bed';
           if (c.rubble && cls !== 'c') cls += ' rubble';
         }
         else if (B.fx && B.fx.keys.has(k)) cls = `c tile ${B.fx.cls}`;
@@ -8519,7 +8541,7 @@ const HOWTO_HTML = `
       <li><b>Every 10 blocks you place, the game gets 1.25× faster</b> (Slow’s first three speed-ups take 20), up to about ×9.3. Once you’re past Normal’s starting speed, <b>word points go up</b> with each speed-up, up to 3 times as much at the top. The Speed and Points chips under your score show where you are.</li>
       <li><b>Incoming attacks queue in the meter</b> beside your board: the first lands after 3 seconds, the rest one by one after it. Score any word to block them: bigger words block more.</li>
       <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target. In battles, <b>long words hit hardest</b>: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two.</li>
-      <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Battles run 8 minutes, then go to <b>overtime</b>: top speed until the match is decided. At 4:00 a row of stone rises under everyone still playing, and two more at 7:00. There are no hazards of their own: every attack comes from another player. In the last minute before overtime, or when only two are left, everything speeds up. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
+      <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Battles run 8 minutes, then go to <b>overtime</b>: top speed, and a row of bedrock (no word breaks it, Clear can’t lift it) rises every 30 seconds until the match is decided. At 4:00 a row of stone rises under everyone still playing, and two more at 7:00. There are no hazards of their own: every attack comes from another player. In the last minute before overtime, or when only two are left, everything speeds up. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
       <li><b>⭐ Word of the day:</b> every game shows a six-letter bonus word above the board (Today's drop shares one word for everyone; practice and battles roll a random one). Spell it across (it fills the whole row, so it clears too) or down and your <b>final score doubles</b>.</li>
       <li><b>History</b> on the menu keeps your last 50 games with their stats (Runs) and every word you've ever scored (Wordstistics).</li>
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
@@ -16075,7 +16097,7 @@ function frame(t) {
     if (game.me.phase !== 'over') { holdTick(dt); game.me.tick(dt); }
     for (const b of game.bots) if (!game.over && b.board.phase !== 'over') { b.board.tick(dt); botStep(b, dt); }
     if (game.tut) tutTick(); else if (!coachEl.hidden) { coachEl.hidden = true; document.body.classList.remove('tutoring'); }
-    if (versusMode() && !game.over) { vsTick(t); tlSample(false); updateRise(); updateFinale(); broadcastBots(false); checkBattleEnd(); }
+    if (versusMode() && !game.over) { vsTick(t); tlSample(false); updateRise(); updateOvertimeRise(); updateFinale(); broadcastBots(false); checkBattleEnd(); }
     else if (!game.over && !game.tut) tlSample(false);
   }
   musicTick();
