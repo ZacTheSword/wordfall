@@ -4045,7 +4045,8 @@ const ORB = {
   freeze:  { icon: '', name: 'Freeze', what: 'Freeze the clock for 6s' },   // Blitz (its icon is drawn in CSS)
 };
 const POWERS = ['clear', 'scramble', 'ignite', 'freeze'];   // you can hold one of these at a time
-const attackLabel = (k, n) => k === 'stones' ? `${n} stone${n > 1 ? 's' : ''}` : k === 'stretch' ? 'a stretched piece' : `${RUSH_MS / 1000}s of fast drops`;
+// soft: the battle's first 2 minutes, when a speed-up gives half the extra speed for SOFT_RUSH_MS.
+const attackLabel = (k, n, soft) => k === 'stones' ? `${n} stone${n > 1 ? 's' : ''}` : k === 'stretch' ? 'a stretched piece' : soft ? `${SOFT_RUSH_MS / 1000}s of faster drops` : `${RUSH_MS / 1000}s of fast drops`;
 /* Dominoes are real English letter pairs, weighted by how often they appear in words. */
 const PAIRS = {
   th:36, he:31, in:24, er:21, an:20, re:19, on:18, at:15, en:15, nd:12, ti:13, es:13, or:13, te:12, ed:12,
@@ -7271,7 +7272,7 @@ function updatePanels() {
 function renderIncoming() {
   const B = game.me, inc = [];
   let eta = 0;
-  if (B.phase !== 'over') for (const it of B.incoming) { eta += it.t; inc.push(`${ORB[it.kind].icon} ${attackLabel(it.kind, it.n)} in ${Math.max(1, Math.ceil(eta / 1000))}s`); }
+  if (B.phase !== 'over') for (const it of B.incoming) { eta += it.t; inc.push(`${ORB[it.kind].icon} ${attackLabel(it.kind, it.n, B.attacks && B.elapsed < SOFT_MS)} in ${Math.max(1, Math.ceil(eta / 1000))}s`); }
   if (B.pending.stones) inc.push(`▦ ${B.pending.stones} stone${B.pending.stones > 1 ? 's' : ''} land after your next drop`);
   if (B.queue.some(p => p.stretched)) inc.push(B.queue.some(p => p.cracked) ? '⇲ A stretched piece is coming (its extra letter is cracked)' : '⇲ A stretched piece is coming');
   if (B.rush > 0) inc.push(`⚡ Sped up for ${Math.ceil(B.rush / 1000)}s`);
@@ -15971,6 +15972,6 @@ if (chal) setTimeout(chalBoot, 400);
 
 /* Test hook for automated checks. Only on this computer (localhost or a file), never on the website or claude.ai,
    where it would let anyone set their level, score or saved data from the console. */
-if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, spell: SPELL, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, DIVE, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList };
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, spell: SPELL, botStep, BOT_LEVELS, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, DIVE, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList };
 })();
 </script>
