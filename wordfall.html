@@ -529,6 +529,12 @@ body:not(.rot) .rot-only{display:none}
 .c.tile.ice::before{content:'❄';position:absolute;top:1px;right:3px;font-size:.42em;line-height:1;color:#0a6fa8;opacity:.9;text-shadow:0 0 3px #fff}
 .mini i.ice{box-shadow:inset 0 -3px 0 #2f9fd6,0 0 0 1.5px #38c6ff,0 0 8px #5fd4ffaa}
 @keyframes iceGlint{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18) saturate(1.2)}}
+.c.tile.crt,i.crt{position:relative}
+.c.tile.crt::after,i.crt::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23140f26' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3 L13 12 L10 19 L16 27'/%3E%3C/svg%3E") center/100% 100% no-repeat;opacity:.6}
+.c.tile.crt.cr1::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23140f26' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3 L13 12 L10 19 L16 27 M34 5 L27 13 L30 21 M13 12 L19 14'/%3E%3C/svg%3E");opacity:.7}
+.c.tile.crt.cr2::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%23140f26' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3 L13 12 L10 19 L16 27 M34 5 L27 13 L30 21 M13 12 L19 14 M16 27 L21 37 M10 19 L3 23 M30 21 L37 27 M27 13 L21 9 M19 14 L24 22 L30 21'/%3E%3C/svg%3E");opacity:.85}
+.c.tile.crt.cr2{animation:crtShake 1.4s ease-in-out infinite}
+@keyframes crtShake{0%,86%,100%{transform:none}90%{transform:translateX(-1px)}94%{transform:translateX(1px)}}
 .c.tile.ice.cracked{background:linear-gradient(115deg,transparent 44%,#ffffffee 45%,transparent 48%),linear-gradient(40deg,transparent 52%,#4f97bdcc 53%,transparent 56%),linear-gradient(160deg,#e6f7ff 0%,#a9dcf7 55%,#7cc4ea 100%)}
 .c.cur.ice{box-shadow:inset 0 -4px 0 #2f9fd6,0 0 0 2px #38c6ff,0 0 16px 1px #5fd4ffcc}
 .c.snowy::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:var(--snow);background:radial-gradient(circle at 28% 30%,#fff 0 14%,transparent 16%),radial-gradient(circle at 70% 62%,#fff 0 12%,transparent 14%),linear-gradient(#fbfdff,#dcecfb)}
@@ -3794,6 +3800,8 @@ const ORB_EVERY = 5;
 const L_CHANCE = 0.12;
 const RUSH_MS = 12000;
 const SOFT_MS = 120000;         // battles: attacks land at half strength for this long
+const SOFT_RUSH_MS = 10000;     // ...where a speed-up gives half its extra speed, for this long
+const CRACK_HOLD = 3;           // a cracked tile breaks once this many letters are stacked on it
 // Rot & Thaw: the seasons turn. Summer first, then a blizzard, round and round.
 const ROT_SUMMER_MS = 40000;      // summer: speeds up as it goes
 const ROT_WINTER_MS = 40000;      // winter (blizzard): slow drops, ice letters, snow
@@ -4426,7 +4434,7 @@ class Board {
       hazards: !!hazards, attacks: !!attacks, overtime: false, dropped: 0, hazardIdx: 0, hazardAt: HAZARD_TIERS[0].every, hzLevel: 0, groundTotal: 0, lowY: -99, incoming: [], finale: false,
       orbKinds, hooks: hooks || {}, lastEvent: '',
       // Bots play at any speed without feeling it, so they get no speed multiplier. orbEvery: pieces between power letters.
-      isBot: !!bot, orbEvery: +orbEvery > 0 ? +orbEvery : ORB_EVERY, soft: { stones: 0.5, stretch: 0.5 }, softTold: false,
+      isBot: !!bot, orbEvery: +orbEvery > 0 ? +orbEvery : ORB_EVERY, soft: { stones: 0.5 }, softTold: false, stretchN: 0, rushSoft: 0,
       variant: VARIANTS[variant] ? variant : 'classic', season: 'summer', keepCur: false,
       wotd: typeof wotd === 'string' ? wotd : null, wotdX: 1, wotdHit: false, lastPowerAt: -1e9, run: newRun(),
       // Tutorials: slower drops, shorter seasons, and a fixed opening set of letter pairs.
@@ -4532,11 +4540,12 @@ class Board {
     return p;
   }
   // Stretch attack: a pair becomes a 3-long bar, an L becomes a 4-cell L. One extra hard letter.
-  makeStretch(p) {
+  makeStretch(p, crack) {
     const ord = readOrder(p.b);
     const orbAt = ord.findIndex(o => o.orb), orb = orbAt >= 0 ? ord[orbAt].orb : null;
     const s = this.makePiece(p.type === 'L' ? 'L4' : 'I3', ord.map(o => o.ch).concat(this.hardLetters(1)));
     if (orb) readOrder(s.b)[orbAt].orb = orb;
+    if (crack) { const ex = readOrder(s.b)[ord.length]; if (ex) ex.crk = true; s.cracked = true; }
     s.stretched = true;
     return s;
   }
@@ -4573,7 +4582,7 @@ class Board {
     });
   }
   fits(b, px, py) { return fitsOn(this.grid, b, px, py); }
-  cellsOf(p, py = p.py) { return p.b.map(o => ({ x: p.px + o.x, y: py + o.y, ch: o.ch, orb: o.orb, ice: o.ice, wild: o.wild, bomb: o.bomb, tm: o.tm })); }
+  cellsOf(p, py = p.py) { return p.b.map(o => ({ x: p.px + o.x, y: py + o.y, ch: o.ch, orb: o.orb, ice: o.ice, wild: o.wild, bomb: o.bomb, tm: o.tm, crk: o.crk })); }
   grounded() { return !this.fits(this.cur.b, this.cur.px, this.cur.py + 1); }
   ensureIce(p) {
     if (!p || this.variant !== 'rot' || this.season !== 'winter' || p.b.some(o => o.ice)) return;
@@ -4642,7 +4651,7 @@ class Board {
     for (const c of this.cellsOf(p)) {
       if (c.y < 0) { over = true; continue; }
       this.grid[c.y][c.x] = { ch: c.ch, k: p.type, id: this.uid++, orb: c.orb || null, ice: !!c.ice, ember: !!p.fire, fresh: this.variant === 'rot' && this.season === 'winter',
-        ...(c.wild ? { wild: true } : {}), ...(c.bomb ? { bomb: true } : {}), ...(c.tm ? { tm: true } : {}) };
+        ...(c.wild ? { wild: true } : {}), ...(c.bomb ? { bomb: true } : {}), ...(c.tm ? { tm: true } : {}), ...(c.crk ? { crk: true, crkN: 0 } : {}) };
     }
     this.cur = null; this.canHold = true;
     if (over) { this.end(); return; }
@@ -4659,6 +4668,7 @@ class Board {
       this.meltNearEmbers();
       this.checkIce();
     }
+    if (this.grid.some(r => r.some(c => c && c.crk))) this.checkCracks();
     this.chain = 0;
     const r0 = this.rung();
     this.placed++;
@@ -4728,7 +4738,10 @@ class Board {
     if (this.finale && this.variant !== 'puzzle') base = cap(base, 80, 0.6);
     if (this.variant === 'rot') base = cap(base, 80, this.seasonPace());
     if (this.variant === 'chaos' && this.chaosOn('hyper')) base *= 0.5;
-    return Math.max(45, this.rush > 0 ? cap(base, 70, 0.4) : base);
+    if (this.rush > 0) return Math.max(45, cap(base, 70, 0.4));
+    // A softened speed-up: half the extra speed (speed is 1 / interval, so average the two speeds).
+    if (this.rushSoft > 0) { const fast = cap(base, 70, 0.4); return Math.max(45, 2 / (1 / base + 1 / fast)); }
+    return Math.max(45, base);
   }
   multTag() { const x = this.multX() * this.modeX(); return Math.abs(x - 1) > 1e-9 ? `  (pts ${fmtX(x)})` : ''; }
   noteWord(w) { if (w.length > this.longest.length) this.longest = w; }
@@ -5387,6 +5400,25 @@ class Board {
     this.h('changed');
     return true;
   }
+  // A cracked tile (from a stretch attack) scores like any letter, but it breaks once CRACK_HOLD letters are stacked on
+  // it; the letters above it drop one row.
+  checkCracks() {
+    for (let x = 0; x < COLS; x++) for (let y = ROWS - 1; y >= 0; y--) {
+      const c = this.grid[y][x];
+      if (!c || !c.crk) continue;
+      let above = 0;
+      for (let k = y - 1; k >= 0 && this.grid[k][x]; k--) above++;
+      c.crkN = Math.min(CRACK_HOLD - 1, above);
+      if (above < CRACK_HOLD) continue;
+      for (let k = y; k > y - above; k--) this.grid[k][x] = this.grid[k - 1][x];
+      this.grid[y - above][x] = null;
+      this.pulse = null;
+      this.h('crackBreak', [[x, y]]);
+      this.h('toast', 'A cracked tile broke', 'o');
+      this.checkCracks();
+      return;
+    }
+  }
   // Ice can hold one letter on top. Stack a second on it and it shatters.
   checkIce() {
     const broke = [];
@@ -5452,24 +5484,35 @@ class Board {
   // INCOMING_MS, the rest one by one after it.
   receive(kind, n) {
     if (this.phase === 'over' || this.incoming.length >= 8) return;
-    // Battles start gently: for the first 2 minutes attacks land at half strength (half the stones, every other
-    // stretch, and speed-ups last half as long; see apply).
-    if (this.attacks && this.elapsed < SOFT_MS && (kind === 'stones' || kind === 'stretch')) {
-      const sf = this.soft;
-      sf[kind] += (kind === 'stones' ? Math.max(1, n || 1) : 1) / 2;
-      const got = Math.floor(sf[kind]); sf[kind] -= got;
+    // Battles start gently: for the first 2 minutes attacks land at half strength (half the stones; stretches
+    // and speed-ups are softened when they land, see apply).
+    if (this.attacks && this.elapsed < SOFT_MS) {
       if (!this.softTold) { this.softTold = true; this.h('toast', 'Attacks land at half strength for the first 2 minutes', 'o'); }
-      if (!got) { this.h('changed'); return; }
-      if (kind === 'stones') n = got;
+      if (kind === 'stones') {
+        this.soft.stones += Math.max(1, n || 1) / 2;
+        const got = Math.floor(this.soft.stones); this.soft.stones -= got;
+        if (!got) { this.h('changed'); return; }
+        n = got;
+      }
     }
     this.incoming.push({ kind, n: Math.max(1, n || 1), t: this.incoming.length ? QUEUE_GAP_MS : INCOMING_MS });
     this.h('changed');
   }
   apply(kind, n) {
     if (kind === 'stones') this.pending.stones = Math.min(8, this.pending.stones + (n || 1));
-    if (kind === 'stretch') { const i = this.queue.findIndex(p => !p.stretched); if (i >= 0) this.queue[i] = this.makeStretch(this.queue[i]); this.h('toast', '⇲ Your next piece is stretched', 'bad'); }
-    if (kind === 'speed') { const ms = this.attacks && this.elapsed < SOFT_MS ? RUSH_MS / 2 : RUSH_MS;
-      this.rush = Math.min(30000, this.rush + ms); this.h('toast', `⚡ Fast drops for ${ms / 1000}s`, 'bad'); }
+    if (kind === 'stretch') {
+      // Battles: in the first 2 minutes every stretch's extra letter is a cracked tile (it breaks once letters stack
+      // on it); after that, every other one is.
+      const crack = this.attacks && (this.elapsed < SOFT_MS || this.stretchN++ % 2 === 1);
+      const i = this.queue.findIndex(p => !p.stretched);
+      if (i >= 0) this.queue[i] = this.makeStretch(this.queue[i], crack);
+      this.h('toast', crack ? `⇲ Your next piece is stretched · its extra letter is cracked and breaks once ${CRACK_HOLD} letters stack on it` : '⇲ Your next piece is stretched', 'bad');
+    }
+    if (kind === 'speed') {
+      // Battles' first 2 minutes: half the extra speed, for 10s.
+      if (this.attacks && this.elapsed < SOFT_MS) { this.rushSoft = Math.min(30000, this.rushSoft + SOFT_RUSH_MS); this.h('toast', `⚡ Faster drops for ${SOFT_RUSH_MS / 1000}s (half strength)`, 'bad'); }
+      else { this.rush = Math.min(30000, this.rush + RUSH_MS); this.h('toast', `⚡ Fast drops for ${RUSH_MS / 1000}s`, 'bad'); }
+    }
     this.h('changed');
   }
   // Every scoring word blocks incoming attacks: 1 point of power per stone, 2 for a stretch or speed-up.
@@ -5574,6 +5617,7 @@ class Board {
       // Puzzle Box: the clock runs out (between drops, so the last word still counts).
       if (this.timeLimit && this.elapsed >= this.timeLimit && this.phase === 'play') { this.timeUp = true; this.end(); return; }
       if (this.rush > 0) { this.rush = Math.max(0, this.rush - dt); if (!this.rush) this.h('changed'); }
+      if (this.rushSoft > 0) { this.rushSoft = Math.max(0, this.rushSoft - dt); if (!this.rushSoft) this.h('changed'); }
       if (this.riseQ && this.phase === 'play') { this.riseQ--; this.doRise(); if (this.phase === 'over') return; }
       if (this.incoming.length && !this.holdInc) {
         this.incoming[0].t -= dt;
@@ -6957,7 +7001,7 @@ function render(now) {
       let cls = 'c', txt = '', o = '';
       if (cur.has(k)) {
         const cc = cur.get(k); txt = cc.wild ? '★' : cc.ch;
-        cls = `c tile cur k-${B.cur.type}` + (cc.bomb ? ' orb o-bomb' : cc.wild ? ' wild' : cc.orb ? ` orb o-${cc.orb}` : cc.ice ? ' ice' : skinCls(cc.ch)) + (cc.tm ? ' tmt' : '');
+        cls = `c tile cur k-${B.cur.type}` + (cc.bomb ? ' orb o-bomb' : cc.wild ? ' wild' : cc.orb ? ` orb o-${cc.orb}` : cc.ice ? ' ice' : skinCls(cc.ch)) + (cc.tm ? ' tmt' : '') + (cc.crk ? ' crt cr0' : '');
         if (cc.bomb) o = '💣'; else if (cc.orb) o = ORB[cc.orb].icon;
       } else if (c) {
         txt = c.ch;
@@ -6978,10 +7022,10 @@ function render(now) {
           if (c.rubble && cls !== 'c') cls += ' rubble';
         }
         else if (B.fx && B.fx.keys.has(k)) cls = `c tile ${B.fx.cls}`;
-        else if (bankedKeys.has(k)) cls = 'c tile bank' + (B.pulse && B.pulse.keys.has(k) ? ' new' : '');
+        else if (bankedKeys.has(k)) cls = 'c tile bank' + (B.pulse && B.pulse.keys.has(k) ? ' new' : '') + (c.crk ? ` crt cr${c.crkN || 0}` : '');
         else if (c.lit) cls = 'c tile lit' + (c.litOk ? '' : ' ban') + (c.litH && c.litV ? ' litx' : '') + (B.pulse && B.pulse.keys.has(k) ? ' new' : '');
         else if (c.ice) cls = 'c tile ice' + (c.cracked ? ' cracked' : '');
-        else { cls = `c tile k-${c.k}` + (c.orb ? ` orb o-${c.orb}` : skinCls(c.ch)) + (c.tm ? ' tmt' : ''); if (c.orb) o = ORB[c.orb].icon; }
+        else { cls = `c tile k-${c.k}` + (c.orb ? ` orb o-${c.orb}` : skinCls(c.ch)) + (c.tm ? ' tmt' : '') + (c.crk ? ` crt cr${c.crkN || 0}` : ''); if (c.orb) o = ORB[c.orb].icon; }
       } else if (ghost.has(k)) { cls = 'c ghost'; txt = ghost.get(k); }
       if (gemM && gemM.has(k)) {
         const gv = gemM.get(k);
@@ -7158,7 +7202,7 @@ function setMini(el, p, used) {
   if (!p) { el.innerHTML = ''; el.style.gridTemplateColumns = ''; return; }
   const w = Math.max(...p.b.map(o => o.x)) + 1;
   el.style.gridTemplateColumns = `repeat(${w}, max-content)`;
-  el.innerHTML = p.b.map(o => `<i class="k-${p.type}${o.bomb ? ' orb o-bomb' : o.wild ? ' wild' : o.orb ? ` orb o-${o.orb}` : o.ice ? ' ice' : skinCls(o.ch)}${o.tm ? ' tmt' : ''}" style="grid-column:${o.x + 1};grid-row:${o.y + 1}">${o.wild ? '★' : o.ch}</i>`).join('');
+  el.innerHTML = p.b.map(o => `<i class="k-${p.type}${o.bomb ? ' orb o-bomb' : o.wild ? ' wild' : o.orb ? ` orb o-${o.orb}` : o.ice ? ' ice' : skinCls(o.ch)}${o.tm ? ' tmt' : ''}${o.crk ? ' crt cr0' : ''}" style="grid-column:${o.x + 1};grid-row:${o.y + 1}">${o.wild ? '★' : o.ch}</i>`).join('');
 }
 const ICON = { h: '—', v: '↓', f: '━' };
 function updatePanels() {
@@ -7229,8 +7273,9 @@ function renderIncoming() {
   let eta = 0;
   if (B.phase !== 'over') for (const it of B.incoming) { eta += it.t; inc.push(`${ORB[it.kind].icon} ${attackLabel(it.kind, it.n)} in ${Math.max(1, Math.ceil(eta / 1000))}s`); }
   if (B.pending.stones) inc.push(`▦ ${B.pending.stones} stone${B.pending.stones > 1 ? 's' : ''} land after your next drop`);
-  if (B.queue.some(p => p.stretched)) inc.push('⇲ A stretched piece is coming');
+  if (B.queue.some(p => p.stretched)) inc.push(B.queue.some(p => p.cracked) ? '⇲ A stretched piece is coming (its extra letter is cracked)' : '⇲ A stretched piece is coming');
   if (B.rush > 0) inc.push(`⚡ Sped up for ${Math.ceil(B.rush / 1000)}s`);
+  else if (B.rushSoft > 0) inc.push(`⚡ Sped up a little for ${Math.ceil(B.rushSoft / 1000)}s`);
   if (B.phase === 'over') inc.length = 0;
   else if (B.incoming.length || B.pending.stones) inc.push('score a word to block');
   const t = inc.join(' · '), el = byId('incoming');
@@ -7242,7 +7287,7 @@ function renderIncoming() {
     for (const it of B.incoming) { e2 += it.t; sh.push(`${ORB[it.kind].icon} ${it.kind === 'stones' ? it.n + ' ' : ''}in ${Math.max(1, Math.ceil(e2 / 1000))}s`); }
     if (B.pending.stones) sh.push(`▦ ${B.pending.stones} next drop`);
     if (B.queue.some(p => p.stretched)) sh.push('⇲ stretched next');
-    if (B.rush > 0) sh.push(`⚡ ${Math.ceil(B.rush / 1000)}s`);
+    if (B.rush > 0 || B.rushSoft > 0) sh.push(`⚡ ${Math.ceil((B.rush || B.rushSoft) / 1000)}s`);
   }
   const ts = sh.join(' · '), es = byId('incS');
   if (es && es.textContent !== ts) es.textContent = ts;
@@ -15831,7 +15876,7 @@ function musicTick() {
     const TS = 2 + 22 * (music.fS || 0) + (music.lateS ? 6 : 0), TW = -2 + 10 * (music.fW || 0) + (music.lateW ? 6 : 0);
     const rot = !music.season ? 0 : Math.round(TS * (1 - music.mixW) + TW * music.mixW);
     const mi = music.mi || 0, base = { puzzle: 120 + Math.round(10 * mi) + (mi >= 0.8 ? 10 : 0), bounty: 112 + Math.round(10 * mi), chaos: 118 + (music.rule ? 12 : 0) + (music.rule === 'hyper' ? 16 : 0), amnesia: 90 + Math.round(10 * mi), dig: 104 + Math.round(12 * mi), blitz: 132 + Math.round(24 * mi) - (music.bzFrozen ? 44 : 0) }[music.mode] || 116;
-    const want = music.results ? 84 : titleShown() ? 104 : base + Math.max(-6, Math.min(32, Math.round((game.me.speedX() - 1) * 8))) + (game.me.rush > 0 ? 14 : 0) + (fin ? 18 : 0) + rot;
+    const want = music.results ? 84 : titleShown() ? 104 : base + Math.max(-6, Math.min(32, Math.round((game.me.speedX() - 1) * 8))) + (game.me.rush > 0 ? 14 : game.me.rushSoft > 0 ? 7 : 0) + (fin ? 18 : 0) + rot;
     // Glide to the new tempo over about half a second instead of jumping.
     music.bpm += (want - music.bpm) * (Math.abs(want - music.bpm) < 0.5 ? 1 : 0.12);
   }
