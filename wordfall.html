@@ -11735,6 +11735,7 @@ const DIVE = (() => {
     sardine: { s: '#d6ecf6', t: '#9fc3d8', e: '#10202c' }, tang: { s: '#ffd23f', t: '#f0a020', e: '#10202c' }, clown: { o: '#ff8a2a', w: '#ffffff', t: '#e06a10', e: '#10202c' },
     lantern: { d: '#1c2c3a', t: '#1c2c3a', E: '#7fe2ff', g: '#7fe2ff' }, turtle: { s: '#3f7a4a', S: '#7fb35a', k: '#9bc97e', e: '#10202c', b: '#d8c98a', f: '#8cbf6e' },
     dolphin: { d: '#5f86a8', t: '#5f86a8', b: '#c9dbe6', e: '#0a1520' }, shark: { d: '#3a5a70', t: '#3a5a70', b: '#9fb6c4', e: '#0a1520' },
+    deepShark: { d: '#15232d', t: '#15232d', b: '#243845', e: '#7fe2ff' },
     dumbo: { o: '#ff9fb8', e: '#ffc9d6', w: '#2a0d18' }, puffer: { s: '#e8c46a', b: '#fff2c8', k: '#a8843c', E: '#10202c', t: '#d0a848' },
     seahorse: { y: '#ffb347', k: '#3a1d00' }, star: { o: '#ff8a4d' }, urchin: { k: '#2a1d3a' }, gull: { w: '#4f6170' },
     boat: { f: '#ff6f91', m: '#1b2944', c: '#1b2944', w: '#8fd3ff', s: '#1b2944', h: '#1b2944' }, angler: { b: '#1a2c36', w: '#e8f2f5', t: '#0f1c24' },
@@ -11762,8 +11763,8 @@ const DIVE = (() => {
       for (let i = 0; i < len; i++) { px.push([x, y, i === len - 1 ? tip : c]); if (R() < .3) px.push([x + (R() < .5 ? -1 : 1), y, c]); y--; if (R() < .35) x += R() < .5 ? -1 : 1; } }
     return px; };
   const BED = {
-    morning: { top: '#f4e6b8', body: '#d9c286', dot: '#c4aa6c', far: '#4f9fc4', items: [] },
-    afternoon: { top: '#b4a273', body: '#8e7c52', dot: '#6f6040', far: '#2a6a8c', items: [] },
+    morning: { top: '#8fd3e0', body: '#2f6f92', dot: '#3f86a8', far: '#3f8fb8', items: [] },
+    afternoon: { top: '#5fa3b8', body: '#173f5c', dot: '#24577a', far: '#21587a', items: [] },
     night: { top: '#1d3242', body: '#0b1621', dot: '#132634', far: '#081b2b', items: [] },
   };
   const put = (z, o) => BED[z].items.push({ fx: rr(.02, .98), ...o });
@@ -11781,6 +11782,8 @@ const DIVE = (() => {
   put('afternoon', { k: 'chest', fx: .18 }); put('afternoon', { k: 'seahorse', fx: .86 });
   for (let k = 0; k < 8; k++) put('night', R() < .45 ? { k: 'worms', n: 3 + Math.floor(R() * 3) } : { k: 'coral', px: coralClump(['#ff6f91', '#39c6ef', '#9dff8a', '#b8a7ff'], '#ffffff'), glow: true });
   put('night', { k: 'vent', fx: .12 }); put('night', { k: 'vent', fx: .9 }); put('night', { k: 'wreck', fx: .3 });
+  const SHARKS = [{ d: 1.32, fx: .1, sp: -.03, s: 2 }, { d: 1.72, fx: .6, sp: .02, s: 1, a: .7 }, { d: 2.5, fx: .3, sp: .028, s: 2 },
+    { d: 2.8, fx: .8, sp: -.017, s: 1, a: .6 }, { d: 2.98, fx: .55, sp: -.034, s: 2 }, { d: 3.82, fx: .2, sp: .014, s: 2, deep: 1 }, { d: 4.1, fx: .7, sp: -.011, s: 1, a: .7, deep: 1 }];
   const BUBBLES = N(30).map(() => ({ fx: R(), sp: rr(.025, .05), ph: R() * 6, len: rr(.5, 1) }));
 
   // ----- drawing -----
@@ -11823,7 +11826,8 @@ const DIVE = (() => {
     if (vis(SURF + .1)) for (const s of SHIM) { const a = Math.max(0, Math.sin(t * 1.3 + s.ph)); if (a > .2) rect(((s.fx * cw + t * 3) % cw), Y(SURF + s.dd), s.w, 1, rgba('#9fd6f0', .45 * a)); }
     // Far away: the blue whale and a reef shark, a little faded.
     if (vis(1.75, .3)) { const ph = (t % 46) / 46; g.globalAlpha = .85; whale(rect, cw + 30 - ph * (cw + 200), Y(1.75) + Math.sin(t * .6) * 2, 2); g.globalAlpha = 1; }
-    if (vis(2.9)) { g.globalAlpha = .7; spr(SP.shark, swim(.1, .02, 30), Y(2.9) + Math.sin(t * .7) * 2, PAL.shark, false); g.globalAlpha = 1; }
+    for (const k of SHARKS) if (vis(k.d)) { g.globalAlpha = k.a || 1;
+      spr(SP.shark, swim(k.fx, k.sp, 30 * k.s), Y(k.d) + Math.sin(t * .7 + k.fx * 9) * 3, k.deep ? PAL.deepShark : PAL.shark, k.sp < 0, k.s); g.globalAlpha = 1; }
     // Drifting snow below the reef; it glows in the deep.
     for (const p of SNOW) { let d = p.d0 + (t * p.sp) % 2; if (d > 4.5) d -= 2; if (!vis(d, 0)) continue;
       const x = p.fx * cw + Math.sin(t * .5 + p.ph) * 2, yy = Y(d);
@@ -11929,9 +11933,11 @@ const DIVE = (() => {
   const root = document.documentElement;
   if (boot) root.classList.add('dv-intro');   // the menu stays hidden from the very first frame
   function endIntro() { if (intro !== 'run') return; intro = 'done'; root.classList.remove('dv-intro'); clearTimeout(introEnd); }
-  function skip() { if (intro !== 'run') return; anim = { from: cam, to: CAMS[zone], t0: performance.now(), dur: 650 }; endIntro(); }
-  addEventListener('pointerdown', e => { if (intro === 'run') { e.preventDefault(); e.stopPropagation(); skip(); } }, true);
-  addEventListener('keydown', e => { if (intro === 'run') { e.preventDefault(); e.stopPropagation(); skip(); } }, true);
+  let lastHit = 0;
+  const hit = e => { if (intro !== 'run') return; e.preventDefault(); e.stopPropagation(); if (e.repeat) return;
+    const now = performance.now(); if (now - lastHit < 400) { lastHit = 0; endIntro(); } else lastHit = now; };
+  addEventListener('pointerdown', hit, true);
+  addEventListener('keydown', hit, true);
   function loop(now) {
     raf = 0;
     if (root.dataset.skin !== 'dive') { if (intro !== 'done') { intro = 'run'; endIntro(); } return; }
@@ -11944,7 +11950,7 @@ const DIVE = (() => {
       if (intro === 'wait' && !titleEl.querySelector('.t-ov:not([hidden])') && modal.hidden) {   // wait for the first-visit picker to close
         if (calm) { intro = 'done'; cam = CAMS[zone]; root.classList.remove('dv-intro'); }
         else { intro = 'run'; cam = 0; root.classList.add('dv-intro'); const dur = 2600 + 1300 * CAMS[zone];
-          anim = { from: 0, to: CAMS[zone], t0: now + 2200, dur }; introEnd = setTimeout(endIntro, 2200 + dur + 4000); }
+          anim = { from: 0, to: CAMS[zone], t0: now + 900, dur }; introEnd = setTimeout(endIntro, 900 + dur + 4000); }
       }
       if (anim) { const k = Math.min(1, Math.max(0, (now - anim.t0) / anim.dur)), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; cam = anim.from + (anim.to - anim.from) * e; if (k >= 1) { anim = null; endIntro(); } }
       draw(tc, cam, t, zone, true);
@@ -11981,7 +11987,7 @@ function themeScene(id, where) {
     return b; };
   if (id === 'classic') return G ? '<div class="cl-sun"></div><div class="cl-hz"></div><div class="cl-floor"><i></i></div>' : '';
   if (id === 'dive') { setTimeout(() => DIVE.kick()); return '<canvas class="dv-cv" aria-hidden="true"></canvas><i class="dv-scan"></i>'
-    + (G ? '' : '<div class="dv-logo"><b>WORDFALL</b><i>Spell across · cash in down</i><small>Click anywhere to skip</small></div>'); }
+    + (G ? '' : '<div class="dv-logo"><b>WORDFALL</b><i>Spell across · cash in down</i><small>' + (matchMedia('(pointer: coarse)').matches ? 'Double-tap' : 'Double-click') + ' to open the menu</small></div>'); }
   if (id === 'arena') {
     const crowd = (s, cc) => `<div class="ar-crowd ${s}" style="--cc:${cc}">${n(cc * 22).map(() => { const ko = R() < .1, hit = !ko && R() < .08;
       return `<i class="${ko ? 'ko' : hit ? 'hit' : ''}" style="--h:${Math.round(r(15, 85))}%;animation-delay:-${f1(r(0, 3))}s"></i>`; }).join('')}</div>`;
