@@ -3320,7 +3320,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 .t-scene .cs-shoot{width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(-24deg);opacity:0;animation:csShoot 9s ease-in infinite}
 @keyframes csShoot{0%,86%{opacity:0;translate:0 0}88%{opacity:1}100%{opacity:0;translate:-260px 116px}}
 
-/* ---------- Level Maker: a course editor. A build grid over the sky, a parts palette, a test run to the goal ---------- */
+/* ---------- Course Builder: a course editor. A build grid over the sky, a parts palette, a test run to the goal ---------- */
 :root[data-skin="maker"]{--th-title:linear-gradient(#ffffff3d 1.5px,transparent 1.5px) 0 0/32px 32px,linear-gradient(90deg,#ffffff3d 1.5px,transparent 1.5px) 0 0/32px 32px,linear-gradient(#3a8ae4 0%,#62aff4 45%,#9fd6ff 82%,#bfe5ff);
   --th-page:linear-gradient(#ffffff0c 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0c 1px,transparent 1px) 0 0/32px 32px,#16234af5;--th-ov:#16234af2;
   --th-p-bg:#152142eb;--th-p-bd:3px solid #0b1228;--th-p-rad:18px;--th-p-sh:inset 0 0 0 2px #ffffff1c,0 6px 0 #0b1228a0,0 18px 30px -16px #0b1228;--th-p-clip:none;
@@ -11917,16 +11917,16 @@ function getStats() {
 const putStats = x => store.set('wordfall-stats', JSON.stringify(x));
 const THEMES = [
   { id: 'classic', blurb: 'A synthwave sunset over a glowing grid.', name: 'Classic', need: 'Yours from the start', ok: () => true, prog: () => '' },
-  { id: 'arena', blurb: 'You against a packed crowd of rival boards.', name: 'Arena', need: 'Win a bot or online battle', ok: x => x.wins >= 1, prog: () => 'no wins yet' },
+  { id: 'arena', blurb: 'Tetris 99 inspired theme', name: 'Arena', need: 'Win a bot or online battle', ok: x => x.wins >= 1, prog: () => 'no wins yet' },
   { id: 'note', blurb: 'Doodles and sticky notes on night-blue graph paper.', name: 'Notebook', need: 'Play Today\'s drop 3 days in a row', ok: x => x.maxStreak >= 3, prog: x => `streak ${x.streak}` },
-  { id: 'tower', blurb: 'Wizards stack enchanted stone on floating isles under a magic sky.', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
+  { id: 'tower', blurb: 'Tricky Towers inspired theme', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
   { id: 'cosmos', blurb: 'Pixel stars, a ringed planet and a passing ship.', name: 'Pixel Cosmos', need: 'Score 3,000 in one run', ok: x => x.best >= 3000, prog: x => `best ${n0(x.best || 0)}` },
   // Quest rewards, or bought with gems in the Shop. Old theme keys (frost, ember, royal) carry over to their replacements.
   { id: 'dive', blurb: 'Krillion inspired theme, depth changes based off the time of your day!', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
   { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
   { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
-  { id: 'blocks', blurb: 'Grass, dirt and stone, one block at a time.', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
-  { id: 'maker', blurb: 'A course editor: a grid over the sky, parts popping into place and a test run to the goal.', name: 'Level Maker', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('maker'), prog: () => '' },
+  { id: 'blocks', blurb: 'Theme for the block nerds', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
+  { id: 'maker', blurb: 'Mario Maker inspired theme', name: 'Course Builder', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('maker'), prog: () => '' },
 ];
 const THEMES_FREE = true;
 if (THEMES_FREE) THEMES.forEach(t => { t.ok = () => true; });
@@ -11952,7 +11952,7 @@ function recordDaily() {
 /* ---------- Deep Dive: a pixel ocean on a canvas that sinks with the time of day ----------
    One tall column of sea, measured in screen heights (d). Sky and sun fill the top 63% of the first screen, with the
    boat on the surface. The first time the menu shows in a visit, WORDFALL sits in the sky and the screen sinks to the
-   hour's seabed, with a glowing krill keeping you company. Morning (5:00 to 11:59) stops on a sunlit sandy reef,
+   hour's seabed, with a glowing krill keeping you company. Morning (5:00 to 11:59) stops on a sunlit blue reef,
    afternoon (12:00 to 17:59) on a kelp reef, night on the glowing floor of the deep. The menu fades in once you reach
    the bottom; a click or a key gets there at once. A game's backdrop sits on that seabed. Boxes keep their colours. */
 const DIVE = (() => {
@@ -13163,7 +13163,7 @@ function renderShopPage() {
         <span class="sk-st">${ok ? (t.id === cur ? 'In use' : 'Unlocked') : t.price ? '💎 ' + n0(t.price) : '🔒 Locked'}</span></button>`; }).join('')}</div>`;
     const t = THEMES.find(q => q.id === shopPick.themes), ok = t.ok(x);
     side = `<div class="sh-prev"><span class="tc-k">Board theme</span><span class="skin big" data-skin="${t.id}">${themeThumb(t.id)}</span>
-      <b class="sh-pn">${t.name}</b><p class="set-note">${ok ? `${esc(t.blurb)} Reskins the menus, and its scene plays behind your games too.` : `Unlock it: ${esc(t.need)}${t.prog(x) ? ` (${esc(t.prog(x))})` : ''}.`}</p>
+      <b class="sh-pn">${t.name}</b><p class="set-note">${ok ? `${esc(t.blurb)}` : `Unlock it: ${esc(t.need)}${t.prog(x) ? ` (${esc(t.prog(x))})` : ''}.`}</p>
       ${t.id === cur ? '<p class="set-note ok">✓ In use</p>' : ok ? '<button class="btn" id="shTheme" type="button">Use this theme</button>'
         : t.price ? `<button class="btn" id="shBuyTheme" type="button"${gems < t.price ? ' disabled' : ''}>Get · 💎 ${n0(t.price)}</button><p class="set-note">You have 💎 ${n0(gems)}.${gems < t.price ? ' Earn more in Quests.' : ''}</p>` : ''}</div>`;
   } else {
