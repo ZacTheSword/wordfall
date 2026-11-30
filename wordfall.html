@@ -1833,6 +1833,22 @@ html:not(.ingame) #app{content-visibility:hidden}
 .hb-pill i{font-style:normal}
 .hb-pill .hb-x{color:var(--muted);font-weight:600}
 .hb-pill b{font-variant-numeric:tabular-nums}
+/* The scene toggle, for themes whose scene has parts (Blocklands' realms, Deep Dive's depths, Spellstack's hours): the
+   arrows rotate through them (or follow the clock), an icon holds that part. A dot marks the part on screen. */
+.scn{display:none;align-items:center;gap:2px;height:38px;padding:0 4px;flex:none;border-radius:999px;background:var(--well);border:1px solid var(--line2)}
+:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .scn{display:flex}
+.scn-set{display:none}
+[data-skin="blocks"] .scn-set[data-for="blocks"],[data-skin="dive"] .scn-set[data-for="dive"],[data-skin="tower"] .scn-set[data-for="tower"]{display:contents}
+.scn button{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:var(--fg);cursor:pointer}
+.scn button svg{width:18px;height:18px;pointer-events:none}
+.scn button:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.scn button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.scn button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 30%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.scn button[data-now]::after{content:'';position:absolute;bottom:1px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--accent)}
+.scn-sep{flex:none;width:1px;height:20px;margin:0 3px;background:var(--line2)}
+[data-skin="blocks"] .scn button,[data-skin="blocks"] .scn button[data-now]::after{border-radius:0}
+@media (min-width:981px) and (max-width:1180px){:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .hb-pill .hb-x{display:none}.scn button{width:27px}}
+@media (min-width:761px) and (max-width:980px){:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .t-bar{flex-wrap:wrap}.scn{order:5;flex:1 1 100%;justify-content:center;gap:10px;height:36px}}
 .ha .t-top{padding:10px 16px}
 .tt-season{font:400 22px/1.1 var(--f-display);color:#9fdcff;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 14px #9fdcff55}
 .ha .t-top .tt-k{color:var(--accent)}
@@ -2112,6 +2128,7 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
   .hb-lv{grid-template-columns:auto 70px}
   .hb-pill{flex:1;justify-content:center;height:34px;padding:0 10px;font-size:13px}
   .hb-pill .hb-x{display:none}
+  .scn{flex:1 1 100%;order:5;justify-content:space-evenly;height:36px}
   .tt-season{font-size:17px}
   .ha .pd-art{display:grid;min-height:110px;padding-top:12px}
   .ha .pd-wotd .wotd i{width:34px;font-size:17px}
@@ -3081,7 +3098,7 @@ html.ingame .g-scene{display:block}
 :root:not([data-skin="classic"]) :is(.t-wrap.home :is(.t-bar,.t-top,.t-card,.h2t,.t-lbr,.hc-bar),.pg-card){background:var(--th-p-bg);border:var(--th-p-bd);border-radius:var(--th-p-rad);box-shadow:var(--th-p-sh);clip-path:var(--th-p-clip);-webkit-backdrop-filter:none;backdrop-filter:none}
 :root:not([data-skin="classic"]) .t-wrap.home .t-card.play-card{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 16%,transparent),transparent 55%),var(--th-p-bg)}
 :root:not([data-skin="classic"]) .t-wrap.home :is(.h2t:not(.m-modes):is(:hover,:focus-within),.m-modes:has(.ht-cap:hover,.h2-btn:focus-visible)){border-color:var(--mc)}
-:root:not([data-skin="classic"]) :is(.t-icb:not(.t-me),.hb-pill,.lbr-all,.h2-chip,.hb-me){background:var(--th-b-bg);border:var(--th-b-bd);border-radius:var(--th-b-rad);box-shadow:var(--th-b-sh);clip-path:var(--th-b-clip)}
+:root:not([data-skin="classic"]) :is(.t-icb:not(.t-me),.hb-pill,.scn,.lbr-all,.h2-chip,.hb-me){background:var(--th-b-bg);border:var(--th-b-bd);border-radius:var(--th-b-rad);box-shadow:var(--th-b-sh);clip-path:var(--th-b-clip)}
 :root:not([data-skin="classic"]) :is(.t-icb,.lbr-all,.h2-chip):hover{filter:brightness(1.18)}
 :root:not([data-skin="classic"]) :is(.pd-stats>div,.pc-best,.lbr-row,.lbr-tabs){background:var(--th-i-bg);border:var(--th-i-bd);border-radius:var(--th-i-rad)}
 :root:not([data-skin="classic"]) :is(.lbr-tabs button,.pace-step,.pd-art,.t-switch,.tb-row){border-radius:var(--th-i-rad)}
@@ -3327,28 +3344,9 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 [data-skin="tower"] .t-logo span:nth-child(odd){rotate:-3deg}[data-skin="tower"] .t-logo span:nth-child(even){rotate:3deg}
 .t-scene .sp-cv{left:0;top:0;width:100%;height:100%}
 /* ARTIFACT-ONLY */
-/* Spellstack preview (claude.ai version only): pick the morning, afternoon or night map. */
-.sp-prev{display:none}
-[data-skin="tower"] .sp-prev{position:fixed;z-index:3;left:6px;top:14px;width:max-content;display:grid;gap:5px;padding:5px;border-radius:14px;background:color-mix(in srgb,var(--sp-p,#232158) 92%,transparent);border:2px solid var(--sp-ol,#0e0c2c);box-shadow:0 4px 0 var(--sp-ol,#0e0c2c)}
-.sp-prev .sp-h{margin:2px 0 1px;font:400 12px/1.1 var(--f-display);letter-spacing:.04em;color:#ffd23f;text-align:center;text-shadow:0 2px 0 var(--sp-ol,#0e0c2c)}
-.sp-prev button{display:flex;align-items:center;gap:7px;width:116px;min-height:38px;padding:3px 8px;border-radius:9px;border:2px solid var(--sp-ol,#0e0c2c);background:var(--sp-b,#2f2c72);color:#fff;font:700 12.5px/1.1 var(--f-ui);text-align:left;cursor:pointer;box-shadow:inset 0 2px 0 #ffffff1f}
-.sp-prev button span{display:grid;gap:2px}.sp-prev button small{font:600 10px/1.15 var(--f-ui);opacity:.78}
-.sp-prev button svg{width:18px;height:18px;flex:none}
-.sp-prev button[aria-pressed="true"]{background:linear-gradient(#ffd23f,#ff9f1c);color:#3a1d00}
-.sp-prev button:hover{filter:brightness(1.12)}
-.sp-prev .sp-pk{margin-top:3px;background:var(--sp-i,#18163f)}.sp-prev .sp-pk[aria-pressed="true"]{background:#4fd18b;color:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg path{stroke:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg circle{fill:#0e2c1c}
-.sp-hide #title > :not(.t-bg):not(.sp-prev){opacity:0;pointer-events:none}
-@media (max-width:1559px){[data-skin="tower"] .sp-prev{top:19px;left:50%;translate:-50% 0;grid-auto-flow:column;align-items:center;padding:5px;box-shadow:0 3px 0 var(--sp-ol,#0e0c2c)}.sp-prev .sp-h,.sp-prev button small{display:none}.sp-prev .sp-pk{margin-top:0}.sp-prev button{width:auto;min-height:32px;white-space:nowrap}}
-@media (min-width:1001px) and (max-width:1400px){[data-skin="tower"] .sp-prev{left:calc(50% - 70px)}.sp-prev button span{display:none}.sp-prev button{width:36px;padding:0;justify-content:center}}
-@media (max-width:1000px){[data-skin="tower"] .sp-prev{top:auto;bottom:8px;left:50%;translate:-50% 0;width:min(374px,calc(100% - 16px));box-sizing:border-box;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))}.sp-prev button{width:auto;flex-direction:column;justify-content:center;height:46px;gap:3px;padding:0 2px;font-size:10.5px;text-align:center}.sp-prev button span{display:block}}
-/* Blocklands preview (claude.ai version only): each realm, then Hide menu. */
-[data-skin="blocks"] .bl-prev{position:fixed;z-index:3;left:6px;top:14px;width:max-content;display:grid;gap:5px;padding:5px;border-radius:0;background:color-mix(in srgb,var(--bl-p,#2a2b30) 94%,transparent);border:2px solid var(--bl-ol,#0e0f11);box-shadow:inset 2px 2px 0 #ffffff1c,4px 4px 0 #0007}
-.bl-prev .sp-h{text-shadow:2px 2px 0 var(--bl-ol,#0e0f11)}
-.bl-prev button{border-radius:0;border-color:var(--bl-ol,#0e0f11);background:var(--bl-b,#4a4c53);box-shadow:inset 2px 2px 0 #ffffff2e,inset -2px -2px 0 #0006}
-.bl-prev .sp-pk{background:var(--bl-i,#1b1c20)}
-@media (max-width:1559px){[data-skin="blocks"] .bl-prev{top:19px;left:50%;translate:-50% 0;grid-auto-flow:column;align-items:center;padding:5px}}
-@media (min-width:1001px) and (max-width:1400px){[data-skin="blocks"] .bl-prev{left:calc(50% - 70px)}}
-@media (max-width:1000px){[data-skin="blocks"] .bl-prev{top:auto;bottom:8px;left:50%;translate:-50% 0;width:min(382px,calc(100% - 16px));box-sizing:border-box;grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;padding:3px}.bl-prev button{font-size:9px;line-height:1.05}.bl-prev button span{display:none}.bl-prev button::after{content:attr(data-s)}}
+/* Hide menu (claude.ai version only): the whole scene, with only the scene toggle left on top. */
+.sp-hide #title > :not(.t-bg){visibility:hidden}.sp-hide #title .scn{visibility:visible}
+.scn .scn-pk[aria-pressed="true"]{background:#4fd18b;color:#0e2c1c}.scn .scn-pk[aria-pressed="true"] svg path{stroke:#0e2c1c}.scn .scn-pk[aria-pressed="true"] svg circle{fill:#0e2c1c}
 /* /ARTIFACT-ONLY */
 
 /* ---------- Pixel Cosmos: stars, a ringed planet and a passing ship ---------- */
@@ -3630,29 +3628,19 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
     <div class="t-rain" id="tRain"></div>
     <div class="t-scene" id="tScene"></div>
   </div>
-  <!-- ARTIFACT-ONLY -->
-  <div class="sp-prev" id="spPrev" role="group" aria-label="Spellstack time of day"><p class="sp-h">Time of day</p>
-    <button type="button" data-z="eclipse" aria-pressed="false" title="Red sun, 12am–9am" aria-label="Red sun, 12am to 9am"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#fff3f6" stroke="#0e0c2c" stroke-width="1.4"/><circle cx="10" cy="10" r="6.4" fill="#a8214f"/></svg><span>Red sun<small>12am–9am</small></span></button>
-    <button type="button" data-z="sky" aria-pressed="false" title="Blue sky, 9am–12pm, 4–6pm" aria-label="Blue sky, 9am to 12pm and 4 to 6pm"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="13" cy="7" r="3.6" fill="#ffd23f" stroke="#0e0c2c" stroke-width="1.3"/><path d="M5.2 16.2h9.6a3.2 3.2 0 0 0 .2-6.4 4.6 4.6 0 0 0-8.8 1.2 2.6 2.6 0 0 0-1 5.2z" fill="#fff" stroke="#0e0c2c" stroke-width="1.3" stroke-linejoin="round"/></svg><span>Blue sky<small>9am–12pm<br>4–6pm</small></span></button>
-    <button type="button" data-z="moon" aria-pressed="false" title="Moonlit, 12–4pm" aria-label="Moonlit, 12 to 4pm"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 2.3a8 8 0 1 0 4.6 12.9A6.6 6.6 0 0 1 13 2.3z" fill="#fbf1c2" stroke="#0e0c2c" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Moonlit<small>12–4pm</small></span></button>
-    <button type="button" data-z="haze" aria-pressed="false" title="Haze, 6pm–12am" aria-label="Haze, 6pm to 12am"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#ffd9a0" opacity=".5"/><circle cx="10" cy="10" r="5.4" fill="#fffbe8" stroke="#0e0c2c" stroke-width="1.4"/></svg><span>Haze<small>6pm–12am</small></span></button>
-    <button type="button" class="sp-pk" id="spPeek" aria-pressed="false" title="Hide menu" aria-label="Hide menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg><span>Hide menu</span></button>
-  </div>
-  <div class="sp-prev bl-prev" id="blPrev" role="group" aria-label="Blocklands realms"><p class="sp-h">Realms</p>
-    <button type="button" data-z="surface" data-s="Surface" aria-pressed="false" title="Surface: Start" aria-label="Surface, start"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="6" height="6" fill="#eef2ff"/><path d="M12 3h2v3h2v3h-1v1h2v3h-1v1h2v3h-5v2h-2v-2h-5v-3h2v-1h-1v-3h2v-1h-1v-3h2z" fill="#2f6a4c" stroke="#0e0f11"/></svg><span>Surface<small>Start</small></span></button>
-    <button type="button" data-z="lush" data-s="Lush" aria-pressed="false" title="Lush hollow: Speed-up 2" aria-label="Lush hollow, speed-up 2"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 1v15M10 1v18M16 1v11" stroke="#3f8a34" stroke-width="2"/><rect x="5" y="6" width="3" height="3" fill="#ffae34"/><rect x="11" y="11" width="3" height="3" fill="#ffae34"/><rect x="17" y="4" width="3" height="3" fill="#ffae34"/><rect x="1" y="12" width="3" height="3" fill="#ffae34"/></svg><span>Lush hollow<small>Speed-up 2</small></span></button>
-    <button type="button" data-z="mine" data-s="Mine" aria-pressed="false" title="Mineshaft: Speed-up 4" aria-label="Mineshaft, speed-up 4"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="18" height="3" fill="#8a6a42" stroke="#0e0f11"/><rect x="3" y="5" width="3" height="11" fill="#8a6a42" stroke="#0e0f11"/><rect x="14" y="5" width="3" height="11" fill="#8a6a42" stroke="#0e0f11"/><path d="M9 7h2v1h1v7H8V8h1z" fill="#b58af2" stroke="#2a1a48"/><rect x="1" y="16" width="18" height="2" fill="#a9abb3" stroke="#0e0f11"/></svg><span>Mineshaft<small>Speed-up 4</small></span></button>
-    <button type="button" data-z="deep" data-s="Glow" aria-pressed="false" title="Glow deep: Speed-up 6" aria-label="Glow deep, speed-up 6"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 7h12v2h2v3H2V9h2z" fill="#2fd6d0" stroke="#05080c"/><rect x="8" y="12" width="4" height="7" fill="#c8d8dc" stroke="#05080c"/><rect x="6" y="8" width="2" height="2" fill="#a8fff8"/><rect x="12" y="9" width="2" height="2" fill="#a8fff8"/></svg><span>Glow deep<small>Speed-up 6</small></span></button>
-    <button type="button" data-z="ember" data-s="Ember" aria-pressed="false" title="Ember depths: Speed-up 8" aria-label="Ember depths, speed-up 8"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M9 1h2v3h2v2h2v4h1v6h-2v2H6v-2H4v-6h1V7h2V4h2z" fill="#ff6a1f" stroke="#140504"/><path d="M9 8h2v3h2v5H7v-5h2z" fill="#ffd36a"/></svg><span>Ember depths<small>Speed-up 8</small></span></button>
-    <button type="button" data-z="void" data-s="Starfall" aria-pressed="false" title="Starfall isles: Top speed" aria-label="Starfall isles, top speed"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M9 1h2v6h6v2h-6v2h6v2h-6v6H9v-6H3v-2h6V9H3V7h6z" fill="#ff7ad9" stroke="#0b0615" stroke-width=".8"/><rect x="9" y="9" width="2" height="2" fill="#ffffff"/></svg><span>Starfall isles<small>Top speed</small></span></button>
-    <button type="button" class="sp-pk" id="blPeek" data-s="Hide" aria-pressed="false" title="Hide menu" aria-label="Hide menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg><span>Hide menu</span></button>
-  </div>
-  <!-- /ARTIFACT-ONLY -->
   <div class="t-wrap home ha">
   <div class="t-bar">
     <div class="hb-me">
       <button class="t-icb t-me" id="tMe" type="button" title="Your profile"></button>
       <button class="hb-lv" id="hbLvBtn" type="button" title="Quests done"><span class="hb-lvk" id="hbLv">Pro</span><span class="hb-bar"><i id="hbBar"></i></span><span class="hb-q" id="hbQ">0 / 15 quests</span></button>
+    </div>
+    <div class="scn" id="scnBox" role="group" aria-label="Background scene">
+      <span class="scn-set" data-for="blocks"><button type="button" class="scn-auto" data-z="" aria-pressed="false" title="Rotate through the realms" aria-label="Rotate through the realms"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><i class="scn-sep"></i><button type="button" data-z="surface" aria-pressed="false" title="Surface" aria-label="Surface"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="6" height="6" fill="#eef2ff"/><path d="M12 3h2v3h2v3h-1v1h2v3h-1v1h2v3h-5v2h-2v-2h-5v-3h2v-1h-1v-3h2v-1h-1v-3h2z" fill="#2f6a4c" stroke="#0e0f11"/></svg></button><button type="button" data-z="lush" aria-pressed="false" title="Lush hollow" aria-label="Lush hollow"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 1v15M10 1v18M16 1v11" stroke="#3f8a34" stroke-width="2"/><rect x="5" y="6" width="3" height="3" fill="#ffae34"/><rect x="11" y="11" width="3" height="3" fill="#ffae34"/><rect x="17" y="4" width="3" height="3" fill="#ffae34"/><rect x="1" y="12" width="3" height="3" fill="#ffae34"/></svg></button><button type="button" data-z="mine" aria-pressed="false" title="Mineshaft" aria-label="Mineshaft"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><rect x="1" y="2" width="18" height="3" fill="#8a6a42" stroke="#0e0f11"/><rect x="3" y="5" width="3" height="11" fill="#8a6a42" stroke="#0e0f11"/><rect x="14" y="5" width="3" height="11" fill="#8a6a42" stroke="#0e0f11"/><path d="M9 7h2v1h1v7H8V8h1z" fill="#b58af2" stroke="#2a1a48"/><rect x="1" y="16" width="18" height="2" fill="#a9abb3" stroke="#0e0f11"/></svg></button><button type="button" data-z="deep" aria-pressed="false" title="Glow deep" aria-label="Glow deep"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M4 7h12v2h2v3H2V9h2z" fill="#2fd6d0" stroke="#05080c"/><rect x="8" y="12" width="4" height="7" fill="#c8d8dc" stroke="#05080c"/><rect x="6" y="8" width="2" height="2" fill="#a8fff8"/><rect x="12" y="9" width="2" height="2" fill="#a8fff8"/></svg></button><button type="button" data-z="ember" aria-pressed="false" title="Ember depths" aria-label="Ember depths"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M9 1h2v3h2v2h2v4h1v6h-2v2H6v-2H4v-6h1V7h2V4h2z" fill="#ff6a1f" stroke="#140504"/><path d="M9 8h2v3h2v5H7v-5h2z" fill="#ffd36a"/></svg></button><button type="button" data-z="void" aria-pressed="false" title="Starfall isles" aria-label="Starfall isles"><svg viewBox="0 0 20 20" aria-hidden="true" shape-rendering="crispEdges"><path d="M9 1h2v6h6v2h-6v2h6v2h-6v6H9v-6H3v-2h6V9H3V7h6z" fill="#ff7ad9" stroke="#0b0615" stroke-width=".8"/><rect x="9" y="9" width="2" height="2" fill="#ffffff"/></svg></button></span>
+      <span class="scn-set" data-for="dive"><button type="button" class="scn-auto" data-z="" aria-pressed="false" title="Follow the time of day" aria-label="Follow the time of day"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><i class="scn-sep"></i><button type="button" data-z="morning" aria-pressed="false" title="Shallows (morning)" aria-label="Shallows (morning)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="8" r="4.4" fill="#ffd66b" stroke="#10202c" stroke-width="1.3"/><path d="M1.5 13.6q2.1-1.8 4.2 0t4.2 0 4.2 0 4.2 0" fill="none" stroke="#8fd3ff" stroke-width="1.9" stroke-linecap="round"/><path d="M3.6 17.4q2.1-1.6 4.2 0t4.2 0 4.2 0" fill="none" stroke="#39c6ef" stroke-width="1.7" stroke-linecap="round"/></svg></button><button type="button" data-z="afternoon" aria-pressed="false" title="Reef (afternoon)" aria-label="Reef (afternoon)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.4 10c3.2-4.6 9.4-5 12.4 0-3 5-9.2 4.6-12.4 0z" fill="#ffd23f" stroke="#10202c" stroke-width="1.3" stroke-linejoin="round"/><path d="M14.6 10l3.4-3.4v6.8z" fill="#f0a020" stroke="#10202c" stroke-width="1.3" stroke-linejoin="round"/><path d="M9 6.4v7.2" stroke="#f0a020" stroke-width="1.3"/><circle cx="5.6" cy="9.3" r="1.05" fill="#10202c"/></svg></button><button type="button" data-z="night" aria-pressed="false" title="The deep (night)" aria-label="The deep (night)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="9" r="8.6" fill="#7fe2ff" opacity=".22"/><path d="M4 10.4a6 6 0 0 1 12 0z" fill="#b8a7ff" stroke="#10202c" stroke-width="1.3" stroke-linejoin="round"/><path d="M6.2 12.4v4.4M9 12.4v5.4M11.8 12.4v4.6M14.4 12.4v3.6" stroke="#7fe2ff" stroke-width="1.5" stroke-linecap="round"/></svg></button></span>
+      <span class="scn-set" data-for="tower"><button type="button" class="scn-auto" data-z="" aria-pressed="false" title="Follow the time of day" aria-label="Follow the time of day"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><i class="scn-sep"></i><button type="button" data-z="eclipse" aria-pressed="false" title="Red sun (12am to 9am)" aria-label="Red sun (12am to 9am)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#fff3f6" stroke="#0e0c2c" stroke-width="1.4"/><circle cx="10" cy="10" r="6.4" fill="#a8214f"/></svg></button><button type="button" data-z="sky" aria-pressed="false" title="Blue sky (9am to 12pm, 4 to 6pm)" aria-label="Blue sky (9am to 12pm, 4 to 6pm)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="13" cy="7" r="3.6" fill="#ffd23f" stroke="#0e0c2c" stroke-width="1.3"/><path d="M5.2 16.2h9.6a3.2 3.2 0 0 0 .2-6.4 4.6 4.6 0 0 0-8.8 1.2 2.6 2.6 0 0 0-1 5.2z" fill="#fff" stroke="#0e0c2c" stroke-width="1.3" stroke-linejoin="round"/></svg></button><button type="button" data-z="moon" aria-pressed="false" title="Moonlit (12 to 4pm)" aria-label="Moonlit (12 to 4pm)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 2.3a8 8 0 1 0 4.6 12.9A6.6 6.6 0 0 1 13 2.3z" fill="#fbf1c2" stroke="#0e0c2c" stroke-width="1.4" stroke-linejoin="round"/></svg></button><button type="button" data-z="haze" aria-pressed="false" title="Haze (6pm to 12am)" aria-label="Haze (6pm to 12am)"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#ffd9a0" opacity=".5"/><circle cx="10" cy="10" r="5.4" fill="#fffbe8" stroke="#0e0c2c" stroke-width="1.4"/></svg></button></span>
+      <!-- ARTIFACT-ONLY -->
+      <i class="scn-sep"></i><button type="button" class="scn-pk" id="scnPeek" aria-pressed="false" title="Hide menu" aria-label="Hide menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg></button>
+      <!-- /ARTIFACT-ONLY -->
     </div>
     <span class="hb-pill" title="Gems"><i aria-hidden="true">💎</i><b id="hbGems">0</b></span>
     <span class="hb-pill" title="Daily streak"><i aria-hidden="true">🔥</i><b id="hbStreak">0</b><span class="hb-x">day streak</span></span>
@@ -12263,6 +12251,8 @@ function recordDaily() {
    hour's seabed, with a glowing krill keeping you company. Morning (5:00 to 11:59) stops on a sunlit blue reef,
    afternoon (12:00 to 17:59) on a kelp reef, night on the glowing floor of the deep. The menu fades in once you reach
    the bottom; a click or a key gets there at once. A game's backdrop sits on that seabed. Boxes keep their colours. */
+// The scene toggle's pick for a theme ('' rotates through its parts, or follows the clock), kept across visits.
+const scenePick = (id, ok) => { try { const z = (JSON.parse(store.get('wordfall-scene') || '{}') || {})[id]; return typeof z === 'string' && ok(z) ? z : ''; } catch { return ''; } };
 const DIVE = (() => {
   const SURF = .63, CAMS = { morning: 1.05, afternoon: 2.2, night: 3.5 }, BAND = .04;
   const zoneNow = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 18 ? 'afternoon' : 'night'; };
@@ -12497,7 +12487,7 @@ const DIVE = (() => {
   }
   // ----- the loop, the opening dive, and the menu fading in at the bottom -----
   const boot = ['dive', 'frost'].includes(store.get('wordfall-skin'));
-  let zone = zoneNow(), cam = boot ? 0 : CAMS[zone], anim = null, intro = boot ? 'wait' : 'done', raf = 0, lastF = 0, introEnd = 0;
+  let force = scenePick('dive', z => z in CAMS), zone = force || zoneNow(), cam = boot ? 0 : CAMS[zone], anim = null, intro = boot ? 'wait' : 'done', raf = 0, lastF = 0, introEnd = 0;
   const root = document.documentElement;
   if (boot) root.classList.add('dv-intro');   // the menu stays hidden from the very first frame
   function endIntro() { if (intro !== 'run') return; intro = 'done'; root.classList.remove('dv-intro'); clearTimeout(introEnd); }
@@ -12520,14 +12510,26 @@ const DIVE = (() => {
         else { intro = 'run'; cam = 0; root.classList.add('dv-intro'); const dur = 2600 + 1300 * CAMS[zone];
           anim = { from: 0, to: CAMS[zone], t0: now + 900, dur }; introEnd = setTimeout(endIntro, 900 + dur + 4000); }
       }
-      if (anim) { const k = Math.min(1, Math.max(0, (now - anim.t0) / anim.dur)), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; cam = anim.from + (anim.to - anim.from) * e; if (k >= 1) { anim = null; endIntro(); } }
+      if (anim) { const io = k => k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2, e0 = now - anim.t0;
+        if (anim.mid != null && e0 < anim.d1) cam = anim.from + (anim.mid - anim.from) * io(Math.max(0, e0 / anim.d1));   // up, clear of both seabeds
+        else { if (anim.z) { zone = anim.z; anim.z = ''; } const k = Math.min(1, Math.max(0, anim.mid != null ? (e0 - anim.d1) / (anim.dur - anim.d1) : e0 / anim.dur)), a0 = anim.mid ?? anim.from;
+          cam = a0 + (anim.to - a0) * io(k); if (k >= 1) { anim = null; endIntro(); } } }
       draw(tc, cam, t, zone, true);
     }
-    if (gc && gc.offsetParent) draw(gc, CAMS[zone], t, zone, true);
+    if (gc && gc.offsetParent) { const z = anim && anim.z || zone; draw(gc, CAMS[z], t, z, true); }
   }
-  // The hour moves on (morning into afternoon, say): the scene moves to the next seabed.
-  setInterval(() => { const z = zoneNow(); if (z === zone) return; zone = z; if (intro !== 'run') { anim = null; cam = CAMS[z]; } }, 60000);
-  return { kick() { if (!raf) raf = requestAnimationFrame(loop); }, get zone() { return zone; },
+  // The hour moves on (morning into afternoon, say): the scene moves to the next seabed, unless one is held.
+  setInterval(() => { const z = force || zoneNow(); if (z === zone || anim && anim.z) return; zone = z; if (intro !== 'run') { anim = null; cam = CAMS[z]; } }, 60000);
+  // The scene toggle: hold a depth ('' follows the clock again). Behind the menus the camera rises until both seabeds are
+  // out of sight, swaps them, then dives to the new one, the way the opening dive does.
+  function pick(z) {
+    force = CAMS[z] ? z : ''; const to = force || zoneNow(), cur = anim && anim.z || zone; if (to === cur) return;
+    const tc = document.querySelector('#tScene .dv-cv');
+    if (intro === 'wait' || fxCalm() || !(tc && tc.offsetParent && titleShown())) { zone = to; if (intro === 'done') { anim = null; cam = CAMS[to]; } return; }
+    const from = cam, mid = Math.min(CAMS[zone], CAMS[to]) - .45, d1 = 500 + 700 * Math.max(0, from - mid), d2 = 700 + 900 * (CAMS[to] - mid);
+    anim = { from, mid, to: CAMS[to], t0: performance.now(), d1, dur: d1 + d2, z: to }; this.kick();
+  }
+  return { kick() { if (!raf) raf = requestAnimationFrame(loop); }, get zone() { return anim && anim.z || zone; }, get picked() { return force; }, pick,
     replay(z) { if (CAMS[z]) zone = z; intro = 'wait'; anim = null; cam = 0; root.classList.add('dv-intro'); this.kick(); } };
 })();
 /* ---------- Spellstack: a homage to Tricky Towers, which helped inspire Wordfall ----------
@@ -12558,7 +12560,7 @@ const SPELL = (() => {
   // ----- the hour -----
   // After midnight to 9am a red sun; 9 to noon and 4 to 6pm blue sky; noon to 4pm moonlight; 6pm to midnight golden haze.
   const zoneNow = () => { const h = new Date().getHours(); return h < 9 ? 'eclipse' : h < 12 ? 'sky' : h < 16 ? 'moon' : h < 18 ? 'sky' : 'haze'; };
-  let force = '';
+  let force = scenePick('tower', z => ['eclipse', 'sky', 'moon', 'haze'].includes(z));
   const zone = () => force || zoneNow();
   const PAL = {
     eclipse: { sky: [[0, '#86204f'], [.22, '#a82652'], [.42, '#cf3554'], [.6, '#e04a5a'], [.72, '#ea6a72'], [.8, '#f2958c'], [.86, '#f7bf9c']], band: '#ff8fa6',
@@ -13314,7 +13316,7 @@ const SPELL = (() => {
   }
   return { kick() { document.documentElement.dataset.sp = zone(); if (!raf) { lastF = 0; raf = requestAnimationFrame(loop); } }, get zone() { return zone(); },
     // The preview buttons (and tests) pick an hour's map; '' goes back to the clock.
-    preview(z) { force = PAL[z] ? z : ''; this.kick(); }, set speed(v) { spd = v; } };
+    preview(z) { force = PAL[z] ? z : ''; this.kick(); }, pick(z) { this.preview(z); }, get picked() { return force; }, set speed(v) { spd = v; } };
 })();
 /* ---------- Blocklands: a pixel world of big chunky blocks that a game digs down through ----------
    Six realms, painted at a low resolution and scaled up with hard edges, in the side-on style of a block game's
@@ -14007,7 +14009,7 @@ const BLK = (() => {
   }
 
   // ----- which realm to show -----
-  let force = '', menuCur = 0;
+  let force = scenePick('blocks', z => REALMS.includes(z)), menuCur = 0;
   const deepKey = 'wordfall-bl-deep';
   const lastDeep = () => { try { return Math.max(0, Math.min(5, +localStorage.getItem(deepKey) || 0)); } catch (e) { return 0; } };
   const saveDeep = n => { try { localStorage.setItem(deepKey, String(n)); } catch (e) {} };
@@ -14024,7 +14026,7 @@ const BLK = (() => {
     let want = st.cur;
     if (menu) {   // behind the menus: a picked realm holds still; otherwise move on every 20 seconds
       if (st.cur < 0) { st.cur = fi >= 0 ? fi : lastDeep(); st.next = t + 20; }
-      if (fi >= 0) { if (st.cur !== fi && !busy) { st.cur = fi; st.next = t + 20; } }
+      if (fi >= 0) { if (st.rum >= 0) st.pend = fi; else if (st.cur !== fi && !busy) { if (calm) { st.cur = fi; st.k = 1; } else { st.rum = 0; st.pend = fi; } st.next = t + 20; } }
       else if (st.cur === 5) { const F = get(5).fight; if (!calm && !busy && F && F.ph === 'done') { st.from = 5; st.cur = 0; st.gate = .3; st.next = t + 20; } }
       else if (!calm && !busy && t >= st.next) { st.rum = 0; st.pend = st.cur + 1; }
       menuCur = st.cur;
@@ -14075,20 +14077,27 @@ const BLK = (() => {
     get realm() { return REALMS[menuCur] || 'surface'; }, get picked() { return force; },
     // The preview buttons (and tests) pin a realm: the menu holds on it and a game starts there (and still digs on);
     // picking it again lets the menu move on by itself.
-    preview(z) { force = REALMS.includes(z) && force !== z ? z : ''; this.kick(); }, set speed(v) { spd = v; } };
+    preview(z) { force = REALMS.includes(z) && force !== z ? z : ''; this.kick(); }, pick(z) { force = REALMS.includes(z) ? z : ''; this.kick(); },
+    set speed(v) { spd = v; } };
 })();
+// The scene toggle on the home bar: the arrows let the theme rotate (or follow the clock), an icon holds that part of it.
+// The pick is kept per theme. The dot follows the part on screen.
+const SCENE_MOD = { blocks: () => BLK, dive: () => DIVE, tower: () => SPELL };
+function markScene() {
+  const id = document.documentElement.dataset.skin, M = SCENE_MOD[id] && SCENE_MOD[id](); if (!M) return;
+  const set = document.querySelector(`#scnBox .scn-set[data-for="${id}"]`), now = id === 'blocks' ? M.realm : M.zone;
+  set.querySelectorAll('button').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.z === M.picked)); b.toggleAttribute('data-now', !!b.dataset.z && b.dataset.z === now); });
+}
+byId('scnBox').addEventListener('click', e => {
+  const b = e.target.closest('button[data-z]'), id = document.documentElement.dataset.skin; if (!b || !SCENE_MOD[id]) return;
+  const M = SCENE_MOD[id](); M.pick(b.dataset.z);
+  let all = {}; try { all = JSON.parse(store.get('wordfall-scene') || '{}') || {}; } catch {} all[id] = M.picked; store.set('wordfall-scene', JSON.stringify(all));
+  markScene();
+});
+setInterval(() => { if (SCENE_MOD[document.documentElement.dataset.skin] && titleShown()) markScene(); }, 700);
 /* ARTIFACT-ONLY */
-// Spellstack preview (claude.ai version only): the four buttons show each hour's map; Hide menu shows the whole scene.
-{ const box = byId('spPrev'), mark = () => box.querySelectorAll('button[data-z]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === SPELL.zone)));
-  box.addEventListener('click', e => { const b = e.target.closest('button[data-z]'); if (b) { SPELL.preview(b.dataset.z); mark(); } });
-  const peek = byId('spPeek'); peek.addEventListener('click', () => { const on = document.documentElement.classList.toggle('sp-hide'); peek.setAttribute('aria-pressed', String(on)); const t = on ? 'Show menu' : 'Hide menu'; peek.lastChild.textContent = t; peek.title = t; peek.setAttribute('aria-label', t); });
-  mark(); setInterval(mark, 60000); }
-// Blocklands preview (claude.ai version only): a button pins its realm behind the menu and is where a game starts; pressing
-// it again lets the menu move on through the realms by itself. Hide menu shows the whole scene.
-{ const box = byId('blPrev'), mark = () => box.querySelectorAll('button[data-z]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === BLK.picked)));
-  box.addEventListener('click', e => { const b = e.target.closest('button[data-z]'); if (b) { BLK.preview(b.dataset.z); mark(); } });
-  const peek = byId('blPeek'); peek.addEventListener('click', () => { const on = document.documentElement.classList.toggle('sp-hide'); peek.setAttribute('aria-pressed', String(on)); const t = on ? 'Show menu' : 'Hide menu'; peek.lastChild.textContent = t; peek.dataset.s = on ? 'Show' : 'Hide'; peek.title = t; peek.setAttribute('aria-label', t); });
-  mark(); }
+// Hide menu (claude.ai version only): shows the whole scene, leaving the scene toggle on top.
+{ const peek = byId('scnPeek'); peek.addEventListener('click', () => { const on = document.documentElement.classList.toggle('sp-hide'); peek.setAttribute('aria-pressed', String(on)); const t = on ? 'Show menu' : 'Hide menu'; peek.title = t; peek.setAttribute('aria-label', t); }); }
 /* /ARTIFACT-ONLY */
 const SKIN_WAS = { frost: 'dive', ember: 'crt', royal: 'lantern', neon: 'arena', pocket: 'note' };
 function applySkin(id) {
@@ -14099,6 +14108,8 @@ function applySkin(id) {
   store.set('wordfall-skin', id);
   if (id !== 'dive') document.documentElement.classList.remove('dv-intro');
   if (was !== id || !byId('gScene').childElementCount) { byId('tScene').innerHTML = themeScene(id, 'menu'); byId('gScene').innerHTML = themeScene(id, 'game'); }
+  /* ARTIFACT-ONLY */if (id !== 'blocks' && id !== 'tower' && id !== 'dive') document.documentElement.classList.remove('sp-hide');/* /ARTIFACT-ONLY */
+  markScene();
 }
 // Each theme's scene: behind the menus (#tScene) and, quieter, behind a game (#gScene). Classic's menu scene is the
 // sun, grid floor and tile rain already in the page. Pixel pieces are drawn as crisp SVG rectangles.
