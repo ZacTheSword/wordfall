@@ -13866,32 +13866,32 @@ const BLK = (() => {
   // beating slowly. d is the way it faces; lit 1 tints it for a hit, lit 2 turns it white as it dies.
   function dragon(c, S, x, y, d, t, lit) {
     const [B, B2, SP, M, MF] = lit === 2 ? ['#f4eeff', '#ffffff', '#ffffff', '#dcd4f4', '#b8b0d0'] : lit ? ['#3a2836', '#4a3444', '#a08ca8', '#2c1e2a', '#1c141c'] : ['#0d0b14', '#262234', '#5e5876', '#17121f', '#09070e'];
-    const X = v => x + d * v, f = Math.sin(t * 4.2);
+    const X = v => x + d * v, f = Math.sin(t * 3.4), sx = Math.max(.15, Math.abs(d));
     const box = (ax, ay, bx, by, col) => S.px(c, Math.min(X(ax), X(bx)), y + ay, Math.abs(X(bx) - X(ax)), by - ay, col);
     const wing = (ox, mem, bone) => { const sx = 1 + ox, sy = -3, ex = sx - 4, ey = sy - 2 - 12 * f, tx = ex - 16, ty = ey - 2 - 5 * f, mx = -10 + ox, my = 0;
       const p1 = [tx + (mx - tx) * .33, ty + (my - ty) * .33 + 4], p2 = [tx + (mx - tx) * .66, ty + (my - ty) * .66 + 2];
       fillPoly(c, S, [[X(sx), y + sy], [X(ex), y + ey], [X(tx), y + ty], [X(p1[0]), y + p1[1]], [X(p2[0]), y + p2[1]], [X(mx), y + my]], mem);
       seg(c, S, X(sx), y + sy, X(ex), y + ey, bone); seg(c, S, X(ex), y + ey, X(tx), y + ty, bone); seg(c, S, X(ex), y + ey, X(p1[0]), y + p1[1], bone); seg(c, S, X(ex), y + ey, X(p2[0]), y + p2[1], bone); };
     wing(5, MF, B2);
-    for (let i = 16; i >= 0; i--) { const u = i / 16, tx = -8 - u * 30, ty = 1 + Math.sin(t * 2.2 - u * 4) * 3 * u + u * 2, r = 3.2 * (1 - u) + .8; disc(c, S, X(tx), y + ty, r, r, B); if (i % 2 === 0 && i < 15) S.px(c, X(tx), y + ty - r - 1, 1, 1, SP); }
+    for (let i = 16; i >= 0; i--) { const u = i / 16, tx = -8 - u * 30, ty = 1 + Math.sin(t * 2.2 - u * 4) * 3 * u + u * 2, r = 3.2 * (1 - u) + .8; disc(c, S, X(tx), y + ty, r * sx, r, B); if (i % 2 === 0 && i < 15) S.px(c, X(tx), y + ty - r - 1, 1, 1, SP); }
     box(-7, 2, -3, 8, B); box(-8, 8, -2, 9, SP); box(3, 2, 6, 7, B); box(3, 7, 8, 8, SP);
-    disc(c, S, X(0), y, 10, 4.5, B); box(-6, 3, 7, 4, B2); for (let i = -8; i <= 8; i += 3) S.px(c, X(i), y - 5, 1, 1, SP);
+    disc(c, S, X(0), y, 10 * sx, 4.5, B); box(-6, 3, 7, 4, B2); for (let i = -8; i <= 8; i += 3) S.px(c, X(i), y - 5, 1, 1, SP);
     const sway = Math.sin(t * 1.5);
-    for (let i = 0; i <= 8; i++) { const u = i / 8, nx = 8 + u * 10, ny = -1 - u * 7 + sway * u, r = 3 - u * .8; disc(c, S, X(nx), y + ny, r, r, B); if (i % 2) S.px(c, X(nx), y + ny - r - 1, 1, 1, SP); }
+    for (let i = 0; i <= 8; i++) { const u = i / 8, nx = 8 + u * 10, ny = -1 - u * 7 + sway * u, r = 3 - u * .8; disc(c, S, X(nx), y + ny, r * sx, r, B); if (i % 2) S.px(c, X(nx), y + ny - r - 1, 1, 1, SP); }
     const hx = 21, hy = -9 + sway;
     fillPoly(c, S, [[X(hx - 3), y + hy - 3], [X(hx + 4), y + hy - 3], [X(hx + 9), y + hy - 1], [X(hx + 9), y + hy + 1], [X(hx + 2), y + hy + 2], [X(hx - 3), y + hy + 2]], B);
     box(hx + 1, hy + 2, hx + 8, hy + 3, B2); seg(c, S, X(hx - 2), y + hy - 3, X(hx - 7), y + hy - 7, SP); seg(c, S, X(hx), y + hy - 3, X(hx - 4), y + hy - 8, SP);
     wing(0, M, SP);
     const ex = X(hx + 4), ey = y + hy - 2; S.px(c, ex, ey, 1, 1, lit === 2 ? '#ffffff' : '#ffb03a'); return [ex + .5, ey + .5];
   }
-  // The fight, run like a speedrunner's zero cycle: the dragon flies in from off the top right and loops fast across the
-  // sky, each loop swooping low over the knight's tower and slowing as it turns there. Meanwhile the knight builds a
+  // The fight, after a speedrunner's zero cycle: the dragon flies in from off the top right and glides round a slow, wide
+  // loop across the sky, coming down near the knight's tower each lap and turning gradually. Meanwhile the knight builds a
   // column of small blocks against the tower's side, jumping and placing one under himself each time, until he stands
   // level with its top, then sets two blocks of cover beside him. Whenever the swoop brings the dragon within reach he
   // sets off bed after bed against it. Behind the menus that first pass kills it: it falls, a portal opens past the
   // tower and the knight leaps in (then the portal carries the view home). Behind a game the fight never ends.
   function fight(c, S, t, dt) {
-    const H = S.hero, P = S.P, F = S.fight || (S.fight = { t0: t, hp: 5, ph: 'climb', step: 0, built: 0, cover: 0, put: false, pt: 0, next: 0, bolts: [], booms: [], lit: 0, throwT: 0, x: S.AW + 70, y: S.AH * .08, d: -1 });
+    const H = S.hero, P = S.P, F = S.fight || (S.fight = { t0: t, hp: 5, ph: 'climb', step: 0, built: 0, cover: 0, put: false, pt: 0, next: 0, bolts: [], booms: [], lit: 0, throwT: 0, x: S.AW + 70, y: S.AH * .08, d: -1, fs: -1 });
     const burst = (x, y, n, cols, v) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); S.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 20, age: 0, life: .5 + Math.random() * .6, col: cols[i % cols.length], s: Math.random() < .4 ? 2 : 1 }); } };
     const bs = H.bs, top = H.base - bs * H.n;
     F.pt += dt; F.lit = Math.max(0, F.lit - dt); F.throwT = Math.max(0, F.throwT - dt);
@@ -13903,15 +13903,16 @@ const BLK = (() => {
     if (F.ph === 'cover' && F.pt >= .4) { F.pt = 0; F.cover++; F.throwT = .2; if (F.cover >= 2) F.ph = 'fight'; }
     // The loop: its left end dips to just over the knight's head; the right end rides high. In from off-screen first.
     if (F.ph !== 'dying' && F.ph !== 'portal' && F.ph !== 'jump' && F.ph !== 'done') {
-      const xL = H.x + 12, xR = S.AW * .9, yL = top - 26, yR = S.AH * .16, w = TAU / 8, th = Math.max(0, t - F.t0 - 4) * w;
-      let nx = (xL + xR) / 2 + (xR - xL) / 2 * Math.cos(th), ny = yR + (yL - yR) * (1 - Math.cos(th)) / 2 + S.AH * .05 * Math.sin(th);
+      const xL = H.x + 28, xR = S.AW * .9, yL = top - 28, yR = S.AH * .18, w = TAU / 18, th = Math.max(0, t - F.t0 - 4) * w;
+      let nx = (xL + xR) / 2 + (xR - xL) / 2 * Math.cos(th), ny = yR + (yL - yR) * (1 - Math.cos(th)) / 2 + S.AH * .06 * Math.sin(th);
       const ek = Math.min(1, (t - F.t0) / 4); if (ek < 1) { const e = ek * ek * (3 - 2 * ek); nx = S.AW + 70 + (nx - S.AW - 70) * e; ny = S.AH * .08 + (ny - S.AH * .08) * e; }
       if (dt && Math.abs(nx - F.x) > 1e-3) F.d = nx > F.x ? 1 : -1; F.x = nx; F.y = ny; }
     else if (F.ph === 'dying') F.y -= dt * 3;
+    F.fs += (F.d - F.fs) * Math.min(1, dt * 3);
     H.d = F.ph === 'jump' ? (S.portal[0] >= H.x ? 1 : -1) : F.x > H.x + 5 ? 1 : -1;
     // Beds go off one after another while the dragon is within reach.
     const hx0 = H.x + (H.d > 0 ? 8 : 1), hy0 = H.y - 14;
-    if (F.ph === 'fight' && dt) { F.next -= dt; if (F.next <= 0 && Math.hypot(F.x - hx0, F.y - hy0) < 30) { F.next = .24; F.throwT = .2; F.bolts.push({ x: hx0, y: hy0, age: 0 }); } }
+    if (F.ph === 'fight' && dt) { F.next -= dt; if (F.next <= 0 && Math.hypot(F.x - hx0, F.y - hy0) < 38) { F.next = .45; F.throwT = .2; F.bolts.push({ x: hx0, y: hy0, age: 0 }); } }
     for (const b of F.bolts) { const dx = F.x - b.x, dy = F.y - b.y, dd = Math.hypot(dx, dy) || 1, step = Math.min(dd, 160 * dt); b.x += dx / dd * step; b.y += dy / dd * step; b.age += dt;
       if (dd < 5 || dd <= 160 * dt) { b.hit = true; F.booms.push({ x: b.x, y: b.y, age: 0 }); F.lit = .14; burst(b.x, b.y, 22, ['#ffb03a', '#ff6a1a', '#c8302a', '#ffd8a0'], 30); if (S.finale && F.ph === 'fight' && --F.hp <= 0) { F.ph = 'dying'; F.pt = 0; F.bolts = []; } } }
     F.bolts = F.bolts.filter(b => !b.hit && b.age < 1.5);
@@ -13924,7 +13925,7 @@ const BLK = (() => {
     for (let i = 0; i < F.built; i++) { const x = H.colX, y = H.base - bs * (i + 1);
       S.px(c, x, y, bs, bs, i % 3 ? '#7d7f88' : '#878a93'); S.px(c, x, y, bs, bs * .25, '#9a9ca6'); S.px(c, x + bs * .7, y, bs * .3, bs, '#5d6068'); S.px(c, x, y + bs * .8, bs, bs * .2, '#44464e'); }
     for (let i = 0; i < F.cover; i++) { const x = H.colX + bs, y = top - bs * (i + 1); S.px(c, x, y, bs, bs, '#241a34'); S.px(c, x, y, bs, bs * .25, '#3e2e58'); S.px(c, x + bs * .7, y, bs * .3, bs, '#140e1e'); }
-    if (F.ph === 'climb' || F.ph === 'cover' || F.ph === 'fight' || F.ph === 'dying') F.eye = dragon(c, S, F.x, F.y, F.d, t, F.ph === 'dying' ? (Math.floor(F.pt * 9) % 2 === 0 ? 2 : 0) : F.lit > 0 ? 1 : 0);
+    if (F.ph === 'climb' || F.ph === 'cover' || F.ph === 'fight' || F.ph === 'dying') F.eye = dragon(c, S, F.x, F.y, F.fs, t, F.ph === 'dying' ? (Math.floor(F.pt * 9) % 2 === 0 ? 2 : 0) : F.lit > 0 ? 1 : 0);
     { const img = sprImg('bed', 0), W = img.width * P, Hb = img.height * P;   // the beds tumble end over end
       for (const b of F.bolts) { c.save(); c.translate(Math.round(b.x * P), Math.round(b.y * P)); c.rotate(Math.floor(b.age / .06) % 4 * Math.PI / 2); c.drawImage(img, -W / 2, -Hb / 2, W, Hb); c.restore(); } }
     for (const b of F.booms) { const r = 2 + b.age * 30; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; S.px(c, b.x + Math.cos(a) * r, b.y + Math.sin(a) * r, 1, 1, b.age < .2 ? '#ffc070' : '#ff8a3a'); } }
