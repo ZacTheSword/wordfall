@@ -3406,7 +3406,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
         <button class="pw" id="pwSlot" type="button" disabled><span class="ic">·</span><span class="tx">Empty: score a glowing power letter</span><b class="cd"></b><i class="cdbar"></i></button>
       </div>
       <div class="atk vs-only">
-        <p class="atk-l">Attack letters fire at your target when you score them, in turn:</p>
+        <p class="atk-l">Every power letter you score also fires an attack at your target, in turn:</p>
         <div class="cycle" id="atkCycle"><span data-k="stretch" class="o-stretch">⇲ Stretch</span><span data-k="stones" class="o-stones">▦ Stones</span><span data-k="speed" class="o-speed">⚡ Speed</span></div>
       </div>
     </section>
@@ -3710,17 +3710,13 @@ try { delete window.WF_WORDS; const w = document.currentScript && document.curre
 /* ================= Rules & data ================= */
 const H_POINTS = { 3: 30, 4: 60, 5: 120 };
 const FULL_POINTS = 600, V_PER_LETTER = 25;
-const ROUND_MS = 180000;
+const MATCH_MS = 480000;          // battles (not Puzzle Box): 8 minutes, then overtime at top speed until someone wins
+const RISE_AT = [240000, 420000]; // ...with two rows of stone rising under everyone at 4:00 and 7:00
+const RISE_ROWS = 2;
+const QUEUE_GAP_MS = 1500;        // queued attacks land one by one, this far apart
 const ORB_EVERY = 5;
 const L_CHANCE = 0.12;
 const RUSH_MS = 12000;
-// Battles ramp up the same way, but by round time so every player faces the same pressure.
-const HAZARD_TIERS_VS = [
-  { at: 0,      every: 12, stones: 1 },
-  { at: 45000,  every: 9,  stones: 2 },
-  { at: 90000,  every: 7,  stones: 2 },
-  { at: 135000, every: 6,  stones: 3 },
-];
 // Rot & Thaw: the seasons turn. Summer first, then a blizzard, round and round.
 const ROT_SUMMER_MS = 40000;      // summer: speeds up as it goes
 const ROT_WINTER_MS = 40000;      // winter (blizzard): slow drops, ice letters, snow
@@ -3877,7 +3873,7 @@ const PUZZLE_BONUS_FROM = 4, PUZZLE_BONUS_MAX = 8, PUZZLE_BONUS_X = 1.5;
 const fmtBX = x => +x.toFixed(2);
 const bonusPool = n => n <= 5 ? BOUNTY_WORDS.filter(w => w.length === n) : n === 6 ? wotdList() : [...LONG_WORDS].filter(w => w.length === n);
 // A battle's round: Puzzle Box runs its full five minutes.
-const roundMs = () => game && game.variant === 'puzzle' ? PUZZLE_MS : ROUND_MS;
+const roundMs = () => game && game.variant === 'puzzle' ? PUZZLE_MS : MATCH_MS;
 /* ----- Chaos Carnage: a new rule takes over every 35s ----- */
 const CHAOS_FIRST = 15000;               // the first one starts 15s in
 const CHAOS_LEN = 25000;                 // each lasts 25s
@@ -3909,7 +3905,6 @@ const hazardTier = dropped => { let t = 0; HAZARD_TIERS.forEach((x, i) => { if (
 const LOCK_MS = 400;              // after the last move or rotation
 const LOCK_RESETS = 4;            // moves/rotations that restart that timer, per row reached
 const LOCK_MAX_MS = 1500;         // hard limit on time spent on the ground at one height
-const RISE_EVERY = 2;             // battles: every 2 knockouts push a stone row up under everyone left
 // One speed ladder for every game speed. Rung 0 is Normal's starting speed; each rung up is 1.25x
 // faster, and rung 10 (about x9.3) is the top speed for everyone.
 const SPEED_STEP = 1.25;          // each speed-up is 1.25x faster
@@ -3941,9 +3936,11 @@ const PACE_KEYS = ['slow', 'normal', 'fast'];
 const paceOf = p => PACES[p] ? p : 'normal';
 const blocksToTop = p => paceStepAt(paceOf(p), TOP_RUNG - PACES[paceOf(p)].start);
 const INCOMING_MS = 3000;         // attacks wait this long in the meter before they land
-const FINALE_MS = 60000;          // the last minute of a battle speeds everyone up             // you can hold one Clear at a time            // how long a speed-up attack lasts
-const ATTACKS = ['stretch', 'stones', 'speed'];  // attack letters take turns in this order
-const CLEAR_CHANCE = 0.35;      // in versus, share of glowing letters that are Clears
+const FINALE_MS = 60000;          // the last minute before overtime speeds everyone up             // you can hold one Clear at a time            // how long a speed-up attack lasts
+const ATTACKS = ['stretch', 'stones', 'speed'];  // in a battle every power letter you score also fires one of these, in turn
+// Battles: long words hit harder. 5 letters score x1.5 and send a stone, 6 or more (down) score x2 and send two.
+const longX = len => len >= 6 ? 2 : len === 5 ? 1.5 : 1;
+const longStones = len => len >= 6 ? 2 : len === 5 ? 1 : 0;
 // More points from the scoring word = more stones (1 to 4).
 const stonesFor = pts => pts >= 300 ? 4 : pts >= 120 ? 3 : pts >= 60 ? 2 : 1;
 const SHAPES = {
@@ -4339,7 +4336,7 @@ function placements(grid, banked, b0, withSwap, rev = false, score = evaluate) {
 /* ================= One board (you, the bot, or anyone) ================= */
 const FLASH_MS = 560, POP_MS = 240;
 class Board {
-  constructor({ seed, orbKinds, hooks, hazards, variant, wotd, slow, seasonMs, script, pace, ramp, mseed, timeLimit, bans, size }) {
+  constructor({ seed, orbKinds, hooks, hazards, attacks, variant, wotd, slow, seasonMs, script, pace, ramp, mseed, timeLimit, bans, size }) {
     const puzzle = variant === 'puzzle', pz = PUZZLE_SIZES[pzSizeOf(size)];
     setDims(VARIANTS[variant] ? variant : 'classic', size);
     if (puzzle) pace = 'slow';   // Puzzle Box always plays at Slow, with no speed bonus
@@ -4349,7 +4346,7 @@ class Board {
       score: 0, words: 0, topStack: 0, longest: '', chain: 0,
       phase: 'play', dropAcc: 0, groundT: 0, lockResets: 0, elapsed: 0,
       pieceCount: 0, placed: 0, riseQ: 0, uid: 1, power: null, scrFx: null, pending: { stones: 0 }, attackIdx: 0, rush: 0,
-      hazards: hazards === 'versus' ? 'versus' : !!hazards, dropped: 0, hazardIdx: 0, hazardAt: (hazards === 'versus' ? HAZARD_TIERS_VS : HAZARD_TIERS)[0].every, hzLevel: 0, groundTotal: 0, lowY: -99, incoming: [], finale: false,
+      hazards: !!hazards, attacks: !!attacks, overtime: false, dropped: 0, hazardIdx: 0, hazardAt: HAZARD_TIERS[0].every, hzLevel: 0, groundTotal: 0, lowY: -99, incoming: [], finale: false,
       orbKinds, hooks: hooks || {}, lastEvent: '',
       variant: VARIANTS[variant] ? variant : 'classic', season: 'summer', keepCur: false,
       wotd: typeof wotd === 'string' ? wotd : null, wotdX: 1, wotdHit: false, lastPowerAt: -1e9, run: newRun(),
@@ -4440,7 +4437,6 @@ class Board {
     if (this.orbKinds && this.orbKinds.length && this.pieceCount % ORB_EVERY === 0) {
       const pr = this.rng();
       let kind = this.variant === 'rot' ? 'ignite' : this.variant === 'blitz' ? (pr < 0.55 ? 'freeze' : 'clear') : (pr < 0.5 ? 'clear' : 'scramble');
-      if (this.orbKinds.includes('stones') && this.rng() >= CLEAR_CHANCE) { kind = ATTACKS[this.attackIdx % ATTACKS.length]; this.attackIdx++; }
       p.b[Math.floor(this.rng() * p.b.length)].orb = kind;
     }
     p.n = this.pieceCount;
@@ -4603,7 +4599,7 @@ class Board {
   }
   // The rung on the shared speed ladder: where this speed starts, plus the speed-ups so far.
   steps() { return this.ramp ? paceSteps(this.pace, this.placed - this.rampAt) : 0; }
-  rung() { return PACES[this.pace].start + this.steps(); }
+  rung() { return this.overtime ? TOP_RUNG : PACES[this.pace].start + this.steps(); }
   speed() { return SPEED_STEP ** this.rung(); }
   // What the Speed and Points chips show: speed against Normal's start, and the points multiplier.
   speedX() { return this.speed(); }
@@ -4659,7 +4655,7 @@ class Board {
   noteWord(w) { if (w.length > this.longest.length) this.longest = w; }
   addLog(kind, word, pts, mult) { const R = this.run; R.list.push([word, pts, kind]); R.len[Math.max(3, Math.min(6, word.length))]++; if (kind === 'v') R.vert++; if (kind === 'f') R.full++;
     this.log.push({ kind, word, pts, mult }); if (this.log.length > 60) this.log.shift(); this.lastEvent = (kind === 'v' ? '↓ ' : '') + word.toUpperCase() + ' +' + pts; }
-  // A glowing letter used in a scoring word: Clear is banked, attacks fire straight away.
+  // A glowing letter used in a scoring word: its power is banked, and in a battle it also fires the next attack in turn.
   grant(cells, pts) {
     for (const [x, y] of cells) {
       const c = this.grid[y][x];
@@ -4668,6 +4664,7 @@ class Board {
       if (c && c.orb) {
         const k = c.orb; c.orb = null;
         if (POWERS.includes(k)) {
+          if (this.attacks) { this.h('attack', ATTACKS[this.attackIdx % ATTACKS.length], pts || 0); this.attackIdx++; }
           if (this.power) { this.h('toast', `${ORB[k].icon} Lost: you're already holding ${ORB[this.power].name}`, ''); continue; }
           this.power = k; this.h('earned', k);
         }
@@ -4730,7 +4727,8 @@ class Board {
     const fresh = [];
     this.banked = across.map(h => {
       if (old.has(h.key)) { h.val = old.get(h.key).val; return h; }
-      const bx = this.boost(h.cells, [h.word]); this.noteBoost(bx, 1); h.val = Math.round((H_POINTS[h.len] || H_POINTS[5]) * bx.x); h.tag = bx.tag; fresh.push(h); return h;
+      const bx = this.boost(h.cells, [h.word]), lx = this.attacks ? longX(h.len) : 1; this.noteBoost(bx, 1);
+      h.val = Math.round((H_POINTS[h.len] || H_POINTS[5]) * bx.x * lx); h.tag = bx.tag + (lx > 1 ? `  LONG ×${lx}` : ''); fresh.push(h); return h;
     });
     for (const h of fresh) {
       const got = this.pts(h.val);
@@ -4740,6 +4738,7 @@ class Board {
       this.h('toast', `+${got}  ${h.rev ? '↩ ' : ''}${h.word.toUpperCase()}${h.tag}${this.multTag()}`, 'h');
       this.grant(h.cells, h.val);
       this.block(stonesFor(h.val));
+      if (this.attacks && longStones(h.len)) this.h('longword', longStones(h.len));
       if (this.variant === 'blitz') this.blitzWord(BLITZ_ADD[h.len] || BLITZ_ADD[5]);
     }
     if (fresh.length) this.pulse = { keys: new Set(fresh.flatMap(h => h.cells.map(([x, y]) => x + ',' + y))), until: performance.now() + 520 };
@@ -4760,19 +4759,21 @@ class Board {
       const stack = v.crossed.length;
       const vb = this.boost(Array.from({ length: v.len }, (_, i) => [v.x, v.y0 + i]), [v.word]);
       this.noteBoost(vb, 1);
-      const pts = Math.round((v.len * V_PER_LETTER + v.crossed.reduce((s, h) => s + h.val, 0)) * stack * chainMult * vb.x);
+      const lx = this.attacks ? longX(v.len) : 1;
+      const pts = Math.round((v.len * V_PER_LETTER + v.crossed.reduce((s, h) => s + h.val, 0)) * stack * chainMult * vb.x * lx);
       const got = this.pts(pts);
       this.score += got; this.words++; this.noteWord(v.word);
       this.topStack = Math.max(this.topStack, stack);
       this.addLog('v', v.word, got, stack * chainMult);
       this.checkWotd(v.word);
-      this.h('toast', `↓ ${v.rev ? '↩ ' : ''}${v.word.toUpperCase()}  ×${stack * chainMult}  +${got}${vb.tag}${this.multTag()}`, 'v');
+      this.h('toast', `↓ ${v.rev ? '↩ ' : ''}${v.word.toUpperCase()}  ×${stack * chainMult}  +${got}${vb.tag}${lx > 1 ? `  LONG ×${lx}` : ''}${this.multTag()}`, 'v');
       const seen = new Set(), cells = [];
       const add = ([x, y]) => { const k = x + ',' + y; if (!seen.has(k)) { seen.add(k); cells.push([x, y]); } };
       for (let i = 0; i < v.len; i++) add([v.x, v.y0 + i]);
       v.crossed.forEach(h => h.cells.forEach(add));
       this.grant(cells, pts);
       this.block(stonesFor(pts));
+      if (this.attacks && longStones(v.len)) this.h('longword', longStones(v.len));
       if (stack >= 3) this.h('bigplay', Math.min(4, stack - 1 + (chainMult > 1 ? 1 : 0)));
       this.banked = this.banked.filter(b => !v.crossed.includes(b));
       const dugV = this.variant === 'dig' ? this.digHit(cells) : [];
@@ -5358,12 +5359,9 @@ class Board {
   // Solo hazard: the multiplayer attacks, in turn, on a fixed beat (same for everyone on the daily).
   hazardNext() { return ATTACKS[this.hazardIdx % ATTACKS.length]; }
   hazardIn() { return Math.max(1, this.hazardAt - this.dropped); }
-  hzTiers() { return this.hazards === 'versus' ? HAZARD_TIERS_VS : HAZARD_TIERS; }
+  hzTiers() { return HAZARD_TIERS; }
   hzScale() { return this.variant === 'rot' || this.variant === 'chaos' ? 2 : 1; }   // Rot & Thaw and Chaos Carnage ramp hazards half as fast
-  hazardLevel() {
-    if (this.hazards !== 'versus') return hazardTier(Math.floor(this.dropped / this.hzScale()));
-    let t = 0; HAZARD_TIERS_VS.forEach((x, i) => { if (this.elapsed >= x.at * this.hzScale()) t = i; }); return t;
-  }
+  hazardLevel() { return hazardTier(Math.floor(this.dropped / this.hzScale())); }
   hazard() {
     const k = this.hazardNext(); this.hazardIdx++;
     const n = k === 'stones' ? this.hzTiers()[this.hazardLevel()].stones : 1;
@@ -5371,10 +5369,11 @@ class Board {
     this.h('hazard', k, n);
     this.h('toast', `⚠ Hazard incoming: ${attackLabel(k, n)}`, 'bad');
   }
-  // Attacks (and solo hazards) wait in the incoming meter, so a quick word can block them.
+  // Attacks (and solo hazards) queue in the incoming meter, so a quick word can block them. The first lands after
+  // INCOMING_MS, the rest one by one after it.
   receive(kind, n) {
     if (this.phase === 'over' || this.incoming.length >= 8) return;
-    this.incoming.push({ kind, n: Math.max(1, n || 1), t: INCOMING_MS });
+    this.incoming.push({ kind, n: Math.max(1, n || 1), t: this.incoming.length ? QUEUE_GAP_MS : INCOMING_MS });
     this.h('changed');
   }
   apply(kind, n) {
@@ -5487,7 +5486,7 @@ class Board {
       if (this.rush > 0) { this.rush = Math.max(0, this.rush - dt); if (!this.rush) this.h('changed'); }
       if (this.riseQ && this.phase === 'play') { this.riseQ--; this.doRise(); if (this.phase === 'over') return; }
       if (this.incoming.length && !this.holdInc) {
-        for (const it of this.incoming) it.t -= dt;
+        this.incoming[0].t -= dt;
         while (this.incoming.length && this.incoming[0].t <= 0) { const it = this.incoming.shift(); this.apply(it.kind, it.n); }
       }
     }
@@ -5707,6 +5706,7 @@ function myHooks() {
     banned: w => netBan(w),
     attack: (k, pts) => sendAttack(k, k === 'stones' ? stonesFor(pts) : 1),
     bigplay: n => { sendAttack('stones', n, true); cheer('me'); },
+    longword: n => sendAttack('stones', n),
     speedup: announceSpeed,
     scrambled: () => sfx('scramble'),
     season: k => {
@@ -6022,9 +6022,10 @@ function vsKey(k) {
 function modeOpts(v, vs) {
   const puzzle = v === 'puzzle';
   return {
-    // Gold Rush and Blitz have no hazards: the rising rock and the clock are the danger.
-    hazards: puzzle || v === 'dig' || v === 'blitz' ? false : vs ? 'versus' : true,
-    orbKinds: puzzle ? [] : !vs ? ['clear', 'scramble'] : ['clear', 'scramble', 'stones', 'stretch'],
+    // Gold Rush and Blitz have no hazards: the rising rock and the clock are the danger. Battles have none of
+    // their own either: every attack comes from another player.
+    hazards: !(puzzle || v === 'dig' || v === 'blitz' || vs),
+    orbKinds: puzzle ? [] : ['clear', 'scramble'], attacks: vs && !puzzle,
     ...(puzzle ? { ramp: false, timeLimit: vs ? 0 : PUZZLE_MS, pace: 'slow', size: game && game.pzSize, ...(vs && game && game.bans ? { bans: game.bans } : {}) } : {}),
   };
 }
@@ -6111,6 +6112,7 @@ function botHooks(b) {
     over: () => onBotOut(b),
     attack: (k, pts) => fire(k, k === 'stones' ? stonesFor(pts) : 1),
     bigplay: n => { fire('stones', n); cheer(b.id); },
+    longword: n => fire('stones', n),
     banned: w => netBan(w),   // a host's bots share their scored words with the room too
   };
 }
@@ -6361,7 +6363,10 @@ function onBotOut(b) {
 function checkBattleEnd() {
   if (!versusMode() || game.over || game.counting) return;
   const all = battlers(), alive = all.filter(p => p.alive).length;
-  if (game.roundEndAt && performance.now() >= game.roundEndAt) { finishBattle('time'); return; }
+  if (game.roundEndAt && performance.now() >= game.roundEndAt) {
+    if (game.variant === 'puzzle') { finishBattle('time'); return; }
+    if (!game.overtime) startOvertime();
+  }
   if (alive === 0) { finishBattle('out'); return; }
   // Highest score wins. Topping out just ends your run, so the match only ends early
   // once the last player still going has already passed everyone else's final score.
@@ -6411,19 +6416,27 @@ function tlPack(ranked) {
     p: ids.slice(0, 8).map(id => { const p = tl.p[id]; return { n: p.n, k: p.k, out: p.out, s: keep.map(i => p.s[i] == null ? null : p.s[i]) }; }),
   };
 }
+// Two rows of stone rise under everyone still playing at 4:00 (halftime) and 7:00 (the last minute before overtime).
 function updateRise() {
-  if (!versusMode() || game.over || game.counting || game.variant === 'puzzle') return;
-  // Bigger battles need more knockouts per row (every 2 in a Battle of 8, every 4 in a Battle of 17).
-  const all = battlers(), dead = all.filter(p => !p.alive).length, want = Math.floor(dead / Math.max(RISE_EVERY, Math.round(all.length / 4)));
-  game.risen = game.risen || 0;
-  if (want <= game.risen) return;
-  const rows = want - game.risen;
-  game.risen = want;
-  for (let i = 0; i < rows; i++) {
+  if (!versusMode() || game.over || game.counting || game.variant === 'puzzle' || !game.roundEndAt) return;
+  const at = performance.now() - (game.roundEndAt - MATCH_MS), i = game.risen || 0;
+  if (i >= RISE_AT.length || at < RISE_AT[i]) return;
+  game.risen = i + 1;
+  for (let k = 0; k < RISE_ROWS; k++) {
     if (game.me.phase !== 'over') game.me.riseStone();
     for (const b of game.bots) if (b.board.phase !== 'over') b.board.riseStone();
   }
-  if (game.me.phase !== 'over') announce('STONE RISES', `${dead} out · ${all.length - dead} left · floor +${game.risen}`, 'rise');
+  if (game.me.phase !== 'over') {
+    if (i === 0) announce('HALFTIME', `Two rows of stone rise under everyone · overtime at ${fmtTime(MATCH_MS)}`, 'rise');
+    else announce('LAST MINUTE', 'Two more rows of stone rise · drops speed up · overtime at 8:00', 'rise');
+  }
+}
+// 8:00: overtime. Everyone still playing goes to top speed until the match is decided.
+function startOvertime() {
+  game.overtime = true;
+  game.me.overtime = true;
+  for (const b of game.bots) b.board.overtime = true;
+  if (game.me.phase !== 'over') { announce('OVERTIME', 'Top speed until someone wins', 'haz'); sfx('hazard'); }
 }
 function updateFinale() {
   if (!versusMode() || game.over || game.counting || game.finale || game.variant === 'puzzle') return;
@@ -6433,7 +6446,7 @@ function updateFinale() {
   game.me.finale = true;
   for (const b of game.bots) b.board.finale = true;
   document.body.classList.add('finale');
-  toast(left <= FINALE_MS ? 'FINAL MINUTE · everything speeds up' : 'FINAL TWO · everything speeds up', 'f');
+  if (left > FINALE_MS) toast('FINAL TWO · everything speeds up', 'f');   // the last minute has its own banner (see updateRise)
 }
 // heard: the end came from another player's game in this match (see onNetAttack), so it isn't passed on again.
 function finishBattle(reason, heard) {
@@ -6525,11 +6538,11 @@ const TUTS = {
     name: 'Vs bot', icon: '🤖', desc: 'A slow duel against an easy bot: attacks, blocking and the clock.',
     variant: 'classic', versus: true, script: ['ca', 'ts'],
     steps: [
-      { t: 'Your rival', b: 'The board on the right is your rival’s. Whoever has the <b>highest score</b> when the 3 minutes are up wins. Topping out ends your run in a real match; here your board just clears.' },
+      { t: 'Your rival', b: 'The board on the right is your rival’s. Whoever has the <b>highest score</b> wins. After 8 minutes it’s overtime: top speed until the match is decided. Topping out ends your run in a real match; here your board just clears.' },
       { t: 'Take the lead', b: 'Drop <b>CA</b> and <b>TS</b> along the bottom to bank <b>CATS</b>, or score any word.', tgt: cells(11, [0, 1, 2, 3]), done: (B, s0) => B.score > s0.score || B.banked.length > s0.banked },
-      { t: 'Attack letters', b: 'Glowing letters in versus are attacks: <span class="orbkey o-stretch">⇲</span> a stretched piece, <span class="orbkey o-stones">▦</span> stones, <span class="orbkey o-speed">⚡</span> fast drops. Score a word with one and it fires at the leader.', done: (B, s0) => (game.tut.sent || 0) > s0.sent },
+      { t: 'Powers attack', b: 'In versus, every glowing power letter you score also fires an attack at your target, taking turns: <span class="orbkey o-stretch">⇲</span> a stretched piece, <span class="orbkey o-stones">▦</span> stones, <span class="orbkey o-speed">⚡</span> fast drops.', done: (B, s0) => (game.tut.sent || 0) > s0.sent },
       { t: 'Incoming!', b: 'Your rival just sent you <b>stones</b>. They wait in the red meter beside your board for 3 seconds: score any word to block them.', enter: () => { const b = game.bots[0]; if (b) deliver({ kind: 'me' }, 'stones', 2, { id: b.id, name: b.name, kind: 'bot' }); }, done: (B, s0, ms) => ms > 4000 && !B.incoming.length },
-      { t: 'Big plays fight back', b: 'A full row, or a word down through 3 or more gold words, sends stones to your target. In big battles, knockouts raise rows of stone under everyone left: every two players out in a Battle of 8, more in bigger ones.' },
+      { t: 'Big plays fight back', b: 'Long words hit hardest: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two. A full row, or a word down through 3 or more gold words, sends stones too. At 4:00 and 7:00 two rows of stone rise under everyone.' },
       { t: 'Finish the duel', b: 'Play out the match or leave whenever you like. Nothing in a tutorial counts toward your stats.', end: true },
     ],
   },
@@ -6549,7 +6562,7 @@ function startTutorialNow(id, opt = {}) {
   if (T.versus) {
     hideEnd(); game = { mode: 'bot', royale: false, variant: v, me: null, bots: [], over: false, outAt: {}, finale: false };
     game.wotd = pickWotd((Math.random() * 2 ** 32) >>> 0);
-    game.me = new Board({ seed, orbKinds: ['clear', 'scramble', 'stones', 'stretch'], hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: 1.6, script: T.script }); runTicket(game);
+    game.me = new Board({ seed, orbKinds: ['clear', 'scramble'], attacks: true, hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: 1.6, script: T.script }); runTicket(game);
     const b = makeBot('bot-0', 'Bolt', 'easy', seed ^ 0x9e3779b9);
     b.board.slow = 1.8;
     game.bots.push(b);
@@ -6910,9 +6923,10 @@ function render(now) {
   const versus = versusMode();
   const t = byId('sTime');
   if (versus && game.roundEndAt) {
-    const left = game.over ? 0 : game.counting ? roundMs() : game.roundEndAt - performance.now();
-    setText(t, fmtTime(left));
-    t.classList.toggle('warn', left < FINALE_MS);
+    const left = game.over ? 0 : game.counting ? roundMs() : game.roundEndAt - performance.now(), ot = !!game.overtime && !game.over;
+    setText(t, ot ? '+' + fmtTime(-left) : fmtTime(left));
+    setText($('#sTimeLbl'), ot ? 'Overtime' : 'Round');
+    t.classList.toggle('warn', ot || left < FINALE_MS);
   } else if (B.variant === 'blitz') { const left = game.over ? 0 : B.clock; setText(t, fmtTime(left)); t.classList.toggle('warn', left < BLITZ_WARN); }
   else if (B.timeLimit) { const left = game.over ? 0 : Math.max(0, B.timeLimit - B.elapsed); setText(t, fmtTime(left)); t.classList.toggle('warn', left < (pz ? PUZZLE_WARN_MS : 30000)); }
   else { setText(t, fmtUp(B.elapsed)); t.classList.remove('warn'); }
@@ -7087,12 +7101,12 @@ function updatePanels() {
   const nextAtk = ATTACKS[B.attackIdx % ATTACKS.length];
   document.querySelectorAll('#atkCycle span').forEach(s => s.classList.toggle('on', s.dataset.k === nextAtk));
   $('#hzCycle').style.visibility = !B.hazards && !game.tut ? 'hidden' : '';
-  if (!B.hazards && !game.tut) { const hl = $('#hzLine'); setText(hl, game.variant === 'puzzle' ? 'None in Puzzle Box' : game.variant === 'dig' ? 'None: the rock rises instead' : game.variant === 'blitz' ? 'None: beat the clock instead' : 'Off'); hl.classList.remove('soon'); }
+  if (!B.hazards && !game.tut) { const hl = $('#hzLine'); setText(hl, game.variant === 'puzzle' ? 'None in Puzzle Box' : versusMode() ? 'Only from other players' : game.variant === 'dig' ? 'None: the rock rises instead' : game.variant === 'blitz' ? 'None: beat the clock instead' : 'Off'); hl.classList.remove('soon'); }
   if (!B.hazards && game.tut) { const hl = $('#hzLine'); setText(hl, B.incoming.length ? 'Sent by the lesson' : 'Off in the tutorial'); hl.classList.remove('soon'); }
   if (B.hazards) {
     const left = B.hazardIn(), hl = $('#hzLine');
     const T = B.hzTiers(), lv = B.hazardLevel(), tier = T[lv], nextT = T[lv + 1];
-    const when = nextT ? (B.hazards === 'versus' ? `harder at ${fmtTime(nextT.at * B.hzScale())}` : `harder at ${nextT.from * B.hzScale()}`) : 'max';
+    const when = nextT ? `harder at ${nextT.from * B.hzScale()}` : 'max';
     hl.innerHTML = `Hazard in <b>${left}</b> block${left === 1 ? '' : 's'}<br><span class="hz-lv">Level ${lv + 1} · every ${tier.every} · ${tier.stones} stone${tier.stones > 1 ? 's' : ''} · ${when}</span>`;
     hl.classList.toggle('soon', left <= 2);
     document.querySelectorAll('#hzCycle span').forEach(sp => sp.classList.toggle('on', sp.dataset.k === B.hazardNext()));
@@ -7107,7 +7121,8 @@ function updatePanels() {
 }
 function renderIncoming() {
   const B = game.me, inc = [];
-  if (B.phase !== 'over') for (const it of B.incoming) inc.push(`${ORB[it.kind].icon} ${attackLabel(it.kind, it.n)} in ${Math.max(1, Math.ceil(it.t / 1000))}s`);
+  let eta = 0;
+  if (B.phase !== 'over') for (const it of B.incoming) { eta += it.t; inc.push(`${ORB[it.kind].icon} ${attackLabel(it.kind, it.n)} in ${Math.max(1, Math.ceil(eta / 1000))}s`); }
   if (B.pending.stones) inc.push(`▦ ${B.pending.stones} stone${B.pending.stones > 1 ? 's' : ''} land after your next drop`);
   if (B.queue.some(p => p.stretched)) inc.push('⇲ A stretched piece is coming');
   if (B.rush > 0) inc.push(`⚡ Sped up for ${Math.ceil(B.rush / 1000)}s`);
@@ -7118,7 +7133,8 @@ function renderIncoming() {
   // Phones: the same warning, short enough for the hazard panel.
   const sh = [];
   if (B.phase !== 'over') {
-    for (const it of B.incoming) sh.push(`${ORB[it.kind].icon} ${it.kind === 'stones' ? it.n + ' ' : ''}in ${Math.max(1, Math.ceil(it.t / 1000))}s`);
+    let e2 = 0;
+    for (const it of B.incoming) { e2 += it.t; sh.push(`${ORB[it.kind].icon} ${it.kind === 'stones' ? it.n + ' ' : ''}in ${Math.max(1, Math.ceil(e2 / 1000))}s`); }
     if (B.pending.stones) sh.push(`▦ ${B.pending.stones} next drop`);
     if (B.queue.some(p => p.stretched)) sh.push('⇲ stretched next');
     if (B.rush > 0) sh.push(`⚡ ${Math.ceil(B.rush / 1000)}s`);
@@ -8186,13 +8202,13 @@ const HOWTO_HTML = `
       <li><b>3–5 letters across</b> bank a gold word. <b>A full row of six</b> scores 600 and clears.</li>
       <li><b>A word down</b> through gold words cashes them all in, multiplied by how many it crossed.</li>
       <li><b>Every fifth piece has a glowing letter.</b> Score a word with it:
-        <span class="orbkey o-clear">⌫</span> earns a Clear that wipes your bottom row (no points), and <span class="orbkey o-scramble">🔀</span> earns a Scramble that shuffles the 3×3 patch where your piece is about to land (dashed outline), hunting for new words. You hold one power at a time: press <b>F</b> (or <b>1</b>) to use it. After using a power, the next one needs a <b>3 second</b> cooldown. In versus, attack letters fire at your rival as you score, taking turns:
+        <span class="orbkey o-clear">⌫</span> earns a Clear that wipes your bottom row (no points), and <span class="orbkey o-scramble">🔀</span> earns a Scramble that shuffles the 3×3 patch where your piece is about to land (dashed outline), hunting for new words. You hold one power at a time: press <b>F</b> (or <b>1</b>) to use it. After using a power, the next one needs a <b>3 second</b> cooldown. In versus, every power letter you score also fires an attack at your target, taking turns:
         <span class="orbkey o-stretch">⇲</span> their next piece grows one hard letter, <span class="orbkey o-stones">▦</span> 1–4 stones land on them (bigger words, more stones), <span class="orbkey o-speed">⚡</span> their drops speed up for 12s. Attacks go to your <b>target</b>: the leader, unless you switch (press <b>T</b> or use the Target buttons) to whoever is attacking you, whoever is closest to topping out, or someone at random. Click a board to lock on to that player. Knock someone out (they top out within 15 seconds of your hit) to earn a <b>KO badge</b>: each one adds a stone to your stone attacks, up to +2. Send emotes with the buttons beside your board or keys 5 to 0. Stones crumble when a word clears next to them.</li>
       <li><b>Pick a speed on the play card with − and +.</b> All three climb to the same top speed. <b>Slow</b> starts at half speed and eases in, <b>Normal</b> is the classic game, and <b>Fast</b> starts at double speed. Points get a bonus for the speed you pick: Slow ×0.8, Normal ×1, Fast ×1.25.</li>
       <li><b>Every 10 blocks you place, the game gets 1.25× faster</b> (Slow’s first three speed-ups take 20), up to about ×9.3. Once you’re past Normal’s starting speed, <b>word points go up</b> with each speed-up, up to 3 times as much at the top. The Speed and Points chips under your score show where you are.</li>
-      <li><b>Incoming attacks wait in the meter</b> beside your board for 3 seconds. Score any word to block them: bigger words block more.</li>
-      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target.</li>
-      <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Every 2 players knocked out (a few more in battles bigger than 8), a row of stone rises under everyone still playing. Battles have hazards too, the same for everyone: every 12 blocks at first, then faster at 0:45, 1:30 and 2:15. In the last minute, or when only two are left, everything speeds up. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
+      <li><b>Incoming attacks queue in the meter</b> beside your board: the first lands after 3 seconds, the rest one by one after it. Score any word to block them: bigger words block more.</li>
+      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target. In battles, <b>long words hit hardest</b>: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two.</li>
+      <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Battles run 8 minutes, then go to <b>overtime</b>: top speed until the match is decided. At 4:00 and 7:00 two rows of stone rise under everyone still playing. There are no hazards of their own: every attack comes from another player. In the last minute before overtime, or when only two are left, everything speeds up. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
       <li><b>⭐ Word of the day:</b> every game shows a six-letter bonus word above the board (Today's drop shares one word for everyone; practice and battles roll a random one). Spell it across (it fills the whole row, so it clears too) or down and your <b>final score doubles</b>.</li>
       <li><b>History</b> on the menu keeps your last 50 games with their stats (Runs) and every word you've ever scored (Wordstistics).</li>
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
