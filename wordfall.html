@@ -91,6 +91,36 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline
 .incoming{margin:6px 0 0;font:600 11.5px var(--f-mono);color:var(--bad);min-height:1em}
 body.solo .vs-only{display:none!important}
 .hz-l{font:600 11.5px/1.35 var(--f-mono);color:var(--muted);margin:0}
+/* Battles: the incoming queue board (see hqTick) */
+.hq{display:none}
+.hz-panel.q .hq{display:grid;gap:7px;margin-top:0}
+.hz-panel.q #hzLine,.hz-panel.q #hzCycle,.hz-panel.q #incoming{display:none}
+.hq-h{display:flex;justify-content:space-between;align-items:baseline;font:700 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hq-h b{font-weight:700;color:var(--fg);letter-spacing:.02em}
+.hq-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 6px;padding-bottom:3px}
+.hq-s{position:relative;aspect-ratio:1;border-radius:10px;background:#0000002e;border:1px dashed var(--line2);display:grid;place-items:center}
+.hq-s.on{border:1px solid color-mix(in srgb,var(--oc) 50%,transparent);background:color-mix(in srgb,var(--oc) 14%,#00000033)}
+.hq-s.head{box-shadow:0 0 0 1px var(--oc),0 0 12px -2px var(--oc)}
+.hq-s.hot{animation:hqHot .32s ease-in-out infinite alternate}
+@keyframes hqHot{to{box-shadow:0 0 0 2px var(--oc),0 0 18px 1px var(--oc)}}
+.hq-r{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);transform:rotate(-90deg);pointer-events:none}
+.hq-r circle{fill:none;stroke:#ffffff17;stroke-width:2.8}
+.hq-r .fg{stroke:var(--oc);stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round;filter:drop-shadow(0 0 3px var(--oc))}
+.hq-ic{width:44%;height:44%;fill:var(--oc);color:var(--oc);filter:drop-shadow(0 0 4px color-mix(in srgb,var(--oc) 60%,transparent))}
+.hq-n{position:absolute;right:3px;bottom:2px;font:800 10px/1 var(--f-mono);color:var(--fg)}
+.hq-t{position:absolute;left:-4px;right:-4px;bottom:-14px;text-align:center;font:700 9.5px/1 var(--f-mono);color:var(--muted)}
+.hq-s.head .hq-t{color:var(--fg)}
+.hq-fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.hq-e{display:grid;justify-items:center;gap:3px;padding:6px 2px 5px;border-radius:9px;border:1px dashed var(--line2);opacity:.4;min-width:0}
+.hq-e.on{opacity:1;border-style:solid;border-color:color-mix(in srgb,var(--oc) 50%,transparent);background:color-mix(in srgb,var(--oc) 12%,transparent)}
+.hq-e .hq-ic{width:18px;height:18px}
+.hq-ew{position:relative;width:24px;height:24px;display:grid;place-items:center;margin:-3px 0}
+.hq-ew .hq-r{inset:0;width:100%;height:100%}
+.hq-ew .hq-ic{width:13px;height:13px}
+.hq-e small{font:700 9px/1.1 var(--f-mono);color:var(--muted);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.hq-e.on small{color:var(--fg)}
+.hq-tip{margin:0;font:600 10.5px var(--f-mono);color:var(--muted)}
+.hq-tip.warn{color:var(--bad)}
 .hz-l b{color:var(--bad);font-weight:700}
 .hz-l.soon b{animation:pwflash .5s ease infinite alternate;--oc:var(--bad);padding:0 3px;border-radius:3px}
 
@@ -2573,6 +2603,9 @@ button.vr-big.main{background:color-mix(in srgb,var(--mc) 20%,var(--well));borde
   .inc-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:2px 0 0;font:700 9.5px/1.25 var(--f-mono);color:var(--bad)}
   .inc-s:empty{display:none}
   .hz-panel:has(.inc-s:not(:empty)) .hz-l{display:none}
+  .hq{display:none!important}
+  .hz-panel.q #hzLine{display:block!important}
+  .hz-panel.q:has(.inc-s:not(:empty)) #hzLine{display:none!important}
   .top{min-height:40px}
   #btnPause{min-width:46px;min-height:40px;font-size:14px}
   .app.online .tb-l #btnMenu{min-height:40px}
@@ -3487,6 +3520,12 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
       <div class="cycle" id="hzCycle"><span data-k="stretch" class="o-stretch">⇲ Stretch</span><span data-k="stones" class="o-stones">▦ Stones</span><span data-k="speed" class="o-speed">⚡ Speed</span></div>
       <p class="incoming" id="incoming"></p>
       <p class="inc-s" id="incS" aria-hidden="true"></p>
+      <div class="hq" id="hzQ" aria-live="off">
+        <div class="hq-h"><span>Incoming</span><b id="hqN">0 / 8</b></div>
+        <div class="hq-grid" id="hqGrid"></div>
+        <div class="hq-fx" id="hqFx"></div>
+        <p class="hq-tip" id="hqTip">Nothing incoming</p>
+      </div>
     </section>
   </aside>
 
@@ -5496,7 +5535,8 @@ class Board {
         n = got;
       }
     }
-    this.incoming.push({ kind, n: Math.max(1, n || 1), t: this.incoming.length ? QUEUE_GAP_MS : INCOMING_MS });
+    const t = this.incoming.length ? QUEUE_GAP_MS : INCOMING_MS;
+    this.incoming.push({ kind, n: Math.max(1, n || 1), t, eta0: this.incoming.reduce((a, x) => a + x.t, 0) + t });
     this.h('changed');
   }
   apply(kind, n) {
@@ -7302,7 +7342,53 @@ function updatePanels() {
     : '<p class="empty">No words yet. Line up three or more letters across to bank a word.</p>';
   lg.scrollTop = lg.scrollHeight;
 }
+// Battles: incoming attacks as a queue board. Eight fixed slots fill in the order attacks will land, each with a ring
+// that closes as it nears your board; under them, what's already on you (stones on your next drop, a speed-up, a
+// stretched piece). Drawn each frame for the rings; rebuilt only when the queue changes.
+const HQ_SVG = {
+  stones: '<rect x="1.5" y="1.5" width="5.8" height="5.8" rx="1.2"/><rect x="8.7" y="1.5" width="5.8" height="5.8" rx="1.2"/><rect x="1.5" y="8.7" width="5.8" height="5.8" rx="1.2"/><rect x="8.7" y="8.7" width="5.8" height="5.8" rx="1.2"/>',
+  stretch: '<rect x="1" y="5.5" width="4.2" height="5" rx="1"/><rect x="5.9" y="5.5" width="4.2" height="5" rx="1"/><rect x="10.8" y="5.5" width="4.2" height="5" rx="1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="1.6 1.2"/>',
+  speed: '<path d="M9.6 .8 2.8 9h4.3l-1.2 6.2L13.2 7H8.9z"/>',
+};
+const HQ_RING = '<svg class="hq-r" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" pathLength="100"/><circle class="fg" cx="18" cy="18" r="15.5" pathLength="100"/></svg>';
+const hqIcon = k => `<svg class="hq-ic" viewBox="0 0 16 16" aria-hidden="true">${HQ_SVG[k] || ''}</svg>`;
+const HQ_SLOTS = 8;
+let hqSig = '';
+function hqOn() { return !!game && !!game.me && versusMode() && game.variant !== 'puzzle'; }
+function hqTick() {
+  const panel = $('.hz-panel');
+  if (!panel || !panel.classList.contains('q') || !game || !game.me) return;
+  const B = game.me, live = B.phase !== 'over' && !game.over, inc = live ? B.incoming : [];
+  const rush = live ? (B.rush > 0 ? B.rush : B.rushSoft) : 0, st = live ? B.queue.find(p => p.stretched) : null, pend = live ? B.pending.stones : 0;
+  const sig = inc.map(it => it.kind + it.n).join(',') + '|' + pend + '|' + (rush > 0) + '|' + (st ? (st.cracked ? 'c' : 's') : '');
+  const grid = byId('hqGrid'), fx = byId('hqFx');
+  if (sig !== hqSig) {
+    hqSig = sig;
+    grid.innerHTML = Array.from({ length: HQ_SLOTS }, (_, i) => { const it = inc[i];
+      return it ? `<i class="hq-s on o-${it.kind}${i === 0 ? ' head' : ''}" title="${esc(attackLabel(it.kind, it.n, B.attacks && B.elapsed < SOFT_MS))}">${HQ_RING}${hqIcon(it.kind)}${it.kind === 'stones' ? `<b class="hq-n">${it.n}</b>` : ''}<small class="hq-t"></small></i>`
+        : '<i class="hq-s"></i>'; }).join('');
+    fx.innerHTML = `<span class="hq-e o-stones${pend ? ' on' : ''}" title="Stones that land after your next drop">${hqIcon('stones')}<small>${pend ? pend + (pend > 1 ? ' stones' : ' stone') : 'Stones'}</small></span>`
+      + `<span class="hq-e o-speed${rush > 0 ? ' on' : ''}" title="Faster drops on you now"><span class="hq-ew">${HQ_RING}${hqIcon('speed')}</span><small class="hq-es">${rush > 0 ? '' : 'Speed'}</small></span>`
+      + `<span class="hq-e o-stretch${st ? ' on' : ''}" title="A stretched piece is in your queue">${hqIcon('stretch')}<small>${st && st.cracked ? 'Cracked' : 'Stretch'}</small></span>`;
+    setText(byId('hqN'), `${inc.length} / ${HQ_SLOTS}`);
+    setText(byId('hqTip'), inc.length || pend ? 'Score a word to block' : 'Nothing incoming');
+    byId('hqTip').classList.toggle('warn', !!(inc.length || pend));
+  }
+  // The rings: each closes as its attack nears your board.
+  let eta = 0;
+  grid.querySelectorAll('.hq-s.on').forEach((el, i) => { const it = inc[i]; if (!it) return;
+    eta += it.t;
+    const k = Math.max(0, Math.min(1, 1 - eta / (it.eta0 || eta || 1)));
+    el.querySelector('.fg').style.strokeDashoffset = (100 * (1 - k)).toFixed(1);
+    setText(el.querySelector('.hq-t'), `${Math.max(0.1, eta / 1000).toFixed(eta < 1000 ? 1 : 0)}s`);
+    el.classList.toggle('hot', eta < 1000);
+  });
+  const ew = fx.querySelector('.hq-e.o-speed .fg');
+  if (ew) ew.style.strokeDashoffset = rush > 0 ? (100 * (1 - Math.min(1, rush / (B.rush > 0 ? RUSH_MS : SOFT_RUSH_MS)))).toFixed(1) : '100';
+  if (rush > 0) setText(fx.querySelector('.hq-es'), `${Math.ceil(rush / 1000)}s left`);
+}
 function renderIncoming() {
+  { const panel = $('.hz-panel'), q = hqOn(); if (panel && panel.classList.contains('q') !== q) { panel.classList.toggle('q', q); hqSig = ''; } if (q) hqTick(); }
   const B = game.me, inc = [];
   let eta = 0;
   if (B.phase !== 'over') for (const it of B.incoming) { eta += it.t; inc.push(`${ORB[it.kind].icon} ${attackLabel(it.kind, it.n, B.attacks && B.elapsed < SOFT_MS)} in ${Math.max(1, Math.ceil(eta / 1000))}s`); }
@@ -15994,6 +16080,7 @@ function frame(t) {
   }
   musicTick();
   if (draw) render(t);
+  if (draw && game && game.me) hqTick();
   requestAnimationFrame(frame);
 }
 
