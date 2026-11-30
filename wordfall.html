@@ -3020,23 +3020,7 @@ html.ingame .g-scene{display:block}
 [data-skin="dive"] .t-logo span{border-radius:2px;box-shadow:-3px 0 0 #ff6f91,3px 0 0 #39c6ef,0 6px 0 #5aa8cf}
 [data-skin="dive"] .pm-name{text-shadow:-2px 0 #ff6f91,2px 0 #39c6ef}
 [data-skin="dive"] .ha .pm-name{font-size:min(28px,calc(100cqi / var(--len,8) * 1.36))}
-.t-scene .dv-sky{left:0;right:0;top:0;height:34%;background:linear-gradient(#8fc7e8,#cfe9f5 85%,#eaf6fb)}
-.t-scene .dv-cloud{width:40px;height:16px;background:#fff;box-shadow:16px -12px 0 #fff,32px 0 0 #fff,48px -8px 0 #fff,-16px 0 0 #fff;opacity:.95}
-.t-scene .dv-sea{left:0;right:0;top:34%;bottom:0;background:linear-gradient(#123a55 0,#0b2234 22%,#06121c 100%)}
-.g-scene .dv-sea{top:0;background:linear-gradient(#0f3550 0,#0b2234 30%,#06121c 100%)}
-.t-scene .dv-wave{left:0;right:0;top:calc(34% - 6px);height:12px;background:repeating-linear-gradient(90deg,#eaf6fb 0 16px,#5aa8cf 16px 32px)}
-.t-scene .dv-ray{top:34%;width:70px;height:60%;background:linear-gradient(#bfe9ff1f,transparent);transform:skewX(-14deg)}
-.g-scene .dv-ray{top:0;height:78%;background:linear-gradient(#bfe9ff17,transparent)}
-.t-scene .dv-boat{left:58%;top:calc(34% - 38px)}
-.t-scene .dv-bub{bottom:-12px;width:8px;height:8px;border:2px solid #7fd8ff88;animation:dvRise linear infinite}
-@keyframes dvRise{from{transform:translateY(0)}to{transform:translateY(-62vh);opacity:0}}
-.g-scene .dv-bub{animation-name:dvRiseG}
-@keyframes dvRiseG{from{transform:translateY(0)}to{transform:translateY(-96vh);opacity:0}}
-.t-scene .dv-krill{left:0;animation:dvSwim linear infinite}
-@keyframes dvSwim{from{transform:translateX(-80px)}to{transform:translateX(calc(100vw + 80px))}}
-.t-scene .dv-weed{bottom:20px;transform-origin:50% 100%;animation:dvWeed 3.2s steps(2) infinite alternate}
-@keyframes dvWeed{from{transform:skewX(-6deg)}to{transform:skewX(6deg)}}
-.t-scene .dv-bed{left:0;bottom:0}
+.t-scene .dv-cv{left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
 
 /* ---------- Arena: you against a packed crowd ---------- */
 :root[data-skin="arena"]{--th-title:radial-gradient(ellipse at 50% 55%,#2a1f8a 0,#0d0f3c 45%,#06071c 75%);--th-page:linear-gradient(#0d0f3cf2,#06071cf8 40%);--th-ov:radial-gradient(ellipse at 50% 25%,#2a1f8af0,#06071cf7 72%);
@@ -11650,7 +11634,7 @@ const THEMES = [
   { id: 'tower', blurb: 'Wizards stack enchanted stone on floating isles under a magic sky.', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
   { id: 'cosmos', blurb: 'Pixel stars, a ringed planet and a passing ship.', name: 'Pixel Cosmos', need: 'Score 3,000 in one run', ok: x => x.best >= 3000, prog: x => `best ${n0(x.best || 0)}` },
   // Quest rewards, or bought with gems in the Shop. Old theme keys (frost, ember, royal) carry over to their replacements.
-  { id: 'dive', blurb: 'A pixel dive from the surface into the deep.', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
+  { id: 'dive', blurb: 'A pixel dive that sinks with the time of day: a krill bloom in the morning, the reef in the afternoon, the glowing deep at night.', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
   { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
   { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
   { id: 'blocks', blurb: 'Grass, dirt and stone, one block at a time.', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
@@ -11677,6 +11661,232 @@ function recordDaily() {
   x.lastDaily = today;
   putStats(x);
 }
+/* ---------- Deep Dive: a pixel ocean on a canvas that sinks with the time of day ----------
+   The sea is one tall column measured in screen heights (d): sky and surface at the top (the old Deep Dive scene),
+   the morning krill bloom (d 1 to 2), the afternoon reef (2 to 3) and the glowing deep at night (3.22 to 4.22). The
+   menu opens at the surface once per visit and sinks to the hour's zone (morning 5:00 to 11:59, afternoon 12:00 to
+   17:59, night otherwise); a game's backdrop sits at that zone. Only the backdrop changes: boxes keep their colours. */
+const DIVE = (() => {
+  const ZONE = { morning: 1, afternoon: 2, night: 3.22 }, SURF = .34, FLOOR = 4.12, BAND = .045;
+  const zoneNow = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 18 ? 'afternoon' : 'night'; };
+  const R = mulberry32(4242), rr = (a, b) => a + R() * (b - a), N = k => Array.from({ length: k }, (_, i) => i);
+  const hx = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const rgba = (c, a) => { const [r, g, b] = hx(c); return `rgba(${r},${g},${b},${a})`; };
+  const mix = (a, b, k) => { const A = hx(a), B = hx(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+  const lut = (L, d) => { if (d <= L[0][0]) return L[0][1]; for (let i = 1; i < L.length; i++) if (d <= L[i][0]) return mix(L[i - 1][1], L[i][1], (d - L[i - 1][0]) / (L[i][0] - L[i - 1][0])); return L[L.length - 1][1]; };
+  const SKY = [[0, '#8fc7e8'], [.29, '#cfe9f5'], [SURF, '#eaf6fb']];
+  const SEA = [[SURF, '#a9e4f7'], [.6, '#7fd6ec'], [1.05, '#56c4e0'], [1.55, '#2f9fc8'], [1.95, '#1d80aa'], [2.15, '#18708f'], [2.6, '#11566f'], [2.95, '#0c3a55'], [3.22, '#08192b'], [3.7, '#050f1a'], [4.3, '#020509']];
+  const ROCK = [[.9, '#3a86a8'], [1.9, '#22607e'], [2.6, '#173f55'], [3.1, '#0f2a3a'], [3.6, '#0a1a26'], [4.3, '#07121b']];
+  const cols = new Map();
+  const band = (sky, b) => { const k = (sky ? 's' : '') + b; if (!cols.has(k)) cols.set(k, lut(sky ? SKY : SEA, (b + .5) * BAND)); return cols.get(k); };
+  const wave = (d, k) => Math.sin(d * 9.1 + k) * .5 + Math.sin(d * 23.7 + k * 2.3) * .3 + Math.sin(d * 51.3 + k * 4.1) * .2;
+  // Reef walls down both sides, with shelves that jut out (where coral, kelp and anemones grow).
+  const LEDGES = [[1.84, .1], [2.5, .085], [2.93, .11], [3.62, .075]];
+  const wall = (d, s) => {
+    if (d < .9) return 0;
+    let w = Math.min(1, (d - .9) * 2.5) * (.05 + .022 * wave(d, s * 3) + (d > 2 ? .025 : 0));
+    for (const [y, j] of LEDGES) if (d >= y && d < y + .09) w += j * (s ? .8 : 1) * (1 - (d - y) / .09 * .55);
+    return Math.max(0, w);
+  };
+  // ----- sprites: rows of letters, each a colour; drawn facing right unless flipped -----
+  const SP = {
+    krill: [' ppppp a', 'pppppep ', ' l l l  '],
+    fish: ['t  sss  ', 'ttsssses', 't  sss  '],
+    tang: ['  sss   ', 't sssss ', 'ttssssse', 't sssss ', '  sss   '],
+    clown: [' o w o ', 'towowoe', ' o w o '],
+    lantern: ['  ddd  ', 'tdddddE', ' g d g '],
+    turtle: [['     ssssss       ', '   ssSsSSsSss  kk ', '  sSSsSSsSSsSs kke', ' sssssssssssssskkk', 'ff bbbbbbbbbbb ff ', 'f    ff     fff   '],
+      ['     ssssss       ', '   ssSsSSsSss  kk ', '  sSSsSSsSSsSs kke', ' sssssssssssssskkk', ' f bbbbbbbbbbb  f ', '  ff         ff   ']],
+    dolphin: ['       d        ', '   dddddddd     ', 't ddddddddddeddd', 'tt bbbbbbbbbb   ', 't     d         '],
+    shark: ['           d          ', '          ddd         ', 't    dddddddddddddd   ', 'tt dddddddddddddddeddd', 't    bbbbbbbbbbbbbbbb ', '        d      d      '],
+    dumbo: [['   ooooo   ', ' eoooooooe ', 'eeoooooooee', '  owooowo  ', '  ooooooo  ', '   ooooo   ', '  o o o o  ', ' o  o o  o '],
+      ['   ooooo   ', '  ooooooo  ', ' eoooooooe ', 'eeowooowoee', '  ooooooo  ', '   ooooo   ', '  o o o o  ', '  o o o o  ']],
+    puffer: [['  sss  ', ' ssssE ', 'tsssss ', ' sbbbs ', '  sss  '], ['  k k k  ', ' sssssss ', 'kssssssEk', 'sssssssss', 'ksbbbbbsk', ' sbbbbbs ', '  k k k  ']],
+    seahorse: [' yy ', 'yyyk', ' yy ', ' yyy', '  y ', ' yy ', 'y y ', ' y  '],
+    gull: [['w   w', ' w w '], [' w w ', 'w   w']],
+    boat: ['         f          ', '         mff        ', '         mfff       ', '         m          ', '     ccccmcc        ', '     cwcwccc        ', 'hhhhhhhhhhhhhhhhhhh ', ' HHHHHHHHHHHHHHHHH  ', '  HHHHHHHHHHHHHHH   '],
+    angler: ['   bbbbbbb    ', ' bbbbbbbbbbbb ', 'bbbbbbbbbbbbbb', 'bwbwbwbbbbbbbt', 'bbbbbbbbbbbbtt', ' bbbbbbbbbbb t', '   bbbbbbb    '],
+  };
+  const PAL = {
+    krill: { p: '#ff6f91', e: '#07141f', a: '#ffd0dc', l: '#ffb3c4' }, sardine: { s: '#d6ecf6', t: '#9fc3d8', e: '#10202c' },
+    tang: { s: '#ffd23f', t: '#f0a020', e: '#10202c' }, clown: { o: '#ff8a2a', w: '#ffffff', t: '#e06a10', e: '#10202c' },
+    lantern: { d: '#1c2c3a', t: '#1c2c3a', E: '#7fe2ff', g: '#7fe2ff' },
+    turtle: { s: '#3f7a4a', S: '#7fb35a', k: '#9bc97e', e: '#10202c', b: '#d8c98a', f: '#8cbf6e' },
+    dolphin: { d: '#5f86a8', t: '#5f86a8', b: '#c9dbe6', e: '#0a1520' }, shark: { d: '#3a5a70', t: '#3a5a70', b: '#9fb6c4', e: '#0a1520' },
+    dumbo: { o: '#ff9fb8', e: '#ffc9d6', w: '#2a0d18' }, puffer: { s: '#e8c46a', b: '#fff2c8', k: '#a8843c', E: '#10202c', t: '#d0a848' }, seahorse: { y: '#ffb347', k: '#3a1d00' }, gull: { w: '#5b6b78' },
+    boat: { f: '#ff6f91', m: '#2a2a2a', c: '#eaf6fb', w: '#39c6ef', h: '#ff6f91', H: '#1d2a36' }, angler: { b: '#1a2c36', w: '#e8f2f5', t: '#0f1c24' },
+  };
+  // ----- the world: what sits where (x as a fraction of the screen, d in screen heights) -----
+  const coralClump = (cs, tip, big) => { const px = [];
+    for (let b = 0; b < (big ? 4 : 3) + R() * 3; b++) { let x = Math.round(rr(-3, 3)), y = 0; const len = 4 + Math.floor(R() * (big ? 11 : 8)), c = cs[Math.floor(R() * cs.length)];
+      for (let i = 0; i < len; i++) { px.push([x, y, i === len - 1 ? tip : c]); if (R() < .3) px.push([x + (R() < .5 ? -1 : 1), y, c]); y--; if (R() < .35) x += R() < .5 ? -1 : 1; } }
+    return px; };
+  const onLedge = (L, s) => { const w = wall(L + .001, s); const f = rr(.012, Math.max(.02, w - .015)); return s ? 1 - f : f; };
+  const DECOR = [];
+  for (const s of [0, 1]) {
+    for (let k = 0; k < 3; k++) DECOR.push({ k: 'coral', d: 1.84, fx: onLedge(1.84, s), px: coralClump(['#ff6f91', '#ff9a4d', '#b8a7ff', '#ffcf5a'], '#fff0d0', true) });
+    DECOR.push({ k: 'kelp', d: 1.84, fx: onLedge(1.84, s), h: 18 + R() * 12, ph: R() * 6, c: '#2fa36f' });
+    for (let k = 0; k < 2; k++) DECOR.push({ k: 'anemone', d: 2.5, fx: onLedge(2.5, s), c: k ? '#c86bd8' : '#ff8fb1', ph: R() * 6 });
+    DECOR.push({ k: 'coral', d: 2.5, fx: onLedge(2.5, s), px: coralClump(['#ff9a4d', '#ffcf5a'], '#fff0d0') });
+    for (let k = 0; k < 5; k++) DECOR.push({ k: 'kelp', d: 2.93, fx: onLedge(2.93, s), h: 40 + R() * 70, ph: R() * 6, c: R() < .5 ? '#2a8a5a' : '#3aa36a' });
+    for (let k = 0; k < 2; k++) DECOR.push({ k: 'coral', d: 3.62, fx: onLedge(3.62, s), px: coralClump(['#ff6f91', '#39c6ef', '#9dff8a'], '#ffffff'), glow: true });
+  }
+  DECOR.push({ k: 'chest', d: 2.93, fx: onLedge(2.93, 0) });
+  DECOR.push({ k: 'seahorse', d: 2.93, fx: onLedge(2.93, 1), ph: 1 });
+  for (let k = 0; k < 9; k++) { const fx = R() < .5 ? rr(.02, .3) : rr(.7, .98);
+    DECOR.push(R() < .45 ? { k: 'worms', d: FLOOR, fx, n: 3 + Math.floor(R() * 3) } : { k: 'coral', d: FLOOR, fx, px: coralClump(['#ff6f91', '#39c6ef', '#9dff8a', '#b8a7ff'], '#ffffff'), glow: true }); }
+  const KRILL = N(260).map(() => ({ r: 4 + R() * 48, a: R() * 6.28, w: (.25 + R() * .35) * (R() < .5 ? 1 : -1), e: .35 + R() * .3, z: R() }));
+  const NKRILL = N(26).map(() => ({ r: 4 + R() * 22, a: R() * 6.28, w: (.25 + R() * .35) * (R() < .5 ? 1 : -1), e: .4 + R() * .3, z: R() }));
+  const SCHOOL = n => N(n).map(() => ({ ox: rr(-1, 1), oy: rr(-1, 1), ph: R() * 6 }));
+  const SARD = [SCHOOL(26), SCHOOL(34)], TANGS = SCHOOL(14), LANT = SCHOOL(18);
+  const JELLY = [{ fx: .14, d: 1.3, c: '#ffb3d0' }, { fx: .86, d: 1.6, c: '#d6c2ff' }, { fx: .2, d: 3.38, c: '#ff6f91', glow: 1 }, { fx: .84, d: 3.32, c: '#7fe2ff', glow: 1 },
+    { fx: .32, d: 3.78, c: '#b8a7ff', glow: 1 }, { fx: .72, d: 3.92, c: '#9dff8a', glow: 1 }].map(j => ({ ...j, ph: R() * 6 }));
+  const BUBBLES = N(46).map(() => ({ fx: R() < .5 ? rr(.01, .2) : rr(.8, .99), d0: rr(.5, 4.2), sp: rr(.025, .05), ph: R() * 6 }));
+  const SNOW = N(170).map(() => ({ fx: R(), d0: rr(2.3, 4.3), sp: rr(.004, .012), ph: R() * 100, glow: R() }));
+  const CLOUDS = N(5).map(i => ({ fx: .08 + i * .21, d: .05 + (i % 3) * .05, w: 8 + Math.floor(R() * 6) }));
+
+  // ----- drawing -----
+  function draw(cv, cam, t) {
+    const S = Math.max(2, Math.round(Math.min(innerWidth, innerHeight * 1.9) / 360)), cw = Math.ceil(cv.clientWidth / S), ch = Math.ceil(cv.clientHeight / S);
+    if (!cw || !ch) return;
+    if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+    const g = cv.getContext('2d'), Y = d => (d - cam) * ch, vis = (d, m = .12) => d > cam - m && d < cam + 1 + m, many = Math.min(1.4, cw / 360);
+    const rect = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
+    const spr = (rows, x, y, pal, flip, s = 1) => { x = Math.round(x); y = Math.round(y);
+      for (let j = 0; j < rows.length; j++) { const row = rows[j], n = row.length; for (let i = 0; i < n; i++) { const c = pal[row[i]]; if (c) { g.fillStyle = c; g.fillRect(x + (flip ? n - 1 - i : i) * s, y + j * s, s, s); } } } };
+    const glow = (x, y, r, c, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, rgba(c, a)); gr.addColorStop(1, rgba(c, 0)); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
+    const swim = (fx, sp, m = 40) => { const span = cw + 2 * m; return ((fx * cw + sp * cw * t) % span + span) % span - m; };   // across and round again
+    // Water (and sky), in pixel bands with a dithered seam between each.
+    let y = 0, prev = null;
+    while (y < ch) {
+      const d = cam + y / ch, sky = d < SURF, b = Math.floor(d / BAND), col = band(sky, b);
+      let y2 = y + 1; while (y2 < ch) { const d2 = cam + y2 / ch; if ((d2 < SURF) !== sky || Math.floor(d2 / BAND) !== b) break; y2++; }
+      g.fillStyle = col; g.fillRect(0, y, cw, y2 - y);
+      if (prev && !sky && prev.sky === sky) { g.fillStyle = prev.col; for (let x = b & 1; x < cw; x += 2) g.fillRect(x, y, 1, 1); }
+      prev = { col, sky }; y = y2;
+    }
+    // Above the water: sun, clouds and gulls.
+    if (cam < SURF) {
+      const sy = Y(.12); glow(cw * .82, sy, 26, '#fff6c8', .5); rect(cw * .82 - 5, sy - 5, 10, 10, '#fff3b0'); rect(cw * .82 - 6, sy - 3, 12, 6, '#fff3b0');
+      for (const c of CLOUDS) { const x = ((c.fx * cw + t * 1.5) % (cw + 40)) - 20, cy = Y(c.d); rect(x, cy, c.w * 1.6, 4, '#ffffff'); rect(x + 3, cy - 3, c.w, 3, '#ffffff'); rect(x + c.w, cy - 5, c.w * .6, 5, '#ffffff'); }
+      for (let i = 0; i < 3; i++) spr(SP.gull[Math.floor(t * 3 + i) % 2], swim(.2 + i * .3, .025 + i * .006), Y(.16 + i * .04) + Math.sin(t + i) * 2, PAL.gull);
+    }
+    // Light from the surface: pale in the morning, golden through the afternoon reef, gone by the deep.
+    if (cam < 3) {
+      const top = Math.max(0, Y(SURF)), bot = Y(SURF + 2.4), a = .075 * (1 - Math.max(0, cam - .6) / 2.4), warm = Math.min(1, Math.max(0, (cam - 1.25) / .8));
+      g.fillStyle = rgba(mix('#e8fbff', '#ffe2a0', warm), Math.max(0, a));
+      for (let i = 0; i < 6; i++) { const x = (i + .5) * cw / 6 + Math.sin(t * .2 + i) * 10; g.beginPath(); g.moveTo(x - 5, top); g.lineTo(x + 6, top); g.lineTo(x + 40, bot); g.lineTo(x + 16, bot); g.fill(); }
+    }
+    // Far away: the blue whale (morning) and a reef shark (afternoon), a little faded.
+    if (vis(1.72, .3)) { const ph = (t % 46) / 46, wx = cw + 30 - ph * (cw + 200); g.globalAlpha = .9; whale(rect, wx, Y(1.72) + Math.sin(t * .6) * 2, 2); g.globalAlpha = 1; }
+    if (vis(2.8)) { g.globalAlpha = .75; spr(SP.shark, swim(.1, .02, 30), Y(2.8) + Math.sin(t * .7) * 2, PAL.shark, false); g.globalAlpha = 1; }
+    // Drifting snow below the reef; it glows in the deep.
+    for (const p of SNOW) { const d = p.d0 + ((t * p.sp) % 2) - (p.d0 + ((t * p.sp) % 2) > 4.3 ? 2 : 0); if (!vis(d, 0)) continue;
+      const x = p.fx * cw + Math.sin(t * .5 + p.ph) * 2, yy = Y(d);
+      if (d > 3.15) { const a = .35 + .65 * Math.abs(Math.sin(t * 1.4 + p.ph)); rect(x, yy, 1, 1, rgba(p.glow < .5 ? '#7fe2ff' : '#9dff8a', a)); if (p.glow > .9) glow(x, yy, 4, '#7fe2ff', .25 * a); }
+      else rect(x, yy, 1, 1, rgba('#cfefff', .35)); }
+    // Fish schools.
+    const school = (list, d, fx, sp, pal, rows, w, h) => { if (!vis(d, .15)) return; const cx = swim(fx, sp, 60), cy = Y(d) + Math.sin(t * .4 + fx * 9) * 6;
+      for (const f of list) spr(rows, cx + f.ox * w + Math.sin(t * 2 + f.ph) * 1.5, cy + f.oy * h + Math.cos(t * 1.7 + f.ph) * 1, pal, sp < 0); };
+    school(SARD[0], .62, .2, .03, PAL.sardine, SP.fish, 22, 8);
+    school(SARD[1].slice(0, Math.round(34 * many)), 1.16, .7, -.04, PAL.sardine, SP.fish, 28, 9);
+    school(TANGS, 2.16, .3, .022, PAL.tang, SP.tang, 26, 10);
+    school(LANT, 3.56, .6, -.015, PAL.lantern, SP.lantern, 30, 12);
+    if (vis(1.12)) for (let i = 0; i < 2; i++) { const x = swim(.5 + i * .04, .05, 30), arc = Math.sin(t * 1.6 + i) * 4; spr(SP.dolphin, x, Y(1.12) + arc + i * 7, PAL.dolphin, false); }
+    // Jellyfish.
+    for (const j of JELLY) if (vis(j.d)) jelly(g, rect, glow, j.fx * cw + Math.sin(t * .3 + j.ph) * 10, Y(j.d) + Math.sin(t * .5 + j.ph) * 6, j, t);
+    // The krill: a big bloom in the morning, a few glowing ones in the deep.
+    const krill = (list, d, glowy, n) => { if (!vis(d, .3)) return; const cx = cw * .5 + Math.sin(t * .09) * cw * .28, cy = Y(d) + Math.sin(t * .13) * 18;
+      for (let i = 0; i < n; i++) { const k = list[i], a = k.a + t * k.w, x = cx + Math.cos(a) * k.r * 1.6, yy = cy + Math.sin(a) * k.r * k.e + Math.sin(t * 3 + k.a) * .6, flip = Math.sin(a) * k.w > 0;
+        if (glowy) glow(x + 3, yy + 1, 6, '#ff6f91', .22);
+        if (k.z > .55 || glowy) spr(SP.krill, x, yy, PAL.krill, flip); else rect(x, yy, 2, 1, rgba(k.z < .25 ? '#ff6f91' : '#ff8fa8', .55 + k.z * .5)); } };
+    krill(KRILL, 1.45, false, Math.round(KRILL.length * Math.min(1, many)));
+    krill(NKRILL, 3.45, true, NKRILL.length);
+    // Afternoon: a sea turtle and a manta ray. Night: a dumbo octopus.
+    if (vis(2.32)) spr(SP.turtle[Math.floor(t * 2) % 2], swim(.15, .018, 50), Y(2.32) + Math.sin(t * .8) * 3, PAL.turtle, false, 2);
+    if (vis(2.64)) manta(rect, swim(.8, -.026, 60), Y(2.64) + Math.sin(t * .5) * 4, t, 2);
+    // A pufferfish drifting about that puffs up now and then.
+    if (vis(2.42)) { const big = Math.sin(t * .45) > .72, x = cw * .64 + Math.sin(t * .12) * cw * .12, yy = Y(2.42) + Math.sin(t * .7) * 4, f = Math.cos(t * .12) < 0;
+      spr(SP.puffer[big ? 1 : 0], x - (big ? 2 : 0), yy - (big ? 2 : 0), PAL.puffer, f, 2); }
+    if (vis(3.82)) { const x = cw * .8 + Math.sin(t * .2) * cw * .06, yy = Y(3.82) + Math.sin(t * .9) * 5; glow(x + 9, yy + 6, 14, '#ff9fb8', .18); spr(SP.dumbo[Math.floor(t * 2.5) % 2], x - 2, yy, PAL.dumbo, false, 2); }
+    // Reef walls, shelves and the deep floor.
+    for (let yy = 0; yy < ch; yy++) { const d = cam + yy / ch; if (d < .9) continue; const rc = lut(ROCK, d), ed = mix(rc, '#bfe9ff', .18);
+      for (const s of [0, 1]) { const w = Math.round(wall(d, s) * cw); if (w <= 0) continue; const top = wall(d - 1 / ch, s) * cw < w - 1.5;
+        rect(s ? cw - w : 0, yy, w, 1, top ? ed : rc); rect(s ? cw - w : w - 1, yy, 1, 1, ed); } }
+    const fy = Y(FLOOR);
+    if (fy < ch + 4) for (let x = 0; x < cw; x++) { const top = Math.round(fy - 4 * wave(x / cw * 3, 1)); rect(x, top, 1, ch - top, '#07131d'); rect(x, top, 1, 1, '#123044'); }
+    // What grows on the shelves and the floor.
+    for (const o of DECOR) { if (!vis(o.d, .2)) continue; const x = Math.round(o.fx * cw), yy = Math.round(o.d === FLOOR ? fy - 4 * wave(o.fx * 3, 1) : Y(o.d)) - 1;
+      if (o.k === 'coral') for (const [dx, dy, c] of o.px) { rect(x + dx, yy + dy, 1, 1, c); if (o.glow) glow(x + dx, yy + dy, 3, c, .12); }
+      else if (o.k === 'kelp') for (let k = 0; k < o.h; k++) { const kx = x + Math.round(Math.sin(t * 1.2 + o.ph + k * .15) * k * .06 * 2.5); rect(kx, yy - k, 1, 1, o.c); if (k % 4 === 2) rect(kx + (k % 8 < 4 ? 1 : -1), yy - k, 1, 1, o.c); }
+      else if (o.k === 'anemone') { rect(x - 3, yy, 7, 1, mix(o.c, '#000000', .3)); for (let k = 0; k < 7; k++) for (let j = 1; j < 6; j++) rect(x - 3 + k + Math.round(Math.sin(t * 2 + k + j * .5 + o.ph) * j * .25), yy - j, 1, 1, o.c);
+        spr(SP.clown, x - 3 + Math.sin(t * .9 + o.ph) * 9, yy - 9 + Math.sin(t * 1.7 + o.ph) * 3, PAL.clown, Math.cos(t * .9 + o.ph) < 0); }
+      else if (o.k === 'chest') { rect(x, yy - 5, 11, 6, '#6b3f1e'); rect(x, yy - 5, 11, 2, '#8a5a2b'); rect(x + 5, yy - 3, 2, 2, '#ffcf5a'); if (Math.sin(t * 2) > .6) rect(x + 9, yy - 7, 1, 1, '#fff6c8'); }
+      else if (o.k === 'seahorse') spr(SP.seahorse, x - 2, yy - 16 + Math.sin(t * 1.3) * 2, PAL.seahorse, true);
+      else if (o.k === 'worms') for (let k = 0; k < o.n; k++) { const h = 6 + (k * 3) % 5, wx = x + k * 2; rect(wx, yy - h, 1, h, '#e8e2d0'); rect(wx - 1, yy - h - 1, 3, 2, '#ff4f6d'); glow(wx, yy - h, 3, '#ff4f6d', .2); }
+    }
+    // The anglerfish over the deep floor, lure swinging.
+    if (fy < ch + 30) angler(rect, spr, glow, cw * .62, fy - 22, t);
+    // Bubbles rising from the reef.
+    for (const b of BUBBLES) { const d = b.d0 - ((t * b.sp) % 1.2); if (d < SURF || !vis(d, 0)) continue; const x = b.fx * cw + Math.sin(t * 2 + b.ph) * 1.5, yy = Y(d), c = rgba('#bfefff', .75);
+      rect(x, yy - 1, 1, 1, c); rect(x - 1, yy, 1, 1, c); rect(x + 1, yy, 1, 1, c); rect(x, yy + 1, 1, 1, c); }
+    // The surface: waves, and the old Deep Dive boat bobbing on them.
+    const sy = Y(SURF);
+    if (sy > -12 && sy < ch + 2) {
+      for (let x = 0; x < cw; x++) { const k = Math.floor((x + t * 6) / 4) % 2; rect(x, sy - 2 + Math.round(Math.sin(x * .15 + t * 1.6)), 1, 3, k ? '#5aa8cf' : '#eaf6fb'); }
+      spr(SP.boat, cw * .58, sy - 10 + Math.round(Math.sin(t * 1.4)), PAL.boat, false);
+    }
+  }
+  function whale(rect, x, y, s) {
+    for (let i = 0; i < 64; i++) { const tt = i / 64, hh = i < 52 ? Math.sin(Math.PI * Math.min(1, (tt + .08) / .9)) * 8 * (1 - tt * .55) : 1.4;
+      for (let j = -Math.ceil(hh); j <= Math.ceil(hh * .7); j++) rect(x + i * s, y + j * s, s, s, j > hh * .2 ? '#7fb3d4' : '#2a5f8f'); }
+    for (let k = 0; k < 6; k++) { rect(x + (64 + k) * s, y - (k + 1) * s * .8, s, s * 2, '#2a5f8f'); rect(x + (64 + k) * s, y + k * s * .5, s, s * 2, '#2a5f8f'); }
+    rect(x + 40 * s, y - 7 * s, s * 3, s * 2, '#2a5f8f'); rect(x + 6 * s, y - 3 * s, s, s, '#cfefff');
+    for (let k = 0; k < 4; k++) rect(x + (4 + k * 3) * s, y + (3 + k % 2) * s, s * 2, 1, 'rgba(255,255,255,.25)');
+  }
+  function manta(rect0, x, y, t, s = 1) {   // seen from above, swimming left: wings sweep back and flap in and out
+    const rect = (a, b, w, h, c) => rect0(x + a * s, y + b * s, w * s, h * s, c), span = Math.round(13 * (.72 + .28 * Math.sin(t * 2.2)));
+    for (let j = -span; j <= span; j++) { const a = Math.abs(j) / span, w = Math.max(1, Math.round(7 * (1 - a))), back = Math.round(a * 5);
+      rect(back, j, w, 1, a > .85 ? '#2e4a62' : '#1f3447'); if (a < .9) rect(back, j, 1, 1, '#4a6a84'); }
+    rect(-2, -2, 2, 1, '#1f3447'); rect(-2, 2, 2, 1, '#1f3447'); rect(1, -1, 1, 1, '#d6e4ec'); rect(1, 1, 1, 1, '#d6e4ec');
+    for (let k = 0; k < 12; k++) rect(7 + k, Math.round(Math.sin(t * 3 + k * .5) * .6), 1, 1, '#1f3447');
+  }
+  function jelly(g, rect, glow, bx, by, j, t) {
+    const pulse = Math.sin(t * 2 + j.ph), w = 9 + Math.round(pulse); by -= pulse * 1.5;
+    if (j.glow) glow(bx, by + 2, 16, j.c, .35);
+    for (let y = 0; y < 5; y++) { const ww = Math.round(w * Math.sqrt(1 - ((4 - y) / 5) ** 2)); rect(bx - ww / 2, by + y, ww, 1, rgba(j.c, y ? .85 : .7)); }
+    for (let k = 0; k < 4; k++) for (let y = 0; y < 10; y++) rect(bx - 4 + k * 2.6 + Math.sin(t * 2 + y * .6 + k) * 1.2, by + 5 + y, 1, 1, rgba(j.c, .7 - y * .06));
+  }
+  function angler(rect, spr, glow, x, y, t) {
+    const lx = x - 8 + Math.sin(t * 1.3) * 4, ly = y - 14 + Math.cos(t * 1.3) * 2;
+    glow(lx, ly, 30, '#9dff8a', .5);
+    for (let i = 0; i <= 12; i++) { const q = i / 12; rect(x + 6 + (lx - x - 6) * q, y + 1 + (ly - y - 1) * q - Math.sin(q * 3.1) * 6, 1, 1, '#3a6a5a'); }
+    rect(lx - 1, ly - 1, 3, 3, '#e8ffdc');
+    spr(SP.angler, x, y, PAL.angler, false, 2); rect(x + 8, y + 4, 2, 2, '#9dff8a');
+  }
+  // ----- the loop: draws whichever Deep Dive canvas is showing, about 30 times a second -----
+  let zone = zoneNow(), target = ZONE[zone], cam = 0, anim = null, intro = false, raf = 0, lastF = 0;
+  function loop(now) {
+    raf = 0;
+    if (document.documentElement.dataset.skin !== 'dive') return;
+    raf = requestAnimationFrame(loop);
+    const calm = fxCalm();
+    if (now - lastF < (calm ? 1000 : 32)) return;
+    lastF = now;
+    const t = calm ? 9 : now / 1000, tc = document.querySelector('#tScene .dv-cv'), gc = document.querySelector('#gScene .dv-cv');
+    if (tc && tc.offsetParent && titleShown()) {
+      // First look this visit: start at the surface, hold a moment, then sink to the hour's zone.
+      if (!intro) { intro = true; if (calm) cam = target; else anim = { from: 0, to: target, t0: now + 1400, dur: 1600 + 1500 * target }; }
+      if (anim) { const k = Math.min(1, Math.max(0, (now - anim.t0) / anim.dur)), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; cam = anim.from + (anim.to - anim.from) * e; if (k >= 1) anim = null; }
+      draw(tc, cam, t);
+    }
+    if (gc && gc.offsetParent) draw(gc, target, t);
+  }
+  // The hour moves on (morning into afternoon, say): sink on down to the next zone.
+  setInterval(() => { const z = zoneNow(); if (z === zone) return; zone = z; target = ZONE[z];
+    if (fxCalm() || !intro) cam = intro ? target : cam; else anim = { from: cam, to: target, t0: performance.now(), dur: 4000 }; }, 60000);
+  return { kick() { if (!raf) raf = requestAnimationFrame(loop); }, get zone() { return zone; }, set zone(z) { if (ZONE[z]) { zone = z; target = ZONE[z]; intro = false; cam = 0; } } };
+})();
 const SKIN_WAS = { frost: 'dive', ember: 'crt', royal: 'lantern', neon: 'arena', pocket: 'note' };
 function applySkin(id) {
   id = SKIN_WAS[id] || id;
@@ -11700,20 +11910,7 @@ function themeScene(id, where) {
         if (run && run.c === c) { run.w++; continue; } if (run && run.c) b += rc(ox + run.x, oy + y, run.w, 1, run.c); run = { x, w: 1, c }; } }
     return b; };
   if (id === 'classic') return G ? '<div class="cl-sun"></div><div class="cl-hz"></div><div class="cl-floor"><i></i></div>' : '';
-  if (id === 'dive') {
-    const kr = c => pix('', 11, 6, 4, rc(1, 2, 7, 2, c) + rc(3, 1, 4, 1, c) + rc(8, 2, 2, 1, c) + rc(7, 2, 1, 1, '#07141f') + rc(0, 3, 1, 2, c) + rc(2, 4, 1, 2, '#ffb3c4') + rc(4, 4, 1, 2, '#ffb3c4') + rc(6, 4, 1, 2, '#ffb3c4') + rc(9, 0, 1, 2, c));
-    const weed = () => { const h = Math.floor(r(9, 20)), c = R() < .5 ? '#1f7a5a' : '#2fa36f'; return pix('dv-weed', 3, h, 6, n(h).map(i => rc([1, 0, 1, 2][i % 4], i, 1, 1, c)).join(''), `left:${f1(side())}%;animation-delay:-${f1(r(0, 3))}s`); };
-    let bed = '', x = 0, h = 4;
-    while (x < 250) { const run = 2 + Math.floor(R() * 4); h = Math.max(3, Math.min(7, h + Math.round(r(-1.4, 1.4)))); bed += rc(x, 10 - h, run, h, '#0d2a3b') + rc(x, 10 - h, run, 1, '#1d4a63'); x += run; }
-    bed += n(60).map(() => rc(Math.floor(r(0, 250)), Math.floor(r(7, 10)), 1, 1, R() < .5 ? '#123448' : '#2a6a88')).join('');
-    const top = G ? '<div class="dv-sea"></div>' + n(5).map(i => `<i class="dv-ray" style="left:${8 + i * 20}%"></i>`).join('')
-      : '<div class="dv-sky"></div>' + n(5).map(i => `<i class="dv-cloud" style="left:${8 + i * 21}%;top:${4 + (i % 3) * 5}%"></i>`).join('') + '<div class="dv-sea"></div>'
-        + n(5).map(i => `<i class="dv-ray" style="left:${10 + i * 19}%"></i>`).join('') + '<div class="dv-wave"></div>'
-        + '<svg class="dv-boat" width="64" height="40" viewBox="0 0 16 10" shape-rendering="crispEdges"><rect x="7" y="0" width="1" height="6" fill="#2a2a2a"/><rect x="8" y="0" width="3" height="2" fill="#ff6f91"/><rect x="2" y="6" width="12" height="2" fill="#1d2a36"/><rect x="3" y="8" width="10" height="1" fill="#1d2a36"/></svg>';
-    return top + n(G ? 8 : 10).map(weed).join('') + pix('dv-bed', 250, 10, 8, bed)
-      + n(G ? 12 : 18).map(() => `<i class="dv-bub" style="left:${f1(r(2, 98))}%;animation-duration:${f1(r(7, 14))}s;animation-delay:-${f1(r(0, 14))}s"></i>`).join('')
-      + [['#ff6f91', 46], ['#ffa24a', 64], ['#ff6f91', 82]].slice(0, G ? 2 : 3).map(([c, y], i) => `<span class="dv-krill" style="top:${G ? y - 22 : y}%;animation-delay:-${i * 7}s;animation-duration:${22 + i * 5}s">${kr(c)}</span>`).join('');
-  }
+  if (id === 'dive') { setTimeout(() => DIVE.kick()); return '<canvas class="dv-cv" aria-hidden="true"></canvas>'; }
   if (id === 'arena') {
     const crowd = (s, cc) => `<div class="ar-crowd ${s}" style="--cc:${cc}">${n(cc * 22).map(() => { const ko = R() < .1, hit = !ko && R() < .08;
       return `<i class="${ko ? 'ko' : hit ? 'hit' : ''}" style="--h:${Math.round(r(15, 85))}%;animation-delay:-${f1(r(0, 3))}s"></i>`; }).join('')}</div>`;
@@ -14444,6 +14641,6 @@ requestAnimationFrame(frame);
 
 /* Test hook for automated checks. Only on this computer (localhost or a file), never on the website or claude.ai,
    where it would let anyone set their level, score or saved data from the console. */
-if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList };
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, DIVE, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList };
 })();
 </script>
