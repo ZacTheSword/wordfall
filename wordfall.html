@@ -1298,6 +1298,37 @@ html:not(.ingame) #app{content-visibility:hidden}
   .c.stone.zap,.c.stone.rock.rockhit,.c.gem::before,.c.stone.mossc.mossnew,.c.stone.mossc.mossready,.c.stone.mossc.mossready.mossgo{animation:none}
   .t-rain{display:none}
 }
+/* Beat my run: the score to beat in a run from a link, and the link buttons */
+.sc-best.ahead b{color:var(--full)}
+.hp-ch{display:flex;justify-content:flex-end;margin:0 0 10px}
+.es-acts .btn.ch-link,.hp-ch .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.ch-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.es-chip.ch-res{font-size:13px}
+.es-chip.ch-res b{font-weight:800}
+/* Leaderboard: Daily, Accolades, Ranked and a board for each mode */
+.lb-modes{margin:0 0 12px}
+.lb-soon{list-style:none;display:grid;gap:8px;justify-items:center;text-align:center;padding:26px 14px;color:var(--muted);line-height:1.5}
+.lb-soon b{font:400 22px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;color:var(--fg)}
+.lb-soon svg,.lbr-soon svg{width:44px;height:44px;fill:none;stroke:var(--bank);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lbr-soon{display:grid;gap:6px;justify-items:center;text-align:center;padding:10px 6px;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.lbr-soon b{font:400 16px/1.1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;color:var(--fg)}
+.lbr-sc .acc-ic{width:14px;height:14px;vertical-align:-2px;margin-left:3px}
+/* Chat bar: the section you last had open, and a red count for each section with something new */
+.hc-main{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;flex:1;min-width:0;height:100%;cursor:pointer;color:var(--fg)}
+.hc-main:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.hc-sec{display:grid;place-items:center;flex:none;color:var(--accent)}
+.hc-chips{display:flex;align-items:center;gap:6px;flex:none}
+.hc-chips:empty{display:none}
+.hc-chip{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 8px;border-radius:999px;background:#ff3b5c;color:#fff;font:800 13px/1 var(--f-ui);box-shadow:0 4px 14px -4px #ff3b5ccc}
+.hc-chip .hc-ic{width:17px;height:17px;stroke:#fff}
+.hc-chip:hover,.hc-chip:focus-visible{filter:brightness(1.12);outline:2px solid #fff;outline-offset:1px}
+.hc-chip.ping{animation:hcPing 1.4s ease-in-out 2}
+@keyframes hcPing{0%,100%{transform:none}50%{transform:scale(1.12)}}
+.calm .hc-chip.ping{animation:none}
+@media (prefers-reduced-motion:reduce){.hc-chip.ping{animation:none}}
+.hc-bar.has-new{border-color:color-mix(in srgb,#ff3b5c 65%,var(--line2));box-shadow:0 0 0 1px color-mix(in srgb,#ff3b5c 40%,transparent),0 0 24px -8px #ff3b5c,0 18px 40px -22px #000}
+.hc-up .hc-ic{width:18px;height:18px}
+@media (max-width:560px){.hc-chip{padding:0 9px 0 7px;gap:4px}.hc-txt b{display:none}}
 /* ===== Game screen: focused arena ===== */
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
 .tb-l{display:flex;gap:8px}
@@ -1841,15 +1872,16 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .sp-pile .lt.sp-lt{width:calc(34 * var(--u));height:calc(34 * var(--u));font-size:calc(17 * var(--u));border-radius:calc(5 * var(--u));box-shadow:inset 0 calc(-4 * var(--u)) 0 var(--sk-edge),var(--sk-glow,0 0 #0000)}
 /* Chat bar under the tiles: opens into a panel that grows up over them. */
 .hchat{grid-column:1/-1;min-width:0}
-.hc-bar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;height:52px;padding:0 14px;border-radius:14px;cursor:pointer;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line2);box-shadow:0 18px 40px -22px #000;transition:border-color .15s}
-.hc-bar:hover,.hc-bar:focus-visible{border-color:var(--accent)}
+.hc-bar{box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;height:52px;padding:0 10px 0 14px;border-radius:14px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line2);box-shadow:0 18px 40px -22px #000;transition:border-color .15s}
+.hc-bar:hover,.hc-bar:focus-within{border-color:var(--accent)}
 .hc-ic{font-size:18px;line-height:1}
 .hc-txt{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .hc-txt b{font:400 17px/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 .hc-prev{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13.5px var(--f-ui);color:var(--muted)}
 .hc-prev em{font-style:normal;font-weight:700;color:var(--fg)}
 .hc-new{flex:none;padding:4px 9px;border-radius:999px;background:var(--accent);color:var(--ink);font:800 11.5px/1 var(--f-ui);white-space:nowrap}
-.hc-up{flex:none;font:800 17px/1 var(--f-ui);color:var(--muted)}
+.hc-up{all:unset;box-sizing:border-box;flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.hc-up:hover,.hc-up:focus-visible{background:#ffffff12;color:var(--fg)}
 .hc-panel{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;border-radius:14px;background:var(--panel);border:1px solid var(--line2);box-shadow:0 26px 60px -20px #000;overflow:hidden;clip-path:inset(calc(100% - 52px) 0 0 0 round 14px);transition:clip-path .28s cubic-bezier(.2,.8,.2,1)}
 .hc-panel.in{clip-path:inset(0 0 0 0 round 14px)}
 .hc-panel[hidden]{display:none}
@@ -1961,7 +1993,7 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .lbr-v{grid-area:1/1;display:flex;flex-direction:column;gap:8px;min-width:0}
 .lbr-v.off{visibility:hidden}
 .lbr-note b{color:var(--fg)}
-.lbr-tabs{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:auto;padding:3px;border-radius:11px;background:#0d0b1fb3;border:1px solid var(--line)}
+.lbr-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:auto;padding:3px;border-radius:11px;background:#0d0b1fb3;border:1px solid var(--line)}
 .lbr-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--muted);font:700 12.5px var(--f-ui);cursor:pointer;white-space:nowrap}
 .lbr-tabs button:hover{color:var(--fg)}
 .lbr-tabs button[aria-selected="true"]{background:color-mix(in srgb,var(--bank) 20%,var(--well));color:var(--fg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bank) 55%,transparent)}
@@ -3450,7 +3482,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 
   <main class="wellwrap">
     <div class="scorecard" id="scoreCard">
-      <div class="sc-main"><span class="sc-k">Score</span><b class="sc-v" id="sScore">0</b><span class="sc-best">Best <b id="sBest">0</b></span></div>
+      <div class="sc-main"><span class="sc-k">Score</span><b class="sc-v" id="sScore">0</b><span class="sc-best" id="sBestW"><span id="sBestL">Best</span> <b id="sBest">0</b></span></div>
       <div class="sc-chips">
         <span class="chip c-spd" title="Drop speed"><i id="sPace">Speed</i><b id="sSpeed" class="spd">×1.00</b></span>
         <span class="chip c-pts" title="Points multiplier"><i>Points</i><b id="sMult" class="pmult">×1.0</b></span>
@@ -3622,7 +3654,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
     <div class="h2t m-modes"><div class="ht-art" id="hbModes"></div><div class="ht-cap"><button class="h2-btn" id="tModes" type="button" aria-haspopup="dialog"><b>Change mode</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
     <div class="h2t m-shop"><div class="ht-art" id="hbShop"></div><div class="ht-cap"><button class="h2-btn" id="tShop" type="button"><b>Shop</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
     <section class="hchat" id="hChat" aria-label="Chat and announcements">
-      <button class="hc-bar" id="hcBar" type="button" aria-expanded="false" aria-controls="hcPanel"><span class="hc-ic" aria-hidden="true">💬</span><span class="hc-txt"><b>Chat</b><span class="hc-prev" id="hcPrev">Announcements and chat with other players</span></span><span class="hc-new" id="hcNew" hidden></span><span class="hc-up" aria-hidden="true">⌃</span></button>
+      <div class="hc-bar" id="hcBarW"><button class="hc-main" id="hcBar" type="button" aria-expanded="false" aria-controls="hcPanel"><span class="hc-sec" id="hcSec" aria-hidden="true"></span><span class="hc-txt"><b id="hcSecN">Chat</b><span class="hc-prev" id="hcPrev">Announcements and chat with other players</span></span></button><span class="hc-chips" id="hcChips"></span><button class="hc-up" id="hcUp" type="button" aria-label="Open chat" title="Open chat"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 14.5l5.5-5.5 5.5 5.5"/></svg></button></div>
       <div class="hc-panel" id="hcPanel" hidden>
         <div class="hc-head">
           <div class="hc-tabs" role="tablist" aria-label="Chat">
@@ -3647,11 +3679,13 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
     <span class="lbr-k" id="srLb">Top ranked</span>
     <div class="lbr-views">
       <div class="lbr-v" id="hbLbV" role="tabpanel" aria-labelledby="hbTabTop"><ol class="lbr-list" id="hbLb"></ol><p class="lbr-note" id="hbLbNote"></p></div>
-      <div class="lbr-v off" id="hbPayV" role="tabpanel" aria-labelledby="hbTabPay"><ol class="lbr-list lbr-paylist" id="hbPay" aria-label="Accolades for each place"></ol><p class="lbr-note" id="hbPayNote"></p></div>
+      <div class="lbr-v off" id="hbAccV" role="tabpanel" aria-labelledby="hbTabAcc"><ol class="lbr-list" id="hbAcc"></ol><p class="lbr-note" id="hbAccNote"></p></div>
+      <div class="lbr-v off" id="hbRkV" role="tabpanel" aria-labelledby="hbTabRk"><div class="lbr-soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg><b>Ranked is coming</b><span>Rated matches against players at your level. Until then, Today’s drop is the fair fight.</span></div></div>
     </div>
     <div class="lbr-tabs" role="tablist" aria-label="Today's leaderboard">
-      <button type="button" role="tab" id="hbTabTop" data-v="top" aria-selected="true" aria-controls="hbLbV">Standings</button>
-      <button type="button" role="tab" id="hbTabPay" data-v="pay" aria-selected="false" aria-controls="hbPayV" tabindex="-1">Rewards</button>
+      <button type="button" role="tab" id="hbTabTop" data-v="today" aria-selected="true" aria-controls="hbLbV">Daily</button>
+      <button type="button" role="tab" id="hbTabAcc" data-v="all" aria-selected="false" aria-controls="hbAccV" tabindex="-1">Accolades</button>
+      <button type="button" role="tab" id="hbTabRk" data-v="ranked" aria-selected="false" aria-controls="hbRkV" tabindex="-1">Ranked</button>
     </div>
     <button class="lbr-all" id="tLb" type="button">Full leaderboard ›</button>
   </aside>
@@ -6069,6 +6103,7 @@ function markGuide(k) {
 const runLabel = (mode, count) => mode === 'daily' ? "Today's drop" : mode === 'practice' ? 'Practice' : mode === 'online' ? 'Online match' : count > 1 ? `Battle of ${count + 1}` : 'Duel';
 function startSolo(mode, boot = false, opt = {}) {
   if (boot) { startSoloNow(mode, true); return; }
+  if (opt.ch) { playTransition('Beat ' + opt.ch.n, () => startSoloNow(mode, false, opt), { variant: opt.ch.v }); return; }
   playTransition(randomPick && mode === 'practice' ? 'Random' : runLabel(mode), () => startSoloNow(mode, false, opt), { variant: mode === 'daily' ? dailyVariant(todayStr()) : variant });
 }
 function startBot(level, count = botCount) {
@@ -6079,9 +6114,11 @@ function startBot(level, count = botCount) {
 function startSoloNow(mode, boot = false, opt = {}) {
   bankLiveGame();
   const day = todayStr();
-  const seed = mode === 'daily' ? hashStr('wordfall3:' + day) : pickSeed();
-  const v = mode === 'daily' ? dailyVariant(day) : variant;
-  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : runSeed(), rnd: mode !== 'daily' && randomPick, seed, pace: paceFor(v, opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard };
+  // A Beat my run link (opt.ch) plays the sender's run: their mode, seed, speed or box size.
+  const ch = mode !== 'daily' && opt.ch ? opt.ch : null;
+  const seed = mode === 'daily' ? hashStr('wordfall3:' + day) : ch ? ch.seed : pickSeed();
+  const v = mode === 'daily' ? dailyVariant(day) : ch ? ch.v : variant;
+  hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : ch && v === 'puzzle' ? pzSizeOf(ch.z) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : ch ? ch.w : runSeed(), rnd: !ch && mode !== 'daily' && randomPick, seed, pace: paceFor(v, ch ? ch.p : opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard, ch };
   game.wotd = mode === 'daily' ? dailyWord(day) : runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   game.best = +(store.get('wordfall-best') || 0);
@@ -6090,6 +6127,17 @@ function startSoloNow(mode, boot = false, opt = {}) {
   updatePanels();
   closeModal(); hideTitle();
   if (boot) return;
+  if (ch) chalOn = false;
+  // A new player arriving from a Beat my run link: a quick guide to the controls and the screen first.
+  if (ch && ch.fresh && !ch.guided) {
+    ch.guided = true;
+    paused = true; game.counting = true; game.countHeld = true;
+    tourStart('game', () => {
+      if (MODE_GUIDES[v] && !guideSeen(v)) { markGuide(v); showModeGuide(v, () => { closeModal(); paused = false; }); }
+      else paused = false;
+    });
+    return;
+  }
   // The first time you play a mode its guide opens first, and the countdown starts once it's closed.
   if (MODE_GUIDES[v] && !guideSeen(v)) {
     markGuide(v);
@@ -6374,7 +6422,7 @@ function onMeOver() {
   if (game.mode === 'daily' && game.me.score > 0) recordDaily();
   const unlocked = newlyUnlocked(before);
   submitScore(game.me.score, game.mode === 'daily', game.mode === 'daily' ? tlShort(mine) : null, game.me.pace);
-  const rec = recordRun(game.me, { tl: soloTl(mine, riv) });
+  const rec = recordRun(game.me, { tl: soloTl(mine, riv), ...(game.ch ? { beat: { n: game.ch.n, sc: game.ch.sc } } : {}) });
   if (rec) tlTopFill(rec, mine, riv);
   updatePanels();
   const unl = [...unlocked, ...checkIconUnlocks()];
@@ -7094,7 +7142,8 @@ function updatePanels() {
   setMini($('#next0'), B.queue[0]);
   setMini($('#next1'), B.queue[1]);
   setText(byId('sScore'), B.score.toLocaleString());
-  $('#sBest').textContent = Math.max(game.best || 0, B.score).toLocaleString();
+  if (game.ch) { setText($('#sBestL'), 'To beat'); $('#sBest').textContent = game.ch.sc.toLocaleString(); $('#sBestW').classList.toggle('ahead', B.score > game.ch.sc); }
+  else { setText($('#sBestL'), 'Best'); $('#sBest').textContent = Math.max(game.best || 0, B.score).toLocaleString(); $('#sBestW').classList.remove('ahead'); }
   $('#sWords').textContent = B.words;
   // Puzzle Box has no stacks: show what the score comes to with the bonus words' doubling instead.
   const pzB = B.variant === 'puzzle';
@@ -9681,7 +9730,7 @@ const LEVELS = [
   ['pro', LV_CUP, 'Experienced', 'I know how to play.', ['Everything unlocked from the start', 'A quick tour of the menu: where things are, solo, multiplayer and switching modes']],
 ];
 let lvFrom = null;
-function askLevel() { if (!prog().level && titleShown() && !openOv && modal.hidden) showLevelPick(); }
+function askLevel() { if (!chalOn && !prog().level && titleShown() && !openOv && modal.hidden) showLevelPick(); }
 function showLevelPick() {
   const S = prog();
   lvFrom = curPage ? { id: curPage, opt: curPage === 'settings' ? { sec: setSec } : {} } : null;
@@ -9726,12 +9775,22 @@ const TOUR_TAIL = [
   { sel: '#tQuestsTile', t: 'Quests', b: lv => lv === 'new' ? 'Quests unlock new modes and speeds as you play, and earn <b>gems</b>.' : 'Quests earn <b>gems</b> as you play. Everything is already unlocked for you.' },
   { sel: '.h2t.m-hist', t: 'History', b: () => 'Your recent games with every word you scored, plus your stats and your most-used words.' },
   { sel: '.h2t.m-shop', t: 'Shop', b: () => 'Spend gems on themes, letter tiles and icons.' },
-  { sel: '.t-lbr', t: 'Today’s leaderboard', b: () => 'Everyone gets the same board in <b>Today’s drop</b>. Your best score today ranks here, and the top places earn accolades.' },
+  { sel: '.t-lbr', t: 'Leaderboard', b: () => '<b>Daily</b> ranks everyone on <b>Today’s drop</b>, the same board for everyone. Placing there earns <b>Accolades</b>, and <b>Full leaderboard</b> has a board for each mode too.' },
   { sel: '#hChat', t: 'Chat', b: () => 'Announcements, chat with everyone, your friends and your messages.' },
   { sel: '.hb-me', t: 'You', b: () => 'Your icon and name: click to see your profile. The bar fills as you finish quests.' },
   { sel: '.tt-right', t: 'Help and settings', b: () => '<b>Guide</b> explains every mode, the gear opens Settings (sound, controls, your player level) and <b>?</b> has the full rules. That’s the tour: have fun!' },
 ];
+// The quick guide for a new player arriving from a Beat my run link: the controls and the parts of the game screen.
+const keysLine = () => '<kbd>←</kbd> <kbd>→</kbd> move, <kbd>↑</kbd> rotates, <kbd>Z</kbd> swaps the two letters, <kbd>↓</kbd> drops faster and <kbd>Space</kbd> drops it.';
+const GAME_STEPS = [
+  { sel: '#well', t: 'The board', b: () => 'Letter blocks fall here. Line letters up to spell words: <b>3 to 5 letters across</b> bank a gold word, and <b>a word down</b> through gold words cashes them all in for big points.' },
+  { sel: '#pad|#well', t: 'Controls', b: () => matchMedia('(pointer:coarse)').matches ? 'Use the buttons: <b>◀ ▶</b> move, <b>⟳</b> rotates, <b>AB</b> swaps the two letters, <b>Drop</b> drops it. <b>Hold</b> keeps a block for later.' : keysLine() + ' <kbd>C</kbd> holds a block for later.' },
+  { sel: '.next-panel|.hold-panel', t: 'What’s coming', b: () => 'The next blocks show here, and <b>Hold</b> keeps one for later.' },
+  { sel: '.powers-panel|#powChip', t: 'Powers', b: () => 'Every fifth block has a glowing letter. Score a word with it to earn a power, then press <kbd>F</kbd> (or tap it) to use it.' },
+  { sel: '#scoreCard', t: 'The score to beat', b: () => `Your score, and <b>${esc(game && game.ch ? game.ch.n : 'their')}</b>’s to beat: <b>${n0(game && game.ch ? game.ch.sc : 0)}</b>. The game speeds up as you go, and it ends when the stack reaches the top. Good luck!`, next: 'Start' },
+];
 const TOUR_STEPS = {
+  game: GAME_STEPS,
   play: [{ sel: '#tPlay', t: 'Start here', b: () => 'Press <b>Play</b> to learn the basics in a short guided game at Slow speed. Once you’ve finished it, we’ll show you around the menu.', click: true, next: 'Later' }],
   rest: [
     { sel: '#playCard', t: 'Your first run', b: () => 'Nice work! Next up is your first real run at Slow speed: press <b>Play</b> when you’re ready. Practice and Normal speed unlock when it ends.' },
@@ -9759,15 +9818,15 @@ const tourVis = el => { if (!el) return false; const r = el.getBoundingClientRec
 function tourCheck() {
   let st = store.get(TOUR_KEY) || '';
   if (st === 'tut' && prog().tut) { st = 'rest'; store.set(TOUR_KEY, st); }
-  if (!TOUR_STEPS[st] || tour) return;
+  if (!TOUR_STEPS[st] || tour || chalOn) return;
   clearTimeout(tourT);
   const wait = () => { if (tour || !TOUR_STEPS[store.get(TOUR_KEY) || '']) return; if (!tourHome()) { if (titleShown()) tourT = setTimeout(wait, 300); return; } tourT = setTimeout(() => { if (tourHome() && !tour) tourStart(st); else wait(); }, 500); };
   wait();
 }
-function tourStart(st) {
+function tourStart(st, done) {
   const lv = prog().level || 'pro', steps = TOUR_STEPS[st].filter(x => tourFind(x.sel));
-  if (!steps.length) { tourEnd(); return; }
-  tour = { st, lv, steps, i: 0 };
+  if (!steps.length) { if (done) done(); else tourEnd(); return; }
+  tour = { st, lv, steps, i: 0, game: st === 'game', done };
   tourEl.hidden = false; document.body.classList.add('touring');
   tourShow();
 }
@@ -9775,12 +9834,13 @@ function tourShow() {
   const x = tour.steps[tour.i], n = tour.steps.length, el = tourFind(x.sel);
   if (!tourVis(el)) { if (tour.i < n - 1) { tour.i++; tourShow(); } else tourEnd(); return; }
   el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  setText($('#trK'), n > 1 ? `Menu tour · ${tour.i + 1} of ${n}` : 'Menu tour');
+  const kk = tour.game ? 'Quick guide' : 'Menu tour';
+  setText($('#trK'), n > 1 ? `${kk} · ${tour.i + 1} of ${n}` : kk);
   setText($('#trT'), x.t);
   $('#trB').innerHTML = x.b(tour.lv);
   const bk = tourEl.querySelector('[data-tr="back"]'), nx = tourEl.querySelector('[data-tr="next"]');
   bk.hidden = !tour.i; nx.textContent = x.next || (tour.i === n - 1 ? 'Done' : 'Next');
-  tourEl.querySelector('[data-tr="skip"]').hidden = n === 1;
+  const sk = tourEl.querySelector('[data-tr="skip"]'); sk.hidden = n === 1; sk.textContent = tour.game ? 'Skip' : 'Skip tour';
   tourEl.classList.toggle('tr-click', !!x.click);
   const card = tourEl.querySelector('.tr-card'); card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
   tourPlace();
@@ -9789,7 +9849,7 @@ function tourShow() {
 // Rings the step's target, dims the rest (four blockers around it, so a clickable step can be clicked) and puts the card beside it.
 function tourPlace() {
   if (!tour) return;
-  if (!titleShown() || !endEl.hidden) { tourEnd(); return; }
+  if ((tour.game ? titleShown() : !titleShown()) || !endEl.hidden) { tourEnd(); return; }
   const el = tourFind(tour.steps[tour.i].sel); if (!el) return;
   const r = el.getBoundingClientRect(), pad = 6, W = innerWidth, H = innerHeight;
   const L = Math.max(0, r.left - pad), T = Math.max(0, r.top - pad), R = Math.min(W, r.right + pad), B = Math.min(H, r.bottom + pad);
@@ -9808,6 +9868,7 @@ function tourPlace() {
   card.style.top = Math.round(Math.max(12, Math.min(H - ch - 12, y))) + 'px';
 }
 function tourEnd(skipped) {
+  if (tour && tour.game) { const done = tour.done; tour = null; tourEl.hidden = true; document.body.classList.remove('touring'); if (done) done(); return; }
   const st = tour ? tour.st : store.get(TOUR_KEY);
   store.set(TOUR_KEY, st === 'play' ? 'tut' : 'done');
   tour = null; tourEl.hidden = true; document.body.classList.remove('touring');
@@ -10211,10 +10272,10 @@ function supaDb(sb) {
       const q = { orderBy: () => q, limit: () => q, onSnapshot(cb, onErr) {
         let live = true;
         const load = async () => {
-          const cols = () => 'id,best,daily,day,name,icon' + (lb.noPace ? '' : ',best_pace,daily_pace') + (lb.noAcc ? '' : ',acc');
+          const cols = () => 'id,best,daily,day,name,icon' + (lb.noPace ? '' : ',best_pace,daily_pace') + (lb.noAcc ? '' : ',acc') + (lb.noModes ? '' : ',modes');
           let { data, error } = await sb.from('leaderboard').select(cols()).order('best', { ascending: false }).limit(500);
-          for (let t = 0; t < 2 && error; t++) {
-            if (!lb.noAcc && accMissing(error)) lb.noAcc = true; else if (!lb.noPace && paceMissing(error)) lb.noPace = true; else break;
+          for (let t = 0; t < 3 && error; t++) {
+            if (!lb.noModes && modesMissing(error)) lb.noModes = true; else if (!lb.noAcc && accMissing(error)) lb.noAcc = true; else if (!lb.noPace && paceMissing(error)) lb.noPace = true; else break;
             ({ data, error } = await sb.from('leaderboard').select(cols()).order('best', { ascending: false }).limit(500));
           }
           if (!live) return;
@@ -10270,9 +10331,15 @@ const accMissing = e => /\bacc\b/.test(`${e && e.message}`);
 const paceMissing = e => /_pace/.test(`${e && e.message}`) || (/42703|PGRST204/.test(`${e && e.code}`) && !/daily_tl/.test(`${e && e.message}`));
 
 /* ================= Leaderboard (shared db: scores/<viewer id>) ================= */
+// Views: today (Today's drop), all (accolades), ranked (still to come) and m:<mode> (everyone's best in that mode).
+const lbViewOk = v => v === 'today' || v === 'all' || v === 'ranked' || (/^m:/.test(String(v)) && !!MODES[String(v).slice(2)] && !isSoon(String(v).slice(2)));
+// Each player's best in each mode: { classic: { s: score, p: speed } }.
+const cleanModes = m => { const o = {}; if (m && typeof m === 'object' && !Array.isArray(m)) for (const [k, x] of Object.entries(m)) if (MODES[k] && x && typeof x === 'object' && cleanScore(x.s)) o[k] = { s: cleanScore(x.s), p: PACES[x.p] ? x.p : '' }; return o; };
+// The modes column comes from supabase/mode-boards.sql; until that has run, the mode boards say so.
+const modesMissing = e => /\bmodes\b|p_variant/.test(`${e && e.message}`);
 // Each player keeps one document: { best, day, daily } — their best game ever, and their best
 // Today's drop on `day`. Names are never stored; they're resolved from ids when drawing.
-const lb = { db: null, user: null, uid: null, ready: false, loaded: false, failed: false, slow: false, docs: [], view: store.get('wordfall-lb') === 'all' ? 'all' : 'today', canWrite: null, chain: Promise.resolve(), synced: false, tok: 0 };
+const lb = { db: null, user: null, uid: null, ready: false, loaded: false, failed: false, slow: false, docs: [], view: lbViewOk(store.get('wordfall-lb')) ? store.get('wordfall-lb') : 'today', hbView: ['today', 'all', 'ranked'].includes(store.get('wordfall-hblb')) ? store.get('wordfall-hblb') : 'today', canWrite: null, chain: Promise.resolve(), synced: false, tok: 0 };
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
 const cleanScore = v => { const n = Math.floor(+v); return n > 0 && n < 1e8 ? n : 0; };
 /* Website scores go through the server (supabase/score-guard.sql): each game gets a run ticket from the
@@ -10303,7 +10370,7 @@ function runTicket(g) {
 function subscribeBoard() {
   const t = setTimeout(() => { lb.slow = true; renderBoard(); }, 10000);
   lb.db.collection('scores').orderBy('best', 'desc').limit(500).onSnapshot(snap => {
-    lb.docs = snap.docs.filter(d => d.exists).map(d => { const x = d.data() || {}; return { id: d.id, best: cleanScore(x.best), daily: cleanScore(x.daily), day: DAY_RE.test(x.day) ? x.day : '', name: cleanNick(x.name), icon: ICON_BY[x.icon] ? x.icon : '', dtl: x.dtl ? cleanTl(x.dtl) : null, bp: PACES[x.bp] ? x.bp : '', dp: PACES[x.dp] ? x.dp : '', acc: cleanAcc(x.acc), hist: x.hist && typeof x.hist === 'object' ? x.hist : null, accd: x.accd && typeof x.accd === 'object' ? x.accd : null }; });
+    lb.docs = snap.docs.filter(d => d.exists).map(d => { const x = d.data() || {}; return { id: d.id, best: cleanScore(x.best), daily: cleanScore(x.daily), day: DAY_RE.test(x.day) ? x.day : '', name: cleanNick(x.name), icon: ICON_BY[x.icon] ? x.icon : '', dtl: x.dtl ? cleanTl(x.dtl) : null, bp: PACES[x.bp] ? x.bp : '', dp: PACES[x.dp] ? x.dp : '', acc: cleanAcc(x.acc), hist: x.hist && typeof x.hist === 'object' ? x.hist : null, accd: x.accd && typeof x.accd === 'object' ? x.accd : null, modes: cleanModes(x.modes || x.mb) }; });
     if (!snap.metadata.fromCache) { clearTimeout(t); lb.loaded = true; lb.slow = false; lb.failed = false; syncLocalBest(); }
     renderBoard();
   }, () => { clearTimeout(t); lb.failed = true; renderBoard(); });
@@ -10328,8 +10395,12 @@ function submitScore(score, isDaily, dtl, sp, g = game) {
     lb.chain = lb.chain.then(async () => {
       const id = await ticket;
       if (!id) return;
-      const { error } = await acct.sb.rpc('submit_score', { p_ticket: id, p_score: score, p_daily: !!isDaily, p_day: day, p_tl: tl, p_pace: PACES[sp] ? sp : null })
-        .then(x => x, e => ({ error: e }));
+      const args = { p_ticket: id, p_score: score, p_daily: !!isDaily, p_day: day, p_tl: tl, p_pace: PACES[sp] ? sp : null };
+      if (!lb.noModes && g && MODES[g.variant]) args.p_variant = g.variant;
+      const call = () => acct.sb.rpc('submit_score', args).then(x => x, e => ({ error: e }));
+      let { error } = await call();
+      // Before supabase/mode-boards.sql has run, the server's submit_score takes no mode: post without it.
+      if (error && args.p_variant && (modesMissing(error) || /PGRST20[23]/.test(`${error.code}`))) { lb.noModes = true; delete args.p_variant; ({ error } = await call()); }
       if (error && guardMissing(error)) { lb.noGuard = true; submitScore(score, isDaily, dtl, sp, null); return; }
       if (error) { console.warn('Wordfall: the server didn\'t take that score:', error.message || error);
         // Tell the player: the server's own reasons are written to be read ("That score is too high for how long the game lasted").
@@ -10352,7 +10423,12 @@ function submitScore(score, isDaily, dtl, sp, g = game) {
       // The speed each score was played at.
       bp: score > prevBest && PACES[sp] ? sp : PACES[cur.bp] ? cur.bp : null,
       dp: isDaily && score > prevDaily && PACES[sp] ? sp : cur.day === today && PACES[cur.dp] ? cur.dp : null };
-    if (next.best === prevBest && next.daily === prevDaily && cur.name === next.name && cur.icon === next.icon) return;
+    // Your best in each mode, for the mode boards.
+    const mb = cleanModes(cur.mb), was = JSON.stringify(mb), gv = g && MODES[g.variant] ? g.variant : '';
+    for (const [k, x] of Object.entries(modeBests())) if (MODES[k] && cleanScore(x.s) > (mb[k] ? mb[k].s : 0)) mb[k] = { s: cleanScore(x.s), p: PACES[x.p] ? x.p : '' };
+    if (gv && score > (mb[gv] ? mb[gv].s : 0)) mb[gv] = { s: score, p: PACES[sp] ? sp : '' };
+    next.mb = mb;
+    if (next.best === prevBest && next.daily === prevDaily && cur.name === next.name && cur.icon === next.icon && JSON.stringify(mb) === was) return;
     Object.assign(next, accKeep(cur, next));
     await ref.set(next);
   }).catch(e => { if (e && e.code === 'invalid_argument') { lb.canWrite = false; renderBoard(); } });
@@ -10372,10 +10448,13 @@ function bankLiveGame() {
 const fmtDay = () => new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 // Updates the home page lines (rank, side row) and, when it's open, the Leaderboard page.
 async function renderBoard() {
+  if (!lbViewOk(lb.view)) lb.view = 'today';
   const list = $('#tbList'), note = $('#tbNote'), pod = $('#tbPod'), all = lb.view === 'all', today = todayStr();
+  const ranked = lb.view === 'ranked', mv = /^m:/.test(lb.view) ? lb.view.slice(2) : '', mName = mv ? MODES[mv].name : '';
   if (list) {
-    setText($('#tbSub'), all ? "Accolades · earned by your place on Today's drop" : `Today's drop · ${fmtDay()}`);
+    setText($('#tbSub'), all ? "Accolades · earned by your place on Today's drop" : ranked ? 'Ranked · coming soon' : mv ? `${mName} · everyone's best, any way they played it` : `Today's drop · ${fmtDay()}`);
     $('#tbSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lb.view)));
+    document.querySelectorAll('#tbModes .hx-m').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mv)));
   }
   const ghosts = n => Array.from({ length: n }, () => '<li class="tb-ghost"></li>').join('');
   const wait = !lb.ready ? 'Connecting…'
@@ -10385,7 +10464,6 @@ async function renderBoard() {
   if (wait) {
     setText($('#hbLbNote'), wait); $('#hbLb').innerHTML = '';
     if (list) { list.innerHTML = lb.ready && lb.db && !lb.failed ? ghosts(5) : ''; pod.innerHTML = ''; note.textContent = wait; renderLbMe(null, -1, null, -1); }
-    renderPayTab(-1);
     return;
   }
   const tRows = lb.docs.filter(d => d.day === today && d.daily > 0).sort((p, q) => q.daily - p.daily);
@@ -10394,13 +10472,15 @@ async function renderBoard() {
   if (ti >= 0) noteDailyRank(today, ti + 1, tRows.length, tRows[ti].daily);
   setText($('#srLb'), ti >= 0 ? `You're #${ti + 1} today` : tRows.length ? `${tRows.length} on today's board` : 'Be first on today\'s board');
   renderHomeLb(tRows, ti);
-  renderPayTab(ti);
+  renderHomeAcc();
   accOnBoard();
   if (!list) return;
-  const rows = lb.docs
-    .map(d => ({ id: d.id, name: d.name, icon: d.icon, score: all ? d.acc || 0 : (d.day === today ? d.daily : 0), sp: all ? '' : d.dp }))
+  const mOf = d => d.modes && d.modes[mv];
+  const rows = ranked ? [] : lb.docs
+    .map(d => ({ id: d.id, name: d.name, icon: d.icon, score: all ? d.acc || 0 : mv ? (mOf(d) ? mOf(d).s : 0) : (d.day === today ? d.daily : 0), sp: all ? '' : mv ? (mv === 'puzzle' || !mOf(d) ? '' : mOf(d).p) : d.dp }))
     .filter(r => r.score > 0)
     .sort((a, b) => b.score - a.score);
+  const tagOf = sp => mv ? paceTag(sp) : dayTag(sp);
   const myIdx = lb.uid ? rows.findIndex(r => r.id === lb.uid) : -1;
   const show = rows.slice(0, 10).map((r, i) => ({ ...r, rank: i + 1 }));
   if (myIdx >= 10) show.push({ ...rows[myIdx], rank: myIdx + 1, gap: true });
@@ -10418,9 +10498,9 @@ async function renderBoard() {
     const who = lbWho(r, ps[r.id] || {}, r.id === lb.uid); who.classList.add('big');
     const sc = document.createElement('b'); sc.className = 'lb-sc'; sc.textContent = r.score.toLocaleString(); if (all) sc.insertAdjacentHTML('beforeend', accIcon());
     const step = document.createElement('span'); step.className = 'lb-step'; step.textContent = rk;
-    col.append(who, sc); if (r.sp) col.insertAdjacentHTML('beforeend', dayTag(r.sp)); col.append(step); pod.appendChild(col);
+    col.append(who, sc); if (r.sp) col.insertAdjacentHTML('beforeend', tagOf(r.sp)); col.append(step); pod.appendChild(col);
   }
-  list.innerHTML = '';
+  list.innerHTML = ranked ? `<li class="lb-soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg><b>Ranked is coming</b><span>Rated matches against players at your level, with a rating that climbs as you win. Until then, Today’s drop is the fair fight.</span></li>` : '';
   for (const r of show) {
     if (r.rank <= 3 && !r.gap) continue;
     if (r.gap) { const g = document.createElement('li'); g.className = 'tb-gap'; g.textContent = '···'; list.appendChild(g); }
@@ -10429,13 +10509,16 @@ async function renderBoard() {
     li.className = `tb-row r${r.rank}` + (me ? ' me' : ''); pfLink(li, r, ps[r.id]);
     const rk = document.createElement('span'); rk.className = 'tb-rk'; rk.textContent = r.rank;
     const sc = document.createElement('span'); sc.className = 'tb-sc'; sc.textContent = r.score.toLocaleString(); if (all) sc.insertAdjacentHTML('beforeend', accIcon());
-    if (r.sp) sc.insertAdjacentHTML('afterbegin', dayTag(r.sp));
+    if (r.sp) sc.insertAdjacentHTML('afterbegin', tagOf(r.sp));
     li.append(rk, lbWho(r, ps[r.id] || {}, me), sc);
     list.appendChild(li);
   }
   let msg = '';
-  if (!rows.length) msg = all ? (lb.self && lb.noAcc ? 'Accolades aren\'t switched on for this site yet.' : 'No accolades yet. Place on Today\'s drop, then claim the reward from your Inbox the next day.') : 'No scores yet today. Play Today\'s drop to set the first one.';
-  else if (myIdx < 0) msg = all ? 'Claim accolades from Today\'s drop to get on this board.' : 'Play Today\'s drop to get on today\'s board.';
+  if (ranked) msg = '';
+  else if (!rows.length) msg = all ? (lb.self && lb.noAcc ? 'Accolades aren\'t switched on for this site yet.' : 'No accolades yet. Place on Today\'s drop, then claim the reward from your Inbox the next day.')
+    : mv ? (lb.self && lb.noModes ? 'Mode boards switch on once this site\'s database update has run.' : `No ${mName} scores yet. Play ${mName} to set the first one.`)
+    : 'No scores yet today. Play Today\'s drop to set the first one.';
+  else if (myIdx < 0) msg = all ? 'Claim accolades from Today\'s drop to get on this board.' : mv ? `Play ${mName} to get on this board.` : 'Play Today\'s drop to get on today\'s board.';
   if (!lb.uid) msg = (msg ? msg + ' ' : '') + (lb.self ? 'Sign in to post your own scores.' : 'Sign in to claude.ai to post your own scores.');
   else if (lb.canWrite === false) msg = (msg ? msg + ' ' : '') + (lb.self ? 'Pick a username in Settings to post your scores.' : 'Your access can see the board but not post to it. Ask the owner for Contributor access.');
   if (lb.slow && !lb.loaded) msg = 'These scores may be out of date. ' + msg;
@@ -10555,37 +10638,24 @@ function accTell() {
 }
 function accRender() {
   accTell();
-  renderPayNote();
+  renderHomeAcc();
   renderChat();
 }
 setInterval(() => { if (acc.pend.length) accRender(); }, 60000);
 
-// The leaderboard card's Rewards tab: what each place pays, with your place today marked.
-const PAY_ROWS = [[1, 1, '1st'], [2, 2, '2nd'], [3, 3, '3rd'], [4, 10, '4th–10th'], [11, Infinity, '11th+']];
-function renderPayTab(ti) {
-  const ol = $('#hbPay'); if (!ol) return;
-  const place = ti >= 0 ? ti + 1 : 0;
-  ol.innerHTML = PAY_ROWS.map(([a, b, name], i) => { const you = place >= a && place <= b;
-    return `<li class="lbr-row pay r${i + 1}${you ? ' you' : ''}"><span class="lbr-pl">${name}${you ? '<i class="lbr-you">You</i>' : ''}</span><span class="lbr-amt">${accPay(a)}${accIcon()}</span></li>`; }).join('');
-  renderPayNote();
-}
-function renderPayNote() {
-  const el = $('#hbPayNote'); if (!el) return;
-  const mine = lb.uid ? lb.docs.find(d => d.id === lb.uid) : null, n = mine ? mine.acc || 0 : 0;
-  el.innerHTML = (lb.uid ? `You have <b>${n0(n)}</b> accolade${n === 1 ? '' : 's'}. ` : "Sign in and play Today's drop to earn them. ")
-    + "Paid to your Inbox once the day's over in every time zone.";
-}
-// The leaderboard card's tabs. Both views share one spot, so switching never resizes the card.
-$('#hbTabPay').insertAdjacentHTML('afterbegin', accIcon());
+// The leaderboard card's tabs: Daily, Accolades and Ranked. The views share one spot, so switching never resizes the card.
+// Full leaderboard opens on the same view.
 {
-  const tabs = [...document.querySelectorAll('.lbr-tabs [role="tab"]')];
-  const pick = b => { const pay = b.dataset.v === 'pay';
+  const tabs = [...document.querySelectorAll('.lbr-tabs [role="tab"]')], V = { today: ['hbLbV', "Today's leaderboard"], all: ['hbAccV', 'Accolades'], ranked: ['hbRkV', 'Ranked'] };
+  const pick = b => { const v = b.dataset.v; lb.hbView = v; store.set('wordfall-hblb', v);
     tabs.forEach(t => { const on = t === b; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
-    $('#hbLbV').classList.toggle('off', pay); $('#hbPayV').classList.toggle('off', !pay); };
+    for (const [k, [id]] of Object.entries(V)) $('#' + id).classList.toggle('off', k !== v);
+    setText($('#hbLbH'), V[v][1]); };
+  pick(tabs.find(t => t.dataset.v === lb.hbView) || tabs[0]);
+  $('#tLb').addEventListener('click', () => { lb.view = lb.hbView; store.set('wordfall-lb', lb.view); }, true);
   tabs.forEach((b, i) => { b.onclick = () => pick(b);
     b.onkeydown = e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault(); const nb = tabs[(i + 1) % tabs.length]; pick(nb); nb.focus(); }; });
 }
-renderPayTab(-1);
 
 /* ================= Chat & announcements (home page) =================
    On claude.ai: shared db docs chat/<viewer id> (that player's last 20 messages) and
@@ -10595,7 +10665,7 @@ renderPayTab(-1);
    on the website, the artifact's owner on claude.ai) post and remove announcements and remove
    chat messages from the panel. */
 const CHAT_LEN = 200, CHAT_GAP = 3000;
-const chat = { tab: 'chat', open: false, started: false, ready: false, newsReady: false, off: false, err: '', note: '', owner: false, sb: null,
+const chat = { tab: ['news', 'chat', 'friends', 'inbox'].includes(store.get('wordfall-chat-tab')) ? store.get('wordfall-chat-tab') : 'chat', open: false, started: false, ready: false, newsReady: false, off: false, err: '', note: '', owner: false, sb: null,
   msgs: [], news: [], names: {}, last: 0, reload: null,
   seenChat: +store.get('wordfall-chat-seen') || 0, seenNews: +store.get('wordfall-news-seen') || 0 };
 // The chat tabs' red counts (up to 99+); each tab's name says its count too.
@@ -10787,15 +10857,30 @@ function renderChat() {
   const an = accN();
   if (an) { frN += an; if (!frTop) frTop = `${an === 1 ? 'A reward' : an + ' rewards'} from Today's drop to claim`; }
   hcCount('inbox', frN);
+  // The bar, while the panel is closed: the section you last had open, its latest, and a red count for each section with something new.
+  let frU = 0; try { if (fr.ready && !fr.off) frU = frFriends().reduce((a, id) => a + frUnread(id), 0); } catch (e) {}
+  const N = { news: newsN, chat: chatN, friends: frU, inbox: frN, room: roomN }, sec = chat.tab === 'room' && !inRoom ? 'chat' : chat.tab;
+  const secEl = $('#hcSec'); if (secEl.dataset.t !== sec) { secEl.innerHTML = hcSvg(sec); secEl.dataset.t = sec; }
+  setText($('#hcSecN'), HC_TABS[sec][1]);
   prev.textContent = '';
-  if (frTop) { const em = document.createElement('em'); em.textContent = 'Inbox: '; prev.append(em, frTop); }
-  else if (newsN) { const em = document.createElement('em'); em.className = 'hc-pn'; em.innerHTML = '<svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.6a7.6 7.6 0 0 1 0 10.8"/></svg>'; prev.append(em, chat.news[0].title); }
-  else if (lastR) { const em = document.createElement('em'); em.textContent = `Room · ${lastR.name}: `; prev.append(em, lastR.b); }
-  else if (lastM) { const em = document.createElement('em'); em.textContent = chatNameFor(lastM) + ': '; prev.append(em, lastM.b); }
-  else prev.textContent = chat.off ? 'Announcements and chat with other players' : chat.ready ? 'No messages yet. Say hi to everyone playing!' : 'Announcements and chat with other players';
-  const badge = $('#hcNew'), bn = frN ? `${cap99(frN)} in inbox` : newsN ? `${cap99(newsN)} announcement${newsN > 1 ? 's' : ''}` : roomN ? `${cap99(roomN)} in your room` : chatN ? `${cap99(chatN)} new` : '';
+  const lead = (k, t) => { const em = document.createElement('em'); em.textContent = k; prev.append(em, t); };
+  if (sec === 'chat') { if (lastM) lead(chatNameFor(lastM) + ': ', lastM.b); else prev.textContent = chat.off ? 'Announcements and chat with other players' : chat.ready ? 'No messages yet. Say hi to everyone playing!' : 'Loading chat…'; }
+  else if (sec === 'news') { const n = chat.news[0]; if (n) lead(n.t > chat.seenNews ? 'New: ' : '', n.title); else prev.textContent = chat.newsReady ? 'No announcements yet' : 'Loading announcements…'; }
+  else if (sec === 'friends') {
+    let f = null; try { f = fr.ready && !fr.off ? frFriends().find(id => (fr.msgs[id] || []).length) : null; } catch (e) {}
+    const m = f ? fr.msgs[f][fr.msgs[f].length - 1] : null;
+    if (m) lead((m.me ? 'You' : frName(f)) + ': ', m.b); else prev.textContent = 'Messages with your friends';
+  }
+  else if (sec === 'inbox') prev.textContent = frTop || 'Nothing new: rewards, friend requests and invites land here';
+  else { const m = net.chat && net.chat[net.chat.length - 1]; if (m) lead(m.name + ': ', m.b); else prev.textContent = 'Say hi to your room'; }
+  const show = Object.keys(N).filter(t => N[t] > 0 && (t !== 'room' || inRoom)), key = show.map(t => t + N[t]).join(), box = $('#hcChips');
+  if (box.dataset.k !== key) {
+    const tot = show.reduce((a, t) => a + N[t], 0), grew = tot > (+box.dataset.tot || 0);
+    box.innerHTML = show.map(t => `<button type="button" class="hc-chip${grew ? ' ping' : ''}" data-t="${t}" aria-label="${HC_TABS[t][1]}: ${cap99(N[t])} new" title="${HC_TABS[t][1]}: ${cap99(N[t])} new">${hcSvg(t)}<b>${cap99(N[t])}</b></button>`).join('');
+    box.dataset.k = key; box.dataset.tot = String(tot);
+  }
+  $('#hcBarW').classList.toggle('has-new', show.length > 0);
   hcCount('room', roomN);
-  badge.hidden = !bn || chat.open; setText(badge, bn);
   hcCount('news', newsN);
   hcCount('chat', chat.tab !== 'chat' ? chatN : 0);
   for (const b of document.querySelectorAll('.hc-tab')) b.setAttribute('aria-selected', String(b.dataset.t === chat.tab));
@@ -10872,9 +10957,6 @@ function chatOpen(on) {
   bar.setAttribute('aria-expanded', String(on));
   $('#hChat').classList.toggle('open', on);
   if (on) {
-    if (netUp() && net.r && net.chatUnread) chat.tab = 'room';
-    else if (chat.news.some(n => n.t > chat.seenNews)) chat.tab = 'news';
-    else { try { if (((fr.ready && !fr.off && frInboxN()) || accN()) && chat.tab === 'chat') chat.tab = 'inbox'; } catch (e) {} }
     p.hidden = false;
     void p.offsetWidth;
     p.classList.add('in');
@@ -10887,8 +10969,13 @@ function chatOpen(on) {
     if (p.contains(document.activeElement)) bar.focus({ preventScroll: true });
   }
 }
-function chatTab(t) { chat.tab = t; chatNote(''); if (t !== 'friends') fr.thread = null; renderChat(); }
+function chatTab(t) { chat.tab = t; store.set('wordfall-chat-tab', t); chatNote(''); if (t !== 'friends') fr.thread = null; renderChat(); }
 $('#hcBar').onclick = () => chatOpen(true);
+$('#hcUp').onclick = () => chatOpen(true);
+// A count chip opens chat on its section.
+$('#hcChips').onclick = e => { const b = e.target.closest('[data-t]'); if (!b) return; chat.tab = b.dataset.t; store.set('wordfall-chat-tab', chat.tab); chatOpen(true); };
+// The bar's icon for a section: the same drawing as its tab.
+const hcSvg = t => { const sv = document.querySelector('#hcTab-' + t + ' svg'); return sv ? sv.outerHTML : ''; };
 $('#hcClose').onclick = () => chatOpen(false);
 for (const b of document.querySelectorAll('.hc-tab')) b.onclick = () => chatTab(b.dataset.t);
 $('#hcPanel').addEventListener('keydown', e => {
@@ -11407,6 +11494,7 @@ function tlShort(mine) {
 function soloRivals() {
   const out = { list: [], today: null };
   if (!game || versusMode()) return out;
+  if (game.ch) { out.list = [{ n: game.ch.n, k: 'ch', slot: 1, v: game.ch.sc, c: game.ch.tl }]; return out; }
   if (game.mode === 'daily' && lb.docs.length) {
     const day = game.day, rows = lb.docs.filter(d => d.day === day && d.daily > 0).sort((a, b) => b.daily - a.daily);
     const oth = rows.filter(d => d.id !== lb.uid), sc = game.me.score;
@@ -11432,7 +11520,7 @@ function soloTl(mine, R) {
   if (grid.length > 120) { const st = (grid.length - 1) / 119; grid = [...new Set([...Array(120)].map((_, j) => grid[Math.round(j * st)]).concat(ends))].sort((a, b) => a - b); }
   const T = grid[grid.length - 1];
   const ser = (c, n, k, extra = {}) => { const e = r1(c.t[c.t.length - 1]); return { n, k, ...extra, out: e < T - 0.5 ? e : null, s: grid.map(t => tlAt(t, c.t, c.s)) }; };
-  const out = { solo: list.some(x => x.k === 'top') ? 'top' : list.length ? 'pb' : 'me', t: grid, hits: (mine.hits || []).slice(0, 200),
+  const out = { solo: list.some(x => x.k === 'top') ? 'top' : list.some(x => x.k === 'ch') ? 'ch' : list.length ? 'pb' : 'me', t: grid, hits: (mine.hits || []).slice(0, 200),
     p: [ser(me, 'You', 'me'), ...curves.map(x => ser(x.c, x.n, x.k, { slot: x.slot }))],
     goals: list.filter(x => !x.c).map(x => ({ n: x.n, k: x.k, slot: x.slot, v: x.v })) };
   if (R && R.today) out.today = R.today;
@@ -11558,6 +11646,11 @@ function tlHTML(r) {
       tiles = rsTile('Would rank', td.rank ? '#' + td.rank : '–', td.of ? `of ${td.of} today` : '') + rsTile('Vs the top', sgn(i.margin), 'against #1 today')
         + rsTile('Top runs beaten', `${vals.filter(v => i.fin[i.mi] > v).length} of ${vals.length}`) + rsTile('Points a minute', ppm);
       pill = td.rank === 1 ? '<i class="tl-pill win">Top score today</i>' : td.rank ? `<i class="tl-pill">#${td.rank} today</i>` : '';
+    } else if (i.solo === 'ch') {
+      const who = esc((i.goals[0] || (i.others[0] != null ? i.ps[i.others[0]] : null) || { n: 'them' }).n);
+      tiles = rsTile('Vs ' + who, sgn(i.margin), 'final score') + rsTile('Biggest lead', i.others.length && i.best > 0 ? '+' + n0(i.best) : '–')
+        + rsTile('Furthest behind', i.others.length && i.worst < 0 ? '−' + n0(-i.worst) : '–') + rsTile('Points a minute', ppm);
+      pill = i.margin > 0 ? `<i class="tl-pill win">Beat ${who} by ${n0(i.margin)}</i>` : i.margin < 0 ? `<i class="tl-pill">${n0(-i.margin)} short of ${who}</i>` : `<i class="tl-pill">Tied with ${who}</i>`;
     } else if (i.solo === 'pb') {
       tiles = rsTile('Vs your best', sgn(i.margin), 'final score') + rsTile('Biggest lead', i.others.length && i.best > 0 ? '+' + n0(i.best) : '–')
         + rsTile('Furthest behind', i.others.length && i.worst < 0 ? '−' + n0(-i.worst) : '–') + rsTile('Points a minute', ppm);
@@ -12576,14 +12669,26 @@ $('#tMe').onclick = () => openPage('settings', { sec: 'profile' });
 
 /* ---------- Leaderboard page ---------- */
 function renderLbPage() {
-  setPgHead('Leaderboard', 'Today\'s drop is the same board for everyone, so it\'s the fair fight. All time ranks everyone by accolades, earned by placing on Today\'s drop.',
-    `<div class="seg tb-seg" id="tbSeg"><button type="button" data-v="today">Today</button><button type="button" data-v="all">All time</button></div>`);
+  if (pageOpt.view && lbViewOk(pageOpt.view)) { lb.view = pageOpt.view; pageOpt.view = null; }
+  setPgHead('Leaderboard', 'Daily is Today\'s drop, the same board for everyone. Accolades are earned by placing there. Each mode also has a board of everyone\'s best.',
+    `<div class="seg tb-seg" id="tbSeg"><button type="button" data-v="today">Daily</button><button type="button" data-v="all">Accolades</button><button type="button" data-v="ranked">Ranked</button></div>`);
   pgBody.innerHTML = `<div class="pg-split lb-page">
-      <div class="pg-card lb-main"><p class="tb-sub" id="tbSub"></p><div class="lb-pod" id="tbPod"></div><ol class="tb-list" id="tbList"></ol><p class="tb-note" id="tbNote" aria-live="polite"></p></div>
+      <div class="pg-card lb-main"><div class="hx-modes lb-modes" id="tbModes" role="group" aria-label="Board for a mode">${MODE_KEYS.filter(k => !isSoon(k)).map(k => `<button type="button" class="hx-m" data-m="${k}" style="${rcStyle(k)}" aria-pressed="false" title="${esc(MODES[k].name)} board"><i class="mi" data-i="${k}" aria-hidden="true"></i><span>${esc(MODES[k].name)}</span></button>`).join('')}</div><p class="tb-sub" id="tbSub"></p><div class="lb-pod" id="tbPod"></div><ol class="tb-list" id="tbList"></ol><p class="tb-note" id="tbNote" aria-live="polite"></p></div>
       <aside class="pg-card lb-me" id="tbMe"></aside>
     </div>`;
   $('#tbSeg').querySelectorAll('button').forEach(b => { b.onclick = () => { lb.view = b.dataset.v; store.set('wordfall-lb', lb.view); renderBoard(); }; });
+  pgBody.querySelectorAll('#tbModes .hx-m').forEach(b => { b.onclick = () => { lb.view = 'm:' + b.dataset.m; store.set('wordfall-lb', lb.view); renderBoard(); }; });
   renderBoard();
+}
+// The home card's Accolades tab: the top three by accolades, and you.
+function renderHomeAcc() {
+  const ol = $('#hbAcc'); if (!ol) return;
+  const rows = lb.docs.filter(d => d.acc > 0).sort((a, b) => b.acc - a.acc), mi = lb.uid ? rows.findIndex(d => d.id === lb.uid) : -1;
+  const row = (d, i, me) => `<li class="lbr-row r${i + 1}${me ? ' me' : ''}" data-id="${esc(d.id)}" tabindex="0" title="See ${me ? 'your' : 'their'} profile"><span class="lbr-rk">${i + 1}</span>${iconHTML(me ? myIcon : d.icon || 'tile', 'sm')}`
+    + `<span class="lbr-who"><span class="lbr-nm">${me ? 'You' : esc(d.name || 'Player')}</span><span class="lbr-sc">${n0(d.acc)}${accIcon()}</span></span></li>`;
+  ol.innerHTML = rows.slice(0, 3).map((d, i) => row(d, i, d.id === lb.uid)).join('') + (mi >= 3 ? `<li class="lbr-gap" aria-hidden="true"></li>${row(rows[mi], mi, true)}` : '');
+  const mine = mi >= 0 ? rows[mi].acc : 0;
+  $('#hbAccNote').innerHTML = (rows.length ? '' : 'No accolades yet. ') + `Place on Today’s drop to earn them: 1st 10, 2nd 7, 3rd 5, top 10 2, everyone else 1.${lb.uid && mine ? ` You have <b>${n0(mine)}</b>.` : ''}`;
 }
 function renderHomeLb(tRows, ti) {
   const ol = $('#hbLb'); if (!ol) return;
@@ -12609,18 +12714,22 @@ function renderLbMe(rows, myIdx, tRows, ti) {
   const mine = lb.docs.find(d => d.id === lb.uid), today = todayStr();
   const best = Math.max(cleanScore(store.get('wordfall-best')), mine ? mine.best : 0);
   const dBest = mine && mine.day === today ? mine.daily : 0;
+  const mv = /^m:/.test(lb.view) ? lb.view.slice(2) : '', mName = mv ? MODES[mv].name : '', mBest = mv ? Math.max(modeBests()[mv] ? modeBests()[mv].s : 0, mine && mine.modes && mine.modes[mv] ? mine.modes[mv].s : 0) : 0;
   box.innerHTML = `<div class="lbm-head">${iconHTML(myIcon, 'lg')}<div><span class="tc-k">You</span><b>${net.nick ? esc(net.nick) : 'No name yet'}</b></div></div>
     <div class="lbm-stats">
-      <div><span class="tc-k">Today's rank</span><b>${ti >= 0 ? '#' + (ti + 1) : '–'}</b><small>${tRows ? `of ${tRows.length}` : ''}</small></div>
-      <div><span class="tc-k">Today's best</span><b>${dBest ? dBest.toLocaleString() : '–'}</b></div>
+      ${mv ? `<div><span class="tc-k">${esc(mName)} rank</span><b>${rows && myIdx >= 0 ? '#' + (myIdx + 1) : '–'}</b><small>${rows ? `of ${rows.length}` : ''}</small></div>
+      <div><span class="tc-k">Your ${esc(mName)} best</span><b>${mBest ? mBest.toLocaleString() : '–'}</b></div>`
+      : `<div><span class="tc-k">Today's rank</span><b>${ti >= 0 ? '#' + (ti + 1) : '–'}</b><small>${tRows ? `of ${tRows.length}` : ''}</small></div>
+      <div><span class="tc-k">Today's best</span><b>${dBest ? dBest.toLocaleString() : '–'}</b></div>`}
       <div><span class="tc-k">Best ever</span><b>${best ? best.toLocaleString() : '–'}</b></div>
       <div><span class="tc-k">Accolades</span><b class="lbm-acc">${n0(mine ? mine.acc || 0 : 0)}${accIcon()}</b></div>
     </div>
     <p class="set-note">${net.nick ? 'Your username and icon show next to your scores.' : 'Pick a username so people know whose score it is.'}</p>
     <button class="btn sm ghostb" id="lbEdit" type="button">${lb.self && acct.ready && !acct.user ? 'Sign in to post scores' : net.nick ? 'Edit profile' : 'Set a username'}</button>
-    <button class="btn sm" id="lbPlay" type="button">Play Today's drop</button>`;
+    <button class="btn sm" id="lbPlay" type="button">${mv ? `Play ${esc(mName)}` : "Play Today's drop"}</button>`;
   $('#lbEdit').onclick = () => openPage('settings', { sec: 'profile' });
-  $('#lbPlay').onclick = () => { if (!has('daily')) { openPage('quests', { q: LOCK_Q.daily }); return; } closeOv(true); setPlayTab('daily'); startSolo('daily'); };
+  $('#lbPlay').onclick = () => { if (mv) { if (!has(mv)) { openPage('quests', { q: LOCK_Q[mv] }); return; } closeOv(true); quickPick(mv); return; }
+    if (!has('daily')) { openPage('quests', { q: LOCK_Q.daily }); return; } closeOv(true); setPlayTab('daily'); startSolo('daily'); };
 }
 
 /* ---------- Player profiles ---------- */
@@ -12944,7 +13053,8 @@ function histView(root, runs, f, opt) {
       <div class="pg-card hp-detail" id="${opt.detail}"></div></div>` : `<div class="pg-card"><p>${empty}</p></div>`);
   const draw = () => { const r = list[sel], d = root.querySelector('#' + opt.detail); if (!r || !d) return;
     d.style.cssText = rcStyle(runVar(r));
-    d.innerHTML = `<div class="hp-dh"><span class="tc-k">${opt.thisAt && r.at === opt.thisAt ? 'This run' : isBest(r) ? 'All-time best' : `Run ${recent.indexOf(r) + 1} of ${recent.length}`} · ${esc(MODE_NAME(r) + tlVs(r))}</span><h3>${esc(MODES[runVar(r)].name)}</h3><b>${n0(r.score)}</b></div>${runBody(r)}`; };
+    d.innerHTML = (chOk(r) ? `<div class="hp-ch"><button class="btn sm ghostb" type="button" data-ch>${CH_ICON}Beat my run link</button></div>` : '') + `<div class="hp-dh"><span class="tc-k">${opt.thisAt && r.at === opt.thisAt ? 'This run' : isBest(r) ? 'All-time best' : `Run ${recent.indexOf(r) + 1} of ${recent.length}`} · ${esc(MODE_NAME(r) + tlVs(r))}</span><h3>${esc(MODES[runVar(r)].name)}</h3><b>${n0(r.score)}</b></div>${runBody(r)}`;
+    const cb = d.querySelector('[data-ch]'); if (cb) chCopy(cb, r); };
   root.querySelectorAll('.runrow').forEach(b => { b.onclick = () => {
     sel = +b.dataset.i; f.at = list[sel].at;
     root.querySelectorAll('.runrow').forEach(o => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', String(on)); });
@@ -13407,13 +13517,15 @@ function copyBtn(btn, txt, pre) {
   };
 }
 function showSoloEnd(newBest, unlocked = []) {
-  const B = game.me;
-  showEnd({
+  const B = game.me, ch = game.ch;
+  if (ch) chalOn = false;
+  const chHead = ch ? (B.score > ch.sc ? `You beat ${ch.n}!` : B.score === ch.sc ? `Tied with ${ch.n}` : `${ch.n} wins this one`) : '';
+  showEnd({ ch,
     kind: 'solo', mode: game.mode, rot: game.variant === 'rot', v: game.variant, rec: game.recorded, score: B.score, words: B.words, time: B.elapsed,
     best: game.best, newBest, unlocked, quests: questNews(), wotd: B.wotd, wotdHit: B.wotdHit, wotdLbl: wotdLabel(), share: soloShareText(),
     bonusN: B.variant === 'puzzle' ? B.bonusN : null,
-    head: newBest ? 'New best!' : game.variant === 'puzzle' ? (B.timeUp ? "Time's up" : 'Box full') : game.variant === 'blitz' && B.timeUp ? "Time's up"
-      : game.variant === 'dig' && B.buried ? 'Buried' : B.placed ? 'Stacked out' : 'Game over',
+    head: chHead || (newBest ? 'New best!' : game.variant === 'puzzle' ? (B.timeUp ? "Time's up" : 'Box full') : game.variant === 'blitz' && B.timeUp ? "Time's up"
+      : game.variant === 'dig' && B.buried ? 'Buried' : B.placed ? 'Stacked out' : 'Game over'),
   });
 }
 function showBattleEnd(ranked, place, reason, unlocked) {
@@ -13554,6 +13666,8 @@ function endHero(c) {
   const d = () => `style="--d:${i++}"`;
   const score = `<b class="es-score" ${d()}>${c.score.toLocaleString()}</b>`;
   const chips = [];
+  if (c.ch) { const m = c.score - c.ch.sc;
+    chips.push(`<span class="es-chip ch-res${m > 0 ? ' gold' : ''}">${esc(c.ch.n)}’s score <b>${n0(c.ch.sc)}</b> · ${m > 0 ? `you won by ${n0(m)}` : m < 0 ? `${n0(-m)} short` : 'a tie'}</span>`); }
   if (c.newBest) chips.push('<span class="es-chip gold">★ New personal best</span>');
   if (c.kind === 'battle' && c.win) chips.push('<span class="es-chip gold">🏆 Winner</span>');
   if (c.bonusN != null) chips.push(`<span class="es-chip${c.bonusN ? ' good' : ''}">${c.bonusN ? `${c.bonusN} bonus word${c.bonusN === 1 ? '' : 's'} · score ×${fmtBX(PUZZLE_BONUS_X ** Math.min(40, c.bonusN))}` : 'No bonus words'}</span>`);
@@ -13582,14 +13696,19 @@ function endModeName(c) {
 function renderEnd() {
   const c = endCtx; if (!c) return;
   const tabs = [['run', 'This run'], ['hist', 'Match history'], ['stats', 'Your stats']];
-  const again = c.kind === 'solo' ? `<button class="btn main" type="button" data-a="again">${c.mode === 'daily' ? 'Replay today' : 'Play again'}</button>`
+  // From a Beat my run link: a new player carries on to the menu (and its welcome); anyone else can try again.
+  const fresh = c.ch && c.ch.fresh;
+  const linkB = chOk(c.rec) ? `<button class="btn ghostb ch-link" type="button" data-a="link">${CH_ICON}${c.ch ? 'Send them yours' : 'Beat my run link'}</button>` : '';
+  const again = fresh ? '<button class="btn main" type="button" data-a="menu">Continue to the menu</button><button class="btn ghostb" type="button" data-a="again">Try again</button>'
+    : c.ch ? '<button class="btn main" type="button" data-a="again">Try again</button>'
+    : c.kind === 'solo' ? `<button class="btn main" type="button" data-a="again">${c.mode === 'daily' ? 'Replay today' : 'Play again'}</button>`
     : c.online ? '<button class="btn main" type="button" data-a="lobby">Back to room</button>'
     : '<button class="btn main" type="button" data-a="again">Rematch</button>';
   endEl.innerHTML = `<div class="es-in">
     <header class="es-top"><span class="es-k">${endModeName(c)} · ${modeName(MODES[c.v] ? c.v : 'classic')}</span>
       <nav class="seg es-tabs" aria-label="Results">${tabs.map(([id, nm]) => `<button type="button" data-t="${id}" aria-pressed="${id === endTab}">${nm}</button>`).join('')}</nav></header>
     <div class="es-main"><section class="es-hero">${endHero(c)}</section><section class="es-body" id="esBody"></section></div>
-    <footer class="es-acts">${again}<button class="btn ghostb" type="button" data-a="copy">Copy result</button><button class="btn ghostb" type="button" data-a="menu">Menu</button></footer>
+    <footer class="es-acts">${again}${linkB}<button class="btn ghostb" type="button" data-a="copy">Copy result</button>${fresh ? '' : '<button class="btn ghostb" type="button" data-a="menu">Menu</button>'}</footer>
     <pre class="es-share" id="esShare">${esc(c.share || '')}</pre></div>`;
   renderEndBody();
   endEl.querySelectorAll('.es-tabs button').forEach(b => { b.onclick = () => {
@@ -13605,7 +13724,9 @@ function renderEnd() {
   act.querySelector('[data-a="menu"]').onclick = () => showMenu(false);
   copyBtn(act.querySelector('[data-a="copy"]'), c.share || '', $('#esShare'));
   const ag = act.querySelector('[data-a="again"]');
-  if (ag) ag.onclick = () => c.kind === 'solo' ? startSolo(c.mode) : startBot(botLevel, c.stand ? clampBots(c.stand.length - 1) : botCount);
+  if (ag) ag.onclick = () => c.kind === 'solo' ? startSolo(c.mode, false, c.ch ? { ch: c.ch } : {}) : startBot(botLevel, c.stand ? clampBots(c.stand.length - 1) : botCount);
+  const lk = act.querySelector('[data-a="link"]');
+  if (lk) chCopy(lk, c.rec);
   const lb = act.querySelector('[data-a="lobby"]');
   if (lb) lb.onclick = () => { if (net.r) net.r.presence({ st: 'lobby', m: 0 }).catch(() => {}); showLobby(); };
 }
@@ -14037,6 +14158,66 @@ function onNetAttack(msg) {
   }
   // Attacks between other players fly across the screen too.
   if (typeof d.to === 'string') atkFx(from, d.to, d.kind);
+}
+
+/* ================= Beat my run =================
+   A link that plays one of your runs again for someone else: the same mode, seed and speed (or box size),
+   with your score to beat and your score line beside theirs in the results. ?beat= holds it as JSON in
+   base64url. A new player (no level picked here, not signed in) gets a quick guide to the controls first,
+   then the menu's usual welcome once the run is over. */
+const CH_SITE = 'https://wordfall-versus.netlify.app/';
+const CH_ICON = '<svg class="ch-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>';
+const chBase = () => !window.claude && /^https?:$/.test(location.protocol) ? location.origin + location.pathname : CH_SITE;
+const b64u = t => btoa(unescape(encodeURIComponent(t))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = t => decodeURIComponent(escape(atob(String(t).replace(/-/g, '+').replace(/_/g, '/'))));
+// Solo runs only (Practice and Today's drop): a battle's score depends on the bots too.
+const chOk = r => !!r && (r.mode === 'practice' || r.mode === 'daily') && !r.ranked && !!cleanScore(r.score) && (!!r.sw || r.seed != null);
+function chLink(r) {
+  if (!chOk(r)) return '';
+  const o = { v: runVar(r), sc: cleanScore(r.score), n: cleanNick(net.nick) };
+  if (r.sw) o.w = String(r.sw).slice(0, 60); else o.s = +r.seed >>> 0;
+  if (isBox(r)) o.z = pzSizeOf(r.size); else if (PACES[r.pace]) o.p = r.pace;
+  const tl = tlMine(r);
+  if (tl) { let k = tl.t.map((_, i) => i); if (k.length > 16) { const st = (k.length - 1) / 15; k = [...new Set([...Array(16)].map((_, j) => Math.round(j * st)))]; }
+    o.t = k.map(i => Math.round(tl.t[i])); o.q = k.map(i => Math.round(tl.s[i])); }
+  return chBase() + '?beat=' + b64u(JSON.stringify(o));
+}
+function chCopy(btn, r) {
+  const url = chLink(r); if (!url) { btn.hidden = true; return; }
+  const lbl = btn.innerHTML;
+  btn.onclick = () => {
+    const ok = () => { btn.innerHTML = CH_ICON + 'Link copied'; toast('Link copied. Send it to a friend: it opens this run with your score to beat.', 'o'); setTimeout(() => { if (btn.isConnected) btn.innerHTML = lbl; }, 2400); };
+    const fail = () => { prompt('Copy this link:', url); };
+    try { navigator.clipboard.writeText(url).then(ok, fail); } catch { fail(); }
+  };
+}
+// The link this page was opened with, if any.
+const chal = (() => {
+  try {
+    const raw = new URLSearchParams(location.search).get('beat'); if (!raw) return null;
+    const o = JSON.parse(unb64u(raw.slice(0, 3000)));
+    if (!o || typeof o !== 'object') return null;
+    const v = MODES[o.v] && !isSoon(o.v) ? o.v : 'classic', sc = cleanScore(o.sc);
+    const w = typeof o.w === 'string' ? normSeed(o.w) : '', sd = Number.isInteger(o.s) && o.s >= 0 && o.s < 2 ** 32 ? o.s : null;
+    if (!sc || (!w && sd == null)) return null;
+    const n = seedNum(w), tl = Array.isArray(o.t) && Array.isArray(o.q) ? cleanTl({ t: o.t, s: o.q }) : null;
+    return { v, sc, n: cleanNick(o.n) || 'Your friend', w, seed: w ? (n != null ? n : hashStr('wordfall-seed:' + w)) : sd,
+      p: PACES[o.p] ? o.p : 'normal', z: pzSizeOf(o.z), tl: tl && tl.s[tl.s.length - 1] <= sc ? tl : null, fresh: false };
+  } catch { return null; }
+})();
+// Holds the welcome sheet and the menu tour until the link's run is over.
+var chalOn = !!chal;
+async function chalBoot() {
+  if (!chal) return;
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch {}
+  const wait = ms => new Promise(res => setTimeout(res, ms));
+  // On the website the sign-in loads in the background: give it a moment, since a signed-in player skips the guide.
+  for (let i = 0; i < 20 && !lb.ready; i++) await wait(150);
+  for (let i = 0; i < 20 && lb.self && acct.avail && !acct.ready; i++) await wait(150);
+  chal.fresh = !prog().level && !acct.user;
+  document.documentElement.classList.remove('dv-intro');
+  closeOv(true);
+  startSolo('practice', false, { ch: chal });
 }
 
 /* ================= Input ================= */
@@ -14892,6 +15073,7 @@ startSolo('daily', true);
 paused = true;
 showMenu(false);
 requestAnimationFrame(frame);
+if (chal) setTimeout(chalBoot, 400);
 
 /* Test hook for automated checks. Only on this computer (localhost or a file), never on the website or claude.ai,
    where it would let anyone set their level, score or saved data from the console. */
