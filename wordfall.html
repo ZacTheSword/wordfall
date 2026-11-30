@@ -11922,7 +11922,7 @@ const THEMES = [
   { id: 'tower', blurb: 'Wizards stack enchanted stone on floating isles under a magic sky.', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
   { id: 'cosmos', blurb: 'Pixel stars, a ringed planet and a passing ship.', name: 'Pixel Cosmos', need: 'Score 3,000 in one run', ok: x => x.best >= 3000, prog: x => `best ${n0(x.best || 0)}` },
   // Quest rewards, or bought with gems in the Shop. Old theme keys (frost, ember, royal) carry over to their replacements.
-  { id: 'dive', blurb: 'Dive from the sky with your krill to a seabed that changes with the time of day: a sandy reef in the morning, kelp in the afternoon, the glowing deep at night.', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
+  { id: 'dive', blurb: 'Krillion inspired theme, depth changes based off the time of your day!', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
   { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
   { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
   { id: 'blocks', blurb: 'Grass, dirt and stone, one block at a time.', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
