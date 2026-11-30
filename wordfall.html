@@ -1054,6 +1054,22 @@ html:not(.ingame) #app{content-visibility:hidden}
 /* Tutorials */
 .coach{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr auto;align-items:center;column-gap:10px;row-gap:6px;padding:12px 14px!important;box-sizing:border-box;border:2px solid var(--bank)!important;box-shadow:0 0 24px -10px var(--bank)}
 .coach.in{animation:coachin .3s ease-out}
+.es-save{display:flex;flex-direction:column;align-items:center;gap:10px;margin:14px auto 0;max-width:520px;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--bank) 55%,transparent);background:color-mix(in srgb,var(--bank) 10%,transparent);text-align:center}
+.es-save p{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}.es-save p b{color:var(--fg)}
+.es-sv-b{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+/* The menu tour: a ring around one part of the menu, the rest dimmed, and a card beside it. */
+.tour{position:fixed;inset:0;z-index:40;pointer-events:none}
+.tour .tr-bk{position:fixed;pointer-events:auto;background:transparent}
+.tour.tr-click .tr-cover{pointer-events:none}
+.tour .tr-ring{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--bank),0 0 0 200vmax #05040fa8,0 0 30px 4px var(--bank);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.tour.tr-click .tr-ring{animation:trPulse 1.4s ease-in-out infinite}
+@keyframes trPulse{50%{box-shadow:0 0 0 5px var(--bank),0 0 0 200vmax #05040fa8,0 0 40px 10px var(--bank)}}
+.tour .tr-card{position:fixed;width:min(360px,calc(100vw - 24px));pointer-events:auto;background:var(--th-p-bg,var(--panel,#16133a));border-radius:14px;display:flex;flex-direction:column;gap:6px;transition:left .25s,top .25s}
+.tour .co-k{font:700 11px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--bank)}
+.tour .tr-btns{display:flex;align-items:center;gap:8px;margin-top:6px}
+.tour .tr-sp{flex:1}
+.tour [hidden]{display:none}
+.calm .tour :is(.tr-ring,.tr-card){animation:none;transition:none}
 .coach.ok{border-color:var(--full)!important;box-shadow:0 0 24px -8px var(--full)}
 .coach.ok h3::after{content:' ✓';color:var(--full)}
 .coach h3{margin:0;font:400 17px/1.15 var(--f-display);color:var(--fg)}
@@ -1150,7 +1166,8 @@ html:not(.ingame) #app{content-visibility:hidden}
 .lv-in{max-width:1000px}
 .lv-k{font:700 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bank)}
 .lv-sub{margin:-8px 0 0;color:var(--muted);text-align:center;max-width:56ch}
-.lv-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%}
+.lv-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%;max-width:720px;margin:0 auto}
+.lv-ic svg{width:62%;height:62%}.lv-set svg{width:22px;height:22px;vertical-align:-5px}
 .lv-card{--mc:var(--o-clear);position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px 18px 18px;border-radius:14px;border:0;text-align:left;cursor:pointer;color:var(--fg);font:500 14px/1.4 var(--f-ui);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 30%,#231f3d),color-mix(in srgb,var(--mc) 10%,#15122b));box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mc) 55%,transparent),0 18px 40px -24px var(--mc);transition:transform .15s,box-shadow .15s;animation:lvin .35s calc(var(--i) * 70ms) both}
 .lv-card.m-lv-new{--mc:var(--full)}.lv-card.m-lv-mid{--mc:var(--o-clear)}.lv-card.m-lv-pro{--mc:var(--bank)}
 .lv-card:hover,.lv-card:focus-visible{transform:translateY(-6px);outline:none;box-shadow:inset 0 0 0 3px var(--mc),0 22px 44px -20px var(--mc)}
@@ -8088,6 +8105,7 @@ function showMenuNow(resumable, noIntro = false) {
   if (fromGame && !noIntro) requestAnimationFrame(() => playIntro(booted ? 'return' : 'boot'));
   // First visit: ask how much they've played once the menu is up.
   if (!prog().level) setTimeout(askLevel, booted ? 200 : 1400);
+  else setTimeout(tourCheck, booted ? 300 : 1500);
   booted = true;
 }
 function hideTitle() { closeOv(true); titleEl.hidden = true; $('#app').inert = false; document.documentElement.classList.add('ingame'); scrollTo(0, 0); }
@@ -8542,7 +8560,7 @@ function closeOv(silent) {
   const wasPage = openOv === pgEl;
   openOv.hidden = true; openOv = null;
   $('.t-wrap.home').inert = false;
-  if (wasPage) { curPage = null; keyCap = null; pgBody.innerHTML = ''; renderHome(); if (!prog().level) setTimeout(askLevel, 200); }
+  if (wasPage) { curPage = null; keyCap = null; pgBody.innerHTML = ''; renderHome(); if (!prog().level) setTimeout(askLevel, 200); else setTimeout(tourCheck, 300); }
   if (!silent && ovReturn && document.contains(ovReturn)) ovReturn.focus({ preventScroll: true });
 }
 /* ---------- Netlify badge ---------- */
@@ -9526,7 +9544,8 @@ function prog() {
   const rd = k => { try { const v = JSON.parse(store.get(k) || 'null'); return v && typeof v === 'object' ? v : null; } catch { return null; } };
   const q = rd('wordfall-quests') || {}, ob = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
   let lv = store.get('wordfall-level');
-  if (!['new', 'mid', 'pro', 'ask'].includes(lv)) {
+  if (lv === 'mid') { lv = 'pro'; store.set('wordfall-level', lv); }
+  if (!['new', 'pro', 'ask'].includes(lv)) {
     // Anyone who has played here before counts as experienced and is never asked. Everyone else is
     // asked ('ask') until they pick a level.
     const runs = rd('wordfall-runs');
@@ -9566,7 +9585,6 @@ function lockMsg(k) { const q = questById(LOCK_Q[k]); return q ? `${q.icon} Ques
 function tutCard() {
   const S = prog();
   if (S.level === 'new') return S.done.first ? '' : S.tut ? 'run' : 'tut';
-  if (S.level === 'mid') return S.tut || S.done.first ? '' : 'tut';
   return '';
 }
 function paceLock(k) { return k === 'slow' || has(k) ? '' : k === 'normal' ? 'After the tutorial' : 'Score 5,000'; }
@@ -9655,10 +9673,11 @@ function questDone(q) {
 function questNews() { const n = (game && game.questNews) || []; if (game) game.questNews = null; return n; }
 
 // First visit: three big cards. Later, Settings opens the same sheet to change level.
+const LV_SPROUT = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 29V15" fill="none" stroke="#3f9a4e" stroke-width="3" stroke-linecap="round"/><path d="M16 18C16 12 12 9 5 9c0 6.5 4 9 11 9z" fill="#7be08a"/><path d="M16 15c0-6.5 4-10 11-10 0 6.5-4 10-11 10z" fill="#4cc46a"/></svg>';
+const LV_CUP = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 7H5v2.5a5.5 5.5 0 0 0 5.5 5.5M23 7h4v2.5a5.5 5.5 0 0 1-5.5 5.5" fill="none" stroke="#f0b400" stroke-width="2.6"/><path d="M9 4h14v7.5a7 7 0 0 1-14 0z" fill="#ffd23f"/><path d="M14 18h4v5h-4z" fill="#e0a800"/><rect x="9.5" y="23" width="13" height="4.5" rx="1.6" fill="#ffd23f"/></svg>';
 const LEVELS = [
-  ['new', '🌱', 'New player', "I've never played Wordfall.", ['A guided tutorial at Slow speed', 'Unlock speeds and modes through Quests']],
-  ['mid', '🎮', 'Intermediate', 'I know the basics.', ['A short refresher at Normal speed', "Practice, Today's drop and Online open"]],
-  ['pro', '🏆', 'Experienced', 'I know my way around.', ['No tutorial', 'Everything unlocked from the start']],
+  ['new', LV_SPROUT, 'Beginner', "I'm new to Wordfall.", ['A guided tutorial at Slow speed first', 'Then a tour of the menu, step by step', 'Unlock speeds and modes through Quests']],
+  ['pro', LV_CUP, 'Experienced', 'I know how to play.', ['Everything unlocked from the start', 'A quick tour of the menu: where things are, solo, multiplayer and switching modes']],
 ];
 let lvFrom = null;
 function askLevel() { if (!prog().level && titleShown() && !openOv && modal.hidden) showLevelPick(); }
@@ -9681,17 +9700,139 @@ function lvReturn() {
   lvFrom = null;
 }
 function setLevel(lv) {
-  if (!['new', 'mid', 'pro'].includes(lv)) return;
+  if (!['new', 'pro'].includes(lv)) return;
   const S = prog(), first = !S.level;
   S.level = lv; store.set('wordfall-level', lv); saveProg();
   if (first) { pace = lv === 'new' ? 'slow' : 'normal'; store.set('wordfall-pace', pace); }
   const from = lvFrom;
   lvReturn();
   if (!from && titleShown()) { const pc = $('#playCard'); pc.classList.remove('flash'); void pc.offsetWidth; pc.classList.add('flash'); $('#tPlay').focus({ preventScroll: true }); }
+  // The first pick starts the menu tour: beginners are pointed at the tutorial first, experienced players get the whole tour.
+  if (first) { store.set(TOUR_KEY, lv === 'new' ? 'play' : 'pro'); tourCheck(); }
 }
 $('#lvCards').addEventListener('click', e => { const b = e.target.closest('[data-lv]'); if (b) setLevel(b.dataset.lv); });
 $('#lvBack').onclick = () => lvReturn();
 $('#lvSignIn').onclick = () => openPage('settings', { sec: 'profile' });
+
+/* ---------- The menu tour ----------
+   After the first level pick: a ring around each part of the menu and a card saying what it does. Beginners are
+   pointed at the tutorial's Play button first and get the rest once the tutorial is done. Stages (saved on this
+   device): play (point at the tutorial), tut (waiting for it), rest (the beginner's tour), pro (the experienced
+   tour), done. Settings › Gameplay can show it again. */
+const TOUR_KEY = 'wordfall-tour';
+const TOUR_TAIL = [
+  { sel: '.h2t.m-modes', t: 'Switch modes', b: lv => `Classic, Puzzle Box, Bounty and the rest: tap one here to switch the play card straight to it. The <b>Change mode</b> button on the play card does the same, with a description of each.${lv === 'new' ? ' Locked modes say which quest opens them.' : ''}` },
+  { sel: '#tQuestsTile', t: 'Quests', b: lv => lv === 'new' ? 'Quests unlock new modes and speeds as you play, and earn <b>gems</b>.' : 'Quests earn <b>gems</b> as you play. Everything is already unlocked for you.' },
+  { sel: '.h2t.m-hist', t: 'History', b: () => 'Your recent games with every word you scored, plus your stats and your most-used words.' },
+  { sel: '.h2t.m-shop', t: 'Shop', b: () => 'Spend gems on themes, letter tiles and icons.' },
+  { sel: '.t-lbr', t: 'Today’s leaderboard', b: () => 'Everyone gets the same board in <b>Today’s drop</b>. Your best score today ranks here, and the top places earn accolades.' },
+  { sel: '#hChat', t: 'Chat', b: () => 'Announcements, chat with everyone, your friends and your messages.' },
+  { sel: '.hb-me', t: 'You', b: () => 'Your icon and name: click to see your profile. The bar fills as you finish quests.' },
+  { sel: '.tt-right', t: 'Help and settings', b: () => '<b>Guide</b> explains every mode, the gear opens Settings (sound, controls, your player level) and <b>?</b> has the full rules. That’s the tour: have fun!' },
+];
+const TOUR_STEPS = {
+  play: [{ sel: '#tPlay', t: 'Start here', b: () => 'Press <b>Play</b> to learn the basics in a short guided game at Slow speed. Once you’ve finished it, we’ll show you around the menu.', click: true, next: 'Later' }],
+  rest: [
+    { sel: '#playCard', t: 'Your first run', b: () => 'Nice work! Next up is your first real run at Slow speed: press <b>Play</b> when you’re ready. Practice and Normal speed unlock when it ends.' },
+    { sel: '#tSwitch|.h2t.m-modes', t: 'Ways to play', b: () => '<b>Change mode</b> lists every way to play. On your own: <b>Today’s drop</b> and <b>Practice</b>. Against others: <b>Vs bots</b> and <b>Online</b>. Quests open them as you go.' },
+    ...TOUR_TAIL],
+  pro: [
+    { sel: '#playCard', t: 'The play card', b: () => 'Everything starts here. The card shows the mode you’re on, and <b>Play</b> starts it.' },
+    { sel: '#tPace', t: 'Speed', b: () => 'Pick <b>Slow</b>, <b>Normal</b> or <b>Fast</b> with − and +. Faster speeds earn more points.' },
+    { sel: '#tSwitch|.h2t.m-modes', t: 'Playing solo', b: () => 'Open <b>Change mode</b> and pick <b>Today’s drop</b> (one board a day, the same for everyone) or <b>Practice</b> (a new board each time), then press Play.' },
+    { sel: '#tSwitch|.h2t.m-modes', t: 'Playing others', b: () => 'In <b>Change mode</b>, <b>Vs bots</b> is a duel or a battle against 1 to 16 bots, and <b>Online</b> lets you host a room for friends or join one. Highest score wins.' },
+    ...TOUR_TAIL],
+};
+let tour = null, tourT = 0;
+const tourEl = document.createElement('div');
+tourEl.className = 'tour'; tourEl.hidden = true;
+tourEl.innerHTML = '<i class="tr-bk" data-s="t"></i><i class="tr-bk" data-s="b"></i><i class="tr-bk" data-s="l"></i><i class="tr-bk" data-s="r"></i><i class="tr-bk tr-cover"></i><i class="tr-ring"></i>'
+  + '<div class="tr-card coach" role="dialog" aria-modal="false" aria-labelledby="trT"><span class="co-k" id="trK"></span><h3 id="trT"></h3><p id="trB"></p>'
+  + '<div class="tr-btns"><button class="btn sm ghostb" type="button" data-tr="skip">Skip tour</button><span class="tr-sp"></span><button class="btn sm ghostb" type="button" data-tr="back">Back</button><button class="btn sm" type="button" data-tr="next">Next</button></div></div>';
+document.body.appendChild(tourEl);
+const tourHome = () => titleShown() && !openOv && modal.hidden && endEl.hidden && !document.documentElement.classList.contains('dv-intro');
+// A step's target: the first visible one of its selectors (sel: 'a|b'), since phones and desktops lay the menu out differently.
+const tourFind = sel => sel.split('|').map(q => $(q)).find(e => tourVis(e)) || null;
+const tourVis = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(el).visibility !== 'hidden'; };
+// Starts the tour that's due, once the menu is up and nothing covers it (a page, a sheet, Deep Dive's opening).
+function tourCheck() {
+  let st = store.get(TOUR_KEY) || '';
+  if (st === 'tut' && prog().tut) { st = 'rest'; store.set(TOUR_KEY, st); }
+  if (!TOUR_STEPS[st] || tour) return;
+  clearTimeout(tourT);
+  const wait = () => { if (tour || !TOUR_STEPS[store.get(TOUR_KEY) || '']) return; if (!tourHome()) { if (titleShown()) tourT = setTimeout(wait, 300); return; } tourT = setTimeout(() => { if (tourHome() && !tour) tourStart(st); else wait(); }, 500); };
+  wait();
+}
+function tourStart(st) {
+  const lv = prog().level || 'pro', steps = TOUR_STEPS[st].filter(x => tourFind(x.sel));
+  if (!steps.length) { tourEnd(); return; }
+  tour = { st, lv, steps, i: 0 };
+  tourEl.hidden = false; document.body.classList.add('touring');
+  tourShow();
+}
+function tourShow() {
+  const x = tour.steps[tour.i], n = tour.steps.length, el = tourFind(x.sel);
+  if (!tourVis(el)) { if (tour.i < n - 1) { tour.i++; tourShow(); } else tourEnd(); return; }
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  setText($('#trK'), n > 1 ? `Menu tour · ${tour.i + 1} of ${n}` : 'Menu tour');
+  setText($('#trT'), x.t);
+  $('#trB').innerHTML = x.b(tour.lv);
+  const bk = tourEl.querySelector('[data-tr="back"]'), nx = tourEl.querySelector('[data-tr="next"]');
+  bk.hidden = !tour.i; nx.textContent = x.next || (tour.i === n - 1 ? 'Done' : 'Next');
+  tourEl.querySelector('[data-tr="skip"]').hidden = n === 1;
+  tourEl.classList.toggle('tr-click', !!x.click);
+  const card = tourEl.querySelector('.tr-card'); card.classList.remove('in'); void card.offsetWidth; card.classList.add('in');
+  tourPlace();
+  nx.focus({ preventScroll: true });
+}
+// Rings the step's target, dims the rest (four blockers around it, so a clickable step can be clicked) and puts the card beside it.
+function tourPlace() {
+  if (!tour) return;
+  if (!titleShown() || !endEl.hidden) { tourEnd(); return; }
+  const el = tourFind(tour.steps[tour.i].sel); if (!el) return;
+  const r = el.getBoundingClientRect(), pad = 6, W = innerWidth, H = innerHeight;
+  const L = Math.max(0, r.left - pad), T = Math.max(0, r.top - pad), R = Math.min(W, r.right + pad), B = Math.min(H, r.bottom + pad);
+  const set = (e, x, y, w, h) => { e.style.cssText = `left:${x}px;top:${y}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px`; };
+  const bk = tourEl.querySelectorAll('.tr-bk');
+  set(bk[0], 0, 0, W, T); set(bk[1], 0, B, W, H - B); set(bk[2], 0, T, L, B - T); set(bk[3], R, T, W - R, B - T); set(bk[4], L, T, R - L, B - T);
+  set(tourEl.querySelector('.tr-ring'), L, T, R - L, B - T);
+  const card = tourEl.querySelector('.tr-card'), cw = card.offsetWidth, ch = card.offsetHeight, g = 14;
+  let x, y;
+  if (H - B >= ch + g) { y = B + g; x = r.left + r.width / 2 - cw / 2; }
+  else if (T >= ch + g) { y = T - g - ch; x = r.left + r.width / 2 - cw / 2; }
+  else if (W - R >= cw + g) { x = R + g; y = r.top + r.height / 2 - ch / 2; }
+  else if (L >= cw + g) { x = L - g - cw; y = r.top + r.height / 2 - ch / 2; }
+  else { x = W / 2 - cw / 2; y = H - ch - 16; }
+  card.style.left = Math.round(Math.max(12, Math.min(W - cw - 12, x))) + 'px';
+  card.style.top = Math.round(Math.max(12, Math.min(H - ch - 12, y))) + 'px';
+}
+function tourEnd(skipped) {
+  const st = tour ? tour.st : store.get(TOUR_KEY);
+  store.set(TOUR_KEY, st === 'play' ? 'tut' : 'done');
+  tour = null; tourEl.hidden = true; document.body.classList.remove('touring');
+  if (skipped !== 'quiet' && titleShown()) $('#tPlay').focus({ preventScroll: true });
+}
+function tourStep(d) {
+  if (!tour) return;
+  const n = tour.steps.length;
+  if (d > 0 && tour.i >= n - 1) { tourEnd(); return; }
+  tour.i = Math.max(0, Math.min(n - 1, tour.i + d)); sfx('blip'); tourShow();
+}
+tourEl.addEventListener('click', e => {
+  const b = e.target.closest('[data-tr]'); if (!b) return;
+  if (b.dataset.tr === 'skip') tourEnd(true); else tourStep(b.dataset.tr === 'back' ? -1 : 1);
+});
+// A clickable step (the tutorial's Play button): clicking it ends the tour step and plays.
+$('#tPlay').addEventListener('click', () => { if (tour && tour.steps[tour.i].click) tourEnd('quiet'); }, true);
+document.addEventListener('keydown', e => {
+  if (!tour) return;
+  if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); tourEnd(true); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); e.stopImmediatePropagation(); tourStep(1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); e.stopImmediatePropagation(); tourStep(-1); }
+}, true);
+addEventListener('resize', () => { if (tour) requestAnimationFrame(tourPlace); });
+document.addEventListener('scroll', () => { if (tour) requestAnimationFrame(tourPlace); }, true);
+setInterval(() => { if (tour) tourPlace(); }, 400);
 
 // The Tutorial card on the play box.
 const TUT_TOPICS = ['Move and drop', 'Spell across', 'Cash in down', '⭐ Bonus word', 'Powers', 'Block hazards', 'First run'];
@@ -13066,9 +13207,9 @@ function renderSettingsPage() {
     body = `<label class="set-tog"><input type="checkbox" id="sGhost"${settings.ghost ? ' checked' : ''}><span><b>Ghost piece</b><small>Show where your falling piece will land.</small></span></label>
       <label class="set-tog"><input type="checkbox" id="sCalm"${settings.calm ? ' checked' : ''}><span><b>Reduce motion</b><small>Stops the falling letters and menu animations.</small></span></label>
       <h3>Player level</h3>
-      <div class="lv-set"><span>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[2])[1]} <b>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[2])[2]}</b></span><button class="btn sm ghostb" id="sLevel" type="button">Change level</button></div>
-      <p class="set-note">New players unlock speeds and modes through Quests. Experienced players start with everything. Changing level keeps your quests, gems and unlocks.</p>
-      <div class="btnrow"><button class="btn sm ghostb" id="sTutAgain" type="button">🎓 Play the tutorial again</button></div>`;
+      <div class="lv-set"><span>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[1])[1]} <b>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[1])[2]}</b></span><button class="btn sm ghostb" id="sLevel" type="button">Change level</button></div>
+      <p class="set-note">Beginners unlock speeds and modes through Quests. Experienced players start with everything. Changing level keeps your quests, gems and unlocks.</p>
+      <div class="btnrow"><button class="btn sm ghostb" id="sTutAgain" type="button">🎓 Play the tutorial again</button><button class="btn sm ghostb" id="sTour" type="button">Show the menu tour</button></div>`;
   } else {
     body = `<p class="set-note">Click a key to change it, × to remove it, or + to add another. P and Esc pause the game, and M mutes the music.</p>
       <div class="kb" id="setKeys"></div>
@@ -13119,6 +13260,7 @@ function renderSettingsPage() {
   } else if (setSec === 'game') {
     pq('#sGhost').onchange = e => { settings.ghost = e.target.checked; saveSettings(); };
     pq('#sLevel').onclick = () => showLevelPick();
+    pq('#sTour').onclick = () => { const S = prog(); store.set(TOUR_KEY, S.level !== 'new' ? 'pro' : S.tut ? 'rest' : 'play'); closeOv(true); tourCheck(); };
     pq('#sTutAgain').onclick = () => { closeOv(true); startTutorial('basics'); };
     pq('#sCalm').onchange = e => { settings.calm = e.target.checked; saveSettings(); document.documentElement.classList.toggle('calm', settings.calm); };
   } else {
@@ -13398,7 +13540,11 @@ function endHero(c) {
   if (c.unlocked && c.unlocked.length) chips.push(`<span class="es-chip gold">🎁 Unlocked: ${c.unlocked.map(esc).join(', ')}</span>`);
   for (const q of c.quests || []) chips.push(`<span class="es-chip gold q-chip">${esc(q)}</span>`);
   const sub = `<b>${c.words}</b> word${c.words === 1 ? '' : 's'} · <b>${fmtUp(c.time)}</b>${c.kind === 'solo' ? ` · best <b>${n0(c.best)}</b>` : ''}`;
-  return `<h2 class="es-head" ${d()}>${esc(c.head)}</h2>${score}<p class="es-sub" ${d()}>${sub}</p>`
+  // Signed out on the website: ask once per game to sign in or make an account (No thanks hides it).
+  const save = lb.self && acct.avail && acct.ready && !acct.user && c.rec && !c.noSave
+    ? `<div class="es-save" ${d()}><p><b>Keep this run.</b> Sign in or make an account to save your runs and progress to it, on any device, and to put your scores on the leaderboard.</p>`
+      + '<div class="es-sv-b"><button class="btn sm" type="button" data-sv="in">Sign in</button><button class="btn sm" type="button" data-sv="up">Make an account</button><button class="btn sm ghostb" type="button" data-sv="no">No thanks</button></div></div>' : '';
+  return `<h2 class="es-head" ${d()}>${esc(c.head)}</h2>${score}<p class="es-sub" ${d()}>${sub}</p>${save}`
     + (c.why ? `<p class="es-sub" ${d()}>${esc(c.why)}</p>` : '')
     + (chips.length ? `<div class="es-chips" ${d()}>${chips.join('')}</div>` : '')
     + (c.stand ? `<ol class="es-stand" ${d()}>${c.stand.map((p, k) => `<li class="${p.me ? 'me' : ''}"><i>${k + 1}</i><span>${esc(p.name)}${p.me && p.name !== 'You' ? ' (you)' : p.bot ? ' · bot' : ''}</span><b>${n0(p.score)}${p.ko ? ` · ${p.ko} KO` : ''}${p.alive ? '' : ' · out'}</b></li>`).join('')}</ol>` : '');
@@ -13423,6 +13569,10 @@ function renderEnd() {
     endTab = b.dataset.t;
     endEl.querySelectorAll('.es-tabs button').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
     renderEndBody();
+  }; });
+  endEl.querySelectorAll('[data-sv]').forEach(b => { b.onclick = () => {
+    if (b.dataset.sv === 'no') { c.noSave = true; const box = b.closest('.es-save'); if (box) box.remove(); return; }
+    acctMode = b.dataset.sv === 'up' ? 'up' : 'in'; showMenu(false); openPage('settings', { sec: 'profile' });
   }; });
   const act = endEl.querySelector('.es-acts');
   act.querySelector('[data-a="menu"]').onclick = () => showMenu(false);
