@@ -3832,8 +3832,8 @@ try { delete window.WF_WORDS; const w = document.currentScript && document.curre
 const H_POINTS = { 3: 30, 4: 60, 5: 120 };
 const FULL_POINTS = 600, V_PER_LETTER = 25;
 const MATCH_MS = 480000;          // battles (not Puzzle Box): 8 minutes, then overtime at top speed until someone wins
-const RISE_AT = [240000, 420000]; // ...with two rows of stone rising under everyone at 4:00 and 7:00
-const RISE_ROWS = 2;
+const RISE_AT = [240000, 420000]; // ...with stone rising under everyone at 4:00 and 7:00
+const RISE_ROWS = [1, 2];          // rows that rise at each: one at halftime, two in the last minute
 const QUEUE_GAP_MS = 1500;        // queued attacks land one by one, this far apart
 const ORB_EVERY = 5;
 const L_CHANCE = 0.12;
@@ -5841,10 +5841,10 @@ let paused = false;
 const BOT_LEVELS = {
   // Bots play by keys like you do: a press every `key` ms to rotate or start a step, then held steps every `rep` ms
   // (like holding an arrow), and a row every `soft` ms holding down.
-  // Only one piece in `instant` may be hard-dropped straight to its spot (0: never).
+  // Only one piece in `instant` (Hard 3, Normal 6) may be hard-dropped straight to its spot (0: never).
   easy:   { label: 'Easy',   think: 2600, pick: 12, clear: 0,   attackDelay: 3500, blunder: 0.3,  look: 0, hold: 0,   smart: false, key: 190, rep: 70, soft: 90, instant: 0 },
   normal: { label: 'Normal', think: 1600, pick: 4,  clear: 0.6, attackDelay: 2200, blunder: 0.08, look: 0, hold: 0.6, smart: true,  key: 120, rep: 50, soft: 60, instant: 6 },
-  hard:   { label: 'Hard',   think: 950,  pick: 2,  clear: 1,   attackDelay: 1300, blunder: 0,    look: 4, hold: 1,   smart: true,  key: 80,  rep: 35, soft: 40, instant: 4 },
+  hard:   { label: 'Hard',   think: 950,  pick: 2,  clear: 1,   attackDelay: 1300, blunder: 0,    look: 4, hold: 1,   smart: true,  key: 80,  rep: 35, soft: 40, instant: 3 },
 };
 let botLevel = store.get('wordfall-bot') || 'normal';
 if (!BOT_LEVELS[botLevel]) botLevel = 'normal';
@@ -6638,18 +6638,18 @@ function tlPack(ranked) {
     p: ids.slice(0, 8).map(id => { const p = tl.p[id]; return { n: p.n, k: p.k, out: p.out, s: keep.map(i => p.s[i] == null ? null : p.s[i]) }; }),
   };
 }
-// Two rows of stone rise under everyone still playing at 4:00 (halftime) and 7:00 (the last minute before overtime).
+// Stone rises under everyone still playing: one row at 4:00 (halftime), two at 7:00 (the last minute before overtime).
 function updateRise() {
   if (!versusMode() || game.over || game.counting || game.variant === 'puzzle' || !game.roundEndAt) return;
   const at = performance.now() - (game.roundEndAt - MATCH_MS), i = game.risen || 0;
   if (i >= RISE_AT.length || at < RISE_AT[i]) return;
   game.risen = i + 1;
-  for (let k = 0; k < RISE_ROWS; k++) {
+  for (let k = 0; k < RISE_ROWS[i]; k++) {
     if (game.me.phase !== 'over') game.me.riseStone();
     for (const b of game.bots) if (b.board.phase !== 'over') b.board.riseStone();
   }
   if (game.me.phase !== 'over') {
-    if (i === 0) announce('HALFTIME', `Two rows of stone rise under everyone · overtime at ${fmtTime(MATCH_MS)}`, 'rise');
+    if (i === 0) announce('HALFTIME', `A row of stone rises under everyone · overtime at ${fmtTime(MATCH_MS)}`, 'rise');
     else announce('LAST MINUTE', 'Two more rows of stone rise · drops speed up · overtime at 8:00', 'rise');
   }
 }
@@ -6764,7 +6764,7 @@ const TUTS = {
       { t: 'Take the lead', b: 'Drop <b>CA</b> and <b>TS</b> along the bottom to bank <b>CATS</b>, or score any word.', tgt: cells(11, [0, 1, 2, 3]), done: (B, s0) => B.score > s0.score || B.banked.length > s0.banked },
       { t: 'Powers attack', b: 'In versus, every glowing power letter you score also fires an attack at your target, taking turns: <span class="orbkey o-stretch">⇲</span> a stretched piece, <span class="orbkey o-stones">▦</span> stones, <span class="orbkey o-speed">⚡</span> fast drops.', done: (B, s0) => (game.tut.sent || 0) > s0.sent },
       { t: 'Incoming!', b: 'Your rival just sent you <b>stones</b>. They wait in the red meter beside your board for 3 seconds: score any word to block them.', enter: () => { const b = game.bots[0]; if (b) deliver({ kind: 'me' }, 'stones', 2, { id: b.id, name: b.name, kind: 'bot' }); }, done: (B, s0, ms) => ms > 4000 && !B.incoming.length },
-      { t: 'Big plays fight back', b: 'Long words hit hardest: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two. A full row, or a word down through 3 or more gold words, sends stones too. At 4:00 and 7:00 two rows of stone rise under everyone.' },
+      { t: 'Big plays fight back', b: 'Long words hit hardest: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two. A full row, or a word down through 3 or more gold words, sends stones too. A row of stone rises under everyone at 4:00, and two more at 7:00.' },
       { t: 'Finish the duel', b: 'Play out the match or leave whenever you like. Nothing in a tutorial counts toward your stats.', end: true },
     ],
   },
@@ -8519,7 +8519,7 @@ const HOWTO_HTML = `
       <li><b>Every 10 blocks you place, the game gets 1.25× faster</b> (Slow’s first three speed-ups take 20), up to about ×9.3. Once you’re past Normal’s starting speed, <b>word points go up</b> with each speed-up, up to 3 times as much at the top. The Speed and Points chips under your score show where you are.</li>
       <li><b>Incoming attacks queue in the meter</b> beside your board: the first lands after 3 seconds, the rest one by one after it. Score any word to block them: bigger words block more.</li>
       <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target. In battles, <b>long words hit hardest</b>: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two.</li>
-      <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Battles run 8 minutes, then go to <b>overtime</b>: top speed until the match is decided. At 4:00 and 7:00 two rows of stone rise under everyone still playing. There are no hazards of their own: every attack comes from another player. In the last minute before overtime, or when only two are left, everything speeds up. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
+      <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Battles run 8 minutes, then go to <b>overtime</b>: top speed until the match is decided. At 4:00 a row of stone rises under everyone still playing, and two more at 7:00. There are no hazards of their own: every attack comes from another player. In the last minute before overtime, or when only two are left, everything speeds up. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
       <li><b>⭐ Word of the day:</b> every game shows a six-letter bonus word above the board (Today's drop shares one word for everyone; practice and battles roll a random one). Spell it across (it fills the whole row, so it clears too) or down and your <b>final score doubles</b>.</li>
       <li><b>History</b> on the menu keeps your last 50 games with their stats (Runs) and every word you've ever scored (Wordstistics).</li>
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
