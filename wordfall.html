@@ -3244,16 +3244,26 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 .t-scene .bl-lava{left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,#ff6a1f22)}
 
 /* ---------- Tower Topple: stack wobbly bricks past the finish line ---------- */
-:root[data-skin="tower"]{--th-title:linear-gradient(#22215f 0%,#3f3590 36%,#8f5aa8 64%,#e08a7a 86%,#ffb873);--th-page:linear-gradient(#22215ff2,#17153ff8 40%);--th-ov:radial-gradient(ellipse at 50% 25%,#3f3590f0,#17153ff7 72%);
-  --th-p-bg:#232158e0;--th-p-bd:3px solid #0e0c2c;--th-p-rad:18px;--th-p-sh:inset 0 3px 0 #ffffff1a,0 6px 0 #0e0c2c,0 20px 34px -14px #000a;--th-p-clip:none;
-  --th-b-bg:#2f2c72;--th-b-bd:3px solid #0e0c2c;--th-b-rad:12px;--th-b-sh:inset 0 2px 0 #ffffff1f,0 3px 0 #0e0c2c;--th-b-clip:none;
-  --th-i-bg:#18163f;--th-i-bd:2px solid #0e0c2c;--th-i-rad:12px;--th-cap-bg:#1a1846;--th-cap-bd:3px solid #0e0c2c;--th-cap-fg:#fff;
-  --th-play-bg:linear-gradient(#ffd23f,#ff9f1c);--th-play-fg:#3a1d00;--th-play-bd:3px solid #0e0c2c;--th-play-rad:18px;--th-play-sh:inset 0 -6px 0 #d9741a,inset 0 3px 0 #fff3,0 6px 0 #0e0c2c;--th-play-clip:none;--th-play-ls:.06em;
-  --th-season:#fff;--th-season-sh:0 3px 0 #0e0c2c;--th-tag:#ffd23f;--th-tag-sh:0 2px 0 #0e0c2c;
-  --th-g-bg:#232158;--th-g-rad:14px;--th-g-brad:10px;--th-g-sh:0 4px 0 #0e0c2c;--th-g-dim:radial-gradient(ellipse 44% 58% at 50% 50%,#17153fb3,transparent 80%)}
-[data-skin="tower"] :is(.pm-name,.h2-btn,.lbr-h,.hc-txt b){text-shadow:0 3px 0 #0e0c2c}
-[data-skin="tower"] .t-wrap.home .h2t .ht-art{background:radial-gradient(ellipse 22% 12% at 18% 84%,#ffffff1c 60%,transparent 62%),radial-gradient(ellipse 15% 10% at 28% 79%,#ffffff1c 60%,transparent 62%),radial-gradient(ellipse 20% 11% at 84% 28%,#ffffff14 60%,transparent 62%),linear-gradient(color-mix(in srgb,var(--mc) 30%,#2b2a78),#1a1846)}
-[data-skin="tower"] .t-logo span{border-radius:9px;border:3px solid #0e0c2c;color:#fff;text-shadow:0 2px 0 #0e0c2c;box-shadow:inset 0 -5px 0 #0003,inset 0 3px 0 #fff4,0 5px 0 #0e0c2c}
+:root[data-skin="tower"]{--sp-ol:#0e0c2c;--sp-p:#232158;--sp-d:#17153f;--sp-hi:#3f3590;--sp-b:#2f2c72;--sp-i:#18163f;--sp-cap:#1a1846;--sp-a1:#2b2a78;
+  --th-title:linear-gradient(#22215f 0%,#3f3590 36%,#8f5aa8 64%,#e08a7a 86%,#ffb873);--th-page:linear-gradient(color-mix(in srgb,var(--sp-p) 95%,transparent),color-mix(in srgb,var(--sp-d) 97%,transparent) 40%);--th-ov:radial-gradient(ellipse at 50% 25%,color-mix(in srgb,var(--sp-hi) 94%,transparent),color-mix(in srgb,var(--sp-d) 97%,transparent) 72%);
+  --th-p-bg:linear-gradient(color-mix(in srgb,color-mix(in srgb,var(--sp-hi) 45%,var(--sp-p)) 90%,transparent),color-mix(in srgb,var(--sp-p) 88%,transparent) 42%);--th-p-bd:3px solid var(--sp-ol);--th-p-rad:18px;--th-p-sh:inset 0 3px 0 #ffffff1a,0 6px 0 var(--sp-ol),0 20px 34px -14px #000a;--th-p-clip:none;
+  --th-b-bg:var(--sp-b);--th-b-bd:3px solid var(--sp-ol);--th-b-rad:12px;--th-b-sh:inset 0 2px 0 #ffffff1f,0 3px 0 var(--sp-ol);--th-b-clip:none;
+  --th-i-bg:var(--sp-i);--th-i-bd:2px solid var(--sp-ol);--th-i-rad:12px;--th-cap-bg:var(--sp-cap);--th-cap-bd:3px solid var(--sp-ol);--th-cap-fg:#fff;
+  --th-play-bg:linear-gradient(#ffd23f,#ff9f1c);--th-play-fg:#3a1d00;--th-play-bd:3px solid var(--sp-ol);--th-play-rad:18px;--th-play-sh:inset 0 -6px 0 #d9741a,inset 0 3px 0 #fff3,0 6px 0 var(--sp-ol);--th-play-clip:none;--th-play-ls:.06em;
+  --th-season:#fff;--th-season-sh:0 3px 0 var(--sp-ol);--th-tag:#ffd23f;--th-tag-sh:0 2px 0 var(--sp-ol);
+  --th-g-bg:var(--sp-p);--th-g-rad:14px;--th-g-brad:10px;--th-g-sh:0 4px 0 var(--sp-ol);--th-g-dim:radial-gradient(ellipse 44% 58% at 50% 50%,color-mix(in srgb,var(--sp-d) 70%,transparent),transparent 80%)}
+/* Each hour dresses the frame in its sky's colours: wine under the red sun, blue by day, violet by moonlight, warm plum in the evening haze. */
+:root[data-skin="tower"][data-sp="eclipse"]{--sp-ol:#25061a;--sp-p:#4a1434;--sp-d:#2a0a1d;--sp-hi:#7a1f48;--sp-b:#5e1c42;--sp-i:#2c0b1f;--sp-cap:#3a0f29;--sp-a1:#6a1e44;
+  --bg:#2a0a1d;--glow:#7a1f48;--panel:#4a1434;--line:#7a2a52;--line2:#b14c78;--well:#2c0b1f;--empty:#3a0f2890;--ink:#4a1434;--muted:#f2b6c8;--accent:#ff8fa6}
+:root[data-skin="tower"][data-sp="sky"]{--sp-ol:#0c1142;--sp-p:#263079;--sp-d:#151b4f;--sp-hi:#3b4aa8;--sp-b:#303c92;--sp-i:#161c52;--sp-cap:#1c2466;--sp-a1:#34409a;
+  --bg:#151b4f;--glow:#3b4aa8;--panel:#263079;--line:#3c4aa8;--line2:#6273d8;--well:#161c52;--empty:#1e256090;--ink:#263079;--muted:#bcc6f5;--accent:#ffb340}
+:root[data-skin="tower"][data-sp="moon"]{--sp-ol:#0d0828;--sp-p:#2a1f6a;--sp-d:#170f40;--sp-hi:#4a3596;--sp-b:#352882;--sp-i:#150e3c;--sp-cap:#1c1450;--sp-a1:#3a2c86;
+  --bg:#170f40;--glow:#4a3596;--panel:#2a1f6a;--line:#45358e;--line2:#6c58c4;--well:#150e3c;--empty:#1c145090;--ink:#2a1f6a;--muted:#c3b8ef;--accent:#8fe3dc}
+:root[data-skin="tower"][data-sp="haze"]{--sp-ol:#2a0d17;--sp-p:#5a2a3b;--sp-d:#311420;--sp-hi:#a0525e;--sp-b:#6e3449;--sp-i:#32141f;--sp-cap:#43192a;--sp-a1:#7a3a4c;
+  --bg:#311420;--glow:#a0525e;--panel:#5a2a3b;--line:#864858;--line2:#bd7482;--well:#32141f;--empty:#43192a90;--ink:#5a2a3b;--muted:#f6c9bd;--accent:#ffa25c}
+[data-skin="tower"] :is(.pm-name,.h2-btn,.lbr-h,.hc-txt b){text-shadow:0 3px 0 var(--sp-ol)}
+[data-skin="tower"] .t-wrap.home .h2t .ht-art{background:radial-gradient(ellipse 22% 12% at 18% 84%,#ffffff1c 60%,transparent 62%),radial-gradient(ellipse 15% 10% at 28% 79%,#ffffff1c 60%,transparent 62%),radial-gradient(ellipse 20% 11% at 84% 28%,#ffffff14 60%,transparent 62%),linear-gradient(color-mix(in srgb,var(--mc) 30%,var(--sp-a1)),var(--sp-d))}
+[data-skin="tower"] .t-logo span{border-radius:9px;border:3px solid var(--sp-ol);color:#fff;text-shadow:0 2px 0 var(--sp-ol);box-shadow:inset 0 -5px 0 #0003,inset 0 3px 0 #fff4,0 5px 0 var(--sp-ol)}
 [data-skin="tower"] .t-logo span:nth-child(1){background:#ff6b5b}[data-skin="tower"] .t-logo span:nth-child(2){background:#ffd23f;color:#3a1d00;text-shadow:none}[data-skin="tower"] .t-logo span:nth-child(3){background:#4fd18b}[data-skin="tower"] .t-logo span:nth-child(4){background:#4aa8ff}
 [data-skin="tower"] .t-logo span:nth-child(5){background:#b36bff}[data-skin="tower"] .t-logo span:nth-child(6){background:#ff9f1c}[data-skin="tower"] .t-logo span:nth-child(7){background:#5ee0e0;color:#0e2c2c;text-shadow:none}[data-skin="tower"] .t-logo span:nth-child(8){background:#ff7ac8}
 [data-skin="tower"] .t-logo span:nth-child(odd){rotate:-3deg}[data-skin="tower"] .t-logo span:nth-child(even){rotate:3deg}
@@ -3261,16 +3271,16 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 /* ARTIFACT-ONLY */
 /* Spellstack preview (claude.ai version only): pick the morning, afternoon or night map. */
 .sp-prev{display:none}
-[data-skin="tower"] .sp-prev{position:fixed;z-index:3;left:6px;top:14px;width:max-content;display:grid;gap:5px;padding:5px;border-radius:14px;background:#232158eb;border:2px solid #0e0c2c;box-shadow:0 4px 0 #0e0c2c}
-.sp-prev .sp-h{margin:2px 0 1px;font:400 12px/1.1 var(--f-display);letter-spacing:.04em;color:#ffd23f;text-align:center;text-shadow:0 2px 0 #0e0c2c}
-.sp-prev button{display:flex;align-items:center;gap:7px;width:116px;min-height:38px;padding:3px 8px;border-radius:9px;border:2px solid #0e0c2c;background:#2f2c72;color:#fff;font:700 12.5px/1.1 var(--f-ui);text-align:left;cursor:pointer;box-shadow:inset 0 2px 0 #ffffff1f}
+[data-skin="tower"] .sp-prev{position:fixed;z-index:3;left:6px;top:14px;width:max-content;display:grid;gap:5px;padding:5px;border-radius:14px;background:color-mix(in srgb,var(--sp-p,#232158) 92%,transparent);border:2px solid var(--sp-ol,#0e0c2c);box-shadow:0 4px 0 var(--sp-ol,#0e0c2c)}
+.sp-prev .sp-h{margin:2px 0 1px;font:400 12px/1.1 var(--f-display);letter-spacing:.04em;color:#ffd23f;text-align:center;text-shadow:0 2px 0 var(--sp-ol,#0e0c2c)}
+.sp-prev button{display:flex;align-items:center;gap:7px;width:116px;min-height:38px;padding:3px 8px;border-radius:9px;border:2px solid var(--sp-ol,#0e0c2c);background:var(--sp-b,#2f2c72);color:#fff;font:700 12.5px/1.1 var(--f-ui);text-align:left;cursor:pointer;box-shadow:inset 0 2px 0 #ffffff1f}
 .sp-prev button span{display:grid;gap:2px}.sp-prev button small{font:600 10px/1.15 var(--f-ui);opacity:.78}
 .sp-prev button svg{width:18px;height:18px;flex:none}
 .sp-prev button[aria-pressed="true"]{background:linear-gradient(#ffd23f,#ff9f1c);color:#3a1d00}
 .sp-prev button:hover{filter:brightness(1.12)}
-.sp-prev .sp-pk{margin-top:3px;background:#18163f}.sp-prev .sp-pk[aria-pressed="true"]{background:#4fd18b;color:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg path{stroke:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg circle{fill:#0e2c1c}
+.sp-prev .sp-pk{margin-top:3px;background:var(--sp-i,#18163f)}.sp-prev .sp-pk[aria-pressed="true"]{background:#4fd18b;color:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg path{stroke:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg circle{fill:#0e2c1c}
 .sp-hide #title > :not(.t-bg):not(.sp-prev){opacity:0;pointer-events:none}
-@media (max-width:1559px){[data-skin="tower"] .sp-prev{top:19px;left:50%;translate:-50% 0;grid-auto-flow:column;align-items:center;padding:5px;box-shadow:0 3px 0 #0e0c2c}.sp-prev .sp-h,.sp-prev button small{display:none}.sp-prev .sp-pk{margin-top:0}.sp-prev button{width:auto;min-height:32px;white-space:nowrap}}
+@media (max-width:1559px){[data-skin="tower"] .sp-prev{top:19px;left:50%;translate:-50% 0;grid-auto-flow:column;align-items:center;padding:5px;box-shadow:0 3px 0 var(--sp-ol,#0e0c2c)}.sp-prev .sp-h,.sp-prev button small{display:none}.sp-prev .sp-pk{margin-top:0}.sp-prev button{width:auto;min-height:32px;white-space:nowrap}}
 @media (min-width:1001px) and (max-width:1400px){[data-skin="tower"] .sp-prev{left:calc(50% - 70px)}.sp-prev button span{display:none}.sp-prev button{width:36px;padding:0;justify-content:center}}
 @media (max-width:1000px){[data-skin="tower"] .sp-prev{top:auto;bottom:8px;left:50%;translate:-50% 0;width:min(374px,calc(100% - 16px));box-sizing:border-box;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))}.sp-prev button{width:auto;flex-direction:column;justify-content:center;height:46px;gap:3px;padding:0 2px;font-size:10.5px;text-align:center}.sp-prev button span{display:block}}
 /* /ARTIFACT-ONLY */
@@ -12259,7 +12269,7 @@ const SPELL = (() => {
       water: ['#9597e6', '#8384da', '#7172cf'], deep: '#3b2a8a', isle: { rock: ['#8b7cd0', '#6a5ab6', '#a99ce2'], cap: ['#86d870', '#4f9f6e'] }, surf: '#ffffff', line: 'dash' },
     moon: { sky: [[0, '#2c2264'], [.3, '#3d2c8e'], [.52, '#5136a8'], [.7, '#6046b6'], [.8, '#6b54bd']], cloud: ['#42338a', '#382a78', '#2f2369'],
       bank: ['#5e4cae', '#6a59ba', '#7766c4'], mtn: ['#6a58ad', '#53439a', '#8471c6'], cap: ['#88c1c9', '#6aa0b0'], tree: '#2e255e',
-      mist: ['#9d8ce0', '#cfc3f6', '#ece6ff'], isle: { rock: ['#7a69b8', '#56479a', '#9a8ad0'], cap: ['#8cc6cc', '#5a8f9e'] }, surf: '#efe9ff', line: 'rainbow' },
+      mist: ['#9d8ce0', '#cfc3f6', '#ece6ff'], isle: { rock: ['#7a69b8', '#56479a', '#9a8ad0'], cap: ['#8cc6cc', '#5a8f9e'] }, surf: '#efe9ff', line: 'dash' },
   };
   function layout(W, H) {
     const u = clamp(Math.round(H * .03), 13, 28), gy = Math.round(H * .845), baseY = gy - Math.round(u * 2.6);
@@ -12425,10 +12435,19 @@ const SPELL = (() => {
     for (const [fx, fw, fh] of [[.05, .05, .26], [.22, .05, .3], [.35, .04, .2], [.6, .04, .18], [.83, .06, .24], [.97, .05, .2]]) stack(g, W * fx, mb + H * .04, W * fw, H * fh, back, r, [mixc(P.cap[0], P.bank[1], .4), mixc(P.cap[1], P.bank[1], .4), mixc(P.tree, P.bank[1], .4)]);
     for (const [fx, fw, fh] of [[.1, .05, .34], [.15, .07, .44], [.21, .04, .26], [.27, .06, .38], [.33, .035, .2], [.69, .025, .28], [.765, .1, .36], [.86, .08, .26]])
       stack(g, W * fx, mb + H * .04, W * fw, H * fh, P.mtn, r, crown);
-    // The sea of mist below.
-    const p = [[-10, H]]; for (let i = 0; i <= 14; i++) p.push([W * i / 14, mb - H * .01 + Math.sin(i * 1.7) * H * .012]); p.push([W + 10, H]);
-    g.beginPath(); g.moveTo(p[0][0], p[0][1]); line(g, p); g.closePath();
-    g.fillStyle = vgrad(g, mb - H * .02, H, [[0, P.mist[0]], [.25, P.mist[1]], [.45, P.mist[2]], [1, P.mist[0]]]); g.fill();
+    // The sea of fog below: a glowing band whose top is rows of soft cloud puffs, brightest in the middle.
+    const fy = mb - H * .005;
+    g.fillStyle = vgrad(g, fy, H, [[0, P.mist[0]], [.2, P.mist[1]], [.48, P.mist[2]], [1, P.mist[1]]]); g.fillRect(0, fy + H * .025, W, H);
+    for (const [lift, sz, col, a] of [[.04, .075, P.mist[0], .8], [.012, .066, P.mist[1], .88], [-.02, .058, P.mist[2], .85]]) {
+      let x = -W * .03; while (x < W * 1.03) { const rad = H * sz * rr2(r, .7, 1.25); fog(g, x, fy - H * lift + rad * .35, rad, col, a); x += rad * rr2(r, .8, 1.2); } }
+    const gl = g.createRadialGradient(W * .5, H * .93, 0, W * .5, H * .93, W * .55); gl.addColorStop(0, 'rgba(255,255,255,.4)'); gl.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gl; g.fillRect(0, fy, W, H - fy);
+  }
+  // A soft puff of fog: dense in the middle, fading to nothing at the edge.
+  function fog(g, x, y, rad, col, a) { const gr = g.createRadialGradient(x, y, 0, x, y, rad); gr.addColorStop(0, rgba(col, a)); gr.addColorStop(.55, rgba(col, a * .88)); gr.addColorStop(1, rgba(col, 0)); g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+  // Fog in front of the islands' feet, so they rise out of it.
+  function fogFront(g, W, H, L, P, r) {
+    let x = -W * .02; while (x < W * 1.02) { const rad = H * .05 * rr2(r, .75, 1.2); fog(g, x, L.gy + L.u * .2, rad, P.mist[2], .85); x += rad * rr2(r, .8, 1.1); }
+    g.fillStyle = vgrad(g, L.gy + L.u * .4, H, [[0, rgba(P.mist[2], 0)], [.25, rgba(P.mist[2], .9)], [1, rgba(P.mist[1], .95)]]); g.fillRect(0, L.gy + L.u * .4, W, H);
   }
   // The island under a tower: a pedestal of the map's own rock in three chunky tiers, darker than the rock behind so it
   // stands out in front, with a flat top for the bricks: grass and leaves in the blue sky, a sandstone lip in the
@@ -12475,6 +12494,7 @@ const SPELL = (() => {
     if (z === 'sky') paintSky(g, W, H, L, P, r);
     if (z === 'moon') { paintMoonSky(gs, W, H, P, r); paintMoon(g, W, H, L, P, r); }
     if (withIsles) for (const x of L.xs) baseIsle(g, x, L.baseY, L.gy, L.u, z, P, mulberry32(x | 0));
+    if (z === 'moon') fogFront(g, W, H, L, P, r);
     return { sky, front };
   }
   function paintMoonSky(g, W, H, P, r) {
@@ -12793,7 +12813,7 @@ const SPELL = (() => {
     for (const p of w.bits) { p.vy += u * 20 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life += dt; }
     w.bits = w.bits.filter(p => p.life < .8);
     w.sink = w.sink.filter(d => t - d.t0 < 1.4); w.rips = w.rips.filter(r => t - r.t0 < 1.4); w.bolts = w.bolts.filter(b => t - b.t0 < .7);
-    for (const c of w.clouds) c.fx = (c.fx + c.sp * dt / w.W + 1.4) % 1.4 - .2;
+    for (const c of w.clouds) c.fx = (c.fx + .2 + c.sp * dt / w.W) % 1.4 - .2;
     // Shooting stars on the moonlit map.
     if (t > w.nextShoot) { w.nextShoot = t + rr(2.5, 6); w.shoot.push({ x: rr(.2, 1) * w.W, y: rr(.02, .3) * w.H, t0: t, len: rr(.08, .16) * w.W }); }
     w.shoot = w.shoot.filter(s => t - s.t0 < 1);
@@ -12931,6 +12951,7 @@ const SPELL = (() => {
     let st = BG.get(cv);
     if (!st || st.W !== W || st.H !== H) { st = { W, H, w: makeWorld(W, H, menu), z: '' }; BG.set(cv, st); }
     const w = st.w, z = zone(), P = PAL[z], L = w.L, u = L.u;
+    if (document.documentElement.dataset.sp !== z) document.documentElement.dataset.sp = z;
     if (st.z !== z || st.dpr !== dpr) { Object.assign(st, paint(W, H, dpr, z, L, menu)); st.z = z; st.dpr = dpr;
       const rk = mulberry32(31); w.rocks = (z === 'eclipse' || z === 'haze') ? w0.filter((q, k) => [1, 3, 6, 9, 10, 12].includes(k)).map(([x, top], k) => ({ fx: x / W, fy: (top - H * (.035 + rk() * .03)) / H, fr: .006 + rk() * .01, ph: k * 1.3 })) : [];
       const cc = z === 'moon' ? P.cloud : z === 'sky' ? P.cloud : null;
@@ -12949,17 +12970,17 @@ const SPELL = (() => {
     if (z === 'sky') { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(1.5, u * .07); g.lineCap = 'round';
       for (let k = 0; k < 12; k++) { const yy = L.gy + (k % 3 + 1) * (H - L.gy) * .16, x = ((k * 211 + t * (10 + k % 3 * 5)) % (W + 80)) - 40, ww = u * (.5 + k % 3 * .25);
         g.beginPath(); g.moveTo(x, yy); g.quadraticCurveTo(x + ww / 2, yy - u * .12, x + ww, yy); g.stroke(); } }
-    if (z === 'moon') { for (let k = 0; k < 4; k++) { const yy = L.gy - H * .05 + k * H * .035, x = ((t * (8 + k * 4) + k * 400) % (W * 1.6)) - W * .3;
-      const gr = g.createRadialGradient(x, yy, 0, x, yy, W * .25); gr.addColorStop(0, 'rgba(240,234,255,.32)'); gr.addColorStop(1, 'rgba(240,234,255,0)'); g.fillStyle = gr; g.fillRect(x - W * .25, yy - H * .06, W * .5, H * .12); } }
+    if (z === 'moon') for (let k = 0; k < 6; k++) { const yy = L.gy - H * .03 + (k % 3) * H * .028, x = ((t * (5 + k * 2.5) + k * W * .37) % (W * 1.5)) - W * .25, rad = H * (.045 + (k % 2) * .015);
+      fog(g, x - rad * .85, yy, rad * .8, '#f1ecff', .4); fog(g, x, yy - rad * .3, rad, '#f1ecff', .45); fog(g, x + rad * .9, yy, rad * .85, '#f1ecff', .4); }
     if (z === 'eclipse' || z === 'haze') { g.strokeStyle = rgba('#ffffff', .18); g.lineWidth = 2; for (let k = 0; k < 5; k++) { const yy = L.gy - H * .045 + k * H * .012, x0 = ((t * 30 + k * 260) % (W + 300)) - 150;
       g.beginPath(); for (let x = 0; x <= 140; x += 10) g.lineTo(x0 + x, yy + Math.sin((x + t * 60) / 18) * 1.5); g.stroke(); } }
     if (!w.menu) return;
     // The menu scene: the line, the islands' feet, the towers, the wizards and their spells.
     if (w.lineY) drawLine(g, w, z, t);
-    for (const T of w.towers) { const fa = z === 'moon' ? .55 : .8; g.lineWidth = Math.max(2, u * .1);
+    if (z !== 'moon') for (const T of w.towers) { const fa = .8; g.lineWidth = Math.max(2, u * .1);
       g.strokeStyle = rgba(P.surf, fa); g.beginPath(); g.ellipse(T.x, L.gy + u * .3, u * (2.95 + Math.sin(t * 2 + T.i) * .06), u * .38, 0, 0, Math.PI); g.stroke();
       for (const k of [0, .5]) { const q = (t * .45 + k + T.i * .3) % 1; g.strokeStyle = rgba(P.surf, fa * .6 * (1 - q)); g.beginPath(); g.ellipse(T.x, L.gy + u * .3, u * (3.15 + q * 1.6), u * (.44 + q * .3), 0, 0, Math.PI); g.stroke(); } }
-    for (const r of w.rips) { const k = (t - r.t0) / 1.4; g.strokeStyle = rgba(P.surf, .7 * (1 - k)); g.lineWidth = 2; g.beginPath(); g.ellipse(r.x, L.gy + 2, u * (.4 + k * 2.2), u * (.1 + k * .45), 0, 0, TAU); g.stroke(); }
+    if (z !== 'moon') for (const r of w.rips) { const k = (t - r.t0) / 1.4; g.strokeStyle = rgba(P.surf, .7 * (1 - k)); g.lineWidth = 2; g.beginPath(); g.ellipse(r.x, L.gy + 2, u * (.4 + k * 2.2), u * (.1 + k * .45), 0, 0, TAU); g.stroke(); }
     for (const d of w.sink) { const k = (t - d.t0) / 1.4, sz = u * d.s, img = cell(d.kind, Math.round(sz), dpr, d.v); g.save(); g.globalAlpha = Math.max(0, .6 * (1 - k)); g.translate(d.x, Math.max(d.y, L.gy) + k * u * 1.2); g.rotate(d.a + k); g.drawImage(img, -sz / 2, -sz / 2, sz, sz); g.restore(); }
     for (const T of w.towers) for (const b of T.Wd.bodies) if (!b.ground) drawBody(g, w, T, b, dpr, t);
     for (const p of w.drops) circ(g, p.x, p.y, Math.max(1.5, u * .09), rgba(P.surf, .9));
@@ -12988,7 +13009,7 @@ const SPELL = (() => {
     if (tc && tc.offsetParent && titleShown()) render(tc, dt, now, true);
     if (gc && gc.offsetParent) render(gc, dt, now, false);
   }
-  return { kick() { if (!raf) { lastF = 0; raf = requestAnimationFrame(loop); } }, get zone() { return zone(); },
+  return { kick() { document.documentElement.dataset.sp = zone(); if (!raf) { lastF = 0; raf = requestAnimationFrame(loop); } }, get zone() { return zone(); },
     // The preview buttons (and tests) pick an hour's map; '' goes back to the clock.
     preview(z) { force = PAL[z] ? z : ''; this.kick(); }, set speed(v) { spd = v; } };
 })();
