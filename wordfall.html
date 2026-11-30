@@ -1533,7 +1533,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .runrow.on{border-color:var(--rc);background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 26%,var(--well)),color-mix(in srgb,var(--rc) 9%,var(--well)));box-shadow:0 0 0 1px var(--rc),0 0 16px color-mix(in srgb,var(--rc) 28%,transparent)}
 .runrow.on::before{width:6px;opacity:1}
 .runrow.on .rr-s{color:color-mix(in srgb,var(--rc) 55%,#fff)}
-.rr-best{font:800 10.5px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;margin-right:6px;border-radius:999px;background:color-mix(in srgb,#f1cf74 24%,transparent);color:color-mix(in srgb,#f1cf74 80%,var(--fg));vertical-align:1px}
+.rr-best{display:inline-block;white-space:nowrap;font:800 10.5px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;margin-right:6px;border-radius:999px;background:color-mix(in srgb,#f1cf74 24%,transparent);color:color-mix(in srgb,#f1cf74 80%,var(--fg));vertical-align:1px}
 .rr-v,.mtag,.hx-mn{color:color-mix(in srgb,var(--rc) 78%,var(--fg));font-weight:800}
 .rr-rk{margin-right:2px;background:color-mix(in srgb,#f1cf74 26%,transparent);color:color-mix(in srgb,#f1cf74 60%,var(--fg))}
 .hp-detail{box-shadow:inset 0 3px 0 var(--rc,transparent)}
@@ -10201,6 +10201,8 @@ async function syncStart() {
   const cloud = (rr.data || []).map(x => x.data).filter(x => isObj(x) && Number.isFinite(+x.at));
   const mine = swap ? [] : getRuns(), inCloud = new Set(cloud.map(x => +x.at)), onDevice = new Set(mine.map(x => +x.at));
   const upload = mine.filter(x => Number.isFinite(+x.at) && !inCloud.has(+x.at)).slice(0, RUNS_MAX);
+  // Your best runs can be older than the last 100: send them along so your profile can show them (best-runs.sql keeps them).
+  const keptBest = swap ? [] : Object.values(myBestRuns()).filter(x => !inCloud.has(+x.at) && !upload.some(u => +u.at === +x.at));
   const back = cloud.filter(x => !onDevice.has(+x.at)).length;
   if (back || swap) store.set(RUNS_KEY, JSON.stringify([...cloud, ...upload].sort((p, q) => q.at - p.at).slice(0, RUNS_MAX)));
   store.set('wordfall-sync-uid', uid);
@@ -10208,8 +10210,8 @@ async function syncStart() {
   if (changed || back || swap) syncReload();
   if (back && !swap) toast(`☁ ${back} run${back === 1 ? '' : 's'} from your account added to History`, 'o');
   // Runs played on this device before signing in join the account.
-  if (upload.length) {
-    const rows = upload.map(x => ({ user_id: uid, at: Math.round(+x.at), data: x }));
+  if (upload.length || keptBest.length) {
+    const rows = [...upload, ...keptBest].map(x => ({ user_id: uid, at: Math.round(+x.at), data: x }));
     const { error } = await sb.from('runs').upsert(rows, { onConflict: 'user_id,at', ignoreDuplicates: true }).then(x => x, e => ({ error: e }));
     if (error) for (const row of rows) await sb.from('runs').upsert(row, { onConflict: 'user_id,at', ignoreDuplicates: true }).then(() => {}, () => {});
   }
@@ -11365,7 +11367,7 @@ function modeBests() {
   for (const [v, x] of Object.entries(saved)) if (MODES[v] && x && cs(x.s)) m[v] = { s: cs(x.s), p: PACES[x.p] ? x.p : 'normal', at: +x.at || 0 };
   // Runs this device remembers count too (older runs, or ones brought back from your account).
   for (const x of Array.isArray(rs) ? rs : []) {
-    if (!x || typeof x !== 'object') continue;
+    if (!x || typeof x !== 'object' || x.quit) continue;   // a run you left early is never a record
     const v = MODES[x.variant] ? x.variant : 'classic', sc = cs(x.score);
     if (sc && (!m[v] || sc > m[v].s)) m[v] = { s: sc, p: PACES[x.pace] ? x.pace : 'normal', at: +x.at || 0, ...(isBox(x) ? { z: pzSizeOf(x.size) } : {}) };
   }
@@ -11373,7 +11375,7 @@ function modeBests() {
 }
 function noteModeBest(e) {
   const m = modeBests(), v = e.variant || 'classic', sc = cleanScore(e.score);
-  if (!sc || (m[v] && +m[v].s >= sc)) return;
+  if (!sc || e.quit || (m[v] && +m[v].s >= sc)) return;
   m[v] = { s: sc, p: e.pace || 'normal', at: e.at || Date.now(), ...(isBox(e) ? { z: pzSizeOf(e.size) } : {}) };
   store.set('wordfall-modebest', JSON.stringify(m));
 }
@@ -11390,11 +11392,21 @@ const BESTRUN_KEY = 'wordfall-bestruns';
 function noteBestRun(e) {
   if (!e) return;
   const v = MODES[e.variant] ? e.variant : 'classic', k = runKind(e), sc = cleanScore(e.score);
-  if (!sc || k === 'ranked') return;
+  if (!sc || k === 'ranked' || e.quit || e.onboard) return;   // a run you left early is never a record
   const m = loadJSON(BESTRUN_KEY, {}), id = v + '|' + k, o = m[id];
   if (o && cleanScore(o.score) >= sc) return;
   m[id] = e;
   try { store.set(BESTRUN_KEY, JSON.stringify(m)); } catch {}
+}
+// Your best run in each mode, whichever way you played it, from the runs kept apart and the last 100 (for your profile).
+function myBestRuns() {
+  const b = {};
+  for (const r of [...Object.values(loadJSON(BESTRUN_KEY, {})), ...getRuns()]) {
+    if (!r || typeof r !== 'object' || r.quit || r.onboard || !(+r.at > 0) || !cleanScore(r.score)) continue;
+    const v = MODES[r.variant] ? r.variant : 'classic';
+    if (!b[v] || cleanScore(r.score) > cleanScore(b[v].score)) b[v] = r;
+  }
+  return b;
 }
 // A run's stats for its mode (saved with the run, shown in History).
 function modeStats(B, v) {
@@ -12738,7 +12750,7 @@ function renderLbMe(rows, myIdx, tRows, ti) {
 // Their runs come from the runs table on the website (supabase/profiles.sql lets everyone read it) and from
 // prof/<id> on claude.ai, where each player's game publishes their last runs after every run.
 const PF_KEEP = 10, PF_SHOW = 30;
-const pf = { id: '', runs: null, err: '', tok: 0, m: 'all', at: 0, msg: null, arm: null, armT: 0 };
+const pf = { id: '', runs: null, best: {}, err: '', tok: 0, m: 'all', at: 0, msg: null, arm: null, armT: 0 };
 const pfMine = id => !!id && id === chatMe();
 function pfOpen(id, name, icon) {
   if (!id) return;
@@ -12783,10 +12795,10 @@ function pfClean(r) {
 }
 async function pfLoad(id) {
   const tok = ++pf.tok;
-  Object.assign(pf, { id, runs: null, err: '' });
-  let runs = [];
+  Object.assign(pf, { id, runs: null, best: {}, err: '' });
+  let runs = [], best = {};
   try {
-    if (pfMine(id)) runs = getRuns().filter(x => !x.onboard);
+    if (pfMine(id)) { runs = getRuns().filter(x => !x.onboard); best = myBestRuns(); }
     else if (lb.self) {
       const sb = await supaClient().catch(() => null);
       if (!sb) throw new Error('offline');
@@ -12796,25 +12808,36 @@ async function pfLoad(id) {
       if (rr.error) throw rr.error;
       if (pr && pr.data) frPerson(id, cleanNick(pr.data.username), pr.data.icon);
       runs = (rr.data || []).map(x => pfClean({ ...(x.data && typeof x.data === 'object' ? x.data : {}), at: x.at }));
+      // Their top-scoring run in each mode (left-early runs don't count). supabase/best-runs.sql keeps these past the last 100.
+      const bs = await Promise.all(MODE_KEYS.filter(k => !isSoon(k)).map(k => sb.from('runs').select('at,data').eq('user_id', id).eq('data->>variant', k)
+        .or('data->>quit.is.null,data->>quit.eq.false').order('data->score', { ascending: false, nullsFirst: false }).limit(1).then(x => x, () => ({}))));
+      for (const q of bs) { const x = q && !q.error && q.data && q.data[0]; if (!x) continue;
+        const r = pfClean({ ...(x.data && typeof x.data === 'object' ? x.data : {}), at: x.at }); if (r.at && r.score && !r.quit) best[r.variant] = r; }
     } else if (lb.db) {
       const snap = await lb.db.doc('prof/' + id).get(), x = snap.exists ? snap.data() || {} : {};
       if (x.name) frPerson(id, cleanNick(x.name), x.icon);
       runs = (Array.isArray(x.runs) ? x.runs : []).filter(q => q && typeof q === 'object').map(pfClean);
+      for (const r of (Array.isArray(x.best) ? x.best : []).filter(q => q && typeof q === 'object').map(pfClean))
+        if (r.at && r.score && !r.quit && (!best[r.variant] || r.score > best[r.variant].score)) best[r.variant] = r;
     }
   } catch (e) { pf.err = "Their runs couldn't load right now. Try again in a bit."; }
   if (tok !== pf.tok) return;
   pf.runs = runs.filter(q => +q.at > 0).sort((a, b) => b.at - a.at).slice(0, PF_SHOW);
+  // A recent run that beats the kept best (or a mode with no kept best yet) counts too.
+  for (const r of pf.runs) if (!r.quit && cleanScore(r.score) && (!best[runVar(r)] || cleanScore(r.score) > cleanScore(best[runVar(r)].score))) best[runVar(r)] = r;
+  pf.best = best;
   if (curPage === 'player' && pageOpt.id === id) renderPlayerPage();
 }
 // claude.ai: publish your last runs to prof/<your id> for your profile (after each game, and when the page opens
 // if they've changed since). The website reads the runs table instead.
 function profPublish() {
   if (lb.self || !lb.db || !lb.uid || lb.canWrite === false) return;
-  const runs = getRuns().filter(x => !x.onboard).slice(0, PF_KEEP).map(x => { const o = { ...x }; delete o.tl; delete o.sw; o.list = (x.list || []).slice(0, 60); return o; });
+  const slim = x => { const o = { ...x }; delete o.tl; delete o.sw; o.list = (x.list || []).slice(0, 60); return o; };
+  const runs = getRuns().filter(x => !x.onboard).slice(0, PF_KEEP).map(slim), best = Object.values(myBestRuns()).map(slim);
   if (!runs.length) return;
-  const sig = `${lb.uid}|${net.nick}|${myIcon}|${runs.length ? runs[0].at : 0}`;
+  const sig = `${lb.uid}|${net.nick}|${myIcon}|${runs.length ? runs[0].at : 0}|${best.map(x => x.at).join(',')}`;
   if (sig === store.get('wordfall-prof-sig')) return;
-  lb.db.doc('prof/' + lb.uid).set({ name: net.nick || '', icon: myIcon, at: Date.now(), runs }).then(() => store.set('wordfall-prof-sig', sig), () => {});
+  lb.db.doc('prof/' + lb.uid).set({ name: net.nick || '', icon: myIcon, at: Date.now(), runs, best }).then(() => store.set('wordfall-prof-sig', sig), () => {});
 }
 function renderPlayerPage() {
   const id = pageOpt.id, w = pfWho(id), d = w.d, today = todayStr();
@@ -12829,7 +12852,8 @@ function renderPlayerPage() {
   for (const x of all) (by[runVar(x)] = by[runVar(x)] || []).push(x);
   const fav = MODE_KEYS.filter(k => by[k]).sort((a, b) => by[b].length - by[a].length)[0];
   const longest = all.reduce((b, x) => String(x.longest || '').length > b.length ? String(x.longest) : b, '');
-  const best = Math.max(d ? d.best : 0, w.me ? cleanScore(store.get('wordfall-best')) : 0, ...all.map(x => +x.score || 0));
+  const bests = pf.id === id ? pf.best || {} : {};
+  const best = Math.max(d ? d.best : 0, w.me ? cleanScore(store.get('wordfall-best')) : 0, ...all.map(x => +x.score || 0), ...Object.values(bests).map(x => cleanScore(x.score)));
   const their = w.me ? 'your' : 'their';
   const tiles = [
     rsTile('Best game', best ? n0(best) + (d && d.bp ? paceTag(d.bp) : '') : '–', 'any mode'),
@@ -12839,30 +12863,35 @@ function renderPlayerPage() {
     rsTile('Longest word', longest ? UP(longest) : '–', longest ? `${longest.length} letters` : ''),
     rsTile('Words scored', runs ? n0(all.reduce((t, x) => t + (+x.words || 0), 0)) : '–', runs ? `in ${their} last ${all.length} run${all.length === 1 ? '' : 's'}` : ''),
   ].join('');
-  const list = pf.m === 'all' ? all : all.filter(x => runVar(x) === pf.m);
+  const top = pf.m !== 'all' ? bests[pf.m] || null : null;
+  let list = pf.m === 'all' ? all : all.filter(x => runVar(x) === pf.m);
+  if (top) list = [top, ...list.filter(x => x.at !== top.at)];
+  const isTop = x => !!top && x.at === top.at;
   let sel = Math.max(0, list.findIndex(x => x.at === pf.at));
   pf.at = list[sel] ? list[sel].at : 0;
-  const modes = MODE_KEYS.map(k => { const rs = by[k] || [];
-    return `<button type="button" class="hx-s${rs.length ? '' : ' none'}" data-m="${k}" style="${rcStyle(k)}" aria-pressed="${pf.m === k}"${rs.length ? '' : ' disabled'}><i class="mi" data-i="${k}" aria-hidden="true"></i>`
-      + `<span class="hx-n">${esc(MODES[k].name)}</span><b>${rs.length ? n0(Math.max(...rs.map(x => +x.score || 0))) : '–'}</b><small>${rs.length ? `${rs.length} run${rs.length === 1 ? '' : 's'}` : 'Not played'}</small></button>`; }).join('');
+  const modes = MODE_KEYS.map(k => { const rs = by[k] || [], bk = bests[k], has = rs.length || bk;
+    const hi = Math.max(bk ? cleanScore(bk.score) : 0, ...rs.map(x => +x.score || 0));
+    return `<button type="button" class="hx-s${has ? '' : ' none'}" data-m="${k}" style="${rcStyle(k)}" aria-pressed="${pf.m === k}"${has ? '' : ' disabled'}><i class="mi" data-i="${k}" aria-hidden="true"></i>`
+      + `<span class="hx-n">${esc(MODES[k].name)}</span><b>${has ? n0(hi) : '–'}</b><small>${rs.length ? `${rs.length} recent run${rs.length === 1 ? '' : 's'}` : bk ? 'All-time best' : 'Not played'}</small></button>`; }).join('');
   const runsHTML = loading ? '<div class="pg-card"><p class="set-note">Loading runs…</p></div>'
     : pf.err ? `<div class="pg-card"><p class="set-note">${esc(pf.err)}</p></div>`
     : !list.length ? `<div class="pg-card"><p class="set-note">${all.length ? 'No runs in this mode.' : w.me ? 'Finish a game and it shows up here.' : 'No runs to show yet.'}</p></div>`
-    : `<div class="pg-split hp-split"><div class="pg-card"><h3 class="rs-h">Recent runs${pf.m !== 'all' ? ' · ' + esc(MODES[pf.m].name) : ''}</h3><div class="runlist">${list.map((x, i) => runRowHTML(x, i, i === sel, {}, false)).join('')}</div></div>`
+    : `<div class="pg-split hp-split"><div class="pg-card"><h3 class="rs-h">${top ? `${w.me ? 'Your' : 'Their'} best, then newest first` : 'Recent runs'}${pf.m !== 'all' ? ' · ' + esc(MODES[pf.m].name) : ''}</h3><div class="runlist">${list.map((x, i) => runRowHTML(x, i, i === sel, {}, false, isTop(x))).join('')}</div></div>`
       + '<div class="pg-card hp-detail" id="pfDetail"></div></div>';
   pgBody.innerHTML = `<div class="pp-page">
     <div class="pg-card pp-top"><span class="pp-av">${iconHTML(w.icon, 'xxl')}</span>
       <div class="pp-id"><span class="tc-k">${w.me ? 'You' : 'Player'}</span><h3>${esc(w.name)}</h3><span class="pp-rel" id="pfRel"></span></div>
       <div class="pp-acts" id="pfActs"></div><p class="set-note pp-note" id="pfNote" aria-live="polite"></p></div>
     <div class="rs-grid pp-tiles">${tiles}</div>
-    <div class="pg-card"><div class="hx-h"><h3 class="rs-h">Best in each mode</h3>${pf.m !== 'all' ? '<button class="btn sm ghostb" id="pfAll" type="button">All modes</button>' : `<span class="hx-st">From ${their} recent runs. Pick one to see only those.</span>`}</div><div class="hx-sum pp-modes">${modes}</div></div>
+    <div class="pg-card"><div class="hx-h"><h3 class="rs-h">Best in each mode</h3>${pf.m !== 'all' ? '<button class="btn sm ghostb" id="pfAll" type="button">All modes</button>' : `<span class="hx-st">${w.me ? 'Your' : 'Their'} all-time best in each mode. Pick one to see its runs.</span>`}</div><div class="hx-sum pp-modes">${modes}</div></div>
     ${runsHTML}</div>`;
   pfActs();
   pqa('.pp-modes .hx-s').forEach(b => { b.onclick = () => { pf.m = pf.m === b.dataset.m ? 'all' : b.dataset.m; pf.at = 0; renderPlayerPage(); }; });
   if (pq('#pfAll')) pq('#pfAll').onclick = () => { pf.m = 'all'; pf.at = 0; renderPlayerPage(); };
   const draw = () => { const x = list[sel], dd = pq('#pfDetail'); if (!x || !dd) return;
     dd.style.cssText = rcStyle(runVar(x));
-    dd.innerHTML = `<div class="hp-dh"><span class="tc-k">Run ${sel + 1} of ${list.length} · ${esc(MODE_NAME(x) + tlVs(x))}</span><h3>${esc(MODES[runVar(x)].name)}</h3><b>${n0(x.score)}</b></div>${runBody(x)}`; };
+    const n = list.filter(q => !isTop(q)).indexOf(x);
+    dd.innerHTML = `<div class="hp-dh"><span class="tc-k">${isTop(x) ? 'All-time best' : `Run ${n + 1} of ${list.length - (top ? 1 : 0)}`} · ${esc(MODE_NAME(x) + tlVs(x))}</span><h3>${esc(MODES[runVar(x)].name)}</h3><b>${n0(x.score)}</b></div>${runBody(x)}`; };
   pqa('.runrow').forEach(b => { b.onclick = () => {
     sel = +b.dataset.i; pf.at = list[sel].at;
     pqa('.runrow').forEach(o => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', String(on)); });
@@ -13034,7 +13063,7 @@ function bestRunFor(list, f) {
   if (f.m === 'all' || f.k === 'daily' || f.k === 'ranked') return null;
   const kept = Object.values(loadJSON(BESTRUN_KEY, {})).filter(r => r && typeof r === 'object' && +r.at > 0 && histRuns([r], f).length);
   let b = null;
-  for (const r of [...list, ...kept]) if (cleanScore(r.score) && (!b || cleanScore(r.score) > cleanScore(b.score))) b = r;
+  for (const r of [...list, ...kept]) if (cleanScore(r.score) && !r.quit && (!b || cleanScore(r.score) > cleanScore(b.score))) b = r;
   return b;
 }
 function histView(root, runs, f, opt) {
