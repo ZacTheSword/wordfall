@@ -1502,6 +1502,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .runrow.on{border-color:var(--rc);background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 26%,var(--well)),color-mix(in srgb,var(--rc) 9%,var(--well)));box-shadow:0 0 0 1px var(--rc),0 0 16px color-mix(in srgb,var(--rc) 28%,transparent)}
 .runrow.on::before{width:6px;opacity:1}
 .runrow.on .rr-s{color:color-mix(in srgb,var(--rc) 55%,#fff)}
+.rr-best{font:800 10.5px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;margin-right:6px;border-radius:999px;background:color-mix(in srgb,#f1cf74 24%,transparent);color:color-mix(in srgb,#f1cf74 80%,var(--fg));vertical-align:1px}
 .rr-v,.mtag,.hx-mn{color:color-mix(in srgb,var(--rc) 78%,var(--fg));font-weight:800}
 .rr-rk{margin-right:2px;background:color-mix(in srgb,#f1cf74 26%,transparent);color:color-mix(in srgb,#f1cf74 60%,var(--fg))}
 .hp-detail{box-shadow:inset 0 3px 0 var(--rc,transparent)}
@@ -11296,6 +11297,18 @@ function renderModeBest() {
   $('#pcBestV').innerHTML = b ? `${(+b.s || 0).toLocaleString()} ${v === 'puzzle' && b.z ? boxTag(b.z) : paceTag(b.p)}` : 'No runs yet';
 }
 const getRuns = () => savedRuns().slice();
+// Your best run in each mode and way of playing (solo, multi, daily), the whole run, kept apart from the
+// last 100 so History can always show it at the top of that mode's runs.
+const BESTRUN_KEY = 'wordfall-bestruns';
+function noteBestRun(e) {
+  if (!e) return;
+  const v = MODES[e.variant] ? e.variant : 'classic', k = runKind(e), sc = cleanScore(e.score);
+  if (!sc || k === 'ranked') return;
+  const m = loadJSON(BESTRUN_KEY, {}), id = v + '|' + k, o = m[id];
+  if (o && cleanScore(o.score) >= sc) return;
+  m[id] = e;
+  try { store.set(BESTRUN_KEY, JSON.stringify(m)); } catch {}
+}
 // A run's stats for its mode (saved with the run, shown in History).
 function modeStats(B, v) {
   const r = B.run;
@@ -11327,6 +11340,7 @@ function recordRun(B, extra = {}) {
   game.recorded = entry;
   store.set(RUNS_KEY, JSON.stringify([entry, ...getRuns()].slice(0, RUNS_MAX)));
   noteModeBest(entry);
+  noteBestRun(entry);
   syncRun(entry);
   profPublish();
   const ws = loadJSON(WSTATS_KEY, {});
@@ -12876,7 +12890,7 @@ function histBarHTML(f) {
     </div><div class="seg hx-kinds" role="group" aria-label="How you played">${HIST_KINDS.map(([k, nm]) => `<button type="button" data-k="${k}" aria-pressed="${f.k === k}">${nm}</button>`).join('')}</div></div>`;
 }
 const KIND_WORD = { solo: 'solo ', multi: 'multiplayer ', ranked: 'ranked ', daily: 'daily ', all: '' };
-function histChartHTML(list, f) {
+function histChartHTML(list, f, best) {
   if (f.k === 'ranked') return `<div class="pg-card hp-chart"><div class="hx-h"><h3 class="rs-h">Ranked</h3></div><p class="set-note">Ranked is coming soon. Your ranked games and your rating over time will show up here.</p></div>`;
   if (f.k === 'daily') {
     const E = dailyRanks(), best = E.reduce((b, e) => !b || e.rank < b.rank || (e.rank === b.rank && e.of > b.of) ? e : b, null);
@@ -12895,29 +12909,42 @@ function histChartHTML(list, f) {
     }).join('')}</div></div>`;
   }
   const sc = list.map(r => +r.score || 0), nm = MODES[f.m].name;
-  return `<div class="pg-card hp-chart" style="${rcStyle(f.m)}"><div class="hx-h"><h3 class="rs-h">Recent scores · <span class="hx-mn">${esc(nm)}</span></h3>${list.length ? `<span class="hx-st">Best <b>${n0(Math.max(...sc))}</b> · Average <b>${n0(avgOf(sc.slice(0, 10)))}</b> · ${list.length} game${list.length === 1 ? '' : 's'}</span>` : ''}</div>${trendSVG(list, modeCol(f.m), KIND_WORD[f.k] + nm)}</div>`;
+  return `<div class="pg-card hp-chart" style="${rcStyle(f.m)}"><div class="hx-h"><h3 class="rs-h">Recent scores · <span class="hx-mn">${esc(nm)}</span></h3>${list.length ? `<span class="hx-st">Best <b>${n0(Math.max(...sc, best ? cleanScore(best.score) : 0))}</b> · Average <b>${n0(avgOf(sc.slice(0, 10)))}</b> · ${list.length} game${list.length === 1 ? '' : 's'}</span>` : ''}</div>${trendSVG(list, modeCol(f.m), KIND_WORD[f.k] + nm)}</div>`;
 }
-function runRowHTML(r, i, on, ranks, mark) {
+function runRowHTML(r, i, on, ranks, mark, top) {
   const v = runVar(r), dr = r.mode === 'daily' && r.day ? ranks[r.day] : null, rk = Array.isArray(dr) && +dr[2] === (+r.score || 0) ? dr : null;
   return `<button class="runrow${on ? ' on' : ''}" type="button" data-i="${i}" aria-pressed="${on}" style="${rcStyle(v)}">
-    <span class="rr-m"><b>${mark ? 'This run · ' : ''}<span class="rr-v">${esc(MODES[v].name)}</span>${runTag(r)}</b><small>${esc(MODE_NAME(r) + tlVs(r))} · ${fmtWhen(r.at)}${r.quit ? ' · left early' : ''}</small></span>
+    <span class="rr-m"><b>${top ? '<i class="rr-best">All-time best</i>' : ''}${mark ? 'This run · ' : ''}<span class="rr-v">${esc(MODES[v].name)}</span>${runTag(r)}</b><small>${esc(MODE_NAME(r) + tlVs(r))} · ${fmtWhen(r.at)}${r.quit ? ' · left early' : ''}</small></span>
     <span class="rr-w">${tlSpark(r)}${rk ? `<i class="tl-pill rr-rk">#${+rk[0]} of ${+rk[1]}</i> ` : ''}${+r.words || 0} word${+r.words === 1 ? '' : 's'}${r.wotdHit ? ' · ⭐' : ''}${r.place ? ' ' + tlResult(r) : ''}</span>
     <b class="rr-s">${n0(r.score)}</b></button>`;
 }
 // The runs view (History, and the results screen's Match history): filters, the chart for that pick, the
 // list and the picked run. f = {m: mode or 'all', k: kind, at: the picked run}. opt: {top, detail, again, thisAt}
+// The best run for a picked mode and way of playing, from the runs here and the ones kept apart (noteBestRun).
+function bestRunFor(list, f) {
+  if (f.m === 'all' || f.k === 'daily' || f.k === 'ranked') return null;
+  const kept = Object.values(loadJSON(BESTRUN_KEY, {})).filter(r => r && typeof r === 'object' && +r.at > 0 && histRuns([r], f).length);
+  let b = null;
+  for (const r of [...list, ...kept]) if (cleanScore(r.score) && (!b || cleanScore(r.score) > cleanScore(b.score))) b = r;
+  return b;
+}
 function histView(root, runs, f, opt) {
-  const list = histRuns(runs, f), ranks = loadJSON(DRANK_KEY, {});
-  let sel = Math.max(0, list.findIndex(r => r.at === f.at));
+  const recent = histRuns(runs, f);
+  let list = recent;
+  const ranks = loadJSON(DRANK_KEY, {}), newest = recent[0], best = bestRunFor(recent, f);
+  if (best) list = [best, ...list.filter(r => r.at !== best.at)];
+  const isBest = r => !!best && r.at === best.at;
+  let sel = list.findIndex(r => r.at === f.at);
+  if (sel < 0) sel = Math.max(0, list.indexOf(newest));
   f.at = list[sel] ? list[sel].at : 0;
   const empty = f.k === 'ranked' ? 'No ranked games yet.' : f.k === 'daily' ? "No dailies yet. Play Today's drop to start your record."
     : `No ${KIND_WORD[f.k]}${f.m === 'all' ? '' : esc(MODES[f.m].name) + ' '}games yet.`;
-  root.innerHTML = (opt.top || '') + histBarHTML(f) + histChartHTML(list, f) + (list.length ? `<div class="pg-split hp-split">
-      <div class="pg-card"><h3 class="rs-h">Runs, newest first</h3><div class="runlist">${list.map((r, i) => runRowHTML(r, i, i === sel, ranks, opt.thisAt && r.at === opt.thisAt)).join('')}</div></div>
+  root.innerHTML = (opt.top || '') + histBarHTML(f) + histChartHTML(recent, f, best) + (list.length ? `<div class="pg-split hp-split">
+      <div class="pg-card"><h3 class="rs-h">${best ? 'Your best, then newest first' : 'Runs, newest first'}</h3><div class="runlist">${list.map((r, i) => runRowHTML(r, i, i === sel, ranks, opt.thisAt && r.at === opt.thisAt, isBest(r))).join('')}</div></div>
       <div class="pg-card hp-detail" id="${opt.detail}"></div></div>` : `<div class="pg-card"><p>${empty}</p></div>`);
   const draw = () => { const r = list[sel], d = root.querySelector('#' + opt.detail); if (!r || !d) return;
     d.style.cssText = rcStyle(runVar(r));
-    d.innerHTML = `<div class="hp-dh"><span class="tc-k">${opt.thisAt && r.at === opt.thisAt ? 'This run' : `Run ${sel + 1} of ${list.length}`} · ${esc(MODE_NAME(r) + tlVs(r))}</span><h3>${esc(MODES[runVar(r)].name)}</h3><b>${n0(r.score)}</b></div>${runBody(r)}`; };
+    d.innerHTML = `<div class="hp-dh"><span class="tc-k">${opt.thisAt && r.at === opt.thisAt ? 'This run' : isBest(r) ? 'All-time best' : `Run ${recent.indexOf(r) + 1} of ${recent.length}`} · ${esc(MODE_NAME(r) + tlVs(r))}</span><h3>${esc(MODES[runVar(r)].name)}</h3><b>${n0(r.score)}</b></div>${runBody(r)}`; };
   root.querySelectorAll('.runrow').forEach(b => { b.onclick = () => {
     sel = +b.dataset.i; f.at = list[sel].at;
     root.querySelectorAll('.runrow').forEach(o => { const on = o === b; o.classList.toggle('on', on); o.setAttribute('aria-pressed', String(on)); });
