@@ -13463,25 +13463,41 @@ const BLK = (() => {
       ['....kkkk......', '..kkDDDkkkkkr.', '.kkkkkkkkkkkrr', '..kkkkkkkkkkk.', '..k.k.k..k.k.k', '.k..k..k..k..k', '.k.k...k.k...k']] },
     cart: { pal: { m: '#8a8d96', M: '#55585f', d: '#2c2e33', w: '#17181c', o: '#9862e2', O: '#d2a8ff', k: '#3a3e4a' }, f: [
       ['..oO.o..Oo.oO...', '.oOOoOo.OoOooO..', 'mmmmmmmmmmmmmmmm', 'mMMMMMMMMMMMMMMm', 'mMkMMMMMMMMMMkMm', 'mMMMMMMMMMMMMMMm', 'mmmmmmmmmmmmmmmm', '.kwwk......kwwk.', '..ww........ww..']] },
-    giant: { pal: { G: '#3a3e4c', g: '#565c70', D: '#262934', c: '#3ff0e8', e: '#b8fff8' }, f: [
-      ['........GGGGG...', '.......GgGGGGG..', '.......GGGGeGe..', '.......GGGGGGG..', '....GGGGGGGGGG..', '..GGgGGGGGGGGGG.', '.GGgGGGGcGGGGGGG', '.GGG.GGGGcGGGGGG', '.GgG.GGGcGGG.GGG', '.GGG.GGGGcGG.GgG', '.GGG.GGcGGGG.GGG', '.GDG.GGGGGGG.GDG', '.GGG..GGGGG..GGG', 'GGGG..GGGGG.GGGG', 'DDDD..GG.GG.DDDD', '......GG..GG....', '.....GGG..GGG...'],
-      ['........GGGGG...', '.......GgGGGGG..', '.......GGGGeGe..', '.......GGGGGGG..', '....GGGGGGGGGG..', '..GGgGGGGGGGGGG.', '.GGgGGGGcGGGGGGG', '.GGG.GGGGcGGGGGG', '.GgG.GGGcGGG.GGG', '.GGG.GGGGcGG.GgG', '.GGG.GGcGGGG.GGG', '.GDG.GGGGGGG.GDG', '.GGG..GGGGG..GGG', 'GGGG..GGGGG.GGGG', 'DDDD..GGGGG.DDDD', '.......GGGG.....', '.......GGGGG....']] },
+    giant: { gen: genGiant, w: 38, h: 50, n: 2 },
+    bed: { pal: { w: '#f2ece0', r: '#c8302a', R: '#9a2420', l: '#7a5531' }, f: [['.wwrrrrr', 'wwwRrrrr', 'llllllll', 'l......l']] },
     imp: { pal: { r: '#c8342a', R: '#8a1e18', k: '#2a1010', y: '#ffd23a', t: '#8a1e18' }, f: [
       ['..k...k.', '..rrrrr.', '.rrryryr', '.rrrrrrr', '...RrR..', '..rrrrrr', '.rRrrr.r', 't..rrr..', '.t.r.r..', '..tr..r.', '...k..k.'],
       ['..k...k.', '..rrrrr.', '.rrryryr', '.rrrrrrr', '...RrR..', '..rrrrrr', '.rRrrr.r', 't..rrr..', '.t.r.r..', '..t.rr..', '....kk..']] },
-    wraith: { pal: { d: '#4a4048', D: '#2e282e', e: '#ffb03a', m: '#ff6a1a' }, f: [
-      ['....dddddd....', '..dddDDDDddd..', '.ddDDDDDDDDdd.', 'ddDDDDDDDDDDdd', 'dDDDeeDDeeDDDd', 'dDDDeeDDeeDDDd', 'dDDDDDDDDDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDDDDDDDDd', '.dDDDDDDDDDDd.', '.dD.DDd.DDdD..', '..d..Dd..d.d..', '.....d........'],
-      ['....dddddd....', '..dddDDDDddd..', '.ddDDDDDDDDdd.', 'ddDDDDDDDDDDdd', 'dDDDeeDDeeDDDd', 'dDDDeeDDeeDDDd', 'dDDDDDDDDDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDDDDDDDDd', '.dDDDDDDDDDDd.', '..dD.DDd.DDd..', '..d.Dd..Dd..d.', '....d....d....']] },
-    wyrm: { pal: { b: '#7a58c0', B: '#a888e8', s: '#f0e4ff', e: '#ff7ad9', w: '#5c40a0', t: '#5c40a0' }, f: [
-      ['.....w..........', '....ww..........', '...wwww.........', 'tt.bbBbbsbbb.bb.', '.tbbbbbbbbbbbbbe', '.........bb.....', '................', '................'],
-      ['................', '................', '................', 'tt.bbBbbsbbb.bb.', '.tbbbbbbbbbbbbbe', '...wwww..bb.....', '....ww..........', '.....w..........']] },
-    wanderer: { pal: { h: '#5a4ca8', H: '#7a6cd0', e: '#b8f0ff', s: '#f0e4ff', l: '#ffe08a', k: '#2a2050' }, f: [
-      ['..hhh...', '.hhhhh..', 'hhhheh..', 'hhhhhh..', '.hhhh...', '.hHhhhk.', 'hhhshhk.', 'hhhhhhll', 'hHhhhhll', 'hhhhsh..', 'hhhhhh..', 'hhHhhh..', 'hhhhhhh.', 'hhhshhh.', 'hhhhhhh.', '.k..k...'],
-      ['..hhh...', '.hhhhh..', 'hhhheh..', 'hhhhhh..', '.hhhh...', '.hHhhhk.', 'hhhshhk.', 'hhhhhhll', 'hHhhhhll', 'hhhhsh..', 'hhhhhh..', 'hhHhhh..', 'hhhhhhh.', 'hhhshhh.', 'hhhhhhh.', '..k.k...']] },
+    ghost: { gen: genGhost, w: 26, h: 30, n: 2 },
+    knight: { pal: { a: '#c4c8d0', A: '#8a8e98', v: '#1a1a22', r: '#d0402a', c: '#8a1e2a', C: '#6a1420', g: '#ffd27a', l: '#5a4028' }, f: [
+      ['....rr....', '...rr.....', '..aaaa....', '.aaaaaa...', '.aaavvv...', '.aaaaaa...', 'c.aaaa....', 'caaaaaaa..', 'caAaaaaaa.', 'caaaaa.a..', 'cCaaaa....', 'cCAaaA....', '.c.aa.a...', '..aa..aa..', '..aa..aa..', '..ll..ll..'],
+      ['....rr....', '...rr..a..', '..aaaa.a..', '.aaaaaaa..', '.aaavvva..', '.aaaaaa...', 'c.aaaa....', 'caaaaa....', 'caAaaa....', 'caaaaa....', 'cCaaaa....', 'cCAaaA....', '.c.aa.a...', '..aa..aa..', '..aa..aa..', '..ll..ll..']] },
   };
+  // A stone giant built of big blocks: a square head with a heavy brow and glowing eyes, a broad body of dark stone
+  // courses, long block arms and legs, and glowing cracks.
+  function genGiant(g, fr) {
+    const G = '#353a48', L = '#4c5366', D = '#262a35', K = '#14161c', C = '#3ff0e8', E = '#d8fffc', lo = fr ? 2 : -2;
+    const block = (x, y, w, h, base, top) => { rc(g, x, y, w, h, K); rc(g, x + 1, y + 1, w - 2, h - 2, base); rc(g, x + 1, y + 1, w - 2, 1, top); rc(g, x + w - 2, y + 2, 1, h - 3, D); };
+    block(1, 17, 9, 25, D, G); block(9 + lo, 37, 10, 13, D, G); block(20 - lo, 37, 10, 13, G, L);
+    block(5, 15, 27, 24, G, L); block(18, 1, 17, 16, G, L); block(28, 17, 10, 26, G, L);
+    for (let y = 21; y < 38; y += 6) rc(g, 6, y, 24, 1, D); for (let y = 21; y < 37; y += 12) { rc(g, 14, y + 1, 1, 5, D); rc(g, 23, y + 7, 1, 5, D); }
+    for (let y = 23; y < 42; y += 6) rc(g, 29, y, 7, 1, D); for (let y = 23; y < 41; y += 6) rc(g, 2, y, 7, 1, K);
+    rc(g, 19, 6, 15, 2, K); rc(g, 25, 8, 3, 2, E); rc(g, 30, 8, 3, 2, E); rc(g, 24, 13, 9, 1, K);
+    const crack = pts => { for (let i = 0; i + 1 < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], n = Math.max(Math.abs(bx - ax), Math.abs(by - ay)); for (let k = 0; k <= n; k++) dot(g, Math.round(ax + (bx - ax) * k / n), Math.round(ay + (by - ay) * k / n), C); } };
+    crack([[9, 17], [11, 22], [9, 27], [12, 33]]); crack([[19, 19], [21, 24], [18, 29], [20, 35]]); crack([[31, 20], [33, 26], [31, 31], [34, 38]]); crack([[21, 2], [22, 5]]); crack([[12, 39], [13, 44]]);
+  }
+  // A round white ghost with hollow eyes, wisps trailing under it.
+  function genGhost(g, fr) {
+    const W = '#f2f0ec', S = '#d2ccc6', K = '#2a2026';
+    for (let i = 0; i < 5; i++) { const x0 = 5 + i * 4; for (let y = 0; y < 9; y++) { const x = x0 + Math.round(Math.sin(y * .7 + i * 1.3 + fr * 2) * 1.2); dot(g, x, 20 + y, y > 5 ? S : W); if (y < 5) dot(g, x + 1, 20 + y, W); } }
+    for (let y = -11; y <= 11; y++) { const hw = Math.round(Math.sqrt(Math.max(0, 121 - y * y))); rc(g, 13 - hw, 12 + y, hw * 2, 1, y > 5 ? S : W); if (y > -6) rc(g, 13 + hw - 3, 12 + y, 3, 1, S); }
+    rc(g, 7, 8, 4, 5, K); rc(g, 15, 8, 4, 5, K); rc(g, 11, 16, 4, 2, K);
+  }
   const SC = new Map();
   function sprImg(name, fr) {
-    const key = name + fr; let c = SC.get(key); if (c) return c; const S = SPR[name], rows = S.f[fr % S.f.length], w = Math.max(...rows.map(r => r.length)); let g; [c, g] = mk(w, rows.length);
+    const key = name + fr; let c = SC.get(key); if (c) return c; const S = SPR[name]; let g;
+    if (S.gen) { [c, g] = mk(S.w, S.h); S.gen(g, fr % (S.n || 1)); SC.set(key, c); return c; }
+    const rows = S.f[fr % S.f.length], w = Math.max(...rows.map(r => r.length)); [c, g] = mk(w, rows.length);
     rows.forEach((row, y) => [...row].forEach((ch, x) => { if (S.pal[ch]) dot(g, x, y, S.pal[ch]); })); SC.set(key, c); return c;
   }
   // A creature: walkers and hoppers keep to the floor of their stretch of ground (or the rails, for lane 'rail'), flyers
@@ -13508,7 +13524,7 @@ const BLK = (() => {
         if (m.rest > 0) m.rest -= dt; else { m.x += m.dir * m.sp * dt; m.ft += dt; if (m.ft > (m.ftT || .25)) { m.ft = 0; m.fr ^= 1; } if (Math.random() < dt * .15) m.rest = 1 + Math.random() * 2; }
         if (Math.random() < dt * .05) m.dir = -m.dir;
       }
-      if (m.x <= m.a) { m.x = m.a; m.dir = 1; } if (m.x >= m.b - w) { m.x = m.b - w; m.dir = -1; }
+      if (m.b - m.a <= w) m.x = (m.a + m.b - w) / 2; else { if (m.x <= m.a) { m.x = m.a; m.dir = 1; } if (m.x >= m.b - w) { m.x = m.b - w; m.dir = -1; } }
       m.base = ground(S, m, w); m.y = settle(m.base - h) + (m.how === 'emerge' ? h * (1 - m.vis) : 0);
     } else if (m.how === 'cart') {
       m.x += m.dir * m.sp * dt; if (m.x < m.a) m.dir = 1; if (m.x > m.b - w) m.dir = -1; m.y = ground(S, m, w) - h; m.fr = 0;
@@ -13739,7 +13755,7 @@ const BLK = (() => {
     for (const x of [AW * .03 + 20, AW * .14, AW * .2, AW * .97]) shroom(Math.round(x));
     shroom(lx + 6); shroom(rx + 8);
     S.roots = []; for (let x = 5; x < AW; x += 6 + (r() * 12 | 0)) { if (x > AW * .32 && x < AW * .68 && r() < .6) continue; const top = S.ceil[x], len = Math.round(8 + r() * 40); S.roots.push({ x, top, len, p: r() * 9 }); for (let y = 0; y < len; y++) dot(f, x + (y % 9 > 6 ? 1 : 0), top + y, '#16232c'); }
-    S.mobs = [mob('giant', 'emerge', AW * .7, AW * .58, rx - 2, { sp: 2.4, ftT: .45, gl: [[12, 2, 6, '#3ff0e8', .6], [9, 8, 12, '#3ff0e8', .3]] })];
+    S.mobs = [mob('giant', 'emerge', AW * .66, AW * .56, rx - 2, { sp: 2.4, ftT: .5, gl: [[31.5, 9, 6, '#3ff0e8', .6], [26.5, 9, 6, '#3ff0e8', .6], [20, 27, 18, '#3ff0e8', .2]] })];
     S.back = back; S.front = front;
   };
   DRAW.deep = {
@@ -13774,7 +13790,7 @@ const BLK = (() => {
     S.falls = [{ x: Math.round(L * .8), w: 6 }, { x: Math.round(Rr + 6), w: 5 }].filter(q => q.x > 0 && q.x < AW - 4).map(q => ({ ...q, top: Math.max(S.ceil[q.x], S.ceil[Math.min(AW - 1, q.x + q.w - 1)]) - 1 }));
     const imp = { sp: 4, ftT: .2, gl: [[5, 2, 3, '#ffd23a', .35]] };
     S.mobs = [mob('imp', 'walk', 4, 2, L - 18, imp), mob('imp', 'walk', L * .5, 2, L - 18, imp), mob('imp', 'walk', Rr + 10, Rr + 2, AW - 2, imp),
-      mob('wraith', 'float', AW * .1, AW * .03, AW * .97, { sc: 2, y0: Math.round(AH * .3), sp: 4, bob: .6, amp: 6, flap: .5, trail: ['#4a4048', 6], gl: [[7, 5, 9, '#ff8a2a', .45]] })];
+      mob('ghost', 'float', AW * .1, AW * .03, AW * .97, { y0: Math.round(AH * .26), sp: 4, bob: .6, amp: 6, flap: .45, trail: ['#e8e4e0', 3], gl: [[13, 12, 20, '#fff0e0', .2]] })];
     S.back = back; S.front = front;
   };
   DRAW.ember = {
@@ -13810,18 +13826,14 @@ const BLK = (() => {
     S.cryst = [];
     const lc = Math.max(3, Math.round(AW * .22 / 16)), rcN = Math.max(3, Math.round(AW * .2 / 16)), lx = -16, rx = AW - rcN * 16 + 16;
     const [la, lb] = island(lx, lc, gy), [ra, rb] = island(rx, rcN, gy + 8);
-    const pillar = (x, h) => { const top = S.floor[clampX(S, x + 8)]; for (let k = 1; k <= h; k++) blk(f, 'obsid', x, top - 16 * k); S.cryst.push([x + 8, top - 16 * h - 9]); };
-    pillar(lx + 32, 5); pillar(rx + 16, 3);
+    const pillar = (x, h, gem) => { const top = S.floor[clampX(S, x + 8)]; for (let k = 1; k <= h; k++) blk(f, 'obsid', x, top - 16 * k); if (gem) S.cryst.push([x + 8, top - 16 * h - 9]); return top - 16 * h; };
+    const towerTop = pillar(lx + 32, 5, false); S.hero = { x: lx + 19, y: gy, base: gy, colX: lx + 16, n: Math.round((gy - towerTop) / 16), d: 1 }; pillar(rx + 16, 3, true);
     island(Math.round(AW * .17), 2, Math.round(AH * .3)); island(Math.round(AW * .78), 1, Math.round(AH * .18));
     // Purple plants rooted in the islands' tops.
     const plant = (x, h) => { const base = S.floor[clampX(S, x)] - 1; let xx = x; for (let y = 0; y < h; y++) { rc(f, xx, base - y, 2, 1, y % 5 === 0 ? '#93609f' : '#7a4a8e'); if (y % 6 === 5) { const d = r() < .5 ? -1 : 1, bl = 2 + (r() * 3 | 0); for (let i = 1; i <= bl; i++) dot(f, xx + d * i + (d > 0 ? 1 : 0), base - y, '#7a4a8e'); rc(f, xx + d * (bl + 1) - (d < 0 ? 1 : 0), base - y - 2, 2, 2, '#d9b3ff'); } if (r() < .2 && y > 2) xx += r() < .5 ? -1 : 1; } rc(f, xx - 1, base - h - 2, 4, 3, '#e6c8ff'); };
     for (const x of [lx + 58, lb - 12]) if (x > la + 4 && x < lb - 4 && Math.abs(x - (lx + 40)) > 10) plant(x, 16 + (r() * 12 | 0));
     for (const x of [ra + 36, rb - 22]) if (x > ra + 4 && x < Math.min(AW, rb) - 4 && Math.abs(x - (rx + 24)) > 10) plant(x, 14 + (r() * 10 | 0));
-    S.portal = [Math.max(24, (la + Math.min(lb, AW * .3)) / 2 + 6), gy - 44];
-    const wand = { sp: 1.8, ftT: .45, gl: [[7, 8, 9, '#ffe08a', .55], [4, 2, 3, '#b8f0ff', .5]] };
-    S.mobs = [mob('wanderer', 'walk', Math.max(2, la + 8), Math.max(2, la + 2), Math.min(AW, lb) - 2, wand), mob('wanderer', 'walk', ra + 8, ra + 2, Math.min(AW, rb) - 2, wand),
-      mob('wyrm', 'fly', AW * .2, 0, AW, { y0: Math.round(AH * .16), sp: 14, flap: .22, bob: 1.2, amp: 8, gl: [[15, 4, 3, '#ff7ad9', .5]] }),
-      mob('wyrm', 'fly', AW * .75, 0, AW, { sc: 2, y0: Math.round(AH * .34), sp: 11, flap: .26, bob: 1, amp: 10, gl: [[15, 4, 3, '#ff7ad9', .5]] })];
+    S.portal = [lx + 80, gy - 18];
     S.back = back; S.front = front;
   };
   DRAW.void = {
@@ -13834,10 +13846,91 @@ const BLK = (() => {
       S.cryst.forEach(([x, y], i) => { const yy = y + Math.round(Math.sin(t * 1.6 + i) * 1.5), w = [5, 3, 1, 3][Math.floor(t * 4 + i) % 4];
         S.px(c, x - 3, yy - 3, 6, 6, '#3a1440'); S.px(c, x - w / 2, yy - 4, w, 8, '#ff7ad9'); S.px(c, x - 4, yy - w / 2, 8, w, '#ff7ad9'); S.px(c, x - 1, yy - 1, 2, 2, '#ffffff'); });
       if (Math.random() < dt * 4) S.parts.push({ x: Math.random() * S.AW, y: S.AH, vx: (Math.random() - .5) * 2, vy: -4 - Math.random() * 5, age: 0, life: 8, col: Math.random() < .5 ? '#b58aff' : '#ff9ae8', s: 1 });
+      fight(c, S, t, dt);
     },
-    glow(c, S, t) { S.cryst.forEach(([x, y], i) => S.glow(c, x, y + Math.sin(t * 1.6 + i) * 1.5, 24, '#ff5ad0', .42 + Math.sin(t * 3 + i) * .06)); },
+    glow(c, S, t) { S.cryst.forEach(([x, y], i) => S.glow(c, x, y + Math.sin(t * 1.6 + i) * 1.5, 24, '#ff5ad0', .42 + Math.sin(t * 3 + i) * .06)); fightGlow(c, S, t); },
     dust: '#bdb57c',
   };
+
+  // ----- the Starfall dragon and the knight fighting it from the top of a tower -----
+  function fillPoly(c, S, pts, col) {
+    let y0 = Infinity, y1 = -Infinity; for (const [, y] of pts) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    for (let y = Math.floor(y0); y <= Math.ceil(y1); y++) { const yc = y + .5, xs = [];
+      for (let i = 0; i < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length]; if ((ay <= yc) !== (by <= yc)) xs.push(ax + (yc - ay) / (by - ay) * (bx - ax)); }
+      xs.sort((a, b) => a - b); for (let k = 0; k + 1 < xs.length; k += 2) { const a = Math.round(xs[k]), b = Math.round(xs[k + 1]); if (b > a) S.px(c, a, y, b - a, 1, col); } }
+  }
+  function disc(c, S, cx, cy, rx, ry, col) { for (let y = -Math.ceil(ry); y < Math.ceil(ry); y++) { const q = 1 - ((y + .5) / ry) ** 2; if (q <= 0) continue; const hw = rx * Math.sqrt(q); S.px(c, Math.round(cx - hw), Math.round(cy) + y, Math.max(1, Math.round(hw * 2)), 1, col); } }
+  function seg(c, S, x0, y0, x1, y1, col) { const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)))); for (let i = 0; i <= n; i++) S.px(c, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), 1, 1, col); }
+  // A big black dragon seen side-on: a long swaying tail, a spined body, a neck and horned head, and two bat wings
+  // beating slowly. d is the way it faces; lit turns it white for a hit.
+  function dragon(c, S, x, y, d, t, lit) {
+    const B = lit ? '#f4eeff' : '#0d0b14', B2 = lit ? '#ffffff' : '#262234', SP = lit ? '#ffffff' : '#5e5876', M = lit ? '#dcd4f4' : '#17121f', MF = lit ? '#b8b0d0' : '#09070e';
+    const X = v => x + d * v, f = Math.sin(t * 4.2);
+    const box = (ax, ay, bx, by, col) => S.px(c, Math.min(X(ax), X(bx)), y + ay, Math.abs(X(bx) - X(ax)), by - ay, col);
+    const wing = (ox, mem, bone) => { const sx = 1 + ox, sy = -3, ex = sx - 4, ey = sy - 2 - 12 * f, tx = ex - 16, ty = ey - 2 - 5 * f, mx = -10 + ox, my = 0;
+      const p1 = [tx + (mx - tx) * .33, ty + (my - ty) * .33 + 4], p2 = [tx + (mx - tx) * .66, ty + (my - ty) * .66 + 2];
+      fillPoly(c, S, [[X(sx), y + sy], [X(ex), y + ey], [X(tx), y + ty], [X(p1[0]), y + p1[1]], [X(p2[0]), y + p2[1]], [X(mx), y + my]], mem);
+      seg(c, S, X(sx), y + sy, X(ex), y + ey, bone); seg(c, S, X(ex), y + ey, X(tx), y + ty, bone); seg(c, S, X(ex), y + ey, X(p1[0]), y + p1[1], bone); seg(c, S, X(ex), y + ey, X(p2[0]), y + p2[1], bone); };
+    wing(5, MF, B2);
+    for (let i = 16; i >= 0; i--) { const u = i / 16, tx = -8 - u * 30, ty = 1 + Math.sin(t * 2.2 - u * 4) * 3 * u + u * 2, r = 3.2 * (1 - u) + .8; disc(c, S, X(tx), y + ty, r, r, B); if (i % 2 === 0 && i < 15) S.px(c, X(tx), y + ty - r - 1, 1, 1, SP); }
+    box(-7, 2, -3, 8, B); box(-8, 8, -2, 9, SP); box(3, 2, 6, 7, B); box(3, 7, 8, 8, SP);
+    disc(c, S, X(0), y, 10, 4.5, B); box(-6, 3, 7, 4, B2); for (let i = -8; i <= 8; i += 3) S.px(c, X(i), y - 5, 1, 1, SP);
+    const sway = Math.sin(t * 1.5);
+    for (let i = 0; i <= 8; i++) { const u = i / 8, nx = 8 + u * 10, ny = -1 - u * 7 + sway * u, r = 3 - u * .8; disc(c, S, X(nx), y + ny, r, r, B); if (i % 2) S.px(c, X(nx), y + ny - r - 1, 1, 1, SP); }
+    const hx = 21, hy = -9 + sway;
+    fillPoly(c, S, [[X(hx - 3), y + hy - 3], [X(hx + 4), y + hy - 3], [X(hx + 9), y + hy - 1], [X(hx + 9), y + hy + 1], [X(hx + 2), y + hy + 2], [X(hx - 3), y + hy + 2]], B);
+    box(hx + 1, hy + 2, hx + 8, hy + 3, B2); seg(c, S, X(hx - 2), y + hy - 3, X(hx - 7), y + hy - 7, SP); seg(c, S, X(hx), y + hy - 3, X(hx - 4), y + hy - 8, SP);
+    wing(0, M, SP);
+    const ex = X(hx + 4), ey = y + hy - 2; S.px(c, ex, ey, 1, 1, lit ? '#ffffff' : '#ffb03a'); return [ex + .5, ey + .5];
+  }
+  // The fight: the knight builds a column of blocks beside the tower, jumping and placing one under himself each time,
+  // until he stands level with its top; then he throws beds at the dragon, which explode. Behind the menus the dragon
+  // falls after a few hits, a portal opens past the tower and the knight leaps in (then the portal carries the view
+  // home). Behind a game the fight never ends.
+  function fight(c, S, t, dt) {
+    const F = S.fight || (S.fight = { hp: 6, ph: 'climb', step: 0, built: 0, put: false, pt: 0, next: 1.4, bolts: [], booms: [], lit: 0, throwT: 0, x: S.AW * .6, y: S.AH * .25, d: 1 });
+    const H = S.hero, burst = (x, y, n, cols, v) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); S.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 20, age: 0, life: .5 + Math.random() * .6, col: cols[i % cols.length], s: Math.random() < .4 ? 2 : 1 }); } };
+    F.pt += dt; F.lit = Math.max(0, F.lit - dt); F.throwT = Math.max(0, F.throwT - dt);
+    if (F.ph === 'climb') { const k = Math.min(1, F.pt / .6);
+      if (k >= .5 && !F.put) { F.put = true; F.built++; burst(H.colX + 8, H.base - 16 * F.built + 15, 8, ['#9a9ca6', '#6d7079', '#c4c6cc'], 12); }
+      H.y = H.base - 16 * F.step - 16 * k - 8 * Math.sin(k * Math.PI);
+      if (k >= 1) { F.step++; F.pt = 0; F.put = false; if (F.step >= H.n) F.ph = 'fight'; } }
+    else if (F.ph !== 'jump') H.y = H.base - 16 * H.n;
+    if (F.ph === 'fight' || F.ph === 'climb') { const q = t * .16 + 1, nx = S.AW * .52 + S.AW * .36 * Math.sin(q), ny = S.AH * .26 + S.AH * .08 * Math.sin(q * 2); if (dt) F.d = nx >= F.x ? 1 : -1; F.x = nx; F.y = ny; }
+    else if (F.ph === 'dying') F.y -= dt * 3;
+    H.d = F.ph === 'jump' ? (S.portal[0] >= H.x ? 1 : -1) : F.x > H.x + 5 ? 1 : -1;
+    if (F.ph === 'fight' && dt) { F.next -= dt; if (F.next <= 0) { F.next = 1.4 + Math.random() * .8; F.throwT = .35; F.bolts.push({ x: H.x + (H.d > 0 ? 8 : 1), y: H.y - 16, age: 0 }); } }
+    for (const b of F.bolts) { const dx = F.x - b.x, dy = F.y - b.y, dd = Math.hypot(dx, dy) || 1, step = Math.min(dd, 70 * dt); b.x += dx / dd * step; b.y += dy / dd * step; b.age += dt;
+      if (dd < 6 || dd <= 70 * dt) { b.hit = true; F.booms.push({ x: b.x, y: b.y, age: 0 }); F.lit = .16; burst(b.x, b.y, 26, ['#fff2c0', '#ffb03a', '#ff6a1a', '#c8302a', '#f2ece0'], 34); if (S.finale && F.ph === 'fight' && --F.hp <= 0) { F.ph = 'dying'; F.pt = 0; F.bolts = []; } } }
+    F.bolts = F.bolts.filter(b => !b.hit && b.age < 3);
+    for (const b of F.booms) b.age += dt; F.booms = F.booms.filter(b => b.age < .5);
+    if (F.ph === 'dying') { if (Math.random() < dt * 30) burst(F.x + (Math.random() - .5) * 30, F.y + (Math.random() - .5) * 10, 3, ['#f0d8ff', '#ffffff', '#b58aff'], 18);
+      if (F.pt >= 3) { burst(F.x, F.y, 60, ['#f0d8ff', '#ffffff', '#b58aff', '#ff7ad9'], 45); F.ph = 'portal'; F.pt = 0; } }
+    else if (F.ph === 'portal' && F.pt >= 1.2) { F.ph = 'jump'; F.pt = 0; }
+    else if (F.ph === 'jump' && F.pt >= 1.3) { F.ph = 'done'; F.pt = 0; }
+    if (F.ph === 'fight' || F.ph === 'dying') F.eye = dragon(c, S, F.x, F.y, F.d, t, F.ph === 'dying' ? Math.floor(F.pt * 9) % 2 === 0 : F.lit > 0);
+    { const img = sprImg('bed', 0), P = S.P, W = img.width * P, Hb = img.height * P;   // the beds tumble end over end
+      for (const b of F.bolts) { c.save(); c.translate(Math.round(b.x * P), Math.round(b.y * P)); c.rotate(Math.floor(b.age / .1) % 4 * Math.PI / 2); c.drawImage(img, -W / 2, -Hb / 2, W, Hb); c.restore(); } }
+    for (let i = 0; i < F.built; i++) S.spr(c, bc('stone', (i * 3 + 1) % 4), H.colX, H.base - 16 * (i + 1));
+    for (const b of F.booms) { const r = 2 + b.age * 30; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; S.px(c, b.x + Math.cos(a) * r, b.y + Math.sin(a) * r, 1, 1, b.age < .2 ? '#fff2c0' : '#ff9a3a'); } }
+    if (F.ph === 'portal' || F.ph === 'jump' || F.ph === 'done') { const k = F.ph === 'portal' ? Math.min(1, F.pt) : 1; ring(c, S.portal[0] * S.P, S.portal[1] * S.P, (1 - (1 - k) ** 3) * 14 * S.P, t, S.P, null); }
+    if (F.ph !== 'done' && !(F.ph === 'jump' && F.pt > 1.1)) {
+      let hx = H.x, hy = H.y - 16; const fr = F.ph === 'fight' && F.throwT > 0 ? 1 : 0;
+      if (F.ph === 'jump') { const k = Math.min(1, F.pt / 1.1), [px, py] = S.portal; hx = H.x + (px - 5 - H.x) * k; hy = H.y - 16 + (py - 8 - (H.y - 16)) * k * k - Math.sin(k * Math.PI) * 22; }
+      const img = sprImg('knight', fr), P = S.P, X = Math.round(hx * P), Y = Math.round(hy * P), W = img.width * P, Hh = img.height * P;
+      if (H.d < 0) { c.save(); c.translate(X + W, Y); c.scale(-1, 1); c.drawImage(img, 0, 0, W, Hh); c.restore(); } else c.drawImage(img, X, Y, W, Hh);
+      if (F.ph === 'jump' && F.pt > .9) burst(hx + 5, hy + 8, 2, ['#7af0e0', '#d8c8ff'], 12);
+    }
+  }
+  function fightGlow(c, S, t) {
+    const F = S.fight; if (!F) return;
+    for (const b of F.booms) S.glow(c, b.x, b.y, 30 * (1 - b.age / .5) + 6, '#ff8a2a', .9 * (1 - b.age / .5));
+    if (F.eye && (F.ph === 'fight' || F.ph === 'dying')) S.glow(c, F.eye[0], F.eye[1], 4, '#ffb03a', .7);
+    if (F.ph === 'dying') { const k = Math.min(1, F.pt / 3), P = S.P; c.globalAlpha = .3 * k; c.fillStyle = '#f0d8ff';
+      for (let i = 0; i < 10; i++) { c.save(); c.translate(F.x * P, F.y * P); c.rotate(i / 10 * TAU + t * .7); c.fillRect(0, -P * (1 + k * 2), P * (24 + 50 * k), P * (2 + k * 4)); c.restore(); }
+      S.glow(c, F.x, F.y, 30 + 30 * k, '#d8b8ff', .5 * k); }
+    if (F.ph === 'portal' || F.ph === 'jump' || F.ph === 'done') S.glow(c, S.portal[0], S.portal[1], 30, '#5ad8d0', .45);
+  }
 
   // ----- one scene for each realm and canvas size -----
   function scene(z, Wd, Hd, P) {
@@ -13877,19 +13970,23 @@ const BLK = (() => {
   }
   // The portal home from the Starfall isles: a starry ring opens over the left island, spins up, then swells past the
   // edges of the view with the Surface waiting inside it.
+  function ring(c, cx, cy, R, t, P, inside) {
+    if (R < 1) return;
+    c.save(); c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.clip();
+    c.fillStyle = '#040a10'; c.fillRect(cx - R, cy - R, R * 2, R * 2);
+    for (let i = 0; i < 90; i++) { const rr = ((i * 0.618) % 1 + t * .12) % 1, a = i * 2.4 + t * (1.4 - rr), d = R * (1 - rr), q = (i % 7) / 7;
+      c.fillStyle = q < .35 ? '#7af0e0' : q < .7 ? '#3a8a9a' : '#d8c8ff'; c.fillRect(Math.round((cx + Math.cos(a) * d) / P) * P, Math.round((cy + Math.sin(a) * d) / P) * P, P, P); }
+    if (inside) inside();
+    c.restore();
+    const n = Math.max(12, Math.round(TAU * R / (P * 2)));
+    for (let i = 0; i < n; i++) { const a = i / n * TAU + t * .6, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R; c.fillStyle = i % 3 ? '#7af0e0' : '#c9a0ff'; c.fillRect(Math.round(x / P) * P - P / 2, Math.round(y / P) * P - P / 2, P, P); }
+  }
   function portal(c, A, B, t, dt, k, Wd, Hd) {
     drawScene(c, A, t, dt);
     const P = A.P, cx = A.portal[0] * P, cy = A.portal[1] * P, r0 = 14 * P, far = Math.hypot(Math.max(cx, Wd - cx), Math.max(cy, Hd - cy)) + 6 * P;
     const open = Math.min(1, k / .3), grow = Math.max(0, (k - .45) / .55), eo = 1 - (1 - open) ** 3, eg = grow < .5 ? 4 * grow ** 3 : 1 - (-2 * grow + 2) ** 3 / 2;
     const R = r0 * eo + (far - r0) * eg; if (R < 1) return;
-    c.save(); c.beginPath(); c.arc(cx, cy, R, 0, TAU); c.clip();
-    c.fillStyle = '#040a10'; c.fillRect(0, 0, Wd, Hd);
-    for (let i = 0; i < 90; i++) { const rr = ((i * 0.618) % 1 + t * .12) % 1, a = i * 2.4 + t * (1.4 - rr), d = R * (1 - rr), q = (i % 7) / 7;
-      c.fillStyle = q < .35 ? '#7af0e0' : q < .7 ? '#3a8a9a' : '#d8c8ff'; c.fillRect(Math.round((cx + Math.cos(a) * d) / P) * P, Math.round((cy + Math.sin(a) * d) / P) * P, P, P); }
-    const inner = R - 6 * P; if (grow > 0 && inner > 0) { c.beginPath(); c.arc(cx, cy, inner, 0, TAU); c.clip(); drawScene(c, B, t, dt); }
-    c.restore();
-    const n = Math.max(24, Math.round(TAU * R / (P * 2)));
-    for (let i = 0; i < n; i++) { const a = i / n * TAU + t * .6, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R; c.fillStyle = i % 3 ? '#7af0e0' : '#c9a0ff'; c.fillRect(Math.round(x / P) * P - P / 2, Math.round(y / P) * P - P / 2, P, P); }
+    const inner = R - 6 * P; ring(c, cx, cy, R, t, P, grow > 0 && inner > 0 ? () => { c.beginPath(); c.arc(cx, cy, inner, 0, TAU); c.clip(); drawScene(c, B, t, dt); } : null);
     c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .5 * (1 - grow); const s = R * 2.6; c.imageSmoothingEnabled = true; c.drawImage(glowSpr('#5ad8d0'), cx - s / 2, cy - s / 2, s, s); c.restore(); c.globalAlpha = 1;
   }
 
@@ -13907,11 +14004,13 @@ const BLK = (() => {
     let st = ST.get(cv); if (!st) ST.set(cv, st = { clock: 0, scenes: {}, cur: -1, from: -1, k: 1, rum: -1, pend: -1, gate: -1, next: 0 });
     st.clock += dt; const t = st.clock, P = Math.max(2, Math.round(Math.max(3, Math.round(Hc / 170)) * dpr)), calm = fxCalm();
     const fi = force ? REALMS.indexOf(force) : -1, busy = st.k < 1 || st.rum >= 0 || st.gate >= 0;
+    const get = i => { const z = REALMS[i], key = z + Wd + 'x' + Hd + 'p' + P; let S = st.scenes[key]; if (!S) { for (const k in st.scenes) if (k.startsWith(z)) delete st.scenes[k]; S = st.scenes[key] = scene(z, Wd, Hd, P); } return S; };
     let want = st.cur;
     if (menu) {   // behind the menus: a picked realm holds still; otherwise move on every 20 seconds
       if (st.cur < 0) { st.cur = fi >= 0 ? fi : lastDeep(); st.next = t + 20; }
       if (fi >= 0) { if (st.cur !== fi && !busy) { st.cur = fi; st.next = t + 20; } }
-      else if (!calm && !busy && t >= st.next) { st.rum = 0; st.pend = st.cur === 5 ? 99 : st.cur + 1; }
+      else if (st.cur === 5) { const F = get(5).fight; if (!calm && !busy && F && F.ph === 'done') { st.from = 5; st.cur = 0; st.gate = .3; st.next = t + 20; } }
+      else if (!calm && !busy && t >= st.next) { st.rum = 0; st.pend = st.cur + 1; }
       menuCur = st.cur;
     } else {   // behind a game: start where it started (a picked realm, or the Surface) and dig with the speed
       const gm = typeof game !== 'undefined' ? game : null; if (st.gm !== gm) { st.gm = gm; st.max = 0; st.cur = -1; st.rum = st.gate = -1; st.k = 1; if (gm && fi < 0) saveDeep(0); }
@@ -13920,8 +14019,10 @@ const BLK = (() => {
       else if (want !== st.cur && !busy) { st.rum = 0; st.pend = want; }
     }
     if (st.rum >= 0 && (st.rum += dt) >= .9) { st.rum = -1; const to = menu ? st.pend : want;
-      if (to === 99) { st.from = st.cur; st.cur = 0; st.gate = 0; } else if (to !== st.cur) { st.from = st.cur; st.cur = to; st.k = 0; } st.next = t + 20; }
-    const get = i => { const z = REALMS[i], key = z + Wd + 'x' + Hd + 'p' + P; let S = st.scenes[key]; if (!S) { for (const k in st.scenes) if (!k.startsWith(z)) delete st.scenes[k]; S = st.scenes[key] = scene(z, Wd, Hd, P); } return S; };
+      if (to !== st.cur) { st.from = st.cur; st.cur = to; st.k = 0; } st.next = t + 20; }
+    // Arriving in the Starfall isles starts the fight afresh; it can only end behind the menus when no realm is pinned.
+    if (st.seen !== st.cur) { st.seen = st.cur; if (st.cur === 5) get(5).fight = null; }
+    if (st.cur === 5 || st.from === 5) get(5).finale = menu && fi < 0;
     const c = cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0);
     let shown = st.cur;
     if (st.gate >= 0) {
