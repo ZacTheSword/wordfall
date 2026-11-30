@@ -3245,7 +3245,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 
 /* ---------- Tower Topple: stack wobbly bricks past the finish line ---------- */
 :root[data-skin="tower"]{--th-title:linear-gradient(#22215f 0%,#3f3590 36%,#8f5aa8 64%,#e08a7a 86%,#ffb873);--th-page:linear-gradient(#22215ff2,#17153ff8 40%);--th-ov:radial-gradient(ellipse at 50% 25%,#3f3590f0,#17153ff7 72%);
-  --th-p-bg:#232158f2;--th-p-bd:3px solid #0e0c2c;--th-p-rad:18px;--th-p-sh:inset 0 3px 0 #ffffff1a,0 6px 0 #0e0c2c,0 20px 34px -14px #000a;--th-p-clip:none;
+  --th-p-bg:#232158e0;--th-p-bd:3px solid #0e0c2c;--th-p-rad:18px;--th-p-sh:inset 0 3px 0 #ffffff1a,0 6px 0 #0e0c2c,0 20px 34px -14px #000a;--th-p-clip:none;
   --th-b-bg:#2f2c72;--th-b-bd:3px solid #0e0c2c;--th-b-rad:12px;--th-b-sh:inset 0 2px 0 #ffffff1f,0 3px 0 #0e0c2c;--th-b-clip:none;
   --th-i-bg:#18163f;--th-i-bd:2px solid #0e0c2c;--th-i-rad:12px;--th-cap-bg:#1a1846;--th-cap-bd:3px solid #0e0c2c;--th-cap-fg:#fff;
   --th-play-bg:linear-gradient(#ffd23f,#ff9f1c);--th-play-fg:#3a1d00;--th-play-bd:3px solid #0e0c2c;--th-play-rad:18px;--th-play-sh:inset 0 -6px 0 #d9741a,inset 0 3px 0 #fff3,0 6px 0 #0e0c2c;--th-play-clip:none;--th-play-ls:.06em;
@@ -3257,37 +3257,22 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 [data-skin="tower"] .t-logo span:nth-child(1){background:#ff6b5b}[data-skin="tower"] .t-logo span:nth-child(2){background:#ffd23f;color:#3a1d00;text-shadow:none}[data-skin="tower"] .t-logo span:nth-child(3){background:#4fd18b}[data-skin="tower"] .t-logo span:nth-child(4){background:#4aa8ff}
 [data-skin="tower"] .t-logo span:nth-child(5){background:#b36bff}[data-skin="tower"] .t-logo span:nth-child(6){background:#ff9f1c}[data-skin="tower"] .t-logo span:nth-child(7){background:#5ee0e0;color:#0e2c2c;text-shadow:none}[data-skin="tower"] .t-logo span:nth-child(8){background:#ff7ac8}
 [data-skin="tower"] .t-logo span:nth-child(odd){rotate:-3deg}[data-skin="tower"] .t-logo span:nth-child(even){rotate:3deg}
-.t-scene .tw-moon{right:7%;top:7%;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffbea,#f2e6c4 60%,#d9c9a0);box-shadow:0 0 50px 14px #fff4c740,inset -10px -8px 0 #00000014}
-.t-scene .tw-moon::before{content:'';position:absolute;left:24%;top:52%;width:16%;height:16%;border-radius:50%;background:#0000000f;box-shadow:30px -24px 0 -2px #0000000c,22px 10px 0 2px #0000000a}
-.t-scene .tw-aur{left:-10%;right:-10%;height:28%;border-radius:50%;filter:blur(28px);opacity:.42;animation:twAur 16s ease-in-out infinite alternate}
-.t-scene .tw-aur.a{top:4%;background:linear-gradient(90deg,transparent,#7ff0ff66 25%,#b36bff55 55%,#ff7ac855 80%,transparent)}
-.t-scene .tw-aur.b{top:16%;background:linear-gradient(90deg,transparent,#ffd23f40 30%,#7ff0ff40 60%,transparent);animation-duration:22s;animation-delay:-8s}
-@keyframes twAur{from{transform:translateX(-4%) skewY(-3deg)}to{transform:translateX(4%) skewY(3deg)}}
-.t-scene .tw-isle{opacity:.55;animation:twBob 9s ease-in-out infinite alternate;animation-delay:var(--d)}
-@keyframes twBob{to{transform:translateY(-14px)}}
-.t-scene .tw-cloud{width:var(--w);height:calc(var(--w) * .3);border-radius:999px;background:#fff;opacity:.1;animation:twDrift linear infinite}
-.t-scene .tw-cloud::before,.t-scene .tw-cloud::after{content:'';position:absolute;border-radius:50%;background:#fff}
-.t-scene .tw-cloud::before{left:16%;bottom:30%;width:38%;aspect-ratio:1}
-.t-scene .tw-cloud::after{left:46%;bottom:20%;width:30%;aspect-ratio:1}
-@keyframes twDrift{from{transform:translateX(-40vw)}to{transform:translateX(140vw)}}
-.t-scene .tw-goal{left:0;right:0;top:17%;border-top:2px dashed #ffe9a066;filter:drop-shadow(0 0 6px #ffd23f)}
-.t-scene .tw-tower{bottom:0;overflow:visible}   /* the falling piece rises and turns above the drawing's top edge */
-.t-scene .tw-tower.l{left:1.5%}.t-scene .tw-tower.r{right:1.5%;transform:scaleX(-1)}
-.t-scene .tw-tower *{position:static}
-.t-scene .tw-wiz{animation:twWiz 2.6s ease-in-out infinite}
-@keyframes twWiz{50%{transform:translateY(-1.5px)}}
-.t-scene .tw-arm{transform-box:fill-box;transform-origin:0 100%;animation:twArm 6s ease-in-out infinite}
-@keyframes twArm{0%,30%,100%{transform:rotate(0)}40%,62%{transform:rotate(-10deg)}}
-.t-scene .tw-tip{filter:drop-shadow(0 0 4px #fff6a8);animation:twTip 1.2s ease-in-out infinite alternate}
-@keyframes twTip{to{opacity:.45}}
-.t-scene .tw-fall{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 7px #d6c2ff);animation:twFall 6s ease-in-out infinite}
-@keyframes twFall{0%{transform:translateY(-26px) rotate(0);opacity:0}12%{opacity:1}38%{transform:translateY(-10px) rotate(0)}48%{transform:translateY(-6px) rotate(90deg)}80%{transform:translateY(10px) rotate(90deg);opacity:1}92%,100%{transform:translateY(14px) rotate(90deg);opacity:0}}
-.t-scene .tw-beam{animation:twBeam 6s ease-in-out infinite}
-@keyframes twBeam{0%,30%,70%,100%{opacity:0}40%,60%{opacity:.9}}
-.t-scene .tw-mote{bottom:0;width:4px;height:4px;border-radius:50%;background:#fff6a8;box-shadow:0 0 8px #ffd23f;animation:twMote linear infinite}
-@keyframes twMote{0%{transform:translateY(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-70vh);opacity:0}}
-.t-scene .tw-spark{width:4px;height:4px;background:#fff;rotate:45deg;animation:twTw 2.4s ease-in-out infinite alternate}
-@keyframes twTw{from{opacity:.15;transform:scale(.6)}to{opacity:.9;transform:scale(1.2)}}
+.t-scene .sp-cv{left:0;top:0;width:100%;height:100%}
+/* ARTIFACT-ONLY */
+/* Spellstack preview (claude.ai version only): pick the morning, afternoon or night map. */
+.sp-prev{display:none}
+[data-skin="tower"] .sp-prev{position:fixed;z-index:3;left:12px;top:14px;width:max-content;display:grid;gap:6px;padding:8px;border-radius:14px;background:#232158eb;border:3px solid #0e0c2c;box-shadow:0 5px 0 #0e0c2c}
+.sp-prev b{font:400 12px/1.1 var(--f-display);letter-spacing:.04em;color:#ffd23f;text-align:center;text-shadow:0 2px 0 #0e0c2c}
+.sp-prev button{display:flex;align-items:center;gap:7px;height:32px;padding:0 9px;white-space:nowrap;border-radius:9px;border:2px solid #0e0c2c;background:#2f2c72;color:#fff;font:700 13px var(--f-ui);cursor:pointer;box-shadow:inset 0 2px 0 #ffffff1f}
+.sp-prev button svg{width:18px;height:18px;flex:none}
+.sp-prev button[aria-pressed="true"]{background:linear-gradient(#ffd23f,#ff9f1c);color:#3a1d00}
+.sp-prev button:hover{filter:brightness(1.12)}
+.sp-prev .sp-pk{margin-top:4px;background:#18163f}.sp-prev .sp-pk[aria-pressed="true"]{background:#4fd18b;color:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg path{stroke:#0e2c1c}.sp-prev .sp-pk[aria-pressed="true"] svg circle{fill:#0e2c1c}
+.sp-hide #title > :not(.t-bg):not(.sp-prev){opacity:0;pointer-events:none}
+@media (max-width:1559px){[data-skin="tower"] .sp-prev{top:19px;left:50%;translate:-50% 0;grid-auto-flow:column;align-items:center;padding:6px;border-width:2px;box-shadow:0 3px 0 #0e0c2c}.sp-prev b{display:none}.sp-prev .sp-pk{margin-top:0}}
+@media (min-width:1001px) and (max-width:1300px){[data-skin="tower"] .sp-prev{left:calc(50% - 60px)}.sp-prev span{display:none}.sp-prev button{width:36px;padding:0;justify-content:center}}
+@media (max-width:1000px){[data-skin="tower"] .sp-prev{top:auto;bottom:8px;left:50%;translate:-50% 0;width:min(374px,calc(100% - 16px));box-sizing:border-box;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}.sp-prev button{flex-direction:column;justify-content:center;height:46px;gap:3px;padding:0 4px;font-size:11.5px}}
+/* /ARTIFACT-ONLY */
 
 /* ---------- Pixel Cosmos: stars, a ringed planet and a passing ship ---------- */
 :root[data-skin="cosmos"]{--th-title:#07061a;--th-page:linear-gradient(#0d0a26f2,#07061af8 40%);--th-ov:radial-gradient(ellipse at 50% 25%,#2a1650f0,#07061af7 72%);
@@ -3422,9 +3407,9 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 .th-thumb[data-skin="blocks"] .tb-b{left:8%;top:14%;width:26px;height:6px;background:#fff;box-shadow:34px 4px 0 #fff}
 .th-thumb[data-skin="blocks"] .tb-p{background:#2a2b30;border:2px solid #0e0f11;border-radius:0}
 .th-thumb[data-skin="blocks"] .tb-p i{border-radius:0;background:#b98a4e}.th-thumb[data-skin="blocks"] .tb-p i:nth-child(3){background:#77c94f}
-.th-thumb[data-skin="tower"]{background:linear-gradient(#22215f,#8f5aa8 66%,#ffb873)}
-.th-thumb[data-skin="tower"] .tb-a{left:5%;bottom:0;width:9px;height:9px;background:#4aa8ff;box-shadow:0 -9px 0 #ffd23f,9px -9px 0 #ffd23f,0 -18px 0 #ff6b5b,0 -27px 0 #4fd18b,9px -27px 0 #4fd18b}
-.th-thumb[data-skin="tower"] .tb-b{left:0;right:0;top:20%;border-top:1.5px dashed #fff9}
+.th-thumb[data-skin="tower"]{background:linear-gradient(#6fa3ea,#cfe0fa 72%,#8ea6ee 72%,#5f72d6)}
+.th-thumb[data-skin="tower"] .tb-a{left:5%;bottom:calc(28% + 9px);width:9px;height:9px;border-radius:2px;background:#7d76a0;box-shadow:9px 0 0 #7d76a0,0 -9px 0 #ffcf4a,9px -9px 0 #3f9a4a,0 -18px 0 #a8504a,9px -18px 0 #a8504a,0 -27px 0 #b8ecff,-2px 9px 0 2px #c98a54}
+.th-thumb[data-skin="tower"] .tb-b{left:0;right:0;top:20%;border-top:1.5px dashed #ffffffcc}
 .th-thumb[data-skin="tower"] .tb-p{background:#232158;border:2px solid #0e0c2c;border-radius:8px}
 .th-thumb[data-skin="tower"] .tb-p i{border-radius:3px;background:#ff6b5b}.th-thumb[data-skin="tower"] .tb-p i:nth-child(2){background:#ffd23f}.th-thumb[data-skin="tower"] .tb-p i:nth-child(3){background:#4fd18b}.th-thumb[data-skin="tower"] .tb-p i:nth-child(4){background:#4aa8ff}
 .th-thumb[data-skin="cosmos"]{background:radial-gradient(ellipse at 20% 30%,#4a1f7a,transparent 60%),#07061a}
@@ -3562,6 +3547,14 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
     <div class="t-rain" id="tRain"></div>
     <div class="t-scene" id="tScene"></div>
   </div>
+  <!-- ARTIFACT-ONLY -->
+  <div class="sp-prev" id="spPrev" role="group" aria-label="Spellstack time of day"><b>Time of day</b>
+    <button type="button" data-z="morning" aria-pressed="false" title="Morning" aria-label="Morning"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" fill="#fff3f6" stroke="#0e0c2c" stroke-width="1.4"/><circle cx="10" cy="10" r="6.4" fill="#b51d4a"/></svg><span>Morning</span></button>
+    <button type="button" data-z="afternoon" aria-pressed="false" title="Afternoon" aria-label="Afternoon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5v2.4M10 16.1v2.4M1.5 10h2.4M16.1 10h2.4M4 4l1.7 1.7M14.3 14.3L16 16M4 16l1.7-1.7M14.3 5.7L16 4" stroke="#ffd23f" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="10" r="4.4" fill="#ffd23f" stroke="#0e0c2c" stroke-width="1.4"/></svg><span>Afternoon</span></button>
+    <button type="button" data-z="night" aria-pressed="false" title="Night" aria-label="Night"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 2.3a8 8 0 1 0 4.6 12.9A6.6 6.6 0 0 1 13 2.3z" fill="#fbf1c2" stroke="#0e0c2c" stroke-width="1.4" stroke-linejoin="round"/></svg><span>Night</span></button>
+    <button type="button" class="sp-pk" id="spPeek" aria-pressed="false" title="Hide menu" aria-label="Hide menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg><span>Hide menu</span></button>
+  </div>
+  <!-- /ARTIFACT-ONLY -->
   <div class="t-wrap home ha">
   <div class="t-bar">
     <div class="hb-me">
@@ -12222,6 +12215,457 @@ const DIVE = (() => {
   return { kick() { if (!raf) raf = requestAnimationFrame(loop); }, get zone() { return zone; },
     replay(z) { if (CAMS[z]) zone = z; intro = 'wait'; anim = null; cam = 0; root.classList.add('dv-intro'); this.kick(); } };
 })();
+/* ---------- Spellstack: a homage to Tricky Towers, which helped inspire Wordfall ----------
+   A canvas scene in the spirit of Deep Dive. Rock pillars stand in the water, a tower on each. A wizard on a cloud
+   over each pillar drops pieces built from Wordfall's own blocks (stone, moss, rot, ice, power tiles, gold); the
+   towers lean and wobble, and once one passes seven or eight blocks it tips into the water and its wizard starts
+   again. Now and then a wizard spins a Chaos Carnage wheel: a giant piece or slippery glass for a rival, rot that eats
+   a rival's top piece, hyper drops, or moss that holds their own tower together. The time of day sets the map: a red
+   sun in the morning, blue water and green islands in the afternoon, purple mist under the moon at night.
+   Draws #tScene behind the menus and #gScene behind a game; each canvas keeps its own little world. */
+const SPELL = (() => {
+  const zoneNow = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 18 ? 'afternoon' : 'night'; };
+  let force = '';
+  const zone = () => force || zoneNow();
+  const R = mulberry32(9071), rr = (a, b) => a + R() * (b - a);
+  const OUT = '#1d1640', TAU = Math.PI * 2;
+  const hx = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const rrect = (g, x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
+  const rgba = (c, a) => { const [r, g, b] = hx(c); return `rgba(${r},${g},${b},${a})`; };
+  // ----- pieces: the seven tetrominoes in every turn -----
+  const BASE = { I: [[0, 0], [1, 0], [2, 0], [3, 0]], O: [[0, 0], [1, 0], [0, 1], [1, 1]], T: [[0, 0], [1, 0], [2, 0], [1, 1]], L: [[0, 0], [1, 0], [2, 0], [2, 1]],
+    J: [[0, 0], [1, 0], [2, 0], [0, 1]], S: [[0, 0], [1, 0], [1, 1], [2, 1]], Z: [[1, 0], [2, 0], [0, 1], [1, 1]] };
+  const norm = c => { const mx = Math.min(...c.map(p => p[0])), my = Math.min(...c.map(p => p[1])); return c.map(([x, y]) => [x - mx, y - my]); };
+  const TURNS = Object.values(BASE).map(c => { const out = []; let cur = c; for (let i = 0; i < 4; i++) { const n = norm(cur); if (!out.some(o => JSON.stringify(o) === JSON.stringify(n))) out.push(n); cur = cur.map(([x, y]) => [y, -x]); } return out; });
+  const KINDS = ['stone', 'stone', 'moss', 'rot', 'ice', 'power', 'gold', 'stone'];
+  const POW = ['#6fe3ff', '#f06bff', '#ff7a2a', '#9cff6b', '#c48bff'];
+  // ----- one block, drawn once per kind and size -----
+  const CELL = new Map();
+  function cell(kind, s, dpr, v = 0) {
+    if (kind !== 'power') v = 0; const key = `${kind}|${s}|${dpr}|${v}`; let c = CELL.get(key); if (c) return c;
+    c = document.createElement('canvas'); c.width = c.height = Math.ceil(s * dpr); const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const lw = Math.max(1.6, s * .075), x0 = lw / 2, w = s - lw, rad = s * .2;
+    const box = () => { g.beginPath(); rrect(g, x0, x0, w, w, rad); };
+    const P = { stone: ['#7d76a0', '#4c4766', '#b0a9d6'], moss: ['#726c96', '#46405f', '#a39cc8'], rot: ['#a8504a', '#6c2825', '#de8476'], ice: ['#b8ecff', '#2f9fd6', '#ffffff'],
+      gold: ['#ffcf4a', '#b8861a', '#fff3b8'], glass: ['rgba(175,238,255,.38)', 'rgba(70,190,230,.55)', 'rgba(255,255,255,.95)'], power: [POW[v % POW.length], '#00000055', '#ffffffcc'] }[kind];
+    box();
+    if (kind === 'ice') { const gr = g.createLinearGradient(0, 0, s * .4, s); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.45, '#b8ecff'); gr.addColorStop(1, '#5cc8f5'); g.fillStyle = gr; }
+    else g.fillStyle = P[0];
+    g.fill();
+    g.save(); box(); g.clip();
+    g.fillStyle = P[1]; g.fillRect(0, s * .76, s, s);
+    g.fillStyle = P[2]; g.globalAlpha = kind === 'glass' ? 1 : .85; g.fillRect(s * .18, s * .13, s * .64, Math.max(1.5, s * .07)); g.globalAlpha = 1;
+    const dot = (x, y, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(x * s, y * s, r * s, 0, TAU); g.fill(); };
+    if (kind === 'stone') { dot(.3, .5, .07, P[1]); dot(.68, .38, .05, P[1]); g.strokeStyle = P[1]; g.lineWidth = s * .05; g.lineCap = 'round'; g.beginPath(); g.moveTo(s * .6, s * .52); g.lineTo(s * .52, s * .62); g.lineTo(s * .6, s * .68); g.stroke(); }
+    if (kind === 'moss') { g.fillStyle = '#3f9a4a'; g.beginPath(); g.moveTo(0, 0); g.lineTo(s, 0); g.lineTo(s, s * .4);
+      g.quadraticCurveTo(s * .86, s * .5, s * .78, s * .4); g.lineTo(s * .74, s * .62); g.quadraticCurveTo(s * .68, s * .7, s * .63, s * .6); g.lineTo(s * .6, s * .42);
+      g.quadraticCurveTo(s * .4, s * .54, s * .3, s * .4); g.lineTo(s * .26, s * .55); g.quadraticCurveTo(s * .2, s * .62, s * .16, s * .52); g.lineTo(s * .14, s * .38); g.lineTo(0, s * .44); g.closePath(); g.fill();
+      dot(.3, .2, .08, '#8fd97a'); dot(.66, .24, .06, '#8fd97a'); dot(.48, .3, .04, '#2a6e34'); }
+    if (kind === 'rot') { dot(.28, .36, .09, '#5e211e'); dot(.66, .56, .11, '#5e211e'); dot(.4, .66, .05, '#5e211e'); dot(.72, .28, .04, '#f3b0a0'); }
+    if (kind === 'ice') { g.strokeStyle = '#ffffffcc'; g.lineWidth = s * .06; g.beginPath(); g.moveTo(s * .22, s * .7); g.lineTo(s * .5, s * .26); g.stroke();
+      g.strokeStyle = '#0a6fa8aa'; g.lineWidth = s * .035; for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; g.beginPath(); g.moveTo(s * (.72 + Math.cos(a) * .1), s * (.34 + Math.sin(a) * .1)); g.lineTo(s * (.72 - Math.cos(a) * .1), s * (.34 - Math.sin(a) * .1)); g.stroke(); } }
+    if (kind === 'gold') { dot(.3, .58, .06, P[1]); dot(.62, .66, .05, P[1]); g.fillStyle = '#ffffff'; g.beginPath(); const cx = s * .68, cy = s * .34, q = s * .13;
+      g.moveTo(cx, cy - q); g.quadraticCurveTo(cx, cy, cx + q, cy); g.quadraticCurveTo(cx, cy, cx, cy + q); g.quadraticCurveTo(cx, cy, cx - q, cy); g.quadraticCurveTo(cx, cy, cx, cy - q); g.fill(); }
+    if (kind === 'power') { const gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s * .5); gr.addColorStop(0, '#ffffffcc'); gr.addColorStop(.5, '#ffffff22'); gr.addColorStop(1, '#ffffff00');
+      g.fillStyle = gr; g.fillRect(0, 0, s, s); g.strokeStyle = '#ffffff'; g.lineWidth = s * .08; g.beginPath(); g.arc(s / 2, s / 2, s * .24, 0, TAU); g.stroke(); dot(.5, .5, .09, '#ffffff'); }
+    if (kind === 'glass') { g.strokeStyle = '#ffffffdd'; g.lineWidth = s * .07; g.lineCap = 'round'; g.beginPath(); g.moveTo(s * .2, s * .62); g.lineTo(s * .5, s * .2); g.moveTo(s * .4, s * .74); g.lineTo(s * .62, s * .42); g.stroke(); }
+    g.restore();
+    box(); g.strokeStyle = kind === 'glass' ? '#4fc6ee' : kind === 'ice' ? '#2f8fc6' : OUT; g.lineWidth = lw; g.stroke();
+    CELL.set(key, c); return c;
+  }
+  // ----- the maps -----
+  const MAP = {
+    morning: { sky: [[0, '#c92f52'], [.45, '#e24a62'], [.8, '#f0705e'], [1, '#f79560']], water: ['#f08866', '#c94a5a'], haze: '#ffd590', line: 'beam',
+      cloud: ['#ffd9de', '#f2a4b6', '#c2607e'], wcloud: ['#fff4f4', '#f1b9c6', '#b85a7a'], stone: ['#c98a72', '#9a5e50', '#eab49c'], grass: ['#8fd86a', '#55a046'] },
+    afternoon: { sky: [[0, '#6fa3ea'], [.5, '#9cc2f2'], [.85, '#cfe0fa'], [1, '#e4eefc']], water: ['#8ea6ee', '#5f72d6'], haze: '', line: 'dash',
+      cloud: ['#ffffff', '#cdd8f7', '#93a3e2'], wcloud: ['#ffffff', '#c9d4f4', '#8a9ad8'], stone: ['#bcab95', '#8a7a69', '#e2d5c2'], grass: ['#86dc66', '#4fa64a'] },
+    night: { sky: [[0, '#1e1648'], [.45, '#3a2a7e'], [.8, '#5b3f9e'], [1, '#7656b4']], water: ['#3b2c80', '#1f1650'], haze: '#e9dcff', line: 'rainbow',
+      cloud: ['#44358c', '#30256a', '#1d1546'], wcloud: ['#ece6ff', '#b4a6e4', '#5a4a9a'], stone: ['#7d7cae', '#55548a', '#a3a2d0'], grass: ['#6fcf8a', '#3f8a64'] },
+  };
+  // A puffy cloud with a flat bottom, shaded underneath; drawn once.
+  function cloudSprite(w, cols, dpr, seed) {
+    const r = mulberry32(seed), h = Math.round(w * .56), c = document.createElement('canvas'); c.width = Math.ceil(w * dpr); c.height = Math.ceil(h * dpr);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const base = h * .74, n = 5 + Math.floor(r() * 3), m = 6, puffs = [];
+    for (let i = 0; i < n; i++) { const f = (i + .5) / n, rad = h * (.18 + .22 * Math.sin(Math.PI * f) + r() * .06); puffs.push([w * (.14 + .72 * f), base - rad * .5, rad]); }
+    for (let i = 0; i < m; i++) puffs.push([w * (.13 + .74 * i / (m - 1)), base, h * (.12 + r() * .04)]);
+    const pass = (col, grow, dy) => { g.fillStyle = col; for (const [x, y, rad] of puffs) { g.beginPath(); g.arc(x, y + dy, Math.max(1, rad + grow), 0, TAU); g.fill(); } };
+    pass(cols[2], 2.5, 0); pass(cols[1], 0, 0); pass(cols[0], -h * .045, -h * .07);
+    return { c, w, h };
+  }
+  // ----- the background: sky, sun or moon, far islands, water and the rock pillars, drawn once per size and map -----
+  function background(W, H, dpr, z, L) {
+    const c = document.createElement('canvas'); c.width = Math.ceil(W * dpr); c.height = Math.ceil(H * dpr);
+    const g = c.getContext('2d'); g.scale(dpr, dpr);
+    const M = MAP[z], r = mulberry32(z === 'morning' ? 51 : z === 'afternoon' ? 52 : 53), u = L.u, wy = L.waterY;
+    const sky = g.createLinearGradient(0, 0, 0, wy); M.sky.forEach(([o, col]) => sky.addColorStop(o, col)); g.fillStyle = sky; g.fillRect(0, 0, W, wy + 2);
+    const circ = (x, y, rad, col) => { g.fillStyle = col; g.beginPath(); g.arc(x, y, rad, 0, TAU); g.fill(); };
+    if (z === 'morning') {
+      // A dark red sun with a blazing white rim.
+      const sx = W * (W > 900 ? .8 : .7), sy = H * .2, sr = Math.min(W, H) * .13;
+      const glo = g.createRadialGradient(sx, sy, sr * .8, sx, sy, sr * 2.3); glo.addColorStop(0, 'rgba(255,214,224,.75)'); glo.addColorStop(1, 'rgba(255,214,224,0)'); g.fillStyle = glo; g.fillRect(sx - sr * 2.4, sy - sr * 2.4, sr * 4.8, sr * 4.8);
+      circ(sx, sy, sr * 1.07, '#fff3f6');
+      const dg = g.createRadialGradient(sx - sr * .2, sy - sr * .2, sr * .1, sx, sy, sr); dg.addColorStop(0, '#c42652'); dg.addColorStop(1, '#951640'); circ(sx, sy, sr, dg);
+      // Red mesas with holes worn through them, rising out of the haze, and boulders floating over them.
+      const mesa = (x, w, h, col, edge, holes) => {
+        const m = document.createElement('canvas'); m.width = Math.ceil(w * dpr) + 4; m.height = Math.ceil(h * dpr) + 4; const q = m.getContext('2d'); q.scale(dpr, dpr);
+        q.beginPath(); q.moveTo(0, h); q.lineTo(w * .08, h * .3); q.quadraticCurveTo(w * .14, h * .02, w * .36, h * .06); q.quadraticCurveTo(w * .5, h * .14, w * .62, h * .04);
+        q.quadraticCurveTo(w * .86, 0, w * .9, h * .36); q.lineTo(w, h); q.closePath(); q.fillStyle = col; q.fill(); q.strokeStyle = edge; q.lineWidth = 2.5; q.stroke();
+        q.globalCompositeOperation = 'destination-out'; for (const [hx_, hy, hr] of holes) { q.beginPath(); q.arc(w * hx_, h * hy, w * hr, 0, TAU); q.fill(); }
+        q.globalCompositeOperation = 'source-over'; q.strokeStyle = edge; q.lineWidth = 2; for (const [hx_, hy, hr] of holes) { q.beginPath(); q.arc(w * hx_, h * hy, w * hr, 0, TAU); q.stroke(); }
+        g.drawImage(m, x, wy - h, m.width / dpr, m.height / dpr); };
+      mesa(-W * .04, W * .2, H * .42, '#a8345a', '#6e1a3c', [[.3, .34, .1], [.66, .5, .07]]);
+      mesa(W * .26, W * .14, H * .3, '#bd4664', '#80244a', [[.5, .4, .12]]);
+      mesa(W * .62, W * .16, H * .34, '#bd4664', '#80244a', [[.4, .3, .09], [.7, .6, .06]]);
+      mesa(W * .84, W * .22, H * .46, '#a8345a', '#6e1a3c', [[.56, .3, .11], [.3, .62, .06]]);
+      for (const [bx, by, br] of [[.14, .52, .028], [.4, .44, .02], [.73, .5, .024], [.92, .3, .03]]) { const x = W * bx, y = H * by, rad = Math.min(W, H) * br;
+        circ(x, y, rad + 2, '#6e1a3c'); circ(x, y, rad, '#b03c5e'); circ(x - rad * .25, y - rad * .3, rad * .35, '#c95a76'); circ(x + rad * .3, y + rad * .2, rad * .22, '#7a1f42'); }
+    }
+    if (z === 'night') {
+      for (let i = 0; i < 90; i++) { const x = r() * W, y = r() * wy * .7, s = r() < .15 ? 1.6 : .9; g.fillStyle = `rgba(255,255,255,${.4 + r() * .5})`; g.fillRect(x, y, s, s); }
+      // A crescent moon.
+      const mx = W * .16, my = H * .17, mr = Math.min(W, H) * .085;
+      const mg = g.createRadialGradient(mx, my, mr * .8, mx, my, mr * 2.2); mg.addColorStop(0, 'rgba(255,244,200,.35)'); mg.addColorStop(1, 'rgba(255,244,200,0)'); g.fillStyle = mg; g.fillRect(mx - mr * 2.3, my - mr * 2.3, mr * 4.6, mr * 4.6);
+      const m = document.createElement('canvas'); m.width = m.height = Math.ceil(mr * 2.2 * dpr); const q = m.getContext('2d'); q.scale(dpr, dpr);
+      q.fillStyle = '#fbf1c2'; q.beginPath(); q.arc(mr * 1.1, mr * 1.1, mr, 0, TAU); q.fill(); q.globalCompositeOperation = 'destination-out'; q.beginPath(); q.arc(mr * 1.55, mr * .8, mr * .86, 0, TAU); q.fill();
+      g.drawImage(m, mx - mr * 1.1, my - mr * 1.1, mr * 2.2, mr * 2.2);
+      // Jagged spires, far then near.
+      const spires = (col, rim, base, hgt, n, seed) => { const q2 = mulberry32(seed); g.fillStyle = col; g.strokeStyle = rim; g.lineWidth = 2;
+        for (let i = 0; i < n; i++) { const x = (i + q2() * .6) / n * W * 1.1 - W * .05, w = W / n * (.7 + q2() * .5), h = hgt * (.5 + q2() * .6);
+          g.beginPath(); g.moveTo(x - w / 2, base); g.lineTo(x - w * .18, base - h * .55); g.lineTo(x - w * .06, base - h); g.lineTo(x + w * .1, base - h * .7); g.lineTo(x + w * .22, base - h * .82); g.lineTo(x + w / 2, base); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(x - w * .18, base - h * .55); g.lineTo(x - w * .06, base - h); g.lineTo(x + w * .1, base - h * .7); g.stroke(); } };
+      spires('#40327f', '#6f5fc0', wy, H * .36, 9, 7); spires('#2e2468', '#5a4aaa', wy, H * .26, 7, 8);
+    }
+    if (z === 'afternoon') {
+      // Soft far hills, then lush green islands at both sides.
+      g.fillStyle = '#b2c6f3'; g.beginPath(); g.moveTo(0, wy); for (let x = 0; x <= W; x += W / 24) g.lineTo(x, wy - H * (.05 + .035 * Math.sin(x / W * 9) + .02 * Math.sin(x / W * 23))); g.lineTo(W, wy); g.fill();
+      const isle = (cx, top, w, flip) => {
+        const h = wy - top, rk = g.createLinearGradient(0, top, 0, wy); rk.addColorStop(0, '#a99dd8'); rk.addColorStop(1, '#7f71b8');
+        g.beginPath(); g.moveTo(cx - w * .42, wy); g.lineTo(cx - w * .4, top + h * .3); g.quadraticCurveTo(cx - w * .2, top + h * .08, cx, top + h * .12); g.quadraticCurveTo(cx + w * .25, top + h * .02, cx + w * .38, top + h * .28); g.lineTo(cx + w * .44, wy); g.closePath();
+        g.fillStyle = rk; g.fill(); g.strokeStyle = '#3b2f6e'; g.lineWidth = 2.5; g.stroke();
+        g.strokeStyle = '#6a5ca8'; g.lineWidth = 2; for (let k = 0; k < 4; k++) { g.beginPath(); const x = cx - w * .3 + k * w * .18; g.moveTo(x, top + h * (.4 + k % 2 * .15)); g.lineTo(x + w * .05, top + h * (.6 + k % 2 * .1)); g.stroke(); }
+        // The canopy: outline pass, leaf pass, light pass.
+        const q = mulberry32(Math.round(cx)), blobs = [];
+        for (let k = 0; k < 9; k++) { const f = k / 8, x = cx - w * .48 + f * w * .96, y = top + h * (.08 + .1 * Math.sin(f * Math.PI * 2 + (flip ? 2 : 0))) + q() * h * .06, rad = w * (.09 + q() * .07); blobs.push([x, y, rad]); }
+        for (let k = 0; k < 4; k++) blobs.push([cx - w * .45 + (flip ? w * .9 : 0) * (k % 2), top + h * (.3 + k * .12), w * (.07 + q() * .03)]);
+        for (const [x, y, rad] of blobs) circ(x, y, rad + 2.5, '#2b5e34');
+        for (const [x, y, rad] of blobs) circ(x, y, rad, '#4fae4e');
+        for (const [x, y, rad] of blobs) circ(x - rad * .2, y - rad * .25, rad * .68, '#7fd462');
+        for (const [x, y, rad] of blobs) circ(x - rad * .35, y - rad * .42, rad * .3, '#b4ef84');
+      };
+      isle(W * .02, H * .4, W * .22, false); isle(W * .98, H * .36, W * .24, true);
+      isle(W * .3, H * .6, W * .1, true); isle(W * .7, H * .58, W * .11, false);
+    }
+    // The water.
+    const wg = g.createLinearGradient(0, wy, 0, H); wg.addColorStop(0, M.water[0]); wg.addColorStop(1, M.water[1]); g.fillStyle = wg; g.fillRect(0, wy, W, H - wy);
+    g.fillStyle = rgba('#ffffff', z === 'night' ? .25 : .55); g.fillRect(0, wy, W, 2);
+    // A rock pillar under each tower, capped with grass.
+    for (const T of L.towers) pillar(g, T.x, L.baseY, wy, u, M, mulberry32(T.x | 0));
+    g.fillStyle = rgba(M.water[0], .55); g.fillRect(0, wy, W, u * .6);
+    g.fillStyle = rgba('#ffffff', z === 'night' ? .25 : .55); g.fillRect(0, wy, W, 2);
+    return c;
+  }
+  function pillar(g, cx, top, wy, u, M, r) {
+    const w = u * 4.9, lw = Math.max(2, u * .09), bot = wy + u * .5, y0 = top + u * .2, L = [], Rt = [], steps = 6;
+    for (let k = 0; k <= steps; k++) { const f = k / steps, y = y0 + (bot - y0) * f, hw = w / 2 * (1 - f * .32), j = k && k < steps ? u * .28 : 0;
+      L.push([cx - hw + r() * j, y]); Rt.push([cx + hw - r() * j, y]); }
+    const path = () => { g.beginPath(); L.forEach(([x, y], k) => k ? g.lineTo(x, y) : g.moveTo(x, y)); for (let k = Rt.length - 1; k >= 0; k--) g.lineTo(Rt[k][0], Rt[k][1]); g.closePath(); };
+    path(); g.fillStyle = M.stone[1]; g.fill();
+    g.save(); path(); g.clip();
+    for (let y = y0; y < bot;) { const h = u * (.72 + r() * .36); let x = cx - w / 2 - r() * u * .6;
+      while (x < cx + w / 2) { const bw = u * (1.1 + r() * 1.3);
+        g.fillStyle = M.stone[0]; g.beginPath(); rrect(g, x + lw * .5, y + lw * .5, bw - lw, h - lw, u * .34); g.fill(); g.strokeStyle = OUT; g.lineWidth = lw * .8; g.stroke();
+        g.fillStyle = M.stone[2]; g.fillRect(x + u * .26, y + u * .15, Math.max(0, bw - u * .7), Math.max(1.5, u * .08));
+        if (r() < .3) { g.fillStyle = M.stone[1]; g.beginPath(); g.arc(x + bw * .6, y + h * .55, u * .07, 0, TAU); g.fill(); }
+        x += bw; }
+      y += h; }
+    const sh = g.createLinearGradient(cx - w * .1, 0, cx + w / 2, 0); sh.addColorStop(0, 'rgba(20,10,40,0)'); sh.addColorStop(.35, 'rgba(20,10,40,.26)'); sh.addColorStop(1, 'rgba(20,10,40,.34)');
+    g.fillStyle = sh; g.fillRect(cx - w * .1, y0, w, bot - y0);
+    g.restore();
+    path(); g.strokeStyle = OUT; g.lineWidth = lw * 1.3; g.lineJoin = 'round'; g.stroke();
+    // The grass cap, with drips over the edge and a vine or two.
+    const gy = top - u * .05, gw = w * 1.04;
+    g.fillStyle = M.grass[0]; g.strokeStyle = OUT; g.lineWidth = lw; g.beginPath(); g.moveTo(cx - gw * .52, gy + u * .12); g.quadraticCurveTo(cx, gy - u * .3, cx + gw * .52, gy + u * .12);
+    g.lineTo(cx + gw * .5, gy + u * .5); g.quadraticCurveTo(cx + gw * .42, gy + u * .9, cx + gw * .33, gy + u * .55); g.quadraticCurveTo(cx + gw * .16, gy + u * .78, cx + gw * .02, gy + u * .55);
+    g.quadraticCurveTo(cx - gw * .14, gy + u * 1.05, cx - gw * .26, gy + u * .55); g.quadraticCurveTo(cx - gw * .4, gy + u * .78, cx - gw * .5, gy + u * .5); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = M.grass[1]; g.fillRect(cx - gw * .46, gy + u * .32, gw * .92, Math.max(1.5, u * .08));
+    g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(cx - gw * .36, gy - u * .04, gw * .5, Math.max(1.5, u * .07));
+    g.strokeStyle = M.grass[1]; g.lineWidth = Math.max(1.5, u * .09); g.lineCap = 'round';
+    for (const f of [-.47, .44]) { g.beginPath(); g.moveTo(cx + gw * f, gy + u * .5); g.quadraticCurveTo(cx + gw * f * 1.04, gy + u * 1.3, cx + gw * f * .96, gy + u * 2.2); g.stroke();
+      g.fillStyle = M.grass[0]; g.beginPath(); g.ellipse(cx + gw * f * 1.02, gy + u * 1.4, u * .16, u * .09, f > 0 ? .6 : -.6, 0, TAU); g.fill(); }
+  }
+  // ----- a world per canvas -----
+  const COLS = 6;   // columns -1..4 around the 4-wide pillar top
+  function layout(W, H) {
+    const u = Math.max(13, Math.min(28, Math.round(H * .03))), waterY = Math.round(H * .86), baseY = waterY - Math.round(u * 2.6);
+    const n = W >= 1100 ? 4 : W >= 720 ? 3 : 2, fx = n === 4 ? [.05, .31, .69, .95] : n === 3 ? [.1, .5, .9] : [.24, .76];
+    return { u, waterY, baseY, towers: fx.map((f, i) => ({ i, x: Math.round(Math.min(W - 2.6 * u, Math.max(2.6 * u, f * W))) })) };
+  }
+  const WIZ = [{ hat: '#7448e0', robe: '#5534b0', trim: '#ffd23f' }, { hat: '#2fa85a', robe: '#1f7a46', trim: '#ffe48a' },
+    { hat: '#e0453a', robe: '#a82a3a', trim: '#ffd23f' }, { hat: '#3a7ae0', robe: '#2a50a8', trim: '#7ff0ff' }];
+  function makeWorld(W, H) {
+    const L = layout(W, H), w = { W, H, L, clock: 0, debris: [], drops: [], rips: [], bolts: [], clouds: [] };
+    w.towers = L.towers.map(({ i, x }) => { const T = { i, x, pieces: [], heights: Array(COLS).fill(0), state: 'build', ang: 0, av: 0, dir: 1, limit: 7 + (R() < .5 ? 1 : 0), fall: null, slide: null,
+      next: '', mossUntil: 0, mossN: 0, hyperUntil: 0, dropAt: rr(.4, 2.5), castAt: rr(5, 14) + i * 3, resetAt: 0, ph: R() * 6,
+      wiz: { x, y: 0, ph: R() * 6, col: WIZ[i % WIZ.length], sadUntil: 0, castUntil: 0, wheel: null } };
+      // Start part-built, so a still frame (or calm mode) shows towers.
+      const goal = Math.floor(rr(2, T.limit - 1)); for (let k = 0; k < 12 && top(T) < goal; k++) { const p = plan(T, false); if (p) place(T, p); }
+      T.wiz.y = wizY(w, T); return T; });
+    for (let k = 0; k < 5; k++) w.clouds.push({ fx: R(), fy: rr(.06, .34), w: rr(.12, .22), sp: rr(5, 12), seed: 300 + k });
+    return w;
+  }
+  const top = T => Math.max(...T.heights);
+  // Where a piece goes: try every turn and spot, prefer low and tidy, with some wizardly randomness.
+  function plan(T, giant, kind) {
+    let best = null;
+    const turns = TURNS[Math.floor(R() * TURNS.length)], s = giant ? 2 : 1;
+    for (const cells of turns) {
+      const wd = (Math.max(...cells.map(c => c[0])) + 1) * s; if (wd > COLS) continue;
+      for (let ox = 0; ox + wd <= COLS; ox++) {
+        let y0 = 0;
+        for (const [cx, cy] of cells) for (let a = 0; a < s; a++) y0 = Math.max(y0, T.heights[ox + cx * s + a] - cy * s);
+        const cols = cells.flatMap(([cx]) => Array.from({ length: s }, (_, a) => ox + cx * s + a)), onTop = cols.filter(c => c >= 1 && c <= 4).length;
+        if (!onTop) continue;
+        const hTop = y0 + (Math.max(...cells.map(c => c[1])) + 1) * s, hang = cols.length - onTop;
+        const sc = hTop + hang * .6 + R() * 2.4;
+        if (!best || sc < best.sc) best = { sc, cells, ox, y0, s, kind: kind || KINDS[Math.floor(R() * KINDS.length)], v: Math.floor(R() * 5) };
+      }
+    }
+    return best;
+  }
+  function place(T, p) {
+    T.pieces.push(p);
+    for (const [cx, cy] of p.cells) for (let a = 0; a < p.s; a++) { const col = p.ox + cx * p.s + a; T.heights[col] = Math.max(T.heights[col], p.y0 + (cy + 1) * p.s); }
+  }
+  function reheights(T) { T.heights.fill(0); const ps = T.pieces; T.pieces = []; for (const p of ps) place(T, p); }
+  const wizY = (w, T) => Math.max(w.H * .12, w.L.baseY - (Math.max(top(T), 2) + (T.next === 'giant' ? 8.4 : 4.6)) * w.L.u);
+  // Block centre in the tower's frame (origin at the middle of the pillar top, y up).
+  const local = (w, p, cx, cy) => { const u = w.L.u; return [(p.ox + cx * p.s - 3 + p.s / 2) * u, (p.y0 + cy * p.s + p.s / 2) * u]; };
+  const world = (w, T, lx, ly) => { const c = Math.cos(T.ang), s = Math.sin(T.ang); return [T.x + lx * c + ly * s, w.L.baseY - (ly * c - lx * s)]; };
+  // A piece leaves the tower and becomes loose blocks that tumble into the water.
+  function shed(w, T, p, kick) {
+    for (const [cx, cy] of p.cells) { const [lx, ly] = local(w, p, cx, cy), [x, y] = world(w, T, lx, ly);
+      w.debris.push({ x, y, vx: kick.vx + rr(-1, 1) * w.L.u * 1.6, vy: kick.vy - rr(0, 1) * w.L.u * 2, a: T.ang, va: rr(-4, 4), kind: p.kind, v: p.v, s: p.s, splashed: false, sink: 0 }); }
+  }
+  const POWERS = ['giant', 'glass', 'rot', 'hyper', 'moss'], PCOL = { giant: '#ffd34d', glass: '#bff4ff', rot: '#c25a4e', hyper: '#ffe45a', moss: '#7fd85a' };
+  const PNAME = { giant: 'GIANT!', glass: 'GLASS!', rot: 'ROT!', hyper: 'HYPER!', moss: 'MOSS!' };
+  // Where each power sits on the wheel's twelve slices.
+  const SLICE = { 1: 'giant', 3: 'glass', 6: 'rot', 8: 'hyper', 10: 'moss' }, SLICE_OF = Object.fromEntries(Object.entries(SLICE).map(([k, v]) => [v, +k]));
+  function step(w, dt) {
+    if (!dt) return;
+    w.clock += dt; const t = w.clock, L = w.L, u = L.u, G = u * 30;
+    for (const T of w.towers) {
+      const wz = T.wiz, hyper = T.hyperUntil > t;
+      // The wheel: pop in, spin onto a power, show its name, send it off.
+      if (wz.wheel) { const e = t - wz.wheel.t0;
+        if (e > 2.05 && !wz.wheel.sent) { wz.wheel.sent = true; const tgt = w.towers[wz.wheel.target];
+          w.bolts.push({ from: T.i, to: tgt.i, t0: t, kind: wz.wheel.power }); }
+        if (e > 2.65 && !wz.wheel.done) { wz.wheel.done = true; apply(w, T, w.towers[wz.wheel.target], wz.wheel.power); }
+        if (e > 3.1) wz.wheel = null; }
+      else if (T.state === 'build' && t >= T.castAt && w.towers.length > 1) {
+        const power = POWERS[Math.floor(R() * POWERS.length)], others = w.towers.filter(o => o !== T), target = power === 'moss' ? T.i : others[Math.floor(R() * others.length)].i;
+        const slice = SLICE_OF[power], a0 = R() * TAU, a1 = a0 + TAU * 3 + ((-(slice * Math.PI / 6 + Math.PI / 12) - a0) % TAU + TAU) % TAU;
+        wz.wheel = { t0: t, power, target, a0, a1 }; wz.castUntil = t + 2.4; T.castAt = t + rr(13, 24);
+      }
+      if (T.state === 'build') {
+        // Drop the next piece from the wand.
+        if (!T.fall && !T.slide && t >= T.dropAt) {
+          const giant = T.next === 'giant', glass = T.next === 'glass', p = plan(T, giant, glass ? 'glass' : T.mossN > 0 ? 'moss' : '');
+          T.next = ''; if (T.mossN > 0 && !glass) T.mossN--;
+          if (p) { const ph = (Math.max(...p.cells.map(c => c[1])) + 1) * p.s;
+            T.fall = { p, x0: wz.x - T.x, y: Math.max(0, (L.baseY - wz.y) / u - p.y0 - ph), vy: 0, xt: 0 }; }
+          T.dropAt = t + (hyper ? rr(.7, 1.2) : rr(2, 3.4));
+        }
+        if (T.fall) { const f = T.fall; f.vy += (hyper ? 2.4 : 1) * 30 * dt; f.y -= f.vy * dt; f.xt = Math.min(1, f.xt + dt * 3);
+          if (f.y <= 0) { T.fall = null;
+            if (f.p.kind === 'glass') T.slide = { p: f.p, t0: t, dir: f.p.ox + 1 >= 3 ? 1 : -1 };
+            else { place(T, f.p); f.p.land = t; if (top(T) >= T.limit) { T.state = 'tip'; T.dir = Math.sign(com(T)) || (R() < .5 ? -1 : 1); T.av = T.ang * 2; } } } }
+        // Glass slides off the edge and into the water.
+        if (T.slide && t - T.slide.t0 > .55) { const sl = T.slide, kick = { vx: sl.dir * u * 5, vy: -u * 2 }; T.slide = null;
+          const p = { ...sl.p, ox: sl.p.ox + sl.dir * 2 }; shed(w, T, p, kick); }
+        const calmT = T.mossUntil > t ? .3 : 1, h = top(T) / 8;
+        const want = (Math.sin(t * 1.7 + T.ph) * .032 + Math.sin(t * .63 + T.ph * 2) * .018) * h * calmT + com(T) * .03 * h;
+        T.ang += (want - T.ang) * Math.min(1, dt * 4);
+      } else if (T.state === 'tip') {
+        T.av += T.dir * (1.1 + Math.abs(T.ang) * 7) * dt; T.ang += T.av * dt;
+        if (Math.abs(T.ang) > .62) {
+          for (const p of T.pieces) { const [lx, ly] = local(w, p, 0, 0); shed(w, T, p, { vx: T.av * ly * .8, vy: -T.av * lx * .3 - u }); }
+          T.pieces = []; T.heights.fill(0); T.state = 'gone'; T.resetAt = t + 2.8; wz.sadUntil = t + 2.4;
+        }
+      } else if (T.state === 'gone' && t >= T.resetAt) { T.state = 'build'; T.ang = 0; T.av = 0; T.limit = 7 + (R() < .5 ? 1 : 0); T.dropAt = t + .6; }
+      // The wizard floats over the tower, following the piece it's about to drop.
+      const ty = wizY(w, T), tx = T.x + (T.fall ? 0 : Math.sin(t * .4 + T.ph) * u * .5);
+      wz.y += (ty - wz.y) * Math.min(1, dt * 1.6); wz.x += (tx - wz.x) * Math.min(1, dt * 1.2);
+    }
+    // Loose blocks: fall, splash, sink.
+    for (const d of w.debris) {
+      if (!d.splashed) { d.vy += G * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.a += d.va * dt;
+        if (d.y > L.waterY - u * .2) { d.splashed = true; d.vy = u * 1.4; d.vx *= .2; d.va *= .2; w.rips.push({ x: d.x, t0: t });
+          for (let k = 0; k < 7; k++) w.drops.push({ x: d.x, y: L.waterY, vx: rr(-1, 1) * u * 3, vy: -rr(2, 6) * u, life: 0 }); } }
+      else { d.sink += dt; d.y += d.vy * dt; d.x += d.vx * dt; d.a += d.va * dt; }
+    }
+    w.debris = w.debris.filter(d => d.sink < 1.4 && d.y < w.H + u * 4);
+    for (const p of w.drops) { p.vy += G * .8 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.life += dt; }
+    w.drops = w.drops.filter(p => p.y < L.waterY + 2 || p.life < .15);
+    w.rips = w.rips.filter(r => t - r.t0 < 1.4);
+    w.bolts = w.bolts.filter(b => t - b.t0 < .7);
+    for (const c of w.clouds) c.fx = (c.fx + c.sp * dt / w.W + 1.4) % 1.4 - .2;
+  }
+  // How far the weight sits from the middle of the pillar, from -1 (left) to 1 (right).
+  function com(T) { let s = 0, n = 0; for (const p of T.pieces) for (const [cx] of p.cells) { const x = p.ox + cx * p.s + p.s / 2 - 3, m = p.s * p.s; s += x * m; n += m; } return n ? Math.max(-1, Math.min(1, s / n / 2.5)) : 0; }
+  function apply(w, from, to, power) {
+    const t = w.clock;
+    if (power === 'giant' || power === 'glass') to.next = power;
+    if (power === 'hyper') to.hyperUntil = t + 8;
+    if (power === 'moss') { to.mossUntil = t + 10; to.mossN = 1; const p = to.pieces[to.pieces.length - 1]; if (p && p.kind !== 'glass') p.kind = 'moss'; }
+    if (power === 'rot' && to.state === 'build' && to.pieces.length) { const p = to.pieces.pop(); p.kind = 'rot'; reheights(to); shed(w, to, p, { vx: 0, vy: -w.L.u }); }
+  }
+  // ----- drawing -----
+  function drawWizard(g, w, T, t, M, dpr) {
+    const wz = T.wiz, u = w.L.u, s = u * 1.05, sad = wz.sadUntil > t, x = wz.x + (sad ? Math.sin(t * 38) * s * .05 : 0), y = wz.y + Math.sin(t * 1.6 + wz.ph) * s * .1, C = wz.col, lw = Math.max(1.6, s * .08);
+    // The cloud seat.
+    const cs = w.wcloud || (w.wcloud = {}); const key = M.wcloud.join() + dpr + u; if (!cs[key]) cs[key] = cloudSprite(s * 3.2, M.wcloud, dpr, 91);
+    const cl = cs[key]; g.drawImage(cl.c, x - cl.w / 2, y - cl.h * .62, cl.w, cl.h);
+    g.lineWidth = lw; g.strokeStyle = OUT; g.lineJoin = 'round'; g.lineCap = 'round';
+    // Robe.
+    g.fillStyle = C.robe; g.beginPath(); g.moveTo(x - s * .62, y - s * .15); g.quadraticCurveTo(x - s * .5, y - s * 1.2, x, y - s * 1.32); g.quadraticCurveTo(x + s * .5, y - s * 1.2, x + s * .62, y - s * .15); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = C.trim; g.beginPath(); g.arc(x - s * .2, y - s * .62, s * .07, 0, TAU); g.arc(x + s * .18, y - s * .4, s * .055, 0, TAU); g.fill();
+    // Wand arm, raised while casting.
+    const cast = wz.castUntil > t || (T.fall && T.fall.xt < 1), hx = x + s * .5, hy = y - s * .85, wa = cast ? -1.15 : -.55 + Math.sin(t * 2 + wz.ph) * .08;
+    const tx = hx + Math.cos(wa) * s * .9, ty = hy + Math.sin(wa) * s * .9;
+    g.strokeStyle = '#6b3f1e'; g.lineWidth = s * .12; g.beginPath(); g.moveTo(hx, hy); g.lineTo(tx, ty); g.stroke();
+    g.fillStyle = C.robe; g.strokeStyle = OUT; g.lineWidth = lw; g.beginPath(); g.arc(hx, hy, s * .16, 0, TAU); g.fill(); g.stroke();
+    const glow = g.createRadialGradient(tx, ty, 0, tx, ty, s * (cast ? .7 : .4)); glow.addColorStop(0, 'rgba(255,246,168,.95)'); glow.addColorStop(1, 'rgba(255,246,168,0)');
+    g.fillStyle = glow; g.fillRect(tx - s, ty - s, s * 2, s * 2); g.fillStyle = '#fff8c8'; g.beginPath(); g.arc(tx, ty, s * .1, 0, TAU); g.fill();
+    // Head and beard.
+    const fy = y - s * 1.58;
+    g.fillStyle = '#ffd9b8'; g.strokeStyle = OUT; g.beginPath(); g.arc(x, fy, s * .4, 0, TAU); g.fill(); g.stroke();
+    g.fillStyle = '#f6f4ff'; g.beginPath(); g.moveTo(x - s * .4, fy + s * .02); g.quadraticCurveTo(x - s * .34, fy + s * .62, x + s * .02, fy + s * .78); g.quadraticCurveTo(x + s * .36, fy + s * .6, x + s * .4, fy + s * .02);
+    g.quadraticCurveTo(x, fy + s * .22, x - s * .4, fy + s * .02); g.fill(); g.stroke();
+    g.fillStyle = '#ff9f9f'; g.beginPath(); g.arc(x, fy + s * .1, s * .08, 0, TAU); g.fill();
+    g.fillStyle = OUT; g.strokeStyle = OUT;
+    if (sad) { g.lineWidth = lw * .8; for (const d of [-1, 1]) { g.beginPath(); g.moveTo(x + d * s * .2 - s * .06, fy - s * .1); g.lineTo(x + d * s * .2 + s * .06, fy - s * .04); g.stroke(); } }
+    else for (const d of [-1, 1]) { g.beginPath(); g.arc(x + d * s * .16, fy - s * .06, s * .055, 0, TAU); g.fill(); }
+    // Hat: brim, a curled cone, a band and a star.
+    const by = fy - s * .32; g.lineWidth = lw;
+    g.fillStyle = C.hat; g.beginPath(); g.moveTo(x - s * .38, by); g.quadraticCurveTo(x - s * .24, by - s * .7, x + s * .1, by - s * 1.12); g.quadraticCurveTo(x + s * .32, by - s * 1.3, x + s * .55, by - s * 1.02);
+    g.quadraticCurveTo(x + s * .26, by - s * .92, x + s * .22, by - s * .6); g.lineTo(x + s * .38, by); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(x, by, s * .66, s * .15, 0, 0, TAU); g.fill(); g.stroke();
+    g.strokeStyle = C.trim; g.lineWidth = s * .1; g.beginPath(); g.moveTo(x - s * .33, by - s * .14); g.quadraticCurveTo(x, by - s * .22, x + s * .34, by - s * .14); g.stroke();
+    star(g, x + s * .02, by - s * .5, s * .13, C.trim);
+  }
+  function star(g, x, y, r, col) { g.fillStyle = col; g.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, q = k % 2 ? r * .45 : r; g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); g.fill(); }
+  // The Chaos Carnage wheel, as on the mode's card.
+  function drawWheel(g, x, y, Rr, ang, glowOn) {
+    const lw = Math.max(1.5, Rr * .07);
+    g.fillStyle = '#ffc94a'; g.strokeStyle = OUT; g.lineWidth = lw * 1.3; g.beginPath(); g.arc(x, y, Rr, 0, TAU); g.fill(); g.stroke();
+    for (let k = 0; k < 12; k++) { const a = k * Math.PI / 6 + Math.PI / 12; g.fillStyle = (k + Math.floor(performance.now() / 180)) % 2 ? '#fff6c8' : '#ff8a3d'; g.beginPath(); g.arc(x + Math.cos(a) * Rr * .9, y + Math.sin(a) * Rr * .9, Rr * .06, 0, TAU); g.fill(); }
+    g.fillStyle = '#3a0d26'; g.beginPath(); g.arc(x, y, Rr * .8, 0, TAU); g.fill();
+    const base = ['#ff4f9a', '#b8286c', '#ff8cc0'];
+    for (let k = 0; k < 12; k++) { const a0 = ang + k * Math.PI / 6 - Math.PI / 2, a1 = a0 + Math.PI / 6, P = SLICE[k];
+      g.fillStyle = P ? PCOL[P] : base[k % 3]; g.beginPath(); g.moveTo(x, y); g.arc(x, y, Rr * .76, a0, a1); g.closePath(); g.fill();
+      g.strokeStyle = '#ffd34d'; g.lineWidth = Math.max(1, Rr * .025); g.stroke();
+      if (P) { const am = (a0 + a1) / 2, ix = x + Math.cos(am) * Rr * .5, iy = y + Math.sin(am) * Rr * .5, q = Rr * .12; g.strokeStyle = OUT; g.lineWidth = Math.max(1, Rr * .04);
+        if (P === 'giant') { g.fillStyle = '#8e5328'; g.fillRect(ix - q, iy - q, q * 2, q * 2); g.strokeRect(ix - q, iy - q, q * 2, q * 2); }
+        if (P === 'glass') { g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(ix, iy - q * 1.2); g.lineTo(ix + q, iy); g.lineTo(ix, iy + q * 1.2); g.lineTo(ix - q, iy); g.closePath(); g.fill(); g.stroke(); }
+        if (P === 'rot') { g.fillStyle = '#5e211e'; g.beginPath(); g.arc(ix, iy, q, 0, TAU); g.fill(); }
+        if (P === 'hyper') { g.fillStyle = '#b8286c'; g.beginPath(); g.moveTo(ix + q * .3, iy - q * 1.3); g.lineTo(ix - q * .7, iy + q * .2); g.lineTo(ix, iy + q * .2); g.lineTo(ix - q * .3, iy + q * 1.3); g.lineTo(ix + q * .7, iy - q * .2); g.lineTo(ix, iy - q * .2); g.closePath(); g.fill(); }
+        if (P === 'moss') { g.fillStyle = '#2f7a3a'; g.beginPath(); g.ellipse(ix, iy, q * 1.1, q * .6, am, 0, TAU); g.fill(); } } }
+    g.strokeStyle = OUT; g.lineWidth = lw; g.beginPath(); g.arc(x, y, Rr * .76, 0, TAU); g.stroke();
+    g.fillStyle = '#ffc94a'; g.beginPath(); g.arc(x, y, Rr * .2, 0, TAU); g.fill(); g.stroke(); g.fillStyle = '#ff4f9a'; g.beginPath(); g.arc(x, y, Rr * .08, 0, TAU); g.fill();
+    // The pointer at the top.
+    g.fillStyle = '#ffd34d'; g.beginPath(); g.moveTo(x - Rr * .2, y - Rr * 1.08); g.lineTo(x + Rr * .2, y - Rr * 1.08); g.lineTo(x, y - Rr * .66); g.closePath(); g.fill(); g.stroke();
+    if (glowOn) { const gr = g.createRadialGradient(x, y, Rr * .8, x, y, Rr * 1.6); gr.addColorStop(0, 'rgba(255,211,77,.45)'); gr.addColorStop(1, 'rgba(255,211,77,0)'); g.fillStyle = gr; g.fillRect(x - Rr * 1.6, y - Rr * 1.6, Rr * 3.2, Rr * 3.2); }
+  }
+  function drawPiece(g, w, p, ox, oy, dpr, alpha = 1, squash = 0) {
+    const u = w.L.u, sz = u * p.s, img = cell(p.kind, Math.round(sz), dpr, p.v);
+    if (alpha < 1) g.globalAlpha = alpha;
+    for (const [cx, cy] of p.cells) { const [lx, ly] = local(w, p, cx, cy); g.drawImage(img, ox + lx - sz / 2, oy - ly - sz / 2 + squash, sz, sz - squash); }
+    g.globalAlpha = 1;
+  }
+  const BG = new WeakMap();
+  function render(cv, dt, now) {
+    const dpr = Math.min(2, devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+    if (!W || !H) return;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    let st = BG.get(cv);
+    if (!st || st.W !== W || st.H !== H) { st = { W, H, w: makeWorld(W, H), bg: null, z: '' }; BG.set(cv, st); }
+    const w = st.w, z = zone(), M = MAP[z], L = w.L, u = L.u;
+    if (st.z !== z || st.dpr !== dpr) { st.bg = background(W, H, dpr, z, L); st.z = z; st.dpr = dpr; st.clouds = w.clouds.map(c => cloudSprite(Math.round(W * c.w), M.cloud, dpr, c.seed)); }
+    step(w, dt);
+    const g = cv.getContext('2d'), t = w.clock;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(st.bg, 0, 0); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Clouds drifting high up (at night, dark ones).
+    w.clouds.forEach((c, k) => { const sp = st.clouds[k]; if (sp) g.drawImage(sp.c, c.fx * W, c.fy * H, sp.w, sp.h); });
+    // Morning: a light beam down onto each tower.
+    if (z === 'morning') for (const T of w.towers) { const yb = T.wiz.y - u * 3.4, gr = g.createLinearGradient(0, 0, 0, yb); gr.addColorStop(0, 'rgba(255,220,232,.5)'); gr.addColorStop(1, 'rgba(255,220,232,0)');
+      g.fillStyle = gr; for (const k of [2.6, 1.6, .8]) g.fillRect(T.wiz.x - u * k / 2, 0, u * k, yb); }
+    // The line a tower can't stay up past.
+    const ly = L.baseY - 7 * u;
+    if (M.line === 'beam') { for (const [lw, a] of [[u * .5, .16], [u * .22, .4], [u * .08, 1]]) { g.fillStyle = `rgba(255,${a === 1 ? 250 : 214},${a === 1 ? 236 : 150},${a})`; g.fillRect(0, ly - lw / 2, W, lw); } }
+    else if (M.line === 'dash') { g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = Math.max(2, u * .1); g.setLineDash([u * .5, u * .35]); g.lineDashOffset = -t * u; g.beginPath(); g.moveTo(0, ly); g.lineTo(W, ly); g.stroke(); g.setLineDash([]); }
+    else for (let x = u * .3, k = 0; x < W; x += u * .55, k++) { g.fillStyle = `hsl(${(k * 24 + t * 60) % 360} 90% 70%)`; const q = u * .14; g.beginPath(); g.moveTo(x, ly - q); g.lineTo(x + q, ly); g.lineTo(x, ly + q); g.lineTo(x - q, ly); g.closePath(); g.fill(); }
+    // Water sparkle and ripples.
+    g.strokeStyle = rgba('#ffffff', z === 'night' ? .18 : .4); g.lineWidth = Math.max(1.5, u * .07); g.lineCap = 'round';
+    for (let k = 0; k < 14; k++) { const yy = L.waterY + (k % 4 + 1) * (H - L.waterY) / 5, x = ((k * 197 + t * (12 + k % 3 * 6)) % (W + 80)) - 40, ww = u * (1 + k % 3 * .6);
+      g.beginPath(); g.moveTo(x, yy); g.lineTo(x + ww, yy); g.stroke(); }
+    for (const r of w.rips) { const k = (t - r.t0) / 1.4; g.strokeStyle = rgba('#ffffff', .7 * (1 - k)); g.lineWidth = 2; g.beginPath(); g.ellipse(r.x, L.waterY + 2, u * (.4 + k * 2.2), u * (.1 + k * .45), 0, 0, TAU); g.stroke(); }
+    // Foam at the foot of each pillar.
+    for (const T of w.towers) { const fa = z === 'night' ? .4 : .8; g.lineWidth = Math.max(2, u * .1);
+      g.strokeStyle = rgba('#ffffff', fa); g.beginPath(); g.ellipse(T.x, L.waterY + u * .2, u * (2 + Math.sin(t * 2 + T.ph) * .06), u * .34, 0, 0, Math.PI); g.stroke();
+      for (const k of [0, .5]) { const q = (t * .45 + k + T.ph) % 1; g.strokeStyle = rgba('#ffffff', fa * .6 * (1 - q)); g.beginPath(); g.ellipse(T.x, L.waterY + u * .2, u * (2.2 + q * 1.6), u * (.4 + q * .3), 0, 0, Math.PI); g.stroke(); } }
+    // Sinking blocks, under the surface.
+    for (const d of w.debris) if (d.splashed) { const sz = u * d.s, img = cell(d.kind, Math.round(sz), dpr, d.v); g.save(); g.globalAlpha = Math.max(0, .55 * (1 - d.sink / 1.4)); g.translate(d.x, d.y); g.rotate(d.a); g.drawImage(img, -sz / 2, -sz / 2, sz, sz); g.restore(); }
+    // The towers.
+    for (const T of w.towers) {
+      g.save(); g.translate(T.x, L.baseY); g.rotate(T.ang);
+      for (const p of T.pieces) { const sq = p.land && t - p.land < .18 ? Math.sin((t - p.land) / .18 * Math.PI) * u * .12 : 0; drawPiece(g, w, p, 0, 0, dpr, 1, sq); }
+      if (T.fall) { const f = T.fall, k = 1 - (1 - f.xt) ** 2; drawPiece(g, w, f.p, f.x0 * (1 - k), -f.y * u, dpr); }
+      if (T.slide) { const k = Math.min(1, (t - T.slide.t0) / .55); drawPiece(g, w, T.slide.p, T.slide.dir * k * k * u * 2, 0, dpr); }
+      g.restore();
+    }
+    // Loose blocks in the air.
+    for (const d of w.debris) if (!d.splashed) { const sz = u * d.s, img = cell(d.kind, Math.round(sz), dpr, d.v); g.save(); g.translate(d.x, d.y); g.rotate(d.a); g.drawImage(img, -sz / 2, -sz / 2, sz, sz); g.restore(); }
+    for (const p of w.drops) { g.fillStyle = rgba(z === 'night' ? '#d9ccff' : '#ffffff', .9); g.beginPath(); g.arc(p.x, p.y, Math.max(1.5, u * .09), 0, TAU); g.fill(); }
+    // Haze (morning) or mist (night) over the water line.
+    if (M.haze) { const hz = g.createLinearGradient(0, L.waterY - u * 1.4, 0, H); hz.addColorStop(0, rgba(M.haze, 0)); hz.addColorStop(.3, rgba(M.haze, z === 'night' ? .55 : .7)); hz.addColorStop(.55, rgba(M.haze, z === 'night' ? .25 : .2)); hz.addColorStop(1, rgba(M.haze, 0));
+      g.fillStyle = hz; g.fillRect(0, L.waterY - u * 1.4, W, H - L.waterY + u * 1.4); }
+    // Wizards, their wheels and the spells they send.
+    for (const T of w.towers) drawWizard(g, w, T, t, M, dpr);
+    for (const T of w.towers) { const wh = T.wiz.wheel; if (!wh) continue; const e = t - wh.t0, Rr = u * 1.25, x = T.wiz.x, y = T.wiz.y - u * 4.9;
+      const sc = e < .25 ? e / .25 : e > 2.85 ? Math.max(0, 1 - (e - 2.85) / .25) : 1, sp = Math.min(1, Math.max(0, (e - .25) / 1.6)), a = wh.a0 + (wh.a1 - wh.a0) * (1 - (1 - sp) ** 3);
+      g.save(); g.translate(x, y); g.scale(sc, sc); drawWheel(g, 0, 0, Rr, a, sp >= 1);
+      if (sp >= 1) { const k = Math.min(1, (e - 1.85) / .2), fs = Math.round(u * .95); g.font = `${fs}px 'Lilita One','Bungee',sans-serif`; g.textAlign = 'center'; g.lineJoin = 'round';
+        g.lineWidth = fs * .22; g.strokeStyle = OUT; g.fillStyle = PCOL[wh.power]; const yy = -Rr * 1.35 - k * u * .3; g.globalAlpha = k; g.strokeText(PNAME[wh.power], 0, yy); g.fillText(PNAME[wh.power], 0, yy); g.globalAlpha = 1; }
+      g.restore(); }
+    for (const b of w.bolts) { const A = w.towers[b.from].wiz, B = w.towers[b.to].wiz, k = Math.min(1, (t - b.t0) / .6), x0 = A.x, y0 = A.y - u * 4.9, x1 = B.x, y1 = B.y - u * 1.6, cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - u * 3;
+      for (let j = 0; j < 10; j++) { const q = k - j * .04; if (q < 0) continue; const x = (1 - q) ** 2 * x0 + 2 * (1 - q) * q * cx + q * q * x1, y = (1 - q) ** 2 * y0 + 2 * (1 - q) * q * cy + q * q * y1;
+        g.fillStyle = rgba(PCOL[b.kind], 1 - j * .09); g.beginPath(); g.arc(x, y, u * (.22 - j * .015), 0, TAU); g.fill(); } }
+  }
+  // ----- the loop -----
+  let raf = 0, lastF = 0, spd = 1;
+  function loop(now) {
+    raf = 0;
+    if (document.documentElement.dataset.skin !== 'tower') return;
+    raf = requestAnimationFrame(loop);
+    const calm = fxCalm();
+    if (now - lastF < (calm ? 1000 : 32)) return;
+    const dt = calm || !lastF ? 0 : Math.min(.1, (now - lastF) / 1000) * spd; lastF = now;
+    const tc = document.querySelector('#tScene .sp-cv'), gc = document.querySelector('#gScene .sp-cv');
+    if (tc && tc.offsetParent && titleShown()) render(tc, dt, now);
+    if (gc && gc.offsetParent) render(gc, dt, now);
+  }
+  return { kick() { if (!raf) { lastF = 0; raf = requestAnimationFrame(loop); } }, get zone() { return zone(); },
+    // The preview buttons (and tests) pick a map; '' goes back to the clock.
+    preview(z) { force = MAP[z] ? z : ''; this.kick(); }, set speed(v) { spd = v; } };
+})();
+/* ARTIFACT-ONLY */
+// Spellstack preview (claude.ai version only): the three buttons show the morning, afternoon or night map.
+{ const box = byId('spPrev'), mark = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === SPELL.zone)));
+  box.addEventListener('click', e => { const b = e.target.closest('button[data-z]'); if (b) { SPELL.preview(b.dataset.z); mark(); } });
+  const peek = byId('spPeek'); peek.addEventListener('click', () => { const on = document.documentElement.classList.toggle('sp-hide'); peek.setAttribute('aria-pressed', String(on)); const t = on ? 'Show menu' : 'Hide menu'; peek.lastChild.textContent = t; peek.title = t; peek.setAttribute('aria-label', t); });
+  mark(); setInterval(mark, 60000); }
+/* /ARTIFACT-ONLY */
 const SKIN_WAS = { frost: 'dive', ember: 'crt', royal: 'lantern', neon: 'arena', pocket: 'note' };
 function applySkin(id) {
   id = SKIN_WAS[id] || id;
@@ -12298,46 +12742,7 @@ function themeScene(id, where) {
     return '<i class="bl-sun"></i>' + n(5).map(() => `<i class="bl-cloud" style="top:${f1(r(4, 24))}%;width:${Math.round(r(90, 180))}px;animation-duration:${Math.round(r(90, 150))}s;animation-delay:-${Math.round(r(0, 150))}s"></i>`).join('')
       + land('l', true) + land('r', false);
   }
-  if (id === 'tower') {
-    // Stone bricks in seven glazes (face, shade, highlight), stacked in tetromino pieces that lean a little.
-    const u = 20, GL = [['#e86a5a', '#a93c31', '#ffa596'], ['#f0b33f', '#b27612', '#ffe09a'], ['#55b884', '#2c7a52', '#98e6bd'], ['#5a94e6', '#2d5fae', '#a6cbff'],
-      ['#a173e6', '#6a43b3', '#d2b6ff'], ['#45c2c4', '#21807e', '#9cefee'], ['#ee80ad', '#ad4877', '#ffbdd8']];
-    const stack = [[[0, 0], [1, 0], [2, 0], [3, 0]], [[0, 1], [1, 1], [0, 2], [1, 2]], [[2, 1], [3, 1], [3, 2], [3, 3]], [[2, 2], [2, 3], [1, 3], [1, 4]],
-      [[0, 3], [0, 4], [0, 5], [1, 5]], [[2, 4], [3, 4], [2, 5], [3, 5]], [[1, 6], [2, 6], [3, 6], [2, 7]], [[2, 8], [2, 9], [2, 10], [2, 11]]];
-    const brick = (x, y, c) => `<rect x="${x}" y="${y}" width="${u}" height="${u}" rx="3.5" fill="${c[0]}"/><path d="M${x + 3} ${y + u - 3}h${u - 6}" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"/>`
-      + `<path d="M${x + 3.5} ${y + 3.5}h${u - 9}" stroke="${c[2]}" stroke-width="2" stroke-linecap="round"/><circle cx="${f1(x + r(5, 15))}" cy="${f1(y + r(7, 13))}" r="1.3" fill="${c[1]}"/>`
-      + `<path d="M${f1(x + r(10, 16))} ${y + 6}l-2 4 3 2" fill="none" stroke="${c[1]}" stroke-width="1.1" stroke-linecap="round" opacity=".8"/><rect x="${x}" y="${y}" width="${u}" height="${u}" rx="3.5" fill="none" stroke="#1b1436" stroke-width="2.2"/>`;
-    // A little wizard of our own on top of each tower, wand up, conjuring the next piece.
-    const wizard = (robe, trim) => `<g class="tw-wiz"><path d="M-12 0L-8.5 -24Q0 -28 8.5 -24L12 0Z" fill="${robe}" stroke="#1b1436" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M-11.4 -3H11.4" stroke="${trim}" stroke-width="2.6"/><circle cx="-3" cy="-14" r="1.4" fill="${trim}"/><circle cx="4" cy="-9" r="1.1" fill="${trim}"/>
-      <circle cx="0" cy="-29" r="7" fill="#ffd9b8" stroke="#1b1436" stroke-width="2"/><path d="M-6.5 -28Q0 -12 6.5 -28Q0 -24 -6.5 -28Z" fill="#f4f2ff" stroke="#1b1436" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="-2.6" cy="-30.5" r="1.1" fill="#1b1436"/><circle cx="2.6" cy="-30.5" r="1.1" fill="#1b1436"/>
-      <ellipse cx="0" cy="-35" rx="12.5" ry="3.3" fill="${robe}" stroke="#1b1436" stroke-width="2"/><path d="M-8 -36Q-3 -50 11 -60Q4 -48 7.5 -36Z" fill="${robe}" stroke="#1b1436" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M-7.4 -39Q0 -41.2 7.2 -39" fill="none" stroke="${trim}" stroke-width="2.4"/><path d="M2.4 -49l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2-1.5-1.4 2-.3z" fill="${trim}"/>
-      <g class="tw-arm"><path d="M7 -20L17 -29" stroke="${robe}" stroke-width="5" stroke-linecap="round"/><path d="M16 -28L25 -40" stroke="#6b3f1e" stroke-width="2.6" stroke-linecap="round"/>
-      <circle class="tw-tip" cx="25.6" cy="-40.8" r="3.2" fill="#fff6a8"/></g></g>`;
-    const tower = (cls, robe, trim, cols) => { const x0 = 58, yb = 330;
-      const pcs = stack.map((cells, k) => { const pts = cells.map(([cx, cy]) => [x0 + cx * u, yb - (cy + 1) * u]), mx = pts.reduce((a, p) => a + p[0], 0) / 4 + u / 2, my = pts.reduce((a, p) => a + p[1], 0) / 4 + u / 2;
-        return `<g transform="rotate(${f1(r(-3.5, 3.5))} ${f1(mx)} ${f1(my)})">${pts.map(([x, y]) => brick(x, y, GL[cols[k % cols.length]])).join('')}</g>`; }).join('');
-      const fall = [[0, 0], [1, 0], [2, 0], [1, 1]].map(([cx, cy]) => brick(128 + cx * u, 4 + cy * u, GL[cols[3]])).join('');
-      return `<svg class="tw-tower ${cls}" width="200" height="430" viewBox="0 0 200 430">
-        <g class="tw-fall">${fall}</g><path class="tw-beam" d="M134 54Q138 70 132 84" fill="none" stroke="#fff6a8" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
-        <path d="M16 332H184L176 348L164 352L156 372L138 380L126 404L108 414L94 396L76 388L64 366L42 354Z" fill="#4b3d72" stroke="#1b1436" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M44 352L70 360L80 384M124 362L140 376M100 356L108 392" fill="none" stroke="#6b5a9c" stroke-width="2.4" stroke-linecap="round"/>
-        <path d="M70 368l-6 18 10-6zM132 384l4 18 6-14zM96 400l6 14 4-12z" fill="#7ff0ff" stroke="#1b1436" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M58 366q-3 16 4 26M150 360q4 14-2 24" fill="none" stroke="#7a5a3a" stroke-width="2" stroke-linecap="round"/>
-        ${pcs}<path d="M12 327Q100 318 188 327V336Q100 344 12 336Z" fill="#5fcf7e" stroke="#1b1436" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M30 327l3-6 2 6M160 326l3-6 3 6M120 323l2-5 2 5" fill="none" stroke="#2f8a55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <g transform="translate(108 90)">${wizard(robe, trim)}</g></svg>`; };
-    const isle = (x, y, w, sp) => `<svg class="tw-isle" style="left:${x}%;top:${y}%;--d:-${f1(r(0, 9))}s" width="${w}" height="${Math.round(w * .62)}" viewBox="0 0 100 62"><path d="M8 30H92L84 40L70 44L60 58L46 50L34 52L24 40Z" fill="#3b2f66"/><path d="M6 30Q50 25 94 30V34Q50 38 6 34Z" fill="#4f7a6e"/>${sp ? '<path d="M40 30V14L44 8L48 14V30ZM52 30V18L55 13L58 18V30Z" fill="#3b2f66"/><rect x="43" y="16" width="2" height="3" fill="#ffd98a"/>' : '<path d="M60 30l4-10 4 10z" fill="#3b2f66"/>'}</svg>`;
-    return '<i class="tw-moon"></i><i class="tw-aur a"></i><i class="tw-aur b"></i>'
-      + n(G ? 22 : 34).map(() => `<i class="tw-spark" style="left:${f1(r(0, 100))}%;top:${f1(r(2, 46))}%;animation-delay:-${f1(r(0, 2.4))}s"></i>`).join('')
-      + isle(10, 30, 90, true) + isle(84, 40, 70, false) + isle(22, 60, 54, false) + isle(76, 18, 64, true)
-      + n(G ? 3 : 5).map(() => `<i class="tw-cloud" style="--w:${Math.round(r(120, 230))}px;top:${f1(r(10, 70))}%;animation-duration:${Math.round(r(80, 130))}s;animation-delay:-${Math.round(r(0, 130))}s"></i>`).join('')
-      + n(G ? 10 : 16).map(() => `<i class="tw-mote" style="left:${f1(side())}%;animation-duration:${f1(r(7, 13))}s;animation-delay:-${f1(r(0, 13))}s"></i>`).join('')
-      + '<div class="tw-goal"></div>'
-      + tower('l', '#4a6fe0', '#ffd23f', [3, 1, 4, 2, 6, 5, 0, 6]) + tower('r', '#c0458a', '#7ff0ff', [0, 5, 1, 6, 3, 2, 4, 1]);
-  }
+  if (id === 'tower') { setTimeout(() => SPELL.kick()); return '<canvas class="sp-cv" aria-hidden="true"></canvas>'; }
   if (id === 'cosmos') {
     const ring = (front, cx, cy, rx, ry) => { let b = '';
       for (let y = -ry; y < ry; y++) { if (front ? y < 0 : y >= 0) continue; let run = null;
@@ -15106,6 +15511,6 @@ if (chal) setTimeout(chalBoot, 400);
 
 /* Test hook for automated checks. Only on this computer (localhost or a file), never on the website or claude.ai,
    where it would let anyone set their level, score or saved data from the console. */
-if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, DIVE, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList };
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, spell: SPELL, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, DIVE, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList };
 })();
 </script>
