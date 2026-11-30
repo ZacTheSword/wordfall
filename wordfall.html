@@ -1833,27 +1833,27 @@ html:not(.ingame) #app{content-visibility:hidden}
 .hb-pill i{font-style:normal}
 .hb-pill .hb-x{color:var(--muted);font-weight:600}
 .hb-pill b{font-variant-numeric:tabular-nums}
-/* The scene toggle, for themes whose scene has parts (Blocklands' realms, Deep Dive's depths, Spellstack's hours): just the
-   rotate button while the theme rotates (or follows the clock); clicking it opens numbered buttons, one per part, with the
-   first held. Clicking it again folds them away and goes back to rotating. */
-.scn{display:none;align-items:center;gap:2px;height:38px;padding:0 4px;flex:none;border-radius:999px;background:var(--well);border:1px solid var(--line2)}
+/* The scene toggle, for themes whose scene has parts (Blocklands' realms, Deep Dive's depths, Spellstack's hours). Closed,
+   it is one plain button: the arrows while the theme rotates (or follows the clock), or the number of the part it holds.
+   Clicking that opens the arrows, every number and the eye (Hide menu); picking a number, or the arrows, closes it again.
+   Buttons slide in and out, so the pill grows and shrinks smoothly. */
+.scn{display:none;align-items:center;height:38px;padding:0 3px;flex:none;border-radius:999px;background:var(--well);border:1px solid var(--line2)}
 .scn-row{display:none}
 :root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .scn{display:flex}
 :root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .scn-row{display:contents}
-.scn-set{display:none}
+.scn-set{display:none}.scn-nums{display:contents}
 [data-skin="blocks"] .scn-set[data-for="blocks"],[data-skin="dive"] .scn-set[data-for="dive"],[data-skin="tower"] .scn-set[data-for="tower"]{display:contents}
-.scn button{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:none;color:var(--fg);font:700 14px/1 var(--f-ui);font-variant-numeric:tabular-nums;cursor:pointer}
-.scn button svg{width:18px;height:18px;pointer-events:none}
+.scn button{position:relative;display:grid;place-items:center;flex:none;width:30px;height:30px;margin:0 1px;padding:0;border:0;border-radius:8px;background:none;color:var(--fg);font:700 14px/1 var(--f-ui);font-variant-numeric:tabular-nums;overflow:hidden;cursor:pointer;transition:width .25s ease,margin .25s ease,opacity .2s,visibility 0s}
+.scn button svg{flex:none;width:18px;height:18px;pointer-events:none}
 .scn button:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
 .scn button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.scn button[aria-pressed="true"],.scn .scn-auto[aria-expanded="false"]{background:color-mix(in srgb,var(--accent) 30%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
-.scn-nums{display:flex;align-items:center;gap:2px;max-width:0;overflow:hidden;opacity:0;visibility:hidden;transition:max-width .28s ease,opacity .18s,visibility 0s .28s}
-.scn[data-open] .scn-nums{max-width:300px;opacity:1;visibility:visible;transition:max-width .28s ease,opacity .18s .06s,visibility 0s}
-.scn-sep{flex:none;width:1px;height:20px;margin:0 3px;background:var(--line2)}
+.scn button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 30%,transparent);box-shadow:inset 0 0 0 2px var(--accent)}
+.scn-sep{flex:none;width:1px;height:20px;margin:0 4px;background:var(--line2);transition:width .25s ease,margin .25s ease,opacity .2s}
+.scn .scn-off{width:0;margin:0;opacity:0;visibility:hidden;pointer-events:none;transition:width .25s ease,margin .25s ease,opacity .12s,visibility 0s .25s}
 [data-skin="blocks"] .scn button{border-radius:0}
 @media (min-width:981px) and (max-width:1180px){:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .hb-pill .hb-x{display:none}.scn button{width:27px}}
 /* Narrower: a row of its own under the stats, the pill centred in it, so opening it never changes the bar's height. */
-@media (max-width:980px){:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .t-bar{flex-wrap:wrap}:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .scn-row{display:flex;order:5;flex:1 1 100%;justify-content:center}.scn{height:36px}.scn-nums{gap:5px}}
+@media (max-width:980px){:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .t-bar{flex-wrap:wrap}:root:is([data-skin="blocks"],[data-skin="dive"],[data-skin="tower"]) .scn-row{display:flex;order:5;flex:1 1 100%;justify-content:center}.scn{height:36px}.scn button{margin:0 3px}}
 .ha .t-top{padding:10px 16px}
 .tt-season{font:400 22px/1.1 var(--f-display);color:#9fdcff;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 0 14px #9fdcff55}
 .ha .t-top .tt-k{color:var(--accent)}
@@ -3347,11 +3347,9 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 [data-skin="tower"] .t-logo span:nth-child(5){background:#b36bff}[data-skin="tower"] .t-logo span:nth-child(6){background:#ff9f1c}[data-skin="tower"] .t-logo span:nth-child(7){background:#5ee0e0;color:#0e2c2c;text-shadow:none}[data-skin="tower"] .t-logo span:nth-child(8){background:#ff7ac8}
 [data-skin="tower"] .t-logo span:nth-child(odd){rotate:-3deg}[data-skin="tower"] .t-logo span:nth-child(even){rotate:3deg}
 .t-scene .sp-cv{left:0;top:0;width:100%;height:100%}
-/* ARTIFACT-ONLY */
-/* Hide menu (claude.ai version only): the whole scene, with only the scene toggle left on top. */
+/* Hide menu: the eye in the open scene toggle shows the whole scene, with only the toggle left on top. */
 .sp-hide #title > :not(.t-bg){visibility:hidden}.sp-hide #title .scn{visibility:visible}
-.scn .scn-pk[aria-pressed="true"]{background:#4fd18b;color:#0e2c1c}.scn .scn-pk[aria-pressed="true"] svg path{stroke:#0e2c1c}.scn .scn-pk[aria-pressed="true"] svg circle{fill:#0e2c1c}
-/* /ARTIFACT-ONLY */
+.scn .scn-pk[aria-pressed="true"]{background:#4fd18b;color:#0e2c1c;box-shadow:none}.scn .scn-pk[aria-pressed="true"] svg path{stroke:#0e2c1c}.scn .scn-pk[aria-pressed="true"] svg circle{fill:#0e2c1c}
 
 /* ---------- Pixel Cosmos: stars, a ringed planet and a passing ship ---------- */
 :root[data-skin="cosmos"]{--th-title:#07061a;--th-page:linear-gradient(#0d0a26f2,#07061af8 40%);--th-ov:radial-gradient(ellipse at 50% 25%,#2a1650f0,#07061af7 72%);
@@ -3642,9 +3640,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
       <span class="scn-set" data-for="blocks"><button type="button" class="scn-auto" data-z="" aria-expanded="false" data-t="Rotating through the realms. Click to pick one" data-o="Back to rotating through the realms" title="Rotating through the realms. Click to pick one" aria-label="Rotating through the realms. Click to pick one"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><span class="scn-nums"><i class="scn-sep"></i><button type="button" data-z="surface" aria-pressed="false" title="1: Surface" aria-label="Scene 1, Surface">1</button><button type="button" data-z="lush" aria-pressed="false" title="2: Lush hollow" aria-label="Scene 2, Lush hollow">2</button><button type="button" data-z="mine" aria-pressed="false" title="3: Mineshaft" aria-label="Scene 3, Mineshaft">3</button><button type="button" data-z="deep" aria-pressed="false" title="4: Glow deep" aria-label="Scene 4, Glow deep">4</button><button type="button" data-z="ember" aria-pressed="false" title="5: Ember depths" aria-label="Scene 5, Ember depths">5</button><button type="button" data-z="void" aria-pressed="false" title="6: Starfall isles" aria-label="Scene 6, Starfall isles">6</button></span></span>
       <span class="scn-set" data-for="dive"><button type="button" class="scn-auto" data-z="" aria-expanded="false" data-t="Following the time of day. Click to pick a depth" data-o="Back to following the time of day" title="Following the time of day. Click to pick a depth" aria-label="Following the time of day. Click to pick a depth"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><span class="scn-nums"><i class="scn-sep"></i><button type="button" data-z="morning" aria-pressed="false" title="1: Shallows (morning)" aria-label="Scene 1, Shallows (morning)">1</button><button type="button" data-z="afternoon" aria-pressed="false" title="2: Reef (afternoon)" aria-label="Scene 2, Reef (afternoon)">2</button><button type="button" data-z="night" aria-pressed="false" title="3: The deep (night)" aria-label="Scene 3, The deep (night)">3</button></span></span>
       <span class="scn-set" data-for="tower"><button type="button" class="scn-auto" data-z="" aria-expanded="false" data-t="Following the time of day. Click to pick a sky" data-o="Back to following the time of day" title="Following the time of day. Click to pick a sky" aria-label="Following the time of day. Click to pick a sky"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><span class="scn-nums"><i class="scn-sep"></i><button type="button" data-z="eclipse" aria-pressed="false" title="1: Red sun (12am to 9am)" aria-label="Scene 1, Red sun (12am to 9am)">1</button><button type="button" data-z="sky" aria-pressed="false" title="2: Blue sky (9am to 12pm, 4 to 6pm)" aria-label="Scene 2, Blue sky (9am to 12pm, 4 to 6pm)">2</button><button type="button" data-z="moon" aria-pressed="false" title="3: Moonlit (12 to 4pm)" aria-label="Scene 3, Moonlit (12 to 4pm)">3</button><button type="button" data-z="haze" aria-pressed="false" title="4: Haze (6pm to 12am)" aria-label="Scene 4, Haze (6pm to 12am)">4</button></span></span>
-      <!-- ARTIFACT-ONLY -->
-      <i class="scn-sep"></i><button type="button" class="scn-pk" id="scnPeek" aria-pressed="false" title="Hide menu" aria-label="Hide menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg></button>
-      <!-- /ARTIFACT-ONLY -->
+      <i class="scn-sep" id="scnPkSep"></i><button type="button" class="scn-pk" id="scnPeek" aria-pressed="false" title="Hide menu" aria-label="Hide menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg></button>
     </div></div>
     <span class="hb-pill" title="Gems"><i aria-hidden="true">💎</i><b id="hbGems">0</b></span>
     <span class="hb-pill" title="Daily streak"><i aria-hidden="true">🔥</i><b id="hbStreak">0</b><span class="hb-x">day streak</span></span>
@@ -14084,28 +14080,38 @@ const BLK = (() => {
     preview(z) { force = REALMS.includes(z) && force !== z ? z : ''; this.kick(); }, pick(z) { force = REALMS.includes(z) ? z : ''; this.kick(); },
     set speed(v) { spd = v; } };
 })();
-// The scene toggle on the home bar: while the theme rotates (or follows the clock) it is just the rotate button; clicking
-// that opens the numbered parts with the first held, and clicking it again folds them away and lets the theme rotate.
-// The pick is kept per theme, so a held part comes back open.
+// The scene toggle on the home bar. Closed it shows one button: the arrows while the theme rotates (or follows the clock),
+// or the number it holds. Clicking that opens it: the arrows, every number and the eye. Opening it from the arrows holds
+// scene 1 straight away; picking a number holds that one and closes it; the arrows let the theme rotate again and close it.
+// A click anywhere else closes it too. The pick is kept per theme.
 const SCENE_MOD = { blocks: () => BLK, dive: () => DIVE, tower: () => SPELL };
+let scnOpen = false;
+const scnPeek = byId('scnPeek'), menuHidden = () => document.documentElement.classList.contains('sp-hide');
+// Hide menu: shows the whole scene with only the toggle left on top; the eye stays out while the menu is hidden.
+function hideMenu(on) {
+  document.documentElement.classList.toggle('sp-hide', on); scnPeek.setAttribute('aria-pressed', String(on));
+  const t = on ? 'Show menu' : 'Hide menu'; scnPeek.title = t; scnPeek.setAttribute('aria-label', t); markScene();
+}
 function markScene() {
-  const id = document.documentElement.dataset.skin, M = SCENE_MOD[id] && SCENE_MOD[id](); if (!M) return;
-  const box = byId('scnBox'), set = box.querySelector(`.scn-set[data-for="${id}"]`), auto = set.querySelector('.scn-auto'), open = !!M.picked, t = open ? auto.dataset.o : auto.dataset.t;
+  const id = document.documentElement.dataset.skin, M = SCENE_MOD[id] && SCENE_MOD[id]();
+  if (!M) { scnOpen = false; if (menuHidden()) hideMenu(false); return; }
+  const box = byId('scnBox'), set = box.querySelector(`.scn-set[data-for="${id}"]`), auto = set.querySelector('.scn-auto'), held = M.picked, open = scnOpen;
+  const off = (el, v) => el.classList.toggle('scn-off', v), t = open ? auto.dataset.o : auto.dataset.t, eye = open || menuHidden();
+  off(auto, !open && !!held); off(set.querySelector('.scn-sep'), !open); off(scnPeek, !eye); off(byId('scnPkSep'), !eye);
+  set.querySelectorAll('.scn-nums button').forEach(b => { off(b, !open && b.dataset.z !== held); b.setAttribute('aria-pressed', String(open && b.dataset.z === held)); });
   box.toggleAttribute('data-open', open); auto.setAttribute('aria-expanded', String(open)); auto.title = t; auto.setAttribute('aria-label', t);
-  set.querySelectorAll('.scn-nums button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.z === M.picked)));
 }
 byId('scnBox').addEventListener('click', e => {
-  const b = e.target.closest('button[data-z]'), id = document.documentElement.dataset.skin; if (!b || !SCENE_MOD[id]) return;
-  const M = SCENE_MOD[id](), z = !b.classList.contains('scn-auto') ? b.dataset.z : M.picked ? '' : b.parentNode.querySelector('.scn-nums button').dataset.z;
-  if (z === M.picked) return;
-  M.pick(z);
-  let all = {}; try { all = JSON.parse(store.get('wordfall-scene') || '{}') || {}; } catch {} all[id] = M.picked; store.set('wordfall-scene', JSON.stringify(all));
+  const id = document.documentElement.dataset.skin; if (!SCENE_MOD[id]) return;
+  if (e.target.closest('#scnPeek')) { hideMenu(!menuHidden()); return; }
+  const b = e.target.closest('button[data-z]'); if (!b) return;
+  const M = SCENE_MOD[id](), first = b.closest('.scn-set').querySelector('.scn-nums button').dataset.z;
+  const z = !scnOpen ? (M.picked || first) : b.classList.contains('scn-auto') ? '' : b.dataset.z;
+  scnOpen = !scnOpen;
+  if (z !== M.picked) { M.pick(z); let all = {}; try { all = JSON.parse(store.get('wordfall-scene') || '{}') || {}; } catch {} all[id] = M.picked; store.set('wordfall-scene', JSON.stringify(all)); }
   markScene();
 });
-/* ARTIFACT-ONLY */
-// Hide menu (claude.ai version only): shows the whole scene, leaving the scene toggle on top.
-{ const peek = byId('scnPeek'); peek.addEventListener('click', () => { const on = document.documentElement.classList.toggle('sp-hide'); peek.setAttribute('aria-pressed', String(on)); const t = on ? 'Show menu' : 'Hide menu'; peek.title = t; peek.setAttribute('aria-label', t); }); }
-/* /ARTIFACT-ONLY */
+document.addEventListener('pointerdown', e => { if (scnOpen && !byId('scnBox').contains(e.target)) { scnOpen = false; markScene(); } }, true);
 const SKIN_WAS = { frost: 'dive', ember: 'crt', royal: 'lantern', neon: 'arena', pocket: 'note' };
 function applySkin(id) {
   id = SKIN_WAS[id] || id;
@@ -14115,8 +14121,7 @@ function applySkin(id) {
   store.set('wordfall-skin', id);
   if (id !== 'dive') document.documentElement.classList.remove('dv-intro');
   if (was !== id || !byId('gScene').childElementCount) { byId('tScene').innerHTML = themeScene(id, 'menu'); byId('gScene').innerHTML = themeScene(id, 'game'); }
-  /* ARTIFACT-ONLY */if (id !== 'blocks' && id !== 'tower' && id !== 'dive') document.documentElement.classList.remove('sp-hide');/* /ARTIFACT-ONLY */
-  markScene();
+  scnOpen = false; markScene();
 }
 // Each theme's scene: behind the menus (#tScene) and, quieter, behind a game (#gScene). Classic's menu scene is the
 // sun, grid floor and tile rain already in the page. Pixel pieces are drawn as crisp SVG rectangles.
