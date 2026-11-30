@@ -13486,12 +13486,13 @@ const BLK = (() => {
     const crack = pts => { for (let i = 0; i + 1 < pts.length; i++) { const [ax, ay] = pts[i], [bx, by] = pts[i + 1], n = Math.max(Math.abs(bx - ax), Math.abs(by - ay)); for (let k = 0; k <= n; k++) dot(g, Math.round(ax + (bx - ax) * k / n), Math.round(ay + (by - ay) * k / n), C); } };
     crack([[9, 17], [11, 22], [9, 27], [12, 33]]); crack([[19, 19], [21, 24], [18, 29], [20, 35]]); crack([[31, 20], [33, 26], [31, 31], [34, 38]]); crack([[21, 2], [22, 5]]); crack([[12, 39], [13, 44]]);
   }
-  // A round white ghost with hollow eyes, wisps trailing under it.
+  // A boxy white ghost: a square sheet with clipped top corners, a stepped hem that ripples, and big dark eyes with a glint.
   function genGhost(g, fr) {
-    const W = '#f2f0ec', S = '#d2ccc6', K = '#2a2026';
-    for (let i = 0; i < 5; i++) { const x0 = 5 + i * 4; for (let y = 0; y < 9; y++) { const x = x0 + Math.round(Math.sin(y * .7 + i * 1.3 + fr * 2) * 1.2); dot(g, x, 20 + y, y > 5 ? S : W); if (y < 5) dot(g, x + 1, 20 + y, W); } }
-    for (let y = -11; y <= 11; y++) { const hw = Math.round(Math.sqrt(Math.max(0, 121 - y * y))); rc(g, 13 - hw, 12 + y, hw * 2, 1, y > 5 ? S : W); if (y > -6) rc(g, 13 + hw - 3, 12 + y, 3, 1, S); }
-    rc(g, 7, 8, 4, 5, K); rc(g, 15, 8, 4, 5, K); rc(g, 11, 16, 4, 2, K);
+    const W = '#f2f0ec', S = '#d2ccc6', T = '#ffffff', K = '#2a2026';
+    rc(g, 2, 1, 22, 22, W); rc(g, 21, 1, 3, 22, S); rc(g, 2, 19, 22, 4, S); rc(g, 3, 2, 17, 1, T);
+    for (let x = 2; x < 24; x++) { const d = Math.floor((x - 2 + fr * 2) / 4) % 2 ? 4 : 1; rc(g, x, 23, 1, d, S); }
+    g.clearRect(2, 1, 2, 1); g.clearRect(2, 1, 1, 2); g.clearRect(22, 1, 2, 1); g.clearRect(23, 1, 1, 2);
+    rc(g, 6, 7, 4, 6, K); rc(g, 16, 7, 4, 6, K); dot(g, 7, 8, T); dot(g, 17, 8, T); rc(g, 11, 15, 4, 2, K);
   }
   const SC = new Map();
   function sprImg(name, fr) {
@@ -13827,7 +13828,7 @@ const BLK = (() => {
     const lc = Math.max(3, Math.round(AW * .22 / 16)), rcN = Math.max(3, Math.round(AW * .2 / 16)), lx = -16, rx = AW - rcN * 16 + 16;
     const [la, lb] = island(lx, lc, gy), [ra, rb] = island(rx, rcN, gy + 8);
     const pillar = (x, h, gem) => { const top = S.floor[clampX(S, x + 8)]; for (let k = 1; k <= h; k++) blk(f, 'obsid', x, top - 16 * k); if (gem) S.cryst.push([x + 8, top - 16 * h - 9]); return top - 16 * h; };
-    const towerTop = pillar(lx + 32, 5, false); S.hero = { x: lx + 19, y: gy, base: gy, colX: lx + 16, n: Math.round((gy - towerTop) / 16), d: 1 }; pillar(rx + 16, 3, true);
+    const towerTop = pillar(lx + 32, 5, false), bs = 16 / 5; S.hero = { x: lx + 32 - bs / 2 - 5, y: gy, base: gy, colX: lx + 32 - bs, bs, n: Math.round((gy - towerTop) / bs), d: 1 }; pillar(rx + 16, 3, true);
     island(Math.round(AW * .17), 2, Math.round(AH * .3)); island(Math.round(AW * .78), 1, Math.round(AH * .18));
     // Purple plants rooted in the islands' tops.
     const plant = (x, h) => { const base = S.floor[clampX(S, x)] - 1; let xx = x; for (let y = 0; y < h; y++) { rc(f, xx, base - y, 2, 1, y % 5 === 0 ? '#93609f' : '#7a4a8e'); if (y % 6 === 5) { const d = r() < .5 ? -1 : 1, bl = 2 + (r() * 3 | 0); for (let i = 1; i <= bl; i++) dot(f, xx + d * i + (d > 0 ? 1 : 0), base - y, '#7a4a8e'); rc(f, xx + d * (bl + 1) - (d < 0 ? 1 : 0), base - y - 2, 2, 2, '#d9b3ff'); } if (r() < .2 && y > 2) xx += r() < .5 ? -1 : 1; } rc(f, xx - 1, base - h - 2, 4, 3, '#e6c8ff'); };
@@ -13862,9 +13863,9 @@ const BLK = (() => {
   function disc(c, S, cx, cy, rx, ry, col) { for (let y = -Math.ceil(ry); y < Math.ceil(ry); y++) { const q = 1 - ((y + .5) / ry) ** 2; if (q <= 0) continue; const hw = rx * Math.sqrt(q); S.px(c, Math.round(cx - hw), Math.round(cy) + y, Math.max(1, Math.round(hw * 2)), 1, col); } }
   function seg(c, S, x0, y0, x1, y1, col) { const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)))); for (let i = 0; i <= n; i++) S.px(c, Math.round(x0 + (x1 - x0) * i / n), Math.round(y0 + (y1 - y0) * i / n), 1, 1, col); }
   // A big black dragon seen side-on: a long swaying tail, a spined body, a neck and horned head, and two bat wings
-  // beating slowly. d is the way it faces; lit turns it white for a hit.
+  // beating slowly. d is the way it faces; lit 1 tints it for a hit, lit 2 turns it white as it dies.
   function dragon(c, S, x, y, d, t, lit) {
-    const B = lit ? '#f4eeff' : '#0d0b14', B2 = lit ? '#ffffff' : '#262234', SP = lit ? '#ffffff' : '#5e5876', M = lit ? '#dcd4f4' : '#17121f', MF = lit ? '#b8b0d0' : '#09070e';
+    const [B, B2, SP, M, MF] = lit === 2 ? ['#f4eeff', '#ffffff', '#ffffff', '#dcd4f4', '#b8b0d0'] : lit ? ['#3a2836', '#4a3444', '#a08ca8', '#2c1e2a', '#1c141c'] : ['#0d0b14', '#262234', '#5e5876', '#17121f', '#09070e'];
     const X = v => x + d * v, f = Math.sin(t * 4.2);
     const box = (ax, ay, bx, by, col) => S.px(c, Math.min(X(ax), X(bx)), y + ay, Math.abs(X(bx) - X(ax)), by - ay, col);
     const wing = (ox, mem, bone) => { const sx = 1 + ox, sy = -3, ex = sx - 4, ey = sy - 2 - 12 * f, tx = ex - 16, ty = ey - 2 - 5 * f, mx = -10 + ox, my = 0;
@@ -13881,51 +13882,65 @@ const BLK = (() => {
     fillPoly(c, S, [[X(hx - 3), y + hy - 3], [X(hx + 4), y + hy - 3], [X(hx + 9), y + hy - 1], [X(hx + 9), y + hy + 1], [X(hx + 2), y + hy + 2], [X(hx - 3), y + hy + 2]], B);
     box(hx + 1, hy + 2, hx + 8, hy + 3, B2); seg(c, S, X(hx - 2), y + hy - 3, X(hx - 7), y + hy - 7, SP); seg(c, S, X(hx), y + hy - 3, X(hx - 4), y + hy - 8, SP);
     wing(0, M, SP);
-    const ex = X(hx + 4), ey = y + hy - 2; S.px(c, ex, ey, 1, 1, lit ? '#ffffff' : '#ffb03a'); return [ex + .5, ey + .5];
+    const ex = X(hx + 4), ey = y + hy - 2; S.px(c, ex, ey, 1, 1, lit === 2 ? '#ffffff' : '#ffb03a'); return [ex + .5, ey + .5];
   }
-  // The fight: the knight builds a column of blocks beside the tower, jumping and placing one under himself each time,
-  // until he stands level with its top; then he throws beds at the dragon, which explode. Behind the menus the dragon
-  // falls after a few hits, a portal opens past the tower and the knight leaps in (then the portal carries the view
-  // home). Behind a game the fight never ends.
+  // The fight, run like a speedrunner's zero cycle: the dragon flies in from off the top right and loops fast across the
+  // sky, each loop swooping low over the knight's tower and slowing as it turns there. Meanwhile the knight builds a
+  // column of small blocks against the tower's side, jumping and placing one under himself each time, until he stands
+  // level with its top, then sets two blocks of cover beside him. Whenever the swoop brings the dragon within reach he
+  // sets off bed after bed against it. Behind the menus that first pass kills it: it falls, a portal opens past the
+  // tower and the knight leaps in (then the portal carries the view home). Behind a game the fight never ends.
   function fight(c, S, t, dt) {
-    const F = S.fight || (S.fight = { hp: 6, ph: 'climb', step: 0, built: 0, put: false, pt: 0, next: 1.4, bolts: [], booms: [], lit: 0, throwT: 0, x: S.AW * .6, y: S.AH * .25, d: 1 });
-    const H = S.hero, burst = (x, y, n, cols, v) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); S.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 20, age: 0, life: .5 + Math.random() * .6, col: cols[i % cols.length], s: Math.random() < .4 ? 2 : 1 }); } };
+    const H = S.hero, P = S.P, F = S.fight || (S.fight = { t0: t, hp: 5, ph: 'climb', step: 0, built: 0, cover: 0, put: false, pt: 0, next: 0, bolts: [], booms: [], lit: 0, throwT: 0, x: S.AW + 70, y: S.AH * .08, d: -1 });
+    const burst = (x, y, n, cols, v) => { for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); S.parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, g: 20, age: 0, life: .5 + Math.random() * .6, col: cols[i % cols.length], s: Math.random() < .4 ? 2 : 1 }); } };
+    const bs = H.bs, top = H.base - bs * H.n;
     F.pt += dt; F.lit = Math.max(0, F.lit - dt); F.throwT = Math.max(0, F.throwT - dt);
-    if (F.ph === 'climb') { const k = Math.min(1, F.pt / .6);
-      if (k >= .5 && !F.put) { F.put = true; F.built++; burst(H.colX + 8, H.base - 16 * F.built + 15, 8, ['#9a9ca6', '#6d7079', '#c4c6cc'], 12); }
-      H.y = H.base - 16 * F.step - 16 * k - 8 * Math.sin(k * Math.PI);
-      if (k >= 1) { F.step++; F.pt = 0; F.put = false; if (F.step >= H.n) F.ph = 'fight'; } }
-    else if (F.ph !== 'jump') H.y = H.base - 16 * H.n;
-    if (F.ph === 'fight' || F.ph === 'climb') { const q = t * .16 + 1, nx = S.AW * .52 + S.AW * .36 * Math.sin(q), ny = S.AH * .26 + S.AH * .08 * Math.sin(q * 2); if (dt) F.d = nx >= F.x ? 1 : -1; F.x = nx; F.y = ny; }
+    if (F.ph === 'climb') { const k = Math.min(1, F.pt / .42);
+      if (k >= .5 && !F.put) { F.put = true; F.built++; burst(H.colX + bs / 2, H.base - bs * F.built + bs / 2, 3, ['#9a9ca6', '#6d7079', '#c4c6cc'], 8); }
+      H.y = H.base - bs * F.step - bs * k - 3 * Math.sin(k * Math.PI);
+      if (k >= 1) { F.step++; F.pt = 0; F.put = false; if (F.step >= H.n) F.ph = 'cover'; } }
+    else if (F.ph !== 'jump') H.y = top;
+    if (F.ph === 'cover' && F.pt >= .4) { F.pt = 0; F.cover++; F.throwT = .2; if (F.cover >= 2) F.ph = 'fight'; }
+    // The loop: its left end dips to just over the knight's head; the right end rides high. In from off-screen first.
+    if (F.ph !== 'dying' && F.ph !== 'portal' && F.ph !== 'jump' && F.ph !== 'done') {
+      const xL = H.x + 12, xR = S.AW * .9, yL = top - 26, yR = S.AH * .16, w = TAU / 8, th = Math.max(0, t - F.t0 - 4) * w;
+      let nx = (xL + xR) / 2 + (xR - xL) / 2 * Math.cos(th), ny = yR + (yL - yR) * (1 - Math.cos(th)) / 2 + S.AH * .05 * Math.sin(th);
+      const ek = Math.min(1, (t - F.t0) / 4); if (ek < 1) { const e = ek * ek * (3 - 2 * ek); nx = S.AW + 70 + (nx - S.AW - 70) * e; ny = S.AH * .08 + (ny - S.AH * .08) * e; }
+      if (dt && Math.abs(nx - F.x) > 1e-3) F.d = nx > F.x ? 1 : -1; F.x = nx; F.y = ny; }
     else if (F.ph === 'dying') F.y -= dt * 3;
     H.d = F.ph === 'jump' ? (S.portal[0] >= H.x ? 1 : -1) : F.x > H.x + 5 ? 1 : -1;
-    if (F.ph === 'fight' && dt) { F.next -= dt; if (F.next <= 0) { F.next = 1.4 + Math.random() * .8; F.throwT = .35; F.bolts.push({ x: H.x + (H.d > 0 ? 8 : 1), y: H.y - 16, age: 0 }); } }
-    for (const b of F.bolts) { const dx = F.x - b.x, dy = F.y - b.y, dd = Math.hypot(dx, dy) || 1, step = Math.min(dd, 70 * dt); b.x += dx / dd * step; b.y += dy / dd * step; b.age += dt;
-      if (dd < 6 || dd <= 70 * dt) { b.hit = true; F.booms.push({ x: b.x, y: b.y, age: 0 }); F.lit = .16; burst(b.x, b.y, 26, ['#fff2c0', '#ffb03a', '#ff6a1a', '#c8302a', '#f2ece0'], 34); if (S.finale && F.ph === 'fight' && --F.hp <= 0) { F.ph = 'dying'; F.pt = 0; F.bolts = []; } } }
-    F.bolts = F.bolts.filter(b => !b.hit && b.age < 3);
+    // Beds go off one after another while the dragon is within reach.
+    const hx0 = H.x + (H.d > 0 ? 8 : 1), hy0 = H.y - 14;
+    if (F.ph === 'fight' && dt) { F.next -= dt; if (F.next <= 0 && Math.hypot(F.x - hx0, F.y - hy0) < 30) { F.next = .24; F.throwT = .2; F.bolts.push({ x: hx0, y: hy0, age: 0 }); } }
+    for (const b of F.bolts) { const dx = F.x - b.x, dy = F.y - b.y, dd = Math.hypot(dx, dy) || 1, step = Math.min(dd, 160 * dt); b.x += dx / dd * step; b.y += dy / dd * step; b.age += dt;
+      if (dd < 5 || dd <= 160 * dt) { b.hit = true; F.booms.push({ x: b.x, y: b.y, age: 0 }); F.lit = .14; burst(b.x, b.y, 22, ['#ffb03a', '#ff6a1a', '#c8302a', '#ffd8a0'], 30); if (S.finale && F.ph === 'fight' && --F.hp <= 0) { F.ph = 'dying'; F.pt = 0; F.bolts = []; } } }
+    F.bolts = F.bolts.filter(b => !b.hit && b.age < 1.5);
     for (const b of F.booms) b.age += dt; F.booms = F.booms.filter(b => b.age < .5);
     if (F.ph === 'dying') { if (Math.random() < dt * 30) burst(F.x + (Math.random() - .5) * 30, F.y + (Math.random() - .5) * 10, 3, ['#f0d8ff', '#ffffff', '#b58aff'], 18);
       if (F.pt >= 3) { burst(F.x, F.y, 60, ['#f0d8ff', '#ffffff', '#b58aff', '#ff7ad9'], 45); F.ph = 'portal'; F.pt = 0; } }
     else if (F.ph === 'portal' && F.pt >= 1.2) { F.ph = 'jump'; F.pt = 0; }
     else if (F.ph === 'jump' && F.pt >= 1.3) { F.ph = 'done'; F.pt = 0; }
-    if (F.ph === 'fight' || F.ph === 'dying') F.eye = dragon(c, S, F.x, F.y, F.d, t, F.ph === 'dying' ? Math.floor(F.pt * 9) % 2 === 0 : F.lit > 0);
-    { const img = sprImg('bed', 0), P = S.P, W = img.width * P, Hb = img.height * P;   // the beds tumble end over end
-      for (const b of F.bolts) { c.save(); c.translate(Math.round(b.x * P), Math.round(b.y * P)); c.rotate(Math.floor(b.age / .1) % 4 * Math.PI / 2); c.drawImage(img, -W / 2, -Hb / 2, W, Hb); c.restore(); } }
-    for (let i = 0; i < F.built; i++) S.spr(c, bc('stone', (i * 3 + 1) % 4), H.colX, H.base - 16 * (i + 1));
-    for (const b of F.booms) { const r = 2 + b.age * 30; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; S.px(c, b.x + Math.cos(a) * r, b.y + Math.sin(a) * r, 1, 1, b.age < .2 ? '#fff2c0' : '#ff9a3a'); } }
-    if (F.ph === 'portal' || F.ph === 'jump' || F.ph === 'done') { const k = F.ph === 'portal' ? Math.min(1, F.pt) : 1; ring(c, S.portal[0] * S.P, S.portal[1] * S.P, (1 - (1 - k) ** 3) * 14 * S.P, t, S.P, null); }
+    // The knight's column and his two blocks of cover on the tower top.
+    for (let i = 0; i < F.built; i++) { const x = H.colX, y = H.base - bs * (i + 1);
+      S.px(c, x, y, bs, bs, i % 3 ? '#7d7f88' : '#878a93'); S.px(c, x, y, bs, bs * .25, '#9a9ca6'); S.px(c, x + bs * .7, y, bs * .3, bs, '#5d6068'); S.px(c, x, y + bs * .8, bs, bs * .2, '#44464e'); }
+    for (let i = 0; i < F.cover; i++) { const x = H.colX + bs, y = top - bs * (i + 1); S.px(c, x, y, bs, bs, '#241a34'); S.px(c, x, y, bs, bs * .25, '#3e2e58'); S.px(c, x + bs * .7, y, bs * .3, bs, '#140e1e'); }
+    if (F.ph === 'climb' || F.ph === 'cover' || F.ph === 'fight' || F.ph === 'dying') F.eye = dragon(c, S, F.x, F.y, F.d, t, F.ph === 'dying' ? (Math.floor(F.pt * 9) % 2 === 0 ? 2 : 0) : F.lit > 0 ? 1 : 0);
+    { const img = sprImg('bed', 0), W = img.width * P, Hb = img.height * P;   // the beds tumble end over end
+      for (const b of F.bolts) { c.save(); c.translate(Math.round(b.x * P), Math.round(b.y * P)); c.rotate(Math.floor(b.age / .06) % 4 * Math.PI / 2); c.drawImage(img, -W / 2, -Hb / 2, W, Hb); c.restore(); } }
+    for (const b of F.booms) { const r = 2 + b.age * 30; for (let i = 0; i < 16; i++) { const a = i / 16 * TAU; S.px(c, b.x + Math.cos(a) * r, b.y + Math.sin(a) * r, 1, 1, b.age < .2 ? '#ffc070' : '#ff8a3a'); } }
+    if (F.ph === 'portal' || F.ph === 'jump' || F.ph === 'done') { const k = F.ph === 'portal' ? Math.min(1, F.pt) : 1; ring(c, S.portal[0] * P, S.portal[1] * P, (1 - (1 - k) ** 3) * 14 * P, t, P, null); }
     if (F.ph !== 'done' && !(F.ph === 'jump' && F.pt > 1.1)) {
-      let hx = H.x, hy = H.y - 16; const fr = F.ph === 'fight' && F.throwT > 0 ? 1 : 0;
+      let hx = H.x, hy = H.y - 16; const fr = (F.ph === 'fight' || F.ph === 'cover') && F.throwT > 0 ? 1 : 0;
       if (F.ph === 'jump') { const k = Math.min(1, F.pt / 1.1), [px, py] = S.portal; hx = H.x + (px - 5 - H.x) * k; hy = H.y - 16 + (py - 8 - (H.y - 16)) * k * k - Math.sin(k * Math.PI) * 22; }
-      const img = sprImg('knight', fr), P = S.P, X = Math.round(hx * P), Y = Math.round(hy * P), W = img.width * P, Hh = img.height * P;
+      const img = sprImg('knight', fr), X = Math.round(hx * P), Y = Math.round(hy * P), W = img.width * P, Hh = img.height * P;
       if (H.d < 0) { c.save(); c.translate(X + W, Y); c.scale(-1, 1); c.drawImage(img, 0, 0, W, Hh); c.restore(); } else c.drawImage(img, X, Y, W, Hh);
       if (F.ph === 'jump' && F.pt > .9) burst(hx + 5, hy + 8, 2, ['#7af0e0', '#d8c8ff'], 12);
     }
   }
   function fightGlow(c, S, t) {
     const F = S.fight; if (!F) return;
-    for (const b of F.booms) S.glow(c, b.x, b.y, 30 * (1 - b.age / .5) + 6, '#ff8a2a', .9 * (1 - b.age / .5));
-    if (F.eye && (F.ph === 'fight' || F.ph === 'dying')) S.glow(c, F.eye[0], F.eye[1], 4, '#ffb03a', .7);
+    for (const b of F.booms) S.glow(c, b.x, b.y, 26 * (1 - b.age / .5) + 6, '#ff7a2a', .55 * (1 - b.age / .5));
+    if (F.eye && F.ph !== 'portal' && F.ph !== 'jump' && F.ph !== 'done') S.glow(c, F.eye[0], F.eye[1], 4, '#ffb03a', .7);
     if (F.ph === 'dying') { const k = Math.min(1, F.pt / 3), P = S.P; c.globalAlpha = .3 * k; c.fillStyle = '#f0d8ff';
       for (let i = 0; i < 10; i++) { c.save(); c.translate(F.x * P, F.y * P); c.rotate(i / 10 * TAU + t * .7); c.fillRect(0, -P * (1 + k * 2), P * (24 + 50 * k), P * (2 + k * 4)); c.restore(); }
       S.glow(c, F.x, F.y, 30 + 30 * k, '#d8b8ff', .5 * k); }
