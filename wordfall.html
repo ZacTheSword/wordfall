@@ -5799,9 +5799,12 @@ let paused = false;
 // weighs up the held piece; smart: it knows each mode's extras (the bonus word, power letters, forgotten letters,
 // blocking attacks); clear: chance it uses a power when it should.
 const BOT_LEVELS = {
-  easy:   { label: 'Easy',   think: 2600, pick: 12, clear: 0,   attackDelay: 3500, blunder: 0.3,  look: 0, hold: 0,   smart: false },
-  normal: { label: 'Normal', think: 1600, pick: 4,  clear: 0.6, attackDelay: 2200, blunder: 0.08, look: 0, hold: 0.6, smart: true },
-  hard:   { label: 'Hard',   think: 950,  pick: 2,  clear: 1,   attackDelay: 1300, blunder: 0,    look: 4, hold: 1,   smart: true },
+  // Bots play by keys like you do: a press every `key` ms to rotate or start a step, then held steps every `rep` ms
+  // (like holding an arrow), and a row every `soft` ms holding down.
+  // Only one piece in `instant` may be hard-dropped straight to its spot (0: never).
+  easy:   { label: 'Easy',   think: 2600, pick: 12, clear: 0,   attackDelay: 3500, blunder: 0.3,  look: 0, hold: 0,   smart: false, key: 190, rep: 70, soft: 90, instant: 0 },
+  normal: { label: 'Normal', think: 1600, pick: 4,  clear: 0.6, attackDelay: 2200, blunder: 0.08, look: 0, hold: 0.6, smart: true,  key: 120, rep: 50, soft: 60, instant: 6 },
+  hard:   { label: 'Hard',   think: 950,  pick: 2,  clear: 1,   attackDelay: 1300, blunder: 0,    look: 4, hold: 1,   smart: true,  key: 80,  rep: 35, soft: 40, instant: 4 },
 };
 let botLevel = store.get('wordfall-bot') || 'normal';
 if (!BOT_LEVELS[botLevel]) botLevel = 'normal';
@@ -6428,7 +6431,7 @@ function botStep(b, dt) {
   const B = b.board, ctl = b.ctl, lvl = BOT_LEVELS[b.level];
   if (!B || B.phase !== 'play' || !B.cur) { ctl.plan = null; return; }
   if (ctl.piece !== B.cur) {
-    ctl.piece = B.cur;
+    ctl.piece = B.cur; ctl.keys = null;
     ctl.wait = lvl.think * (0.7 + Math.random() * 0.6);
     // At high speed a smarter bot decides faster, so the piece doesn't land before it has made up its mind.
     if (lvl.smart) ctl.wait = Math.min(ctl.wait, B.interval() * ROWS * 0.45);
@@ -6463,14 +6466,44 @@ function botStep(b, dt) {
   ctl.wait -= dt;
   if (ctl.wait > 0) return;
   const p = B.cur, pl = ctl.plan;
-  if (pl && fitsOn(B.grid, pl.b, pl.px, p.py)) { p.b = pl.b.map(o => ({ ...o })); p.px = pl.px; }
-  // A smarter bot scrambles right before a drop that scores nothing, when there are letters there to mix.
-  if (lvl.smart && pl && !pl.pts && B.power === 'scramble' && Math.random() < lvl.clear) {
-    const area = B.scrambleArea() || [];
-    if (area.filter(([x, y]) => B.grid[y][x] && !B.grid[y][x].stone).length >= 4 && B.useScramble()) B.lastEvent = '🔀 scrambled its letters';
+  if (!ctl.keys) {
+    // A smarter bot scrambles right before a drop that scores nothing, when there are letters there to mix.
+    if (lvl.smart && pl && !pl.pts && B.power === 'scramble' && Math.random() < lvl.clear) {
+      const area = B.scrambleArea() || [];
+      if (area.filter(([x, y]) => B.grid[y][x] && !B.grid[y][x].stone).length >= 4 && B.useScramble()) B.lastEvent = '🔀 scrambled its letters';
+    }
+    ctl.n = (ctl.n || 0) + 1;
+    const seq = pl ? botKeys(p.b, pl.b) : null;
+    // Now and then (one piece in lvl.instant) it may drop straight to its spot, as before.
+    if (!pl || !seq || (lvl.instant && ctl.n % lvl.instant === 0)) {
+      if (pl && fitsOn(B.grid, pl.b, pl.px, p.py)) { p.b = pl.b.map(o => ({ ...o })); p.px = pl.px; }
+      ctl.plan = null;
+      B.hardDrop();
+      return;
+    }
+    ctl.keys = { seq, t: 0, stuck: false };
   }
-  ctl.plan = null;
-  B.hardDrop();
+  // Otherwise it presses keys like a player: swap and rotate, step across, then hold down until it lands.
+  const k = ctl.keys;
+  k.t -= dt;
+  if (k.t > 0) return;
+  if (k.seq.length) { if (k.seq.shift() === 'swap') B.swapLetters(); else B.rotate(); k.t = lvl.key; B.h('changed'); return; }
+  if (!k.stuck && p.px !== pl.px) {
+    if (B.move(Math.sign(pl.px - p.px), 0)) { k.t = k.held ? lvl.rep : lvl.key; k.held = true; B.h('changed'); return; }
+    k.stuck = true;   // something's in the way: it lands where it is, like a player would
+  }
+  B.softDrop(); k.t = lvl.soft; B.h('changed');
+}
+// The key presses that turn piece b into the plan's shape: a letter swap first if the plan needs one, then rotations.
+// null when no sequence gets there (the bot then drops it straight to its spot).
+function botKeys(b, want) {
+  const sig = x => x.map(o => `${o.x},${o.y},${o.ch}`).sort().join('|'), goal = sig(want);
+  const swapped = () => { const sw = b.map(o => ({ ...o })), ord = readOrder(sw), chs = ord.map(o => o.ch); chs.unshift(chs.pop()); ord.forEach((o, i) => { o.ch = chs[i]; }); return sw; };
+  for (const sw of [false, true]) {
+    let c = sw ? swapped() : b;
+    for (let r = 0; r < 4; r++, c = rot(c)) if (sig(c) === goal) return [...(sw ? ['swap'] : []), ...Array(r).fill('rot')];
+  }
+  return null;
 }
 
 function onMeOver() {
