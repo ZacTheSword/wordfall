@@ -13349,6 +13349,7 @@ const BLK = (() => {
     slate: { t: 'strata', c: ['#3e4a66', '#4d5b7b', '#323d56'], line: '#1c2232' },
     deep: { t: 'strata', c: ['#2f3442', '#3c4253', '#242834'], line: '#161922' },
     brick: { t: 'brick', c: ['#3f4556', '#4d5468', '#2e3341'], line: '#1a1d26' },
+    vein: { t: 'speck', c: ['#0d1c28', '#1d4a58', '#07111a'], line: '#04090e' },
     brickC: { t: 'brickc', c: ['#3f4556', '#4d5468', '#2e3341'], line: '#1a1d26' },
     ember: { t: 'speck', c: ['#6a2420', '#84302a', '#4e1816'], line: '#320d0c' },
     magma: { t: 'magma', c: ['#4e1a10', '#ff9a2a', '#2e0e08'], line: '#220a05' },
@@ -13432,56 +13433,105 @@ const BLK = (() => {
   // Record a solid floor (top y) or ceiling (bottom y) over a run of columns.
   const setCol = (arr, x0, x1, y) => { for (let x = Math.max(0, x0 | 0); x < Math.min(arr.length, x1); x++) arr[x] = y; };
 
-  // ----- little creatures: rows of pixels by palette letter, drawn facing right and flipped to walk left -----
+  // ----- creatures: rows of pixels by palette letter, drawn facing right and flipped to walk left -----
+  const UNDEAD_LEGS = [['..pp.pp...', '..pp..pp..', '.pp...pp..', '.ff....ff.'], ['...ppp....', '...pp.....', '...pp.....', '...fff....']];
+  const legs = (top, k) => UNDEAD_LEGS.map(l => top.concat(l.map(r => r.replace(/p/g, k))));
+  const ZTOP = ['..hhhh....', '.hhhhhh...', '.hssses...', '.hsssss...', '..sSSs....', '..cccsssss', '..ccCSSSSS', '..cccc....', '..cCcc....', '..ccCc....', '..pppp....', '..pPpp....'];
+  const ATOP = ['..iiii....', '.iiiiii...', '.Isssse...', '.Isssss...', '..sSSs....', '..iiisssss', '..iIISSSSS', '..iiii....', '..IiiI....', '..iiii....', '..pppp....', '..pPpp....'];
+  const MTOP = ['...yyyy....', '..yyyyyyl..', '..ysssse...', '..ssssss...', '...sSSs....', '...ccccsssw', '...cocoSSSw', '...oooo...w', '...oOoo..mmm', '...oooo....', '...oooo....', '...oOoo....'];
+  const UNDEAD = { s: '#8aa070', S: '#667a52', e: '#c0302a', p: '#3a3644', P: '#2a2733', f: '#221e1a' };
   const SPR = {
-    bunny: { pal: { w: '#c9cfe2', s: '#8e96b8', k: '#141826', t: '#ffffff', p: '#f0a0b0' }, f: [
-      ['......w.w', '......w.w', '.....wwwp', '..wwwwwkw', 'twwwwwwww', '.sssssss.', '..ss..ss.'],
-      ['......w.w', '......w.w', '.....wwwp', '.wwwwwwkw', 'twwwwwwww', 'ss.....ss', 's.......s']] },
-    frog: { pal: { g: '#4f9a3a', d: '#2f6e28', k: '#101a0c', l: '#b8e07a' }, f: [
-      ['.g...g.', 'gkg.gkg', 'ggggggg', 'glllllg', 'd.d.d.d'], ['.g...g.', 'gkg.gkg', 'ggggggg', 'dlllllg', 'd.....d']] },
-    snail: { pal: { s: '#c98a4a', S: '#8e5a2a', b: '#d9c9a0', k: '#2a1a10' }, f: [
-      ['...ss..k', '..sSSs.b', '.sSsSs.b', '.sssss.b', 'bbbbbbbb'], ['...ss...k', '..sSSs..b', '.sSsSs..b', '.sssss.bb', 'bbbbbbbbb']] },
-    fly: { pal: { w: '#f5a3d0', b: '#3a1a2a' }, f: [['ww.ww', 'wwbww', '.wbw.', '..b..'], ['.w.w.', '.wbw.', '..b..', '..b..']] },
-    bat: { pal: { b: '#1c1726', w: '#4a3e62', e: '#ff6a5a' }, f: [
-      ['w.......w', 'ww..b..ww', '.wbebebw.', '...bbb...'], ['...beb...', '.wwbbbww.', 'ww.....ww', 'w.......w']] },
+    fox: { pal: { o: '#e2762a', O: '#b4561a', w: '#f2ece0', k: '#2a1810', e: '#120804' }, f: [
+      ['............k.k.', '............o.o.', '...........ooooo', '..........oooeok', 'ww.......Oooww..', 'wwo...ooooooooo.', '.wOoooooooooOO..', '.....k.k...k.k..', '.....k.k...k.k..'],
+      ['............k.k.', '............o.o.', '...........ooooo', '..........oooeok', 'ww.......Oooww..', 'wwo...ooooooooo.', '.wOoooooooooOO..', '......kk....kk..', '......kk....kk..']] },
+    zombie: { pal: { ...UNDEAD, h: '#2e2a22', c: '#6e5236', C: '#4e3a26' }, f: legs(ZTOP, 'p') },
+    armored: { pal: { ...UNDEAD, i: '#c4c8d0', I: '#8a8e98' }, f: legs(ATOP, 'p') },
+    miner: { pal: { ...UNDEAD, y: '#d8a83a', l: '#fff2a0', c: '#7a2a24', o: '#6a4a2e', O: '#4a321e', w: '#7a5531', m: '#9a9ca6' }, f: legs(MTOP, 'o') },
+    skeleton: { pal: { b: '#dcdcd0', B: '#a4a498', k: '#18181a', w: '#7a5531', t: '#d8d8d8' }, f: [
+      ['..bbbb....', '.bbbbbb...', '.bbbkbk...', '.bbbbbb...', '..bBbB..w.', '...bb....w', '..bkbbbbtw', '..bbkb..tw', '..bkbk...w', '...bb...w.', '..bbbb....', '..b..b....', '..b..b....', '..b...b...', '.b....b...', '.bb...bb..'],
+      ['..bbbb....', '.bbbbbb...', '.bbbkbk...', '.bbbbbb...', '..bBbB..w.', '...bb....w', '..bkbbbbtw', '..bbkb..tw', '..bkbk...w', '...bb...w.', '..bbbb....', '..b..b....', '...bb.....', '...bb.....', '...bb.....', '...bbb....']] },
+    axolotl: { pal: { a: '#f4a6c0', A: '#d07a9a', g: '#e0507a', k: '#1a0a10' }, f: [
+      ['.........g.g', '........gaaag', 'aa...aaaaaka', '.aaaaaaaaaaa', '..AAaaaaAAa.', '...a.a..a.a.'], ['.........g.g', '........gaaag', 'aa...aaaaaka', '.aaaaaaaaaaa', '..AAaaaaAAa.', '..a.a....a.a']] },
+    slime: { pal: { g: '#6cc04a', G: '#4a9a34', l: '#b8f098', k: '#1a3a12' }, f: [
+      ['...ggggg...', '..glllggg..', '.glggggggg.', '.gggkgggkg.', '.ggggggggg.', '.gGgggggGg.', '..GGGGGGG..'],
+      ['...........', '...........', '..ggggggg..', '.glllggggg.', 'gggkggggkgg', 'ggggggggggg', 'GGGGGGGGGGG']] },
+    tortoise: { pal: { m: '#4f8a34', M: '#3a6a26', l: '#ef86c6', t: '#6e5a3a', s: '#8a8a62', k: '#1a1a10' }, f: [
+      ['....mmlmm.......', '..mmmmmmMmm.....', '.mMmmmmmmmMm....', 'mmmmMmmmmmmmm.ss', 'ttttttttttttttssk', '.ss.ss....ss.ss..'],
+      ['....mmlmm.......', '..mmmmmmMmm.....', '.mMmmmmmmmMm....', 'mmmmMmmmmmmmm.ss', 'ttttttttttttttssk', '..ss.ss..ss.ss...']] },
+    spider: { pal: { k: '#3a3036', D: '#5a4a52', r: '#ff3a2a' }, f: [
+      ['....kkkk......', '..kkDDDkkkkkr.', '.kkkkkkkkkkkrr', '..kkkkkkkkkkk.', '.k.k.k..k.k.k.', 'k..k..k..k..k.', 'k.k...k.k...k.'],
+      ['....kkkk......', '..kkDDDkkkkkr.', '.kkkkkkkkkkkrr', '..kkkkkkkkkkk.', '..k.k.k..k.k.k', '.k..k..k..k..k', '.k.k...k.k...k']] },
     cart: { pal: { m: '#8a8d96', M: '#55585f', d: '#2c2e33', w: '#17181c', o: '#9862e2', O: '#d2a8ff', k: '#3a3e4a' }, f: [
       ['..oO.o..Oo.oO...', '.oOOoOo.OoOooO..', 'mmmmmmmmmmmmmmmm', 'mMMMMMMMMMMMMMMm', 'mMkMMMMMMMMMMkMm', 'mMMMMMMMMMMMMMMm', 'mmmmmmmmmmmmmmmm', '.kwwk......kwwk.', '..ww........ww..']] },
-    jelly: { pal: { b: '#2fd6d0', B: '#bafff8', t: '#1f9a96' }, f: [
-      ['..bbb..', '.bBBBb.', 'bbbbbbb', 'b.b.b.b', '.t.t.t.', '.t.t.t.', 't.t.t..', '..t....'], ['..bbb..', '.bBBBb.', 'bbbbbbb', 'b.b.b.b', 't.t.t..', 't.t.t..', '.t.t.t.', '....t..']] },
-    slug: { pal: { s: '#1f7f84', S: '#6ff6ee' }, f: [['......S.S', '.ssssss..', 'sssssssss'], ['.......SS', '..sssss..', '.ssssssss']] },
-    newt: { pal: { r: '#e2502a', d: '#1a0a08', y: '#ffb03a' }, f: [['........rr.', 'rrrrrrrrrdr', '.ryrryrrrr.', '..r...r....'], ['........rr.', 'rrrrrrrrrdr', '.ryrryrrrr.', '...r...r...']] },
-    wisp: { pal: { y: '#ffe08a', o: '#ff8a2a' }, f: [['.y.', 'yyy', 'yoy', '.o.', '.o.'], ['y..', '.yy', 'yoy', '.o.', 'o..']] },
-    vjelly: { pal: { b: '#b58aff', B: '#f3e4ff', t: '#7a4ab0' }, f: null },
-    moth: { pal: { w: '#d9c8ff', b: '#4a2a6a' }, f: null },
+    giant: { pal: { G: '#3a3e4c', g: '#565c70', D: '#262934', c: '#3ff0e8', e: '#b8fff8' }, f: [
+      ['........GGGGG...', '.......GgGGGGG..', '.......GGGGeGe..', '.......GGGGGGG..', '....GGGGGGGGGG..', '..GGgGGGGGGGGGG.', '.GGgGGGGcGGGGGGG', '.GGG.GGGGcGGGGGG', '.GgG.GGGcGGG.GGG', '.GGG.GGGGcGG.GgG', '.GGG.GGcGGGG.GGG', '.GDG.GGGGGGG.GDG', '.GGG..GGGGG..GGG', 'GGGG..GGGGG.GGGG', 'DDDD..GG.GG.DDDD', '......GG..GG....', '.....GGG..GGG...'],
+      ['........GGGGG...', '.......GgGGGGG..', '.......GGGGeGe..', '.......GGGGGGG..', '....GGGGGGGGGG..', '..GGgGGGGGGGGGG.', '.GGgGGGGcGGGGGGG', '.GGG.GGGGcGGGGGG', '.GgG.GGGcGGG.GGG', '.GGG.GGGGcGG.GgG', '.GGG.GGcGGGG.GGG', '.GDG.GGGGGGG.GDG', '.GGG..GGGGG..GGG', 'GGGG..GGGGG.GGGG', 'DDDD..GGGGG.DDDD', '.......GGGG.....', '.......GGGGG....']] },
+    imp: { pal: { r: '#c8342a', R: '#8a1e18', k: '#2a1010', y: '#ffd23a', t: '#8a1e18' }, f: [
+      ['..k...k.', '..rrrrr.', '.rrryryr', '.rrrrrrr', '...RrR..', '..rrrrrr', '.rRrrr.r', 't..rrr..', '.t.r.r..', '..tr..r.', '...k..k.'],
+      ['..k...k.', '..rrrrr.', '.rrryryr', '.rrrrrrr', '...RrR..', '..rrrrrr', '.rRrrr.r', 't..rrr..', '.t.r.r..', '..t.rr..', '....kk..']] },
+    wraith: { pal: { d: '#4a4048', D: '#2e282e', e: '#ffb03a', m: '#ff6a1a' }, f: [
+      ['....dddddd....', '..dddDDDDddd..', '.ddDDDDDDDDdd.', 'ddDDDDDDDDDDdd', 'dDDDeeDDeeDDDd', 'dDDDeeDDeeDDDd', 'dDDDDDDDDDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDDDDDDDDd', '.dDDDDDDDDDDd.', '.dD.DDd.DDdD..', '..d..Dd..d.d..', '.....d........'],
+      ['....dddddd....', '..dddDDDDddd..', '.ddDDDDDDDDdd.', 'ddDDDDDDDDDDdd', 'dDDDeeDDeeDDDd', 'dDDDeeDDeeDDDd', 'dDDDDDDDDDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDmmmDDDDd', 'dDDDDDDDDDDDDd', '.dDDDDDDDDDDd.', '..dD.DDd.DDd..', '..d.Dd..Dd..d.', '....d....d....']] },
+    wyrm: { pal: { b: '#7a58c0', B: '#a888e8', s: '#f0e4ff', e: '#ff7ad9', w: '#5c40a0', t: '#5c40a0' }, f: [
+      ['.....w..........', '....ww..........', '...wwww.........', 'tt.bbBbbsbbb.bb.', '.tbbbbbbbbbbbbbe', '.........bb.....', '................', '................'],
+      ['................', '................', '................', 'tt.bbBbbsbbb.bb.', '.tbbbbbbbbbbbbbe', '...wwww..bb.....', '....ww..........', '.....w..........']] },
+    wanderer: { pal: { h: '#5a4ca8', H: '#7a6cd0', e: '#b8f0ff', s: '#f0e4ff', l: '#ffe08a', k: '#2a2050' }, f: [
+      ['..hhh...', '.hhhhh..', 'hhhheh..', 'hhhhhh..', '.hhhh...', '.hHhhhk.', 'hhhshhk.', 'hhhhhhll', 'hHhhhhll', 'hhhhsh..', 'hhhhhh..', 'hhHhhh..', 'hhhhhhh.', 'hhhshhh.', 'hhhhhhh.', '.k..k...'],
+      ['..hhh...', '.hhhhh..', 'hhhheh..', 'hhhhhh..', '.hhhh...', '.hHhhhk.', 'hhhshhk.', 'hhhhhhll', 'hHhhhhll', 'hhhhsh..', 'hhhhhh..', 'hhHhhh..', 'hhhhhhh.', 'hhhshhh.', 'hhhhhhh.', '..k.k...']] },
   };
-  SPR.vjelly.f = SPR.jelly.f; SPR.moth.f = SPR.fly.f;
   const SC = new Map();
   function sprImg(name, fr) {
     const key = name + fr; let c = SC.get(key); if (c) return c; const S = SPR[name], rows = S.f[fr % S.f.length], w = Math.max(...rows.map(r => r.length)); let g; [c, g] = mk(w, rows.length);
     rows.forEach((row, y) => [...row].forEach((ch, x) => { if (S.pal[ch]) dot(g, x, y, S.pal[ch]); })); SC.set(key, c); return c;
   }
-  // A creature: walkers and hoppers keep to the floor of their stretch of ground, flyers keep to their patch of air.
-  function mob(kind, how, x, a, b, extra) { return { kind, how, x, a, b, dir: Math.random() < .5 ? -1 : 1, fr: 0, ft: 0, y: 0, rest: Math.random() * 2, hop: -1, p: Math.random() * 9, ...extra }; }
+  // A creature: walkers and hoppers keep to the floor of their stretch of ground (or the rails, for lane 'rail'), flyers
+  // keep to their patch of air, a dangler hangs on a thread, and the giant rises out of the floor, roams, then sinks.
+  function mob(kind, how, x, a, b, extra) { return { kind, how, x, a, b, dir: Math.random() < .5 ? -1 : 1, fr: 0, ft: 0, y: 0, by: null, rest: Math.random() * 2, hop: -1, p: Math.random() * 9, sc: 1, sp: 3, ...extra }; }
+  const ground = (S, m, w) => m.lane === 'rail' ? S.rail : S.floor[clampX(S, m.x + w / 2)];
   function stepMob(S, m, t, dt) {
-    const img = sprImg(m.kind, 0), w = img.width, h = img.height;
+    const img = sprImg(m.kind, 0), w = img.width * m.sc, h = img.height * m.sc;
+    const settle = ty => (m.by = m.by == null || !dt ? ty : m.by + (ty - m.by) * Math.min(1, dt * 14));
     if (m.how === 'hop') {
-      if (m.hop < 0) { m.rest -= dt; m.fr = 0; if (m.rest <= 0) { m.hop = 0; if (m.x <= m.a + 2) m.dir = 1; else if (m.x >= m.b - w - 2) m.dir = -1; else if (Math.random() < .3) m.dir = -m.dir; } }
-      if (m.hop >= 0) { m.hop += dt / .45; m.x += m.dir * 18 * dt; m.fr = 1; if (m.hop >= 1) { m.hop = -1; m.rest = .5 + Math.random() * 1.8; } }
-      m.x = Math.max(m.a, Math.min(m.b - w, m.x)); m.y = S.floor[clampX(S, m.x + w / 2)] - h - (m.hop >= 0 ? Math.sin(m.hop * Math.PI) * 5 : 0);
-    } else if (m.how === 'walk') {
-      if (m.rest > 0) m.rest -= dt; else { m.x += m.dir * m.sp * dt; m.ft += dt; if (m.ft > .25) { m.ft = 0; m.fr ^= 1; } if (Math.random() < dt * .15) m.rest = 1 + Math.random() * 2; }
+      if (m.hop < 0) { m.rest -= dt; m.fr = m.restFr || 0; if (m.rest <= 0) { m.hop = 0; if (m.x <= m.a + 2) m.dir = 1; else if (m.x >= m.b - w - 2) m.dir = -1; else if (Math.random() < .3) m.dir = -m.dir; } }
+      if (m.hop >= 0) { m.hop += dt / (m.hopT || .45); m.x += m.dir * (m.sp || 18) * dt; m.fr = m.hopFr ?? 1; if (m.hop >= 1) { m.hop = -1; m.rest = .5 + Math.random() * 1.8; } }
+      m.x = Math.max(m.a, Math.min(m.b - w, m.x)); m.y = settle(ground(S, m, w) - h) - (m.hop >= 0 ? Math.sin(m.hop * Math.PI) * (m.hopH || 5) : 0);
+    } else if (m.how === 'walk' || m.how === 'emerge') {
+      if (m.how === 'emerge') {
+        m.tt = (m.tt ?? 1) - dt; m.st = m.st || 'under';
+        const dust = () => { if (Math.random() < dt * 24) S.parts.push({ x: m.x + Math.random() * w, y: m.base - 1, vx: (Math.random() - .5) * 12, vy: -8 - Math.random() * 12, g: 40, age: 0, life: .9, col: Math.random() < .3 ? '#3ff0e8' : '#4a5064', s: Math.random() < .4 ? 2 : 1 }); };
+        if (m.st === 'under') { m.vis = 0; if (m.tt <= 0) { m.st = 'rise'; m.tt = 3; m.x = m.a + Math.random() * Math.max(0, m.b - m.a - w); } }
+        else if (m.st === 'rise') { m.vis = 1 - Math.max(0, m.tt) / 3; dust(); if (m.tt <= 0) { m.st = 'roam'; m.tt = 14 + Math.random() * 10; } }
+        else if (m.st === 'roam') { m.vis = 1; if (m.tt <= 0) { m.st = 'sink'; m.tt = 2.5; } }
+        else { m.vis = Math.max(0, m.tt / 2.5); dust(); if (m.tt <= 0) { m.st = 'under'; m.tt = 4 + Math.random() * 5; } }
+      }
+      if (m.how === 'walk' || m.st === 'roam') {
+        if (m.rest > 0) m.rest -= dt; else { m.x += m.dir * m.sp * dt; m.ft += dt; if (m.ft > (m.ftT || .25)) { m.ft = 0; m.fr ^= 1; } if (Math.random() < dt * .15) m.rest = 1 + Math.random() * 2; }
+        if (Math.random() < dt * .05) m.dir = -m.dir;
+      }
       if (m.x <= m.a) { m.x = m.a; m.dir = 1; } if (m.x >= m.b - w) { m.x = m.b - w; m.dir = -1; }
-      m.y = S.floor[clampX(S, m.x + w / 2)] - h;
+      m.base = ground(S, m, w); m.y = settle(m.base - h) + (m.how === 'emerge' ? h * (1 - m.vis) : 0);
     } else if (m.how === 'cart') {
-      m.x += m.dir * m.sp * dt; if (m.x > S.AW + 20) m.dir = -1; if (m.x < -w - 20) m.dir = 1; m.y = (S.rail ?? S.floor[clampX(S, m.x + w / 2)]) - h; m.fr = 0;
+      m.x += m.dir * m.sp * dt; if (m.x < m.a) m.dir = 1; if (m.x > m.b - w) m.dir = -1; m.y = ground(S, m, w) - h; m.fr = 0;
+    } else if (m.how === 'dangle') {   // on a thread from m.top, slowly down and back up
+      m.ft += dt; if (m.ft > .3) { m.ft = 0; m.fr ^= 1; } m.y = m.top + 2 + (Math.sin(t * .45 + m.p) * .5 + .5) * m.len;
     } else {   // flying or floating
       m.ft += dt; if (m.ft > (m.flap || .14)) { m.ft = 0; m.fr ^= 1; }
       m.x += m.dir * m.sp * dt; if (m.x < m.a) m.dir = 1; if (m.x > m.b - w) m.dir = -1; if (Math.random() < dt * .3) m.dir = -m.dir;
       m.y = m.y0 + Math.sin(t * (m.bob || 1.5) + m.p) * (m.amp || 4);
+      if (m.trail && Math.random() < dt * m.trail[1]) S.parts.push({ x: m.x + w * (.25 + Math.random() * .5), y: m.y + h * .9, vx: (Math.random() - .5) * 2, vy: -2 - Math.random() * 2, age: 0, life: 2.5, col: m.trail[0], s: Math.random() < .5 ? 2 : 1 });
     }
   }
-  function drawMob(c, S, m) { const img = sprImg(m.kind, m.fr), P = S.P, X = Math.round(m.x * P), Y = Math.round(m.y * P);
-    if (m.dir < 0 && m.how !== 'float') { c.save(); c.translate(X + img.width * P, Y); c.scale(-1, 1); c.drawImage(img, 0, 0, img.width * P, img.height * P); c.restore(); } else c.drawImage(img, X, Y, img.width * P, img.height * P); }
+  const flipped = m => m.dir < 0 && m.how !== 'float' && m.how !== 'dangle';
+  function drawMob(c, S, m) {
+    if (m.how === 'emerge' && !m.vis) return;
+    const img = sprImg(m.kind, m.fr), P = S.P, W = img.width * P * m.sc, H = img.height * P * m.sc, X = Math.round(m.x * P), Y = Math.round(m.y * P);
+    if (m.how === 'dangle') { c.fillStyle = 'rgba(214,220,234,.55)'; c.fillRect(Math.round((m.x + img.width * m.sc / 2) * P), Math.round(m.top * P), Math.max(1, P >> 2), Y - Math.round(m.top * P) + 2); }
+    const clip = m.how === 'emerge'; if (clip) { c.save(); c.beginPath(); c.rect(0, 0, S.AW * P, Math.round(m.base * P)); c.clip(); }
+    if (flipped(m)) { c.save(); c.translate(X + W, Y); c.scale(-1, 1); c.drawImage(img, 0, 0, W, H); c.restore(); } else c.drawImage(img, X, Y, W, H);
+    if (clip) c.restore();
+  }
+  function mobGlow(c, S, m) { if (!m.gl || (m.how === 'emerge' && !m.vis)) return; const w = sprImg(m.kind, 0).width, fl = flipped(m);
+    for (const [dx, dy, rad, col, a] of m.gl) S.glow(c, m.x + (fl ? w - dx : dx) * m.sc, m.y + dy * m.sc, rad * m.sc, col, a * (m.vis ?? 1)); }
   // Stretches of ground to wander on: the visible sides, where the panels don't cover them.
   const sides = (S, l0, l1, r0, r1) => [[S.AW * l0, S.AW * l1], [S.AW * r0, S.AW * r1]];
 
@@ -13518,7 +13568,8 @@ const BLK = (() => {
     for (let i = 0; i < 7; i++) { const x = bx - 5 + (r() * 10 | 0), y = gy - 8 + (r() * 6 | 0); rc(f, x, y, 2, 2, '#c4303a'); dot(f, x, y, '#f07070'); }
     S.flies = Array.from({ length: 12 }, (_, i) => ({ x: i % 2 ? AW - r() * AW * .22 : r() * AW * .22, y: gy - 8 - r() * 40, p: r() * 9, s: .5 + r() }));
     S.clouds = Array.from({ length: Math.max(4, Math.round(AW / 55)) }, () => { const w = 26 + (r() * 50 | 0); return { x: r() * (AW + 60) - 30, y: 6 + (r() * AH * .3 | 0), w, sp: 1.2 + r() * 2.4, spr: cloudSpr(w, '#2c3f92', '#3e55ad', '#23347e', r) }; });
-    S.mobs = [mob('bunny', 'hop', bx + 10, bx + 8, AW * .3), mob('bunny', 'hop', AW * .74, AW * .66, sx - 18)];
+    S.mobs = [mob('fox', 'walk', bx + 12, bx + 10, AW * .3, { sp: 8, ftT: .13 }), mob('zombie', 'walk', AW * .2, bx + 10, AW * .32, { sp: 2.2, ftT: .4, gl: [[5, 2, 2, '#ff3a2a', .35]] }),
+      mob('skeleton', 'walk', AW * .74, AW * .66, sx - 18, { sp: 3, ftT: .3 })];
     S.back = back; S.front = front;
   };
   DRAW.surface = {
@@ -13555,8 +13606,8 @@ const BLK = (() => {
     for (let x = 0; x < AW; x += 16) { const side = x < AW * .16 || x > AW * .84 - 16 ? 16 : 0; blk(f, 'mossTop', x, gy - side); setCol(S.floor, x, x + 16, gy - side); for (let y = gy - side + 16; y < AH; y += 16) blk(f, r() < .3 ? 'clay' : 'stone', x, y); }
     tint(f, 0, 0, AW, AH, '#06150f', .58);
     // A pool on the low floor on the left.
-    let px0 = Math.round(AW * .2); while (px0 < AW && S.floor[px0] !== gy) px0++; const pw = Math.max(18, Math.round(AW * .07));
-    rc(f, px0, gy, pw, 4, '#1d5a7a'); rc(f, px0, gy, pw, 1, '#4fa3c4'); rc(f, px0 - 1, gy, 1, 3, '#2a4d1c'); rc(f, px0 + pw, gy, 1, 3, '#2a4d1c'); S.pool = [px0, gy, pw];
+    let px0 = Math.round(AW * .2); while (px0 < AW && S.floor[px0] !== gy) px0++; const pw = Math.max(26, Math.round(AW * .1));
+    rc(f, px0, gy, pw, 5, '#1d5a7a'); rc(f, px0, gy, pw, 1, '#4fa3c4'); rc(f, px0 - 1, gy, 1, 4, '#2a4d1c'); rc(f, px0 + pw, gy, 1, 4, '#2a4d1c'); S.pool = [px0, gy, pw];
     // Big leaves on stalks and flowering bushes, all standing on the floor.
     const leaf = (x, h, w) => { const base = S.floor[clampX(S, x)]; rc(f, x, base - h, 1, h, '#2a6a26'); const y = base - h; rc(f, x - w, y - 1, w * 2 + 1, 3, '#4f9a3a'); rc(f, x - w, y - 1, w * 2 + 1, 1, '#76c34c'); rc(f, x - w + 1, y + 2, w * 2 - 1, 1, '#2f6e28'); };
     for (const x of [AW * .05, AW * .12, AW * .885, AW * .95]) leaf(Math.round(x), 14 + (r() * 22 | 0), 4 + (r() * 3 | 0));
@@ -13564,8 +13615,11 @@ const BLK = (() => {
     for (let x = 3; x < AW; x += 4 + (r() * 6 | 0)) { if (x >= px0 - 1 && x <= px0 + pw) continue; rc(f, x, S.floor[x] - 1 - (r() * 2 | 0), 1, 2, '#6db046'); }
     S.vines = []; for (let x = 6; x < AW; x += 7 + (r() * 12 | 0)) { if (x > AW * .3 && x < AW * .7 && r() < .55) continue; const top = S.ceil[x], len = 14 + (r() * (AH * .42) | 0), berries = []; for (let y = 6; y < len; y += 5 + (r() * 9 | 0)) if (r() < .6) berries.push(y); S.vines.push({ x, top, len, p: r() * 9, berries }); }
     const [L, R] = sides(S, 0, .3, .7, 1);
-    S.mobs = [mob('frog', 'hop', AW * .14, L[0] + 4, L[1]), mob('frog', 'hop', AW * .8, R[0], R[1] - 2), mob('snail', 'walk', px0 + pw + 4, px0 + pw + 2, Math.max(px0 + pw + 20, L[1]), { sp: 1.6 }),
-      ...[0, 1, 2].map(i => mob('fly', 'fly', i % 2 ? AW * .85 : AW * .1, i % 2 ? R[0] : 0, i % 2 ? AW : L[1], { y0: gy - 40 - i * 14, sp: 6, flap: .12, bob: 2, amp: 6 }))];
+    setCol(S.floor, px0 + 2, px0 + pw - 2, gy + 3);
+    const slime = { how: 'hop', restFr: 1, hopFr: 0, hopH: 9, hopT: .55, sp: 14 };
+    S.mobs = [mob('slime', 'hop', AW * .04, 2, px0 - 2, { ...slime, sc: 2, hopH: 12, sp: 10 }), mob('slime', 'hop', AW * .13, 2, px0 - 2, slime), mob('slime', 'hop', AW * .9, AW * .78, AW - 2, slime),
+      mob('axolotl', 'walk', px0 + 4, px0 - 12, px0 + pw + 16, { sp: 3.5, ftT: .3 }), mob('axolotl', 'walk', px0 + pw - 10, px0 - 12, px0 + pw + 16, { sp: 3, ftT: .3 }),
+      mob('tortoise', 'walk', AW * .74, R[0], R[1] - 2, { sp: 1.4, ftT: .5 })];
     S.back = back; S.front = front;
   };
   DRAW.lush = {
@@ -13577,6 +13631,7 @@ const BLK = (() => {
       const [px0, py, pw] = S.pool; for (let i = 0; i < 3; i++) { const x = px0 + 2 + ((t * 4 + i * pw / 3) % (pw - 4)); S.px(c, x, py + 1 + i % 2, 2, 1, '#8fd4ec'); }
       if (Math.random() < dt * 5) S.parts.push({ x: Math.random() * S.AW, y: 20 + Math.random() * 20, vx: (Math.random() - .5) * 2, vy: 3 + Math.random() * 3, age: 0, life: 6 + Math.random() * 4, col: Math.random() < .5 ? '#9fe07a' : '#d6f7a8', s: 1 });
     },
+    over(c, S) { const [px0, py, pw] = S.pool; S.px(c, px0, py, pw, 5, 'rgba(29,90,122,.55)'); S.px(c, px0, py, pw, 1, 'rgba(79,163,196,.85)'); },
     glow(c, S, t) { for (const v of S.vines) for (const [x, y] of v.lit || []) S.glow(c, x, y, 9, '#ffb347', .42 + Math.sin(t * 2 + x) * .08); const [px0, py, pw] = S.pool; S.glow(c, px0 + pw / 2, py + 2, pw * .8, '#4fb3d4', .18); },
     dust: '#55585f',
   };
@@ -13644,8 +13699,11 @@ const BLK = (() => {
       spike(x, y, tx - x, ty - y, len, w); if (big || i % 3 === 0) { const d = Math.hypot(tx - x, ty - y) || 1; S.gems.push([x + (tx - x) / d * len * .7, y + (ty - y) / d * len * .7]); } }
     for (let k = 0; k < rows; k++) for (let i = 0; i < lw[k]; i++) { const cx = i * 16 + 8, cy = deck + k * 16 + 8, q = gk(cx, cy); if (q > .95 && q < 1.35 && r() < .55) { rock(i * 16, deck + k * 16); tint(f, i * 16, deck + k * 16, 16, 16, '#04060c', .45); } }
     S.drips = [0, 1].map(i => ({ x: px0 + 3 + Math.round((pw - 6) * (i ? .75 : .25)), p: r() * 3, per: 2.6 + r() * 1.2 }));
-    S.mobs = [mob('cart', 'cart', AW * .35, 0, AW, { sp: 6, dir: 1 }),
-      ...[0, 1, 2].map(i => mob('bat', 'fly', i % 2 ? AW * .8 : AW * .3, i % 2 ? AW * .62 : WL + 4, i % 2 ? AW * .9 : AW * .42, { y0: deck + 16 + i * 14, sp: 12, flap: .1, bob: 3, amp: 5 }))];
+    const rwMax = AW - Math.max(...rwN) * 16, und = { sp: 2.2, ftT: .4, gl: [[5, 2, 2, '#ff3a2a', .35]] };
+    S.mobs = [mob('cart', 'cart', AW * .4, AW * .3, AW * .72, { sp: 6, dir: 1, lane: 'rail' }),
+      mob('miner', 'walk', AW * .1, 4, AW * .28, { ...und, lane: 'rail', gl: [[8, 1, 10, '#fff2a0', .55], [6, 2, 2, '#ff3a2a', .35]] }), mob('armored', 'walk', AW * .86, AW * .74, AW - 4, { ...und, lane: 'rail' }),
+      mob('armored', 'walk', rwMax - 20, AW * .68, rwMax - 2, und), mob('spider', 'walk', AW * .72, AW * .62, rwMax - 2, { sp: 7, ftT: .12 }),
+      mob('spider', 'dangle', lw[0] * 16 + 4, 0, AW, { top: deck, len: 34 }), mob('spider', 'dangle', AW * .82, 0, AW, { top: deck, len: 26 })];
     S.back = back; S.front = front;
   };
   DRAW.mine = {
@@ -13670,27 +13728,29 @@ const BLK = (() => {
     S.veins = []; for (let i = 0; i < AW / 22; i++) { let x = r() * AW, y = r() * AH * .8; for (let k = 0; k < 18 + r() * 20; k++) { dot(b, x | 0, y | 0, '#0f4a50'); S.veins.push([x | 0, y | 0]); x += r() < .5 ? 1 : -1; y += r() < .6 ? 1 : 0; } }
     for (let x = 0; x < AW; x += 16) { const d = 1 + (r() < .5 ? 1 : 0); for (let k = 0; k < d; k++) blk(f, 'deep', x, k * 16); setCol(S.ceil, x, x + 16, d * 16); blk(f, r() < .4 ? 'brickC' : 'brick', x, gy); for (let y = gy + 16; y < AH; y += 16) blk(f, 'deep', x, y);
       for (let i = 0; i < 16; i++) if (r() < .5) rc(f, x + i, gy - 1, 1, 1 + (r() < .3 ? 1 : 0), r() < .3 ? '#4fe3e0' : '#1f7f84'); }
+    const rx0 = Math.round((AW * .9) / 16) * 16; S.vspots = [];
+    const vein = (x, y) => { blk(f, 'vein', x, y); for (let i = 0; i < 5; i++) S.vspots.push([x + 2 + (r() * 12 | 0), y + 2 + (r() * 12 | 0), r() * 9]); };
+    for (let x = Math.round(AW * .56 / 16) * 16; x < rx0; x += 16) if (r() < .8) vein(x, gy);
     S.floor.fill(gy);
     const column = (x, h, cap) => { for (let k = 0; k < h; k++) blk(f, r() < .35 ? 'brickC' : 'brick', x, gy - 16 * (k + 1)); setCol(S.floor, x, x + 16, gy - 16 * h); if (cap) { blk(f, 'deep', x - 4, gy - 16 * (h + 1)); setCol(S.floor, x - 4, x + 12, gy - 16 * (h + 1)); } };
     const lx = Math.max(0, Math.round(AW * .04 / 16) * 16), rx = Math.round((AW * .9) / 16) * 16;
-    column(lx, 5, true); column(lx + 48, 5, false); for (let i = 0; i < 3; i++) blk(f, 'brick', lx + 16 + i * 16 - 4, gy - 16 * 6); column(rx, 4, false); column(rx - 32, 2, false);
+    column(lx, 5, true); column(lx + 48, 5, false); for (let i = 0; i < 3; i++) blk(f, 'brick', lx + 16 + i * 16 - 4, gy - 16 * 6); column(rx, 4, false); vein(rx, gy - 16); vein(lx + 16, gy); vein(lx + 32, gy);
     S.shrooms = []; const shroom = x => { const base = S.floor[clampX(S, x)]; rc(f, x, base - 4, 1, 4, '#c8d8dc'); rc(f, x - 2, base - 6, 5, 2, '#22b8b4'); dot(f, x - 1, base - 6, '#a8fff8'); dot(f, x + 1, base - 5, '#a8fff8'); S.shrooms.push([x, base - 5]); };
-    for (const x of [AW * .03 + 20, AW * .14, AW * .2, AW * .8, AW * .86, AW * .97]) shroom(Math.round(x));
+    for (const x of [AW * .03 + 20, AW * .14, AW * .2, AW * .97]) shroom(Math.round(x));
     shroom(lx + 6); shroom(rx + 8);
     S.roots = []; for (let x = 5; x < AW; x += 6 + (r() * 12 | 0)) { if (x > AW * .32 && x < AW * .68 && r() < .6) continue; const top = S.ceil[x], len = Math.round(8 + r() * 40); S.roots.push({ x, top, len, p: r() * 9 }); for (let y = 0; y < len; y++) dot(f, x + (y % 9 > 6 ? 1 : 0), top + y, '#16232c'); }
-    const [L, R] = sides(S, 0, .3, .7, 1);
-    S.mobs = [...[0, 1, 2].map(i => mob('jelly', 'float', i % 2 ? AW * .82 : AW * .1, i % 2 ? R[0] : L[0], i % 2 ? R[1] : L[1], { y0: 50 + i * 22, sp: 2, bob: .8, amp: 8, flap: .6 })),
-      mob('slug', 'walk', AW * .22, AW * .12, AW * .3, { sp: 1.2 })];
+    S.mobs = [mob('giant', 'emerge', AW * .7, AW * .58, rx - 2, { sp: 2.4, ftT: .45, gl: [[12, 2, 6, '#3ff0e8', .6], [9, 8, 12, '#3ff0e8', .3]] })];
     S.back = back; S.front = front;
   };
   DRAW.deep = {
     mid(c, S, t) { const k = .35 + .35 * Math.sin(t * 1.1); for (let i = 0; i < S.veins.length; i++) { const [x, y] = S.veins[i]; if ((i + Math.floor(t * 8)) % 23 < 6) S.px(c, x, y, 1, 1, rgba('#2fd6d0', k)); } },
     top(c, S, t, dt) {
+      for (const [x, y, p] of S.vspots) { const k = Math.max(0, Math.sin(t * 1.8 + p)); if (k > .05) S.px(c, x, y, 1, 1, rgba('#3ff0e8', .25 + .75 * k)); }
       for (const q of S.roots) { const on = .6 + .4 * Math.sin(t * 2 + q.p); S.px(c, q.x + ((q.len - 1) % 9 > 6 ? 1 : 0), q.top + q.len, 1, 2, rgba('#7ffcf4', on)); }
       if (Math.random() < dt * 4) S.parts.push({ x: Math.random() * S.AW, y: S.gy - Math.random() * 10, vx: (Math.random() - .5) * 2, vy: -3 - Math.random() * 4, age: 0, life: 5 + Math.random() * 4, col: '#5ff0e8', s: 1 });
     },
     glow(c, S, t) { S.shrooms.forEach(([x, y], i) => S.glow(c, x, y, 12, '#2fd6d0', .4 + Math.sin(t * 1.3 + i) * .1)); for (const q of S.roots) S.glow(c, q.x, q.top + q.len + 1, 5, '#5ff0e8', .3);
-      for (const m of S.mobs) if (m.kind === 'jelly') S.glow(c, m.x + 3, m.y + 2, 10, '#2fd6d0', .5); else S.glow(c, m.x + 7, m.y, 5, '#6ff6ee', .5); },
+      S.vspots.forEach(([x, y, p], i) => { if (i % 3 === 0) S.glow(c, x, y, 5, '#3ff0e8', .3 * Math.max(0, Math.sin(t * 1.8 + p))); }); },
     dust: '#3c4253',
   };
 
@@ -13712,8 +13772,9 @@ const BLK = (() => {
       for (let i = 0; i < 6; i++) { const xx = x - 10 + (r() * 20 | 0); rc(f, xx, cy + 4, 1, 2 + (r() * 6 | 0), '#8e1e26'); } for (let i = 0; i < 4; i++) { const xx = x - 9 + (r() * 18 | 0), yy = cy - 3 + (r() * 4 | 0); rc(f, xx, yy, 2, 2, '#ffb86a'); S.ambers.push([xx, yy]); } };
     fungus(Math.round((L - 16) * .5), 18 + (r() * 10 | 0)); fungus(Math.round(Rr + (AW - Rr) * .55), 22 + (r() * 10 | 0));
     S.falls = [{ x: Math.round(L * .8), w: 6 }, { x: Math.round(Rr + 6), w: 5 }].filter(q => q.x > 0 && q.x < AW - 4).map(q => ({ ...q, top: Math.max(S.ceil[q.x], S.ceil[Math.min(AW - 1, q.x + q.w - 1)]) - 1 }));
-    S.mobs = [mob('newt', 'walk', 4, 0, L - 16, { sp: 3 }), mob('newt', 'walk', Rr + 20, Rr + 4, AW, { sp: 2.5 }),
-      ...[0, 1, 2].map(i => mob('wisp', 'float', i % 2 ? AW * .85 : AW * .1, i % 2 ? AW * .72 : 0, i % 2 ? AW : AW * .28, { y0: 50 + i * 18, sp: 3, bob: 2.2, amp: 5, flap: .18 }))];
+    const imp = { sp: 4, ftT: .2, gl: [[5, 2, 3, '#ffd23a', .35]] };
+    S.mobs = [mob('imp', 'walk', 4, 2, L - 18, imp), mob('imp', 'walk', L * .5, 2, L - 18, imp), mob('imp', 'walk', Rr + 10, Rr + 2, AW - 2, imp),
+      mob('wraith', 'float', AW * .1, AW * .03, AW * .97, { sc: 2, y0: Math.round(AH * .3), sp: 4, bob: .6, amp: 6, flap: .5, trail: ['#4a4048', 6], gl: [[7, 5, 9, '#ff8a2a', .45]] })];
     S.back = back; S.front = front;
   };
   DRAW.ember = {
@@ -13728,7 +13789,7 @@ const BLK = (() => {
       if (Math.random() < dt * 8) S.parts.push({ x: Math.random() * S.AW, y: S.AH - 4, vx: (Math.random() - .5) * 4, vy: -8 - Math.random() * 10, age: 0, life: 3 + Math.random() * 3, col: Math.random() < .5 ? '#ff9a3a' : '#ffd36a', s: 1 });
     },
     glow(c, S, t) { const [L, Rr] = S.lava; for (let x = L + 10; x < Rr; x += 24) S.glow(c, x, S.sea, 26, '#ff6a1f', .3 + Math.sin(t * 1.5 + x) * .05); for (const q of S.falls) S.glow(c, q.x + q.w / 2, S.sea - 30, 26, '#ff7a1a', .32);
-      S.ambers.forEach(([x, y], i) => S.glow(c, x, y, 9, '#ffc04a', .35 + Math.sin(t * 2 + i) * .07)); for (const m of S.mobs) if (m.kind === 'wisp') S.glow(c, m.x + 1.5, m.y + 2, 7, '#ff9a3a', .55); },
+      S.ambers.forEach(([x, y], i) => S.glow(c, x, y, 9, '#ffc04a', .35 + Math.sin(t * 2 + i) * .07)); },
     dust: '#84302a',
   };
 
@@ -13757,8 +13818,10 @@ const BLK = (() => {
     for (const x of [lx + 58, lb - 12]) if (x > la + 4 && x < lb - 4 && Math.abs(x - (lx + 40)) > 10) plant(x, 16 + (r() * 12 | 0));
     for (const x of [ra + 36, rb - 22]) if (x > ra + 4 && x < Math.min(AW, rb) - 4 && Math.abs(x - (rx + 24)) > 10) plant(x, 14 + (r() * 10 | 0));
     S.portal = [Math.max(24, (la + Math.min(lb, AW * .3)) / 2 + 6), gy - 44];
-    S.mobs = [...[0, 1, 2].map(i => mob('vjelly', 'float', i % 2 ? AW * .84 : AW * .1, i % 2 ? AW * .7 : 0, i % 2 ? AW : AW * .3, { y0: 30 + i * 26, sp: 2.5, bob: .7, amp: 9, flap: .6 })),
-      mob('moth', 'fly', AW * .2, 0, AW * .3, { y0: gy - 30, sp: 7, flap: .1, bob: 2.5, amp: 6 }), mob('moth', 'fly', AW * .8, AW * .7, AW, { y0: gy - 24, sp: 7, flap: .1, bob: 2.5, amp: 6 })];
+    const wand = { sp: 1.8, ftT: .45, gl: [[7, 8, 9, '#ffe08a', .55], [4, 2, 3, '#b8f0ff', .5]] };
+    S.mobs = [mob('wanderer', 'walk', Math.max(2, la + 8), Math.max(2, la + 2), Math.min(AW, lb) - 2, wand), mob('wanderer', 'walk', ra + 8, ra + 2, Math.min(AW, rb) - 2, wand),
+      mob('wyrm', 'fly', AW * .2, 0, AW, { y0: Math.round(AH * .16), sp: 14, flap: .22, bob: 1.2, amp: 8, gl: [[15, 4, 3, '#ff7ad9', .5]] }),
+      mob('wyrm', 'fly', AW * .75, 0, AW, { sc: 2, y0: Math.round(AH * .34), sp: 11, flap: .26, bob: 1, amp: 10, gl: [[15, 4, 3, '#ff7ad9', .5]] })];
     S.back = back; S.front = front;
   };
   DRAW.void = {
@@ -13772,7 +13835,7 @@ const BLK = (() => {
         S.px(c, x - 3, yy - 3, 6, 6, '#3a1440'); S.px(c, x - w / 2, yy - 4, w, 8, '#ff7ad9'); S.px(c, x - 4, yy - w / 2, 8, w, '#ff7ad9'); S.px(c, x - 1, yy - 1, 2, 2, '#ffffff'); });
       if (Math.random() < dt * 4) S.parts.push({ x: Math.random() * S.AW, y: S.AH, vx: (Math.random() - .5) * 2, vy: -4 - Math.random() * 5, age: 0, life: 8, col: Math.random() < .5 ? '#b58aff' : '#ff9ae8', s: 1 });
     },
-    glow(c, S, t) { S.cryst.forEach(([x, y], i) => S.glow(c, x, y + Math.sin(t * 1.6 + i) * 1.5, 24, '#ff5ad0', .42 + Math.sin(t * 3 + i) * .06)); for (const m of S.mobs) if (m.kind === 'vjelly') S.glow(c, m.x + 3, m.y + 2, 10, '#b58aff', .45); },
+    glow(c, S, t) { S.cryst.forEach(([x, y], i) => S.glow(c, x, y + Math.sin(t * 1.6 + i) * 1.5, 24, '#ff5ad0', .42 + Math.sin(t * 3 + i) * .06)); },
     dust: '#bdb57c',
   };
 
@@ -13794,12 +13857,13 @@ const BLK = (() => {
     c.drawImage(S.front, 0, 0, S.AW * S.P, S.AH * S.P);
     DRAW[S.z].top(c, S, t, dt);
     for (const m of S.mobs) { stepMob(S, m, t, dt); drawMob(c, S, m); }
+    if (DRAW[S.z].over) DRAW[S.z].over(c, S, t);
     S.parts = S.parts.filter(q => (q.age += dt) < q.life && q.y > -4 && q.y < S.AH + 4); for (const q of S.parts) { q.vy += (q.g || 0) * dt; q.x += q.vx * dt; q.y += q.vy * dt; c.globalAlpha = Math.min(1, 2 * (1 - q.age / q.life)); S.px(c, q.x, q.y, q.s, q.s, q.col); } c.globalAlpha = 1;
-    c.save(); c.globalCompositeOperation = 'lighter'; c.imageSmoothingEnabled = true; DRAW[S.z].glow(c, S, t); c.restore(); c.globalAlpha = 1;
+    c.save(); c.globalCompositeOperation = 'lighter'; c.imageSmoothingEnabled = true; DRAW[S.z].glow(c, S, t); for (const m of S.mobs) mobGlow(c, S, m); c.restore(); c.globalAlpha = 1;
   }
   // The rumble before a realm changes: the view shakes and grit falls from the ceiling (or jumps off the ground).
   function rumble(S, k, dt) {
-    if (Math.random() > dt * 40) return; const x = Math.random() * S.AW, top = S.ceil[clampX(S, x)];
+    if (Math.random() > dt * 16) return; const x = Math.random() * S.AW, top = S.ceil[clampX(S, x)];
     S.parts.push(top ? { x, y: top, vx: 0, vy: 4, g: 90, age: 0, life: 1.4, col: DRAW[S.z].dust, s: Math.random() < .3 ? 2 : 1 }
       : { x, y: Math.min(S.AH - 2, S.floor[clampX(S, x)]) - 1, vx: (Math.random() - .5) * 8, vy: -14 - Math.random() * 10, g: 70, age: 0, life: 1, col: DRAW[S.z].dust, s: 1 });
   }
@@ -13870,8 +13934,8 @@ const BLK = (() => {
       if (st.k < .5) shown = st.from;
     } else {
       const S = get(st.cur);
-      if (st.rum >= 0) { const k = st.rum / .9, a = Math.min(1, k / .2) * Math.min(1, (1 - k) / .15) * P * 1.6; rumble(S, k, dt);
-        c.save(); c.translate(Wd / 2 + (Math.random() - .5) * 2 * a, Hd / 2 + (Math.random() - .5) * 2 * a); c.scale(1.012, 1.012); c.translate(-Wd / 2, -Hd / 2); drawScene(c, S, t, dt); c.restore(); }
+      if (st.rum >= 0) { const k = st.rum / .9, a = Math.min(1, k / .25) * Math.min(1, (1 - k) / .2) * P * .45; rumble(S, k, dt);
+        c.save(); c.translate(Wd / 2 + Math.sin(t * 43) * a, Hd / 2 + Math.cos(t * 37) * a * .6); c.scale(1.005, 1.005); c.translate(-Wd / 2, -Hd / 2); drawScene(c, S, t, dt); c.restore(); }
       else drawScene(c, S, t, dt);
     }
     // The page's colours follow the realm on screen, swapping while the rock (or the portal) fills the view.
