@@ -12233,7 +12233,7 @@ const THEMES = [
   { id: 'dive', blurb: 'Krillion inspired theme, depth changes based off the time of your day!', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
   { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
   { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
-  { id: 'blocks', blurb: 'Theme for the block nerds', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
+  { id: 'blocks', blurb: 'Block game inspired theme, adventure the depths of blockland as you progress in your runs!', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
   { id: 'maker', blurb: 'Mario Maker inspired theme', name: 'Course Builder', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('maker'), prog: () => '' },
 ];
 const THEMES_FREE = true;
@@ -13781,8 +13781,8 @@ const BLK = (() => {
       if (r() < .45) { const cx = x + 4 + (r() * 8 | 0); blob(f, cx, by + 2, 4, 3, ['#e2a13a', '#ffd970', '#b4761e'], r); S.ambers.push([cx, by + 2]); }
       for (let i = 0; i < 16; i++) if (r() < .3) rc(f, x + i, by, 1, 1 + (r() * 5 | 0), '#4e1816'); }
     const L = Math.round(AW * .2 / 16) * 16 || 16, Rr = AW - (Math.round(AW * .2 / 16) * 16 || 16);
-    for (let x = 0; x < L; x += 16) { blk(f, x === L - 16 ? 'magma' : 'ember', x, gy - 16); blk(f, 'ember', x, gy); if (x < L - 16) blk(f, 'ember', x, gy - 32); }
-    for (let x = Rr; x < AW + 16; x += 16) { blk(f, x === Rr ? 'magma' : 'ember', x, gy - 16); blk(f, 'ember', x, gy); }
+    for (let x = 0; x < L; x += 16) { blk(f, x === L - 16 ? 'magma' : 'ember', x, gy - 16); for (let y = gy; y < AH; y += 16) blk(f, 'ember', x, y); if (x < L - 16) blk(f, 'ember', x, gy - 32); }
+    for (let x = Rr; x < AW + 16; x += 16) { blk(f, x === Rr ? 'magma' : 'ember', x, gy - 16); for (let y = gy; y < AH; y += 16) blk(f, 'ember', x, y); }
     S.floor.fill(AH); setCol(S.floor, 0, L - 16, gy - 32); setCol(S.floor, L - 16, L, gy - 16); setCol(S.floor, Rr, AW, gy - 16);
     S.lava = [L, Rr]; S.sea = gy + 4;
     const fungus = (x, h) => { const base = S.floor[clampX(S, x)]; rc(f, x - 2, base - h, 4, h, '#6e3a4a'); rc(f, x - 1, base - h, 1, h, '#8a4f5e'); const cy = base - h - 4; blob(f, x, cy, 13, 5, ['#a8262e', '#d0404a', '#7a1a22'], r); rc(f, x - 12, cy + 3, 25, 2, '#5e141a');
