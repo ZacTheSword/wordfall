@@ -2819,6 +2819,14 @@ body.versus .opp{cursor:pointer}
 @keyframes hitFade{to{opacity:0}}
 .atk-fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
 .atk-fx i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 28%,var(--oc,#fff) 62%);box-shadow:0 0 14px 4px var(--oc,#fff)}
+/* Your attack's comet: a big glowing head, a fading tail, and a ring that closes in on the target's box */
+.atk-fx i.ak-h{left:-22px;top:-22px;width:44px;height:44px;background:radial-gradient(circle,#fff 0 30%,var(--oc,#fff) 58%,color-mix(in srgb,var(--oc,#fff) 0%,transparent) 72%);box-shadow:0 0 26px 10px var(--oc,#fff),0 0 60px 14px color-mix(in srgb,var(--oc,#fff) 45%,transparent)}
+.atk-fx i.ak-t{left:-13px;top:-13px;width:26px;height:26px;background:radial-gradient(circle,color-mix(in srgb,#fff 70%,var(--oc,#fff)) 0 25%,var(--oc,#fff) 60%,transparent 72%);box-shadow:0 0 16px 4px var(--oc,#fff)}
+.atk-fx i.ak-r{left:-30px;top:-30px;width:60px;height:60px;background:none;border:3px solid var(--oc,#fff);box-shadow:0 0 18px 2px var(--oc,#fff),inset 0 0 14px var(--oc,#fff)}
+/* ...and the box it hits jerks and flashes red */
+.opp.hitbig{animation:oppJerk .46s cubic-bezier(.3,.7,.4,1)}
+.opp.hitbig::after{content:'';position:absolute;inset:-4px;border-radius:12px;pointer-events:none;z-index:3;background:color-mix(in srgb,var(--bad) 34%,transparent);box-shadow:0 0 0 2px var(--bad),0 0 34px 4px var(--bad);animation:hitFade .6s ease-out forwards}
+@keyframes oppJerk{0%{transform:none}14%{transform:translate(6px,-3px) rotate(1.6deg)}32%{transform:translate(-5px,2px) rotate(-1.2deg)}52%{transform:translate(3px,-1px) rotate(.6deg)}74%{transform:translate(-1px,0)}100%{transform:none}}
 /* The phone strip's own buttons: change target, and open the emote row in place of the boards */
 .vs-ctl{display:none}
 .opp-panel .emo-strip{display:none}
@@ -3785,6 +3793,7 @@ const QUEUE_GAP_MS = 1500;        // queued attacks land one by one, this far ap
 const ORB_EVERY = 5;
 const L_CHANCE = 0.12;
 const RUSH_MS = 12000;
+const SOFT_MS = 120000;         // battles: attacks land at half strength for this long
 // Rot & Thaw: the seasons turn. Summer first, then a blizzard, round and round.
 const ROT_SUMMER_MS = 40000;      // summer: speeds up as it goes
 const ROT_WINTER_MS = 40000;      // winter (blizzard): slow drops, ice letters, snow
@@ -4404,7 +4413,7 @@ function placements(grid, banked, b0, withSwap, rev = false, score = evaluate) {
 /* ================= One board (you, the bot, or anyone) ================= */
 const FLASH_MS = 560, POP_MS = 240;
 class Board {
-  constructor({ seed, orbKinds, hooks, hazards, attacks, variant, wotd, slow, seasonMs, script, pace, ramp, mseed, timeLimit, bans, size }) {
+  constructor({ seed, orbKinds, hooks, hazards, attacks, variant, wotd, slow, seasonMs, script, pace, ramp, mseed, timeLimit, bans, size, bot, orbEvery }) {
     const puzzle = variant === 'puzzle', pz = PUZZLE_SIZES[pzSizeOf(size)];
     setDims(VARIANTS[variant] ? variant : 'classic', size);
     if (puzzle) pace = 'slow';   // Puzzle Box always plays at Slow, with no speed bonus
@@ -4416,6 +4425,8 @@ class Board {
       pieceCount: 0, placed: 0, riseQ: 0, uid: 1, power: null, scrFx: null, pending: { stones: 0 }, attackIdx: 0, rush: 0,
       hazards: !!hazards, attacks: !!attacks, overtime: false, dropped: 0, hazardIdx: 0, hazardAt: HAZARD_TIERS[0].every, hzLevel: 0, groundTotal: 0, lowY: -99, incoming: [], finale: false,
       orbKinds, hooks: hooks || {}, lastEvent: '',
+      // Bots play at any speed without feeling it, so they get no speed multiplier. orbEvery: pieces between power letters.
+      isBot: !!bot, orbEvery: +orbEvery > 0 ? +orbEvery : ORB_EVERY, soft: { stones: 0.5, stretch: 0.5 }, softTold: false,
       variant: VARIANTS[variant] ? variant : 'classic', season: 'summer', keepCur: false,
       wotd: typeof wotd === 'string' ? wotd : null, wotdX: 1, wotdHit: false, lastPowerAt: -1e9, run: newRun(),
       // Tutorials: slower drops, shorter seasons, and a fixed opening set of letter pairs.
@@ -4502,7 +4513,7 @@ class Board {
     }
     const type = this.rng() < L_CHANCE ? 'L' : 'D';
     let p = this.makePiece(type, this.genLetters(SHAPES[type].length));
-    if (this.orbKinds && this.orbKinds.length && this.pieceCount % ORB_EVERY === 0) {
+    if (this.orbKinds && this.orbKinds.length && this.pieceCount % this.orbEvery === 0) {
       const pr = this.rng();
       let kind = this.variant === 'rot' ? 'ignite' : this.variant === 'blitz' ? (pr < 0.55 ? 'freeze' : 'clear') : (pr < 0.5 ? 'clear' : 'scramble');
       p.b[Math.floor(this.rng() * p.b.length)].orb = kind;
@@ -4671,7 +4682,7 @@ class Board {
   speed() { return SPEED_STEP ** this.rung(); }
   // What the Speed and Points chips show: speed against Normal's start, and the points multiplier.
   speedX() { return this.speed(); }
-  multX() { return this.variant === 'puzzle' ? this.sizeX : rungMult(this.pace, this.rung()); }   // Puzzle Box: the box size's multiplier, no speed bonus
+  multX() { return this.variant === 'puzzle' ? this.sizeX : this.isBot ? 1 : rungMult(this.pace, this.rung()); }   // Puzzle Box: the box size's multiplier, no speed bonus; bots: none
   // Puzzle Box's bonus words double the final score, worked out at the end. total() is the score with that
   // doubling (what battles rank by); applyBonus() makes it the score once the board is done.
   bonusX() { return this.variant === 'puzzle' ? PUZZLE_BONUS_X ** Math.min(40, this.bonusN || 0) : 1; }
@@ -4732,11 +4743,11 @@ class Board {
       if (c && c.orb) {
         const k = c.orb; c.orb = null;
         if (POWERS.includes(k)) {
-          if (this.attacks) { this.h('attack', ATTACKS[this.attackIdx % ATTACKS.length], pts || 0); this.attackIdx++; }
+          if (this.attacks) { this.h('attack', ATTACKS[this.attackIdx % ATTACKS.length], pts || 0, x, y); this.attackIdx++; }
           if (this.power) { this.h('toast', `${ORB[k].icon} Lost: you're already holding ${ORB[this.power].name}`, ''); continue; }
           this.power = k; this.h('earned', k);
         }
-        else this.h('attack', k, pts || 0);
+        else this.h('attack', k, pts || 0, x, y);
       }
     }
   }
@@ -5441,13 +5452,24 @@ class Board {
   // INCOMING_MS, the rest one by one after it.
   receive(kind, n) {
     if (this.phase === 'over' || this.incoming.length >= 8) return;
+    // Battles start gently: for the first 2 minutes attacks land at half strength (half the stones, every other
+    // stretch, and speed-ups last half as long; see apply).
+    if (this.attacks && this.elapsed < SOFT_MS && (kind === 'stones' || kind === 'stretch')) {
+      const sf = this.soft;
+      sf[kind] += (kind === 'stones' ? Math.max(1, n || 1) : 1) / 2;
+      const got = Math.floor(sf[kind]); sf[kind] -= got;
+      if (!this.softTold) { this.softTold = true; this.h('toast', 'Attacks land at half strength for the first 2 minutes', 'o'); }
+      if (!got) { this.h('changed'); return; }
+      if (kind === 'stones') n = got;
+    }
     this.incoming.push({ kind, n: Math.max(1, n || 1), t: this.incoming.length ? QUEUE_GAP_MS : INCOMING_MS });
     this.h('changed');
   }
   apply(kind, n) {
     if (kind === 'stones') this.pending.stones = Math.min(8, this.pending.stones + (n || 1));
     if (kind === 'stretch') { const i = this.queue.findIndex(p => !p.stretched); if (i >= 0) this.queue[i] = this.makeStretch(this.queue[i]); this.h('toast', '⇲ Your next piece is stretched', 'bad'); }
-    if (kind === 'speed') { this.rush = Math.min(30000, this.rush + RUSH_MS); this.h('toast', `⚡ Fast drops for ${RUSH_MS / 1000}s`, 'bad'); }
+    if (kind === 'speed') { const ms = this.attacks && this.elapsed < SOFT_MS ? RUSH_MS / 2 : RUSH_MS;
+      this.rush = Math.min(30000, this.rush + ms); this.h('toast', `⚡ Fast drops for ${ms / 1000}s`, 'bad'); }
     this.h('changed');
   }
   // Every scoring word blocks incoming attacks: 1 point of power per stone, 2 for a stretch or speed-up.
@@ -5772,7 +5794,7 @@ function myHooks() {
       sfx('power'); updatePanels();
     },
     banned: w => netBan(w),
-    attack: (k, pts) => sendAttack(k, k === 'stones' ? stonesFor(pts) : 1),
+    attack: (k, pts, x, y) => sendAttack(k, k === 'stones' ? stonesFor(pts) : 1, false, x, y),
     bigplay: n => { sendAttack('stones', n, true); cheer('me'); },
     longword: n => sendAttack('stones', n),
     speedup: announceSpeed,
@@ -5926,7 +5948,7 @@ function deliver(t, k, n, src) {
   netAttack(t, k, n, src.kind === 'bot' ? src.id : null);
   if (src.kind === 'bot') atkFx(src.id, t.id, k);
 }
-function sendAttack(k, n, big) {
+function sendAttack(k, n, big, x, y) {
   if (!versusMode() || game.over || game.counting) return;
   if (game.tut) game.tut.sent = (game.tut.sent || 0) + 1;
   const t = myTarget();
@@ -5934,7 +5956,7 @@ function sendAttack(k, n, big) {
   if (big) toast('💥 Big play!', 'f');
   if (k === 'stones') n += koBoost('me');
   deliver(t, k, n, ME);
-  atkFx('me', t.id, k);
+  atkSend(t.id, k, x, y);
 }
 // A knockout goes to whoever hit the player last, if that was within KO_MS.
 function creditKO(victim) {
@@ -6093,7 +6115,7 @@ function modeOpts(v, vs) {
     // Gold Rush and Blitz have no hazards: the rising rock and the clock are the danger. Battles have none of
     // their own either: every attack comes from another player.
     hazards: !(puzzle || v === 'dig' || v === 'blitz' || vs),
-    orbKinds: puzzle ? [] : ['clear', 'scramble'], attacks: vs && !puzzle,
+    orbKinds: puzzle ? [] : ['clear', 'scramble'], attacks: vs && !puzzle, orbEvery: vs ? 4 : ORB_EVERY,   // battles: a power letter every 4 pieces, not 5 (25% more)
     ...(puzzle ? { ramp: false, timeLimit: vs ? 0 : PUZZLE_MS, pace: 'slow', size: game && game.pzSize, ...(vs && game && game.bans ? { bans: game.bans } : {}) } : {}),
   };
 }
@@ -6157,7 +6179,7 @@ function makeBot(id, name, level, seed) {
   const lv = BOT_LEVELS[level] ? level : 'normal', st = BOT_STYLES[lv];
   const b = { id, name, level: lv, board: null, ctl: { plan: null, piece: null, wait: 0, held: -1 }, style: st[(seed >>> 0) % st.length], mem: newAim(), saidAt: -1e9, tgt: null };
   const v = game && game.variant;
-  b.board = new Board({ seed: seed >>> 0, ...modeOpts(v, true), hooks: botHooks(b), variant: v, wotd: game && game.wotd, pace: game && game.pace, mseed: game && game.seed != null ? game.seed : seed });
+  b.board = new Board({ seed: seed >>> 0, ...modeOpts(v, true), bot: true, hooks: botHooks(b), variant: v, wotd: game && game.wotd, pace: game && game.pace, mseed: game && game.seed != null ? game.seed : seed });
   return b;
 }
 function startBotNow(level, count = botCount) {
@@ -7466,6 +7488,45 @@ function atkFx(from, to, k) {
   ], { duration: 520 + Math.min(260, Math.hypot(dx, dy) * 0.25), easing: 'cubic-bezier(.35,.1,.3,1)' });
   an.onfinish = () => { el.remove(); hitFlash(to); };
   an.oncancel = () => el.remove();
+}
+// Your attack: a comet from the power letter you scored (or your board) arcs to your target, sinks into their
+// box, and the box jerks and flashes red.
+function cellPoint(x, y) {
+  const el = x != null && y != null ? cellEls[y * COLS + x] : null;
+  if (!el || !el.isConnected) return null;
+  const r = el.getBoundingClientRect();
+  return r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+}
+function atkSend(to, k, x, y) {
+  if (!versusMode() || fxCalm() || document.hidden || atkLayer.childElementCount > 40) return;
+  const a = cellPoint(x, y) || fxPoint('me'), b = fxPoint(to);
+  if (!a || !b) return;
+  const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy), N = 16;
+  const cx = a.x + dx * 0.5, cy = Math.min(a.y, b.y) - Math.min(170, 60 + dist * 0.25);
+  const pts = Array.from({ length: N + 1 }, (_, i) => { const t = i / N, u = 1 - t; return [u * u * a.x + 2 * u * t * cx + t * t * b.x, u * u * a.y + 2 * u * t * cy + t * t * b.y]; });
+  const dur = 640 + Math.min(320, dist * 0.3), ease = 'cubic-bezier(.5,0,.3,1)';
+  const fly = (cls, s0, s1, delay, op) => { const el = document.createElement('i'); el.className = cls + ' o-' + k; atkLayer.appendChild(el);
+    const an = el.animate(pts.map(([px, py], i) => ({ transform: `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) scale(${(s0 + (s1 - s0) * i / N).toFixed(2)})`, opacity: i === 0 ? 0 : i === N ? op * 0.6 : op })),
+      { duration: dur, delay, easing: ease, fill: 'backwards' });
+    an.oncancel = () => el.remove(); return [el, an]; };
+  const trail = [1, 2, 3, 4, 5, 6, 7].map(j => fly('ak-t', 1 - j * 0.09, 0.62 - j * 0.05, j * 26, 0.8 - j * 0.09));
+  trail.forEach(([el, an]) => { an.onfinish = () => el.remove(); });
+  const [head, an] = fly('ak-h', 1, 0.8, 0, 1);
+  an.onfinish = () => {
+    head.remove();
+    // Swallowed: a ring closes in on the box, then the hit lands.
+    const ring = document.createElement('i'); ring.className = 'ak-r o-' + k; atkLayer.appendChild(ring);
+    const at = `translate(${b.x.toFixed(1)}px,${b.y.toFixed(1)}px)`;
+    const rn = ring.animate([{ transform: at + ' scale(2.4)', opacity: 0 }, { transform: at + ' scale(1.2)', opacity: 0.95, offset: 0.4 }, { transform: at + ' scale(.1)', opacity: 0 }], { duration: 300, easing: 'ease-in' });
+    rn.onfinish = rn.oncancel = () => ring.remove();
+    setTimeout(() => hitBig(to), 170);
+  };
+}
+function hitBig(id) {
+  const el = (oppViews.get(id) || {}).wrap;
+  if (!el || !el.isConnected) return;
+  el.classList.remove('hitbig'); void el.offsetWidth; el.classList.add('hitbig');
+  clearTimeout(el._bigT); el._bigT = setTimeout(() => el.classList.remove('hitbig'), 620);
 }
 function hitFlash(id) {
   const el = id === 'me' ? wellBox : (oppViews.get(id) || {}).wrap;
