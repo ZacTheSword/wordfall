@@ -102,6 +102,10 @@ body.solo .vs-only{display:none!important}
 .hq-s.on{border:1px solid color-mix(in srgb,var(--oc) 50%,transparent);background:color-mix(in srgb,var(--oc) 14%,#00000033)}
 .hq-s.head{box-shadow:0 0 0 1px var(--oc),0 0 12px -2px var(--oc)}
 .hq-s.hot{animation:hqHot .32s ease-in-out infinite alternate}
+/* Solo: hazards still to come on the block beat, quieter until they're close */
+.hq-s.plan{opacity:.5;border-style:dashed;background:color-mix(in srgb,var(--oc) 7%,#00000033)}
+.hq-s.plan.near,.hq-s.plan.head{opacity:1}
+.hq-s.plan.head{border-style:solid}
 @keyframes hqHot{to{box-shadow:0 0 0 2px var(--oc),0 0 18px 1px var(--oc)}}
 .hq-r{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);transform:rotate(-90deg);pointer-events:none}
 .hq-r circle{fill:none;stroke:#ffffff17;stroke-width:2.8}
@@ -7376,29 +7380,56 @@ const HQ_RING = '<svg class="hq-r" viewBox="0 0 36 36" aria-hidden="true"><circl
 const hqIcon = k => `<svg class="hq-ic" viewBox="0 0 16 16" aria-hidden="true">${HQ_SVG[k] || ''}</svg>`;
 const HQ_SLOTS = 8;
 let hqSig = '';
-function hqOn() { return !!game && !!game.me && versusMode() && game.variant !== 'puzzle'; }
+// Battles always; solo whenever its hazards are on (not in the tutorial, which keeps its own words).
+function hqOn() { return !!game && !!game.me && ((versusMode() && game.variant !== 'puzzle') || (!!game.me.hazards && !game.tut)); }
+// Solo: the hazards still to come on the block beat, in the order and size they'll arrive (see Board.hazard).
+function hqPlan(B, n) {
+  const out = [], T = B.hzTiers(), sc = B.hzScale();
+  let at = B.hazardAt, idx = B.hazardIdx;
+  for (let j = 0; j < n; j++) {
+    const lv = hazardTier(Math.floor(at / sc)), k = ATTACKS[idx % ATTACKS.length];
+    out.push({ kind: k, n: k === 'stones' ? T[lv].stones : 1, left: Math.max(1, at - B.dropped) });
+    idx++; at += T[lv].every;
+  }
+  return out;
+}
 function hqTick() {
   const panel = $('.hz-panel');
   if (!panel || !panel.classList.contains('q') || !game || !game.me) return;
   const B = game.me, live = B.phase !== 'over' && !game.over, inc = live ? B.incoming : [];
   const rush = live ? (B.rush > 0 ? B.rush : B.rushSoft) : 0, st = live ? B.queue.find(p => p.stretched) : null, pend = live ? B.pending.stones : 0;
-  const sig = inc.map(it => it.kind + it.n).join(',') + '|' + pend + '|' + (rush > 0) + '|' + (st ? (st.cracked ? 'c' : 's') : '');
+  // Solo: after what's already on its way, the slots fill with the hazards still to come on the block beat.
+  const solo = !!B.hazards, plan = solo && live ? hqPlan(B, Math.max(0, HQ_SLOTS - inc.length)) : [];
+  const sig = inc.map(it => it.kind + it.n).join(',') + '|' + pend + '|' + (rush > 0) + '|' + (st ? (st.cracked ? 'c' : 's') : '')
+    + (solo ? `|${B.dropped},${B.hazardAt},${B.hazardIdx},${B.hzLevel}` : '');
   const grid = byId('hqGrid'), fx = byId('hqFx');
   if (sig !== hqSig) {
     hqSig = sig;
+    const T = solo ? B.hzTiers() : null, gap = solo ? T[B.hazardLevel()].every : 1;
     grid.innerHTML = Array.from({ length: HQ_SLOTS }, (_, i) => { const it = inc[i];
-      return it ? `<i class="hq-s on o-${it.kind}${i === 0 ? ' head' : ''}" title="${esc(attackLabel(it.kind, it.n, B.attacks && B.elapsed < SOFT_MS))}">${HQ_RING}${hqIcon(it.kind)}${it.kind === 'stones' ? `<b class="hq-n">${it.n}</b>` : ''}<small class="hq-t"></small></i>`
-        : '<i class="hq-s"></i>'; }).join('');
+      if (it) return `<i class="hq-s on o-${it.kind}${i === 0 ? ' head' : ''}" title="${esc(attackLabel(it.kind, it.n, B.attacks && B.elapsed < SOFT_MS))}">${HQ_RING}${hqIcon(it.kind)}${it.kind === 'stones' ? `<b class="hq-n">${it.n}</b>` : ''}<small class="hq-t"></small></i>`;
+      const j = i - inc.length, pl = plan[j];
+      if (!pl) return '<i class="hq-s"></i>';
+      // A planned hazard: its ring closes block by block as it comes due.
+      const k = Math.max(0, Math.min(1, 1 - pl.left / (gap * (j + 1))));
+      return `<i class="hq-s on plan o-${pl.kind}${!inc.length && j === 0 ? ' head' : ''}${pl.left <= 2 ? ' near' : ''}" title="${esc(`${attackLabel(pl.kind, pl.n)} in ${pl.left} block${pl.left > 1 ? 's' : ''}`)}">${HQ_RING.replace('class="fg"', `class="fg" style="stroke-dashoffset:${(100 * (1 - k)).toFixed(1)}"`)}${hqIcon(pl.kind)}${pl.kind === 'stones' ? `<b class="hq-n">${pl.n}</b>` : ''}<small class="hq-t">${pl.left} blk</small></i>`;
+    }).join('');
     fx.innerHTML = `<span class="hq-e o-stones${pend ? ' on' : ''}" title="Stones that land after your next drop">${hqIcon('stones')}<small>${pend ? pend + (pend > 1 ? ' stones' : ' stone') : 'Stones'}</small></span>`
       + `<span class="hq-e o-speed${rush > 0 ? ' on' : ''}" title="Faster drops on you now"><span class="hq-ew">${HQ_RING}${hqIcon('speed')}</span><small class="hq-es">${rush > 0 ? '' : 'Speed'}</small></span>`
       + `<span class="hq-e o-stretch${st ? ' on' : ''}" title="A stretched piece is in your queue">${hqIcon('stretch')}<small>${st && st.cracked ? 'Cracked' : 'Stretch'}</small></span>`;
-    setText(byId('hqN'), `${inc.length} / ${HQ_SLOTS}`);
-    setText(byId('hqTip'), inc.length || pend ? 'Score a word to block' : 'Nothing incoming');
+    if (solo) {
+      const lv = B.hazardLevel(), nx = T[lv + 1];
+      setText(byId('hqN'), `Level ${lv + 1}`);
+      setText(byId('hqTip'), inc.length || pend ? 'Score a word to block' : `Every ${gap} blocks · ${nx ? `harder at ${nx.from * B.hzScale()}` : 'top level'}`);
+    } else {
+      setText(byId('hqN'), `${inc.length} / ${HQ_SLOTS}`);
+      setText(byId('hqTip'), inc.length || pend ? 'Score a word to block' : 'Nothing incoming');
+    }
     byId('hqTip').classList.toggle('warn', !!(inc.length || pend));
   }
   // The rings: each closes as its attack nears your board.
   let eta = 0;
-  grid.querySelectorAll('.hq-s.on').forEach((el, i) => { const it = inc[i]; if (!it) return;
+  grid.querySelectorAll('.hq-s.on:not(.plan)').forEach((el, i) => { const it = inc[i]; if (!it) return;
     eta += it.t;
     const k = Math.max(0, Math.min(1, 1 - eta / (it.eta0 || eta || 1)));
     el.querySelector('.fg').style.strokeDashoffset = (100 * (1 - k)).toFixed(1);
