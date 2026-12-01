@@ -891,6 +891,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .mt.soon:not(.on)>b{color:var(--muted)}
 .mt.soon:not(.on) .mi{opacity:.55;filter:saturate(.7)}
 .mt:disabled{cursor:not-allowed;opacity:.6}
+.mt-soon.mt-wip{background:#4a2c08;color:#ffd994}
 .mt-soon{position:absolute;top:-7px;right:7px;padding:0 5px;border-radius:4px;background:#2a2650;color:var(--muted);font:700 8.5px/14px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 .mt.on .mt-soon{background:var(--mc);color:#14122b}
 .calm .mt{transition:none}
@@ -2292,6 +2293,7 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .qs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;width:100%;max-width:300px}
 .qs{position:relative;display:grid;justify-items:center;gap:3px;padding:4px 2px;border-radius:9px;border:1px solid transparent;background:none;color:var(--muted);font:700 10.5px/1.1 var(--f-ui);cursor:pointer;min-width:0}
 .qs .mi{width:30px;height:30px;font-size:16px;transition:transform .12s}
+.qs-soon.qs-wip{background:#4a2c08;border-color:#ffb84d99;color:#ffd994}
 .qs span{display:none;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .qs:hover{background:#ffffff0d;color:var(--fg)}
 .qs:hover .mi{transform:translateY(-1px)}
@@ -2412,6 +2414,9 @@ button.vr-big.main{background:color-mix(in srgb,var(--mc) 20%,var(--well));borde
 .gm-md{display:block;flex:none;font:600 14px/1.5 var(--f-ui);color:#dcd8f6}
 .gm-mt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .gm-mt .dif{flex:none}
+.dif.wip{--dc:#ffb84d}
+.gm-wip{position:absolute;top:10px;left:10px;z-index:3;padding:4px 9px;border-radius:999px;background:#1a1206e6;border:1px solid #ffb84d99;color:#ffd994;font:800 10px/1.2 var(--f-mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;pointer-events:none}
+.gm-wipn{display:block;margin-top:8px;font:700 12px/1.35 var(--f-ui);color:#ffd994}
 .gm-bl{display:grid;gap:7px;min-height:0}
 .gm-bh{display:block;font:700 11px var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
 .gm-br{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:4px 12px;padding:6px 10px 6px 6px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff10}
@@ -3914,13 +3919,16 @@ const MELT_MS = 10000;            // and take 10s of summer to melt
 const VARIANTS = { classic: { name: 'Classic' }, rot: { name: 'Rot & Thaw', icon: '❄' }, amnesia: { name: 'Amnesia', icon: '🧠' },
   bounty: { name: 'Bounty', icon: '🎯' }, puzzle: { name: 'Puzzle Box', icon: '🧩' }, chaos: { name: 'Chaos Carnage', icon: '🌀' },
   dig: { name: 'Gold Rush' }, blitz: { name: 'Blitz' } };
-// Every mode on the picker. A mode marked soon: true shows its card, but Play stays locked.
+// Every mode on the picker. A mode marked soon: true shows its card, but Play stays locked. One marked wip: true is playable
+// but still in development, and wears a Work in progress label wherever modes are picked.
 const MODES = {
   classic: { name: 'Classic', diff: 'easy' }, puzzle: { name: 'Puzzle Box', icon: '🧩', diff: 'easy' },
-  bounty: { name: 'Bounty', icon: '🎯', diff: 'easy' }, rot: { name: 'Rot & Thaw', icon: '❄', diff: 'mid' },
-  chaos: { name: 'Chaos Carnage', icon: '🌀', diff: 'mid' }, amnesia: { name: 'Amnesia', icon: '🧠', diff: 'hard' },
-  dig: { name: 'Gold Rush', diff: 'mid' }, blitz: { name: 'Blitz', diff: 'mid' },
+  bounty: { name: 'Bounty', icon: '🎯', diff: 'easy', wip: true }, rot: { name: 'Rot & Thaw', icon: '❄', diff: 'mid' },
+  chaos: { name: 'Chaos Carnage', icon: '🌀', diff: 'mid', wip: true }, amnesia: { name: 'Amnesia', icon: '🧠', diff: 'hard', wip: true },
+  dig: { name: 'Gold Rush', diff: 'mid', wip: true }, blitz: { name: 'Blitz', diff: 'mid' },
 };
+const isWip = k => !!MODES[k]?.wip;
+const WIP_TIP = 'Work in progress: still in development, so its rules and scoring may change';
 // How hard each mode is: shown on its card in Change mode and as a tag on the play card.
 // Accolades: earned by your place on a day's Today's drop (1st 10, 2nd 7, 3rd 5, 4th to 10th 2, everyone else 1).
 // A day's drop is over everywhere at 12:00 UTC the next day (the last time zone's midnight); then its reward
@@ -8389,7 +8397,7 @@ function quickPick(k) {
 function renderModesTile() {
   const el = $('#hbModes'); if (!el) return;
   if (!el.firstElementChild) {
-    el.innerHTML = `<div class="qs-grid" role="group" aria-label="Switch mode">${QS.map(k => `<button class="qs" type="button" data-q="${k}" aria-pressed="false" title="${esc(QS_NAME[k] || MODES[k].name)}${k === 'ranked' ? ' · coming soon' : ''}"><i class="mi" data-i="${k}" aria-hidden="true"></i><span>${esc(QS_SHORT[k])}</span>${k === 'ranked' ? '<em class="qs-soon">Soon</em>' : ''}</button>`).join('')}</div>
+    el.innerHTML = `<div class="qs-grid" role="group" aria-label="Switch mode">${QS.map(k => `<button class="qs" type="button" data-q="${k}" aria-pressed="false" title="${esc(QS_NAME[k] || MODES[k].name)}${k === 'ranked' ? ' · coming soon' : isWip(k) ? ' · work in progress' : ''}"><i class="mi" data-i="${k}" aria-hidden="true"></i><span>${esc(QS_SHORT[k])}</span>${k === 'ranked' ? '<em class="qs-soon">Soon</em>' : isWip(k) ? '<em class="qs-soon qs-wip">WIP</em>' : ''}</button>`).join('')}</div>
       ${seedField('hbSeed')}
       <div class="seg qs-way" role="group" aria-label="Play solo or multiplayer"><button type="button" data-w="solo" aria-pressed="false">Solo</button><button type="button" data-w="vs" aria-pressed="false">Multiplayer</button></div>`;
     el.querySelectorAll('.qs').forEach(b => { b.onclick = () => b.dataset.q === 'daily' ? roomGuard(() => quickPick('daily')) : quickPick(b.dataset.q); });
@@ -9441,7 +9449,7 @@ function gmMore(k) {
     return `<span class="gm-mh">Random</span><span class="gm-mt">${esc(GM_TAG.random)}</span><span class="gm-md">${esc(RANDOM_DESC)}</span>
     <span class="gm-bl"><span class="gm-bh">In the mix · <b class="gm-mixn">${gmMixN(pool.length)}</b><small>Click a mode to leave it out</small></span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${gmMixChips()}</span></span>`; }
   const bl = GM_BLOCKS[m] || [];
-  return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}${k === 'ranked' ? '' : diffTag(m)}</span><span class="gm-md">${esc(desc)}</span>
+  return `<span class="gm-mh">${esc(QS_NAME[k] || MODES[k].name)}</span><span class="gm-mt">${esc(GM_TAG[k])}${k === 'ranked' ? '' : diffTag(m)}${isWip(k) ? '<span class="dif wip">Work in progress</span>' : ''}</span><span class="gm-md">${esc(desc)}${isWip(k) ? '<span class="gm-wipn">Still in development: its rules and scoring may change.</span>' : ''}</span>
     ${bl.length ? `<span class="gm-bl"><span class="gm-bh">${k === 'daily' ? `${esc(MODES[m].name)}: blocks and powers` : 'Blocks and powers'}</span>${bl.map(([t, n, d]) => `<span class="gm-br">${gmTile(t)}<span><b>${esc(n)}</b><em>${esc(d)}</em></span></span>`).join('')}</span>` : ''}`;
 }
 // Carousel sizes: card width from the space there is, plus the details panel when the screen is wide enough for it.
@@ -9497,7 +9505,7 @@ function renderModesPage(full) {
   const cur = gmCur(), bests = modeBests(), cards = $('#gmCards'), vs = playTab === 'bot' || playTab === 'online', fixed = fixedNow();
   if (full || cards.children.length !== GM_ORDER.length) {
     const c0 = GM_ORDER.indexOf(cur), N = GM_ORDER.length;
-    cards.innerHTML = GM_ORDER.map((k, i) => `<button class="gm-card" type="button" role="option" data-q="${k}" style="--rc:${gmCol(k)};--mc:${gmCol(k)};${k === 'rot' ? '--rs:linear-gradient(90deg,#8fdcff 50%,#e0736a 50%);' : k === 'random' ? `--rs:linear-gradient(90deg,${MODE_KEYS.map(modeCol).join(',')});` : ''}--i:${Math.min((i - c0 + N) % N, (c0 - i + N) % N)}">
+    cards.innerHTML = GM_ORDER.map((k, i) => `<button class="gm-card" type="button" role="option" data-q="${k}" style="--rc:${gmCol(k)};--mc:${gmCol(k)};${k === 'rot' ? '--rs:linear-gradient(90deg,#8fdcff 50%,#e0736a 50%);' : k === 'random' ? `--rs:linear-gradient(90deg,${MODE_KEYS.map(modeCol).join(',')});` : ''}--i:${Math.min((i - c0 + N) % N, (c0 - i + N) % N)}">${isWip(k) ? `<em class="gm-wip" title="${WIP_TIP}">Work in progress</em>` : ''}
       <span class="gm-main"><span class="gm-art" aria-hidden="true">${gmArt(k)}</span>
       <span class="gm-lbl"><i class="mi" data-i="${k}" aria-hidden="true"></i><em class="gm-lock" hidden><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="7" width="10" height="7.6" rx="2" fill="currentColor"/></svg></em><b>${esc(QS_NAME[k] || MODES[k].name)}</b><span class="gm-best"></span></span></span><span class="gm-more">${gmMore(k)}</span></button>`).join('');
     cards.querySelectorAll('.gm-card').forEach(b => { b.onclick = () => { if (performance.now() - (gmCarFit.swiped || 0) < 300) return; quickPick(b.dataset.q); b.focus({ preventScroll: true }); }; });
@@ -9804,7 +9812,7 @@ function modePicker(el, room = false) {
   el.innerHTML = MODE_KEYS.map(k => {
     const soon = isSoon(k), nm = esc(MODES[k].name);
     return `<button class="mt${soon ? ' soon' : ''}" type="button" data-v="${k}" aria-pressed="false"${soon ? ` aria-label="${nm}, coming soon"` : ''}${(soon || !has(k)) && room ? ' disabled' : ''}>`
-      + `<i class="mi" data-i="${k}" aria-hidden="true"></i><b>${nm}</b>${soon ? '<span class="mt-soon" aria-hidden="true">Soon</span>' : ''}</button>`;
+      + `<i class="mi" data-i="${k}" aria-hidden="true"></i><b>${nm}</b>${soon ? '<span class="mt-soon" aria-hidden="true">Soon</span>' : isWip(k) ? `<span class="mt-soon mt-wip" title="${WIP_TIP}">WIP</span>` : ''}</button>`;
   }).join('');
   el.querySelectorAll('.mt').forEach(b => { b.onclick = () => setVariant(b.dataset.v); });
   el.addEventListener('keydown', e => {
