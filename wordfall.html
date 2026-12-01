@@ -1926,6 +1926,14 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .hq-ring circle{fill:none;stroke:#ffffff22;stroke-width:10}
 .hq-ring circle.on{stroke:var(--mc);stroke-linecap:round}
 .hq-ring b{font:400 21px var(--f-display)}
+/* Quests locked as a work in progress (QUESTS_WIP) */
+.hq-ring.wip{border-radius:50%;border:10px solid #ffffff14;box-sizing:border-box;color:#ffd994}
+.hq-ring .hq-lock,.hq-lock{position:static;transform:none;width:34px;height:34px;margin-top:-8px;filter:drop-shadow(0 0 8px #ffb84d66)}
+.hq-wipb{position:absolute;bottom:13px;padding:2px 7px;border-radius:999px;background:#4a2c08;border:1px solid #ffb84d99;color:#ffd994;font:800 9.5px/1.2 var(--f-mono);font-style:normal;letter-spacing:.08em}
+.q-wip{display:grid;justify-items:center;gap:10px;text-align:center;padding:28px 18px}
+.q-wip .hq-lock{width:44px;height:44px;margin:0;color:#ffd994}
+.q-wip h3{margin:0}
+.q-wip p{margin:0;max-width:52ch;color:var(--muted)}
 .sp-pile{--u:min(calc(82cqi / 260),1.3px);position:relative;flex:none;width:calc(260 * var(--u));height:calc(160 * var(--u))}
 .sp-at{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));transform:rotate(var(--r));filter:drop-shadow(0 calc(4 * var(--u)) calc(5 * var(--u)) #000a)}
 .sp-th{display:grid;grid-template-rows:1fr auto;width:calc(72 * var(--u));height:calc(92 * var(--u));box-sizing:border-box;overflow:hidden;border-radius:calc(8 * var(--u));border:calc(1.5 * var(--u)) solid var(--line2);background:var(--well)}
@@ -8362,8 +8370,21 @@ function renderHist() {
   if (!$('#hbShop').firstChild) $('#hbShop').innerHTML = shopPile();
 }
 // Quests tile: how many are done, and the next one to go for.
+const Q_LOCK_SVG = '<svg class="hq-lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><rect x="11" y="14" width="2" height="3.6" rx="1" fill="#1a1206"/></svg>';
 function renderQuestTile() {
   const S = prog(), qd = QUESTS.filter(q => S.done[q.id]).length, nx = QUESTS.find(q => !S.done[q.id]);
+  if (QUESTS_WIP) {
+    $('#hbQuest').innerHTML = `<span class="hq-ring wip">${Q_LOCK_SVG}<em class="hq-wipb">WIP</em></span>`
+      + '<span class="ha-s"><b>Work in progress</b> · Quests are locked while we rework them. Everything is unlocked for now.</span>';
+    $('#tQuestsTile').classList.remove('new');
+    const L = LEVELS.find(l => l[0] === S.level);
+    setText($('#hbLv'), L ? L[2] : 'Player');
+    $('#hbBar').style.width = '0%';
+    setText($('#hbQ'), 'Quests: WIP');
+    $('#hbLvBtn').title = 'Quests: work in progress';
+    setText($('#hbGems'), n0(S.gems));
+    return;
+  }
   const C = 2 * Math.PI * 42, f = qd / QUESTS.length;
   $('#hbQuest').innerHTML = `<span class="hq-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="on" cx="50" cy="50" r="42" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${qd}/${QUESTS.length}</b></span>`
     + (nx ? `<span class="ha-s"><b>Next: ${nx.icon} ${esc(nx.name)}</b> · ${esc(nx.desc)}</span>` : '<span class="ha-s"><b>Every quest done</b></span>')
@@ -9970,8 +9991,11 @@ function questBuy(q) {
 }
 // What each level starts with; experienced players (and anyone not asked yet) have everything.
 const LOCKABLE = ['normal', 'fast', 'practice', 'daily', 'bot', 'online', 'rot', 'puzzle', 'bounty', 'chaos', 'amnesia'];
+// Quests are a work in progress for now: they're locked (no progress, no rewards), and every level, beginners
+// included, starts with every speed, mode and way to play. Saved quest progress and gems are kept for later.
+const QUESTS_WIP = true;
 const LV_START = { new: [], mid: ['normal', 'practice', 'daily', 'online'] };
-function has(k) { const S = prog(); return !LOCKABLE.includes(k) || !LV_START[S.level] || LV_START[S.level].includes(k) || !!S.unl[k]; }
+function has(k) { const S = prog(); return QUESTS_WIP || !LOCKABLE.includes(k) || !LV_START[S.level] || LV_START[S.level].includes(k) || !!S.unl[k]; }
 const LOCK_Q = { practice: 'first', normal: 'first', daily: 'daily', fast: 'fast', bot: 'bots', online: 'online', rot: 'rot', puzzle: 'puzzle', bounty: 'bounty', chaos: 'chaos', amnesia: 'amnesia' };
 const UNLOCK_NAME = { practice: '🎯 Practice', normal: 'Normal speed', daily: "📅 Today's drop", fast: 'Fast speed', bot: '🤖 Vs bots', online: '👥 Online', rot: '❄ Rot & Thaw', puzzle: '🧩 Puzzle Box', bounty: '🎯 Bounty', chaos: '🌀 Chaos Carnage', amnesia: '🧠 Amnesia' };
 const questById = id => QUESTS.find(q => q.id === id);
@@ -9980,7 +10004,8 @@ function lockMsg(k) { const q = questById(LOCK_Q[k]); return q ? `${q.icon} Ques
 // intermediate players until they finish or skip the refresher.
 function tutCard() {
   const S = prog();
-  if (S.level === 'new') return S.done.first ? '' : S.tut ? 'run' : 'tut';
+  // While quests are a work in progress, finishing the tutorial is enough to move a beginner on.
+  if (S.level === 'new') return S.done.first || (QUESTS_WIP && S.tut) ? '' : S.tut ? 'run' : 'tut';
   return '';
 }
 function paceLock(k) { return k === 'slow' || has(k) ? '' : k === 'normal' ? 'After the tutorial' : 'Score 5,000'; }
@@ -10072,7 +10097,7 @@ function questNews() { const n = (game && game.questNews) || []; if (game) game.
 const LV_SPROUT = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 29V15" fill="none" stroke="#3f9a4e" stroke-width="3" stroke-linecap="round"/><path d="M16 18C16 12 12 9 5 9c0 6.5 4 9 11 9z" fill="#7be08a"/><path d="M16 15c0-6.5 4-10 11-10 0 6.5-4 10-11 10z" fill="#4cc46a"/></svg>';
 const LV_CUP = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 7H5v2.5a5.5 5.5 0 0 0 5.5 5.5M23 7h4v2.5a5.5 5.5 0 0 1-5.5 5.5" fill="none" stroke="#f0b400" stroke-width="2.6"/><path d="M9 4h14v7.5a7 7 0 0 1-14 0z" fill="#ffd23f"/><path d="M14 18h4v5h-4z" fill="#e0a800"/><rect x="9.5" y="23" width="13" height="4.5" rx="1.6" fill="#ffd23f"/></svg>';
 const LEVELS = [
-  ['new', LV_SPROUT, 'Beginner', "I'm new to Wordfall.", ['A guided tutorial at Slow speed first', 'Then a tour of the menu, step by step', 'Unlock speeds and modes through Quests']],
+  ['new', LV_SPROUT, 'Beginner', "I'm new to Wordfall.", ['A guided tutorial at Slow speed first', 'Then a tour of the menu, step by step', 'Every speed and mode open for now']],
   ['pro', LV_CUP, 'Experienced', 'I know how to play.', ['Everything unlocked from the start', 'A quick tour of the menu: where things are, solo, multiplayer and switching modes']],
 ];
 let lvFrom = null;
@@ -10117,8 +10142,8 @@ $('#lvSignIn').onclick = () => openPage('settings', { sec: 'profile' });
    tour), done. Settings › Gameplay can show it again. */
 const TOUR_KEY = 'wordfall-tour';
 const TOUR_TAIL = [
-  { sel: '.h2t.m-modes', t: 'Switch modes', b: lv => `Classic, Puzzle Box, Bounty and the rest: tap one here to switch the play card straight to it. The <b>Change mode</b> button on the play card does the same, with a description of each.${lv === 'new' ? ' Locked modes say which quest opens them.' : ''}` },
-  { sel: '#tQuestsTile', t: 'Quests', b: lv => lv === 'new' ? 'Quests unlock new modes and speeds as you play, and earn <b>gems</b>.' : 'Quests earn <b>gems</b> as you play. Everything is already unlocked for you.' },
+  { sel: '.h2t.m-modes', t: 'Switch modes', b: lv => `Classic, Puzzle Box, Bounty and the rest: tap one here to switch the play card straight to it. The <b>Change mode</b> button on the play card does the same, with a description of each.${lv === 'new' && !QUESTS_WIP ? ' Locked modes say which quest opens them.' : ''}` },
+  { sel: '#tQuestsTile', t: 'Quests', b: lv => QUESTS_WIP ? 'Quests are a <b>work in progress</b>: they’re locked while we rework them, and everything is unlocked for now.' : lv === 'new' ? 'Quests unlock new modes and speeds as you play, and earn <b>gems</b>.' : 'Quests earn <b>gems</b> as you play. Everything is already unlocked for you.' },
   { sel: '.h2t.m-hist', t: 'History', b: () => 'Your recent games with every word you scored, plus your stats and your most-used words.' },
   { sel: '.h2t.m-shop', t: 'Shop', b: () => 'Spend gems on themes, letter tiles and icons.' },
   { sel: '.t-lbr', t: 'Leaderboard', b: () => '<b>Daily</b> ranks everyone on <b>Today’s drop</b>, the same board for everyone. Placing there earns <b>Accolades</b>, and <b>Full leaderboard</b> has a board for each mode too.' },
@@ -11793,7 +11818,7 @@ function recordRun(B, extra = {}) {
   ws.w = ws.w && typeof ws.w === 'object' ? ws.w : {};
   for (const [w, p] of r.list) { const e = Array.isArray(ws.w[w]) ? ws.w[w] : (ws.w[w] = [0, 0, 0]); e[0]++; e[1] += p; e[2] = Math.max(e[2], p); }
   store.set(WSTATS_KEY, JSON.stringify(ws));
-  game.questNews = questsAfterRun(entry);
+  game.questNews = QUESTS_WIP ? [] : questsAfterRun(entry);
   return entry;
 }
 const MODE_NAME = r => r.mode === 'daily' ? "Today's drop" : r.mode === 'practice' ? (r.rnd ? 'Random' : 'Practice') : r.mode === 'online' ? 'Online' : (r.rnd ? 'Random · ' : '') + (r.royale ? `Battle of ${+r.players || 8}` : 'Duel');
@@ -14382,6 +14407,14 @@ function openPage(id, opt = {}) {
 // Quests page: the unlock path first, then challenges. Each card shows the closest run so far.
 function renderQuestsPage() {
   const S = prog(), fresh = new Set(S.fresh);
+  if (QUESTS_WIP) {
+    setPgHead('Quests', 'Work in progress: quests are locked while we rework them.');
+    pgBody.innerHTML = `<div class="q-page"><div class="pg-card q-wip">${Q_LOCK_SVG}<em class="gm-wip" style="position:static">Work in progress</em>
+      <h3>Quests are on hold</h3>
+      <p>We're reworking quests, so for now they're locked and every speed, mode and way to play is open to everyone, beginners included.</p>
+      <p>Quests you've already finished and your gems are kept for when quests come back.</p></div></div>`;
+    return;
+  }
   if (S.fresh.length) { S.fresh = []; saveProg(); }
   const done = QUESTS.filter(q => S.done[q.id]).length;
   setPgHead('Quests', 'Finish challenges in any run to earn 💎 gems, new ways to play, themes and tiles.', `<span class="gem-bal" title="Your gems">💎 <b>${n0(S.gems)}</b></span>`);
@@ -15254,7 +15287,7 @@ function renderSettingsPage() {
       <label class="set-tog"><input type="checkbox" id="sCalm"${settings.calm ? ' checked' : ''}><span><b>Reduce motion</b><small>Stops the falling letters and menu animations.</small></span></label>
       <h3>Player level</h3>
       <div class="lv-set"><span>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[1])[1]} <b>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[1])[2]}</b></span><button class="btn sm ghostb" id="sLevel" type="button">Change level</button></div>
-      <p class="set-note">Beginners unlock speeds and modes through Quests. Experienced players start with everything. Changing level keeps your quests, gems and unlocks.</p>
+      <p class="set-note">${QUESTS_WIP ? 'Quests are a work in progress, so every level starts with everything unlocked for now. Beginners still get the guided tutorial and the step-by-step tour.' : 'Beginners unlock speeds and modes through Quests. Experienced players start with everything.'} Changing level keeps your quests, gems and unlocks.</p>
       <div class="btnrow"><button class="btn sm ghostb" id="sTutAgain" type="button">🎓 Play the tutorial again</button><button class="btn sm ghostb" id="sTour" type="button">Show the menu tour</button></div>`;
   } else {
     body = `<p class="set-note">Click a key to change it, × to remove it, or + to add another. P and Esc pause the game, and M mutes the music.</p>
