@@ -840,6 +840,11 @@ html:not(.ingame) #app{content-visibility:hidden}
 .efx{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden}
 .efx>.c{position:fixed;will-change:transform,opacity}
 .efx-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* Knocked out of a battle: a red flash from the edges, a K.O. stamp over the board, the frame flares red */
+.efx-flash.ko{background:radial-gradient(ellipse 70% 70% at 50% 50%,#ff244033 30%,#ff2440aa 100%)}
+.ko-stamp{position:fixed;padding:6px 18px 2px;border:4px solid var(--bad);border-radius:14px;background:#1a0710d9;color:var(--bad);font:400 clamp(40px,9vmin,72px)/1 var(--f-display);letter-spacing:.06em;text-shadow:0 0 22px var(--bad);box-shadow:0 0 0 3px #0008,0 0 60px -4px var(--bad),inset 0 0 22px #ff244033;opacity:0;white-space:nowrap}
+.wellbox.ko-hit .well{animation:kohit 1.6s ease-out}
+@keyframes kohit{0%,30%{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad),0 0 70px 4px var(--bad)}100%{}}
 .well.efx-gone .c.tile,.well.efx-gone .c.stone{visibility:hidden}
 .endscr{position:fixed;inset:0;z-index:19;overflow-y:auto;overflow-x:hidden;color:var(--fg);background:radial-gradient(ellipse 90% 55% at 50% -5%,color-mix(in srgb,var(--bank) 22%,transparent),transparent 70%),radial-gradient(ellipse 70% 50% at 100% 100%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),var(--bg)}
 .es-in{box-sizing:border-box;width:min(1180px,100%);min-height:100%;margin:0 auto;padding:18px max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
@@ -6179,6 +6184,7 @@ function meKO() {
   if (game.mode === 'online' && net.r && net.match) net.r.emit('attack', { kind: 'ko', by: by || '', m: net.match.mid }).catch(() => {});
   const b = by && game.bots.find(x => x.id === by);
   if (b) botSay(b, Math.random() < 0.7 ? 'gg' : 'wow', 700, 0.7, 'me');
+  return by;
 }
 // A bot topped out: the same, and it might say GG (to you, if you knocked it out).
 function botKO(b) {
@@ -6643,11 +6649,11 @@ function onMeOver() {
   if (game.tut) { const g = game; setTimeout(() => { if (game === g) tutRescue(); }, 450); return; }
   if (versusMode()) {
     game.outAt.me = performance.now();
-    meKO();
+    const by = meKO();
     if (game.mode === 'online' && net.r) net.r.presence({ st: 'out', score: game.me.total(), b: game.me.encode() }).catch(() => {});
-    const left = battlers().filter(p => p.alive).length;
-    if (left > 0) toast(`Knocked out with ${game.me.score.toLocaleString()} points. Watching the rest…`, 'bad');
     checkBattleEnd();
+    // If the match goes on without you, your board's knockout plays out before you watch the rest.
+    if (!game.over && battlers().some(p => p.alive)) koSequence(by);
     return;
   }
   tlSample(true);
@@ -7121,7 +7127,7 @@ function rebuildWell() {
 for (let i = 0; i < ROWS * COLS; i++) { const d = document.createElement('div'); d.className = 'c'; well.appendChild(d); cellEls.push(d); }
 
 function spectateTarget() {
-  if (!versusMode() || game.over || game.me.phase !== 'over') return null;
+  if (!versusMode() || game.over || game.me.phase !== 'over' || game.koFx) return null;
   const alive = battlers().filter(p => p.alive && p.kind !== 'me');
   if (!alive.length) return null;
   return alive.find(p => p.id === game.spec) || alive.sort((a, b) => b.score - a.score)[0];
@@ -15597,17 +15603,67 @@ async function fxShatter(T, box, layer, cx, cy) {
   sfx('shatter');
   efFlash(layer, 0.7, 320);
   efShake(box, 520, 16, 0);
+  efBurst(T, cx, cy, 1, true);
+  await efWait(760);
+}
+// The board bursts: every tile flies out from the middle and tumbles off under gravity. k: how hard they fly; lit: they glow.
+function efBurst(T, cx, cy, k, lit) {
   for (const t of T) {
-    const dx = t.x - cx, dy = t.y - cy, dist = Math.hypot(dx, dy) || 1, sp = efR(360, 820);
-    const vx = dx / dist * sp + efR(-130, 130), vy = dy / dist * sp * 0.5 - efR(420, 760), spin = efR(-620, 620), g = 2300, dur = efR(950, 1350);
+    const dx = t.x - cx, dy = t.y - cy, dist = Math.hypot(dx, dy) || 1, sp = efR(360, 820) * k;
+    const vx = dx / dist * sp + efR(-130, 130) * k, vy = dy / dist * sp * 0.5 - efR(420, 760) * k, spin = efR(-620, 620), g = 2300, dur = efR(950, 1350);
     const ks = [];
     for (let i = 0; i <= 12; i++) {
       const q = i / 12, s = q * dur / 1000;
-      ks.push({ transform: `translate(${(vx * s).toFixed(1)}px,${(vy * s + g * s * s / 2).toFixed(1)}px) rotate(${(spin * s).toFixed(1)}deg) scale(${(1.1 - 0.3 * q).toFixed(3)})`, opacity: q < 0.7 ? 1 : 1 - (q - 0.7) / 0.3, filter: 'brightness(1.3)' });
+      ks.push({ transform: `translate(${(vx * s).toFixed(1)}px,${(vy * s + g * s * s / 2).toFixed(1)}px) rotate(${(spin * s).toFixed(1)}deg) scale(${(1.1 - 0.3 * q).toFixed(3)})`, opacity: q < 0.7 ? 1 : 1 - (q - 0.7) / 0.3, ...(lit ? { filter: 'brightness(1.3)' } : {}) });
     }
     t.el.animate(ks, { duration: dur, delay: efR(0, 110), fill: 'forwards', easing: 'linear' });
   }
-  await efWait(760);
+}
+// Knocked out of a battle that goes on: your board takes a red hit and shakes, its tiles go dark row by row under a
+// KNOCKED OUT banner and a K.O. stamp, then burst and fall away. Only then does the view move to another player's
+// board (spectateTarget waits for koFx). If the match ends meanwhile, its own ending takes over.
+function koSequence(by) {
+  const g = game, run = ++endFxRun, all = battlers(), place = rankBattlers().findIndex(p => p.kind === 'me') + 1;
+  g.koFx = true;
+  announce('KNOCKED OUT', `${by ? `by ${nameOf(by, all)} · ` : ''}${g.me.score.toLocaleString()} points`, 'haz', `${ordinal(place)} of ${all.length} so far`);
+  wellBox.classList.remove('ko-hit'); void wellBox.offsetWidth; wellBox.classList.add('ko-hit');
+  const done = () => {
+    if (game !== g) return;
+    g.koFx = false;
+    wellBox.classList.remove('ko-hit');
+    if (run !== endFxRun || g.over) return;
+    well.classList.remove('efx-gone');
+    document.querySelectorAll('.efx').forEach(e => e.remove());
+    if (!fxCalm()) well.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, easing: 'ease-out' });
+  };
+  if (fxCalm()) { sfx('hazard'); setTimeout(done, 1500); return; }
+  fxKO().then(() => setTimeout(done, 120), e => { console.error(e); done(); });
+}
+async function fxKO() {
+  document.querySelectorAll('.efx').forEach(e => e.remove());
+  const layer = document.createElement('div'); layer.className = 'efx'; layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
+  const T = efTiles(layer), box = wellBox || well, br = well.getBoundingClientRect();
+  const cx = br.left + br.width / 2, cy = br.top + br.height / 2;
+  well.classList.add('efx-gone');
+  sfx('rumble');
+  efShake(box, 620, 11, 0.5);
+  const f = document.createElement('div'); f.className = 'efx-flash ko'; layer.appendChild(f);
+  f.animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.12 }, { opacity: 0 }], { duration: 700, easing: 'ease-out', fill: 'forwards' });
+  // The stamp slams down in the middle of the board.
+  const st = document.createElement('div'); st.className = 'ko-stamp'; st.textContent = 'K.O.';
+  st.style.cssText = `left:${cx}px;top:${cy}px`;
+  layer.appendChild(st);
+  st.animate([{ transform: 'translate(-50%,-50%) scale(2.6) rotate(-14deg)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(.92) rotate(-8deg)', opacity: 1, offset: 0.7 }, { transform: 'translate(-50%,-50%) scale(1) rotate(-8deg)', opacity: 1 }],
+    { duration: 320, delay: 120, easing: 'cubic-bezier(.2,.8,.3,1.2)', fill: 'forwards' });
+  // Lights out, top row first.
+  for (const t of T) t.el.animate([{ filter: 'none', transform: 'none' }, { filter: 'grayscale(1) brightness(.5)', transform: `translateY(2px) rotate(${efR(-3, 3).toFixed(1)}deg)` }],
+    { duration: 240, delay: 160 + t.row * 48, fill: 'forwards', easing: 'ease-in' });
+  await efWait(160 + ROWS * 48 + 650);
+  sfx('shatter');
+  st.animate([{ opacity: 1 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(1.25) rotate(-8deg)' }], { duration: 520, easing: 'ease-in', fill: 'forwards' });
+  efBurst(T, cx, cy, 0.7);
+  await efWait(820);
 }
 /* ---------- Results screen ---------- */
 function showEnd(ctx) {
