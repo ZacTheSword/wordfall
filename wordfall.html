@@ -3943,15 +3943,16 @@ const MODE_KEYS = Object.keys(MODES), isSoon = k => !!MODES[k]?.soon;
 // "❄ Rot & Thaw" for any mode but Classic (which needs no label).
 const modeTag = k => MODES[k] && k !== 'classic' ? MODES[k].name : '';
 // Today's drop. Up to 28 Nov 2026 it rolled a mode by the date (the newer modes joined on 28 Nov), so those days keep theirs.
-// From 29 Nov it takes turns: Puzzle Box, Classic, Rot & Thaw, then round again.
+// 29 and 30 Nov took turns: Puzzle Box, Classic. From 1 Dec it alternates Classic and Puzzle Box, starting with Classic.
 const DAILY_V1 = ['classic', 'rot', 'classic'], DAILY_V2 = ['classic', 'rot', 'amnesia', 'bounty', 'classic', 'puzzle', 'chaos'], DAILY_V2_FROM = '2026-11-28';
 const DAILY_V3 = ['puzzle', 'classic', 'rot'], DAILY_V3_FROM = '2026-11-29';
+const DAILY_V4 = ['classic', 'puzzle'], DAILY_V4_FROM = '2026-12-01';
+// Days since a start date, counted in whole calendar days.
+const dayN = (day, from) => { const [y, m, d] = day.split('-').map(Number), [y0, m0, d0] = from.split('-').map(Number); return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(y0, m0 - 1, d0)) / 864e5); };
 const dailyVariant = day => {
   day = String(day);
-  if (day >= DAILY_V3_FROM) {
-    const [y, m, d] = day.split('-').map(Number), n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(2026, 10, 29)) / 864e5);
-    return DAILY_V3[((n % 3) + 3) % 3];
-  }
+  if (day >= DAILY_V4_FROM) return DAILY_V4[((dayN(day, DAILY_V4_FROM) % 2) + 2) % 2];
+  if (day >= DAILY_V3_FROM) return DAILY_V3[((dayN(day, DAILY_V3_FROM) % 3) + 3) % 3];
   const L = day < DAILY_V2_FROM ? DAILY_V1 : DAILY_V2; return L[hashStr('wordfall-mode:' + day) % L.length];
 };
 // How common each letter is, for single letters (wildcards, fillers when a mode bans letters).
