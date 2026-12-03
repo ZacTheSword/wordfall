@@ -1693,6 +1693,77 @@ html:not(.ingame) #app{content-visibility:hidden}
 .sh-prog{display:grid;gap:5px;font:700 12px var(--f-mono);color:var(--muted)}
 .sh-prog .sh-pb{height:6px}
 .sh-side{position:sticky;top:0}
+.gem-ic{width:1em;height:1em;vertical-align:-.15em;flex:none}
+.gem-bal svg{width:17px;height:17px}
+.gem-bal.acc-bal{margin-left:6px;border-color:color-mix(in srgb,#ffd34d 55%,var(--line2));background:color-mix(in srgb,#ffd34d 12%,transparent)}
+.gem-bal.acc-bal b{color:#ffe08a}
+/* Daily shop (dsBody): a shopkeeper's room, two wooden shelves and a glass case */
+.ds{display:grid;gap:14px;min-width:0}
+.ds-room{position:relative;height:200px;border-radius:16px;overflow:hidden;border:1px solid #6b452a66;
+  background:radial-gradient(55% 95% at 50% 0%,#ffcf8a3d,transparent 70%),repeating-linear-gradient(90deg,#3b2619 0 44px,#2c1b11 44px 47px),linear-gradient(#2a1a12,#170e09);box-shadow:inset 0 -40px 50px -30px #000c}
+.ds-lamp{position:absolute;left:50%;top:0;width:2px;height:22px;background:#6b5644;transform:translateX(-50%)}
+.ds-lamp i{position:absolute;left:50%;top:20px;width:36px;height:15px;transform:translateX(-50%);border-radius:18px 18px 4px 4px;background:linear-gradient(#f0b45a,#a8692a);box-shadow:0 10px 44px 16px #ffcf8a40}
+.ds-sign{position:absolute;left:14px;top:14px;z-index:2;display:grid;gap:3px;padding:8px 12px;border-radius:9px;background:#140b06d9;border:1px solid #b07a4688;font:700 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#c9b08a}
+.ds-sign>b{font:400 19px/1 var(--f-display);letter-spacing:.04em;color:#ffcf8a}
+.ds-sign span b{color:#fff}
+.ds-say{position:absolute;right:14px;top:18px;z-index:2;max-width:min(210px,34%);margin:0;padding:8px 11px;border-radius:12px 12px 3px 12px;background:#fbf0d6;color:#2b1f38;font:700 12px/1.35 var(--f-ui);box-shadow:0 4px 14px #0007}
+.ds-keep{position:absolute;left:50%;bottom:30px;width:116px;transform:translateX(-50%);animation:dsBob 3.2s ease-in-out infinite}
+.ds-keeper{display:block;width:116px;height:116px}
+.ds-keeper .eyes{transform-box:fill-box;transform-origin:center;animation:dsBlink 5.5s infinite}
+@keyframes dsBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
+@keyframes dsBob{50%{transform:translate(-50%,-3px)}}
+.ds-counter{position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(#8a5a33,#5e3b20 34%,#45291a);border-top:3px solid #c08a52;box-shadow:0 -8px 16px #0008}
+.ds-shelves{display:grid;gap:12px;padding:8px 10px 12px;border-radius:16px;border:1px solid #6b452a66;background:linear-gradient(#24160f,#170e09)}
+.ds-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.ds-shelves .ds-shelf::after{content:'';grid-column:1/-1;height:12px;margin:-4px -10px 0;border-radius:3px;background:linear-gradient(#a06b3c,#6e4524);box-shadow:0 7px 10px -3px #000b,inset 0 2px 0 #c88d55}
+.ds-case{padding:10px 10px 12px;border-radius:16px;border:2px solid #d4a94a;background:linear-gradient(155deg,#ffffff12,#ffffff03 38%,#ffd34d12),linear-gradient(#1d1830,#120f20);box-shadow:inset 0 0 34px #ffd34d1c,0 0 0 1px #000}
+.ds-case h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 4px 8px;font:400 17px var(--f-display);color:#ffd34d}
+.ds-case h3 small{font:600 11px var(--f-ui);color:var(--muted)}
+.ds-case .ds-shelf{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ds-it{all:unset;box-sizing:border-box;position:relative;display:grid;justify-items:center;align-content:start;gap:5px;padding:12px 6px 10px;border-radius:12px;cursor:pointer;text-align:center;min-width:0}
+.ds-it:hover{background:#ffffff0c}
+.ds-it:focus-visible{outline:2px solid var(--fg);outline-offset:-2px}
+.ds-it.on{background:color-mix(in srgb,var(--rcol) 13%,transparent);box-shadow:0 0 0 2px var(--rcol),0 0 18px -4px var(--rcol)}
+.ds-art{height:64px;width:100%;display:grid;place-items:center;filter:drop-shadow(0 7px 6px #000b)}
+.ds-art .th-thumb{height:56px;max-width:118px;box-shadow:0 0 0 2px var(--rcol)}
+.ds-fan{display:flex;align-items:center}
+.ds-fan .lt{width:30px;height:30px;font-size:14px}
+.ds-fan .lt+.lt{margin-left:-6px}
+.ds-fan .lt:first-child{transform:rotate(-11deg) translateY(3px)}
+.ds-fan .lt:last-child{transform:rotate(11deg) translateY(3px)}
+.ds-it>b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 12.5px/1.15 var(--f-ui);color:#f6ecd9}
+.ds-it>small{font:700 9.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--rcol)}
+.ds-tag{display:inline-flex;align-items:center;gap:5px;padding:3px 10px 3px 7px;border-radius:999px;background:#0e0804;border:1px solid #b07a4677;font:800 12px var(--f-mono);color:#fff}
+.ds-case .ds-tag{border-color:#d4a94a99}
+.ds-tag svg{width:15px;height:15px;flex:none}
+.ds-own{position:absolute;top:6px;right:6px;padding:2px 6px;border-radius:999px;background:#163222;border:1px solid #5ee08a88;color:#a8f5c0;font:800 9px/1.2 var(--f-mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase}
+.ds-big{display:grid;place-items:center;min-height:128px;padding:14px;border-radius:12px;background:var(--well);border:1px solid var(--line);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rcol) 45%,transparent),inset 0 0 30px -8px var(--rcol)}
+.ds-big .th-thumb{height:100px}
+.ds-big .ds-fan .lt{width:46px;height:46px;font-size:21px}
+.ds-price{display:flex;align-items:center;gap:7px;margin:0;font:600 13px var(--f-ui);color:var(--muted)}
+.ds-price svg{width:20px;height:20px}
+.ds-price b{font:800 18px var(--f-ui);color:var(--fg)}
+@media (max-width:560px){
+  .ds-room{height:176px}
+  .ds-say{display:none}
+  .ds-keep{left:auto;right:12px;transform:none;animation:none}
+  .ds-it{padding:10px 3px 8px}
+  .ds-art .th-thumb{max-width:92px}
+  .ds-case h3{flex-direction:column;align-items:flex-start;gap:3px}
+}
+/* Your look: shortcuts from your profile into the Shop */
+.pf-look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pf-lk{all:unset;box-sizing:border-box;display:grid;align-content:start;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--well);cursor:pointer;min-width:0}
+.pf-lk:hover{border-color:var(--accent)}
+.pf-lk:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.pf-lk .th-thumb{height:56px}
+.pf-lk b{font:800 14px var(--f-ui);color:var(--fg)}
+.pf-lk small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf-lk-t{display:flex;gap:4px;height:56px;align-items:center}
+.pf-lk-t .lt{width:30px;height:30px;font-size:14px}
+.pf-lk-abc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;height:56px;align-content:center}
+.pf-lk-abc .lt{width:100%;height:auto;aspect-ratio:1;font-size:8px;border-radius:2px;box-shadow:inset 0 -2px 0 #bbb}
+@media (max-width:560px){.pf-look{grid-template-columns:1fr}}
 .sh-prev{display:flex;flex-direction:column;gap:10px;align-items:stretch}
 .sh-pn{font:400 22px/1 var(--f-display)}
 .sh-board{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:8px;border-radius:12px;background:var(--well);border:2px solid var(--line)}
@@ -14859,9 +14930,11 @@ function renderPlayerPage() {
       <div class="pp-id"><span class="tc-k">${w.me ? 'You' : 'Player'}</span><h3>${esc(w.name)}</h3><span class="pp-rel" id="pfRel"></span></div>
       <div class="pp-acts" id="pfActs"></div><p class="set-note pp-note" id="pfNote" aria-live="polite"></p></div>
     <div class="rs-grid pp-tiles">${tiles}</div>
+    ${w.me ? `<div class="pg-card"><h3 class="rs-h">Your look</h3>${lookRow()}</div>` : ''}
     <div class="pg-card"><div class="hx-h"><h3 class="rs-h">Best in each mode</h3>${pf.m !== 'all' ? '<button class="btn sm ghostb" id="pfAll" type="button">All modes</button>' : `<span class="hx-st">${w.me ? 'Your' : 'Their'} all-time best in each mode. Pick one to see its runs.</span>`}</div><div class="hx-sum pp-modes">${modes}</div></div>
     ${runsHTML}</div>`;
   pfActs();
+  if (w.me) wireLook();
   pqa('.pp-modes .hx-s').forEach(b => { b.onclick = () => { pf.m = pf.m === b.dataset.m ? 'all' : b.dataset.m; pf.at = 0; renderPlayerPage(); }; });
   if (pq('#pfAll')) pq('#pfAll').onclick = () => { pf.m = 'all'; pf.at = 0; renderPlayerPage(); };
   const draw = () => { const x = list[sel], dd = pq('#pfDetail'); if (!x || !dd) return;
@@ -15092,18 +15165,144 @@ function renderHistPage() {
 }
 
 /* ---------- Shop page ---------- */
-let shopCat = 'tiles';
-const shopPick = { tiles: 'paper', icons: 'spark', themes: null };
+let shopCat = 'daily';
+const GEM_SVG = '<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10l4 6-9 12L3 9z" fill="#5fd4ff"/><path d="M3 9h18l-9 12z" fill="#2f9fd6"/><path d="M7 3l2 6h6l2-6M9 9l3 12 3-12" fill="none" stroke="#e6fbff" stroke-width="1" stroke-linejoin="round" opacity=".75"/></svg>';
+// The shopkeeper: a letter tile in a top hat, behind the counter. Our own drawing.
+const DS_KEEPER = '<svg class="ds-keeper" viewBox="0 0 120 120" aria-hidden="true" focusable="false">'
+  + '<rect x="22" y="34" width="76" height="80" rx="13" fill="#c7a061"/><rect x="22" y="34" width="76" height="70" rx="13" fill="#fbf0d6"/>'
+  + '<rect x="28" y="29" width="64" height="8" rx="4" fill="#2b1f38"/><rect x="40" y="6" width="40" height="25" rx="4" fill="#3a2a4a"/><rect x="40" y="22" width="40" height="5" fill="#e0736a"/>'
+  + '<g class="eyes"><ellipse cx="46" cy="60" rx="6" ry="8" fill="#1a1226"/><ellipse cx="74" cy="60" rx="6" ry="8" fill="#1a1226"/><circle cx="48" cy="57" r="2.2" fill="#fff"/><circle cx="76" cy="57" r="2.2" fill="#fff"/></g>'
+  + '<circle cx="36" cy="75" r="4.5" fill="#f4a0a0" opacity=".55"/><circle cx="84" cy="75" r="4.5" fill="#f4a0a0" opacity=".55"/>'
+  + '<path d="M50 77q10 8 20 0" fill="none" stroke="#1a1226" stroke-width="3.5" stroke-linecap="round"/>'
+  + '<path d="M51 92l9 5 9-5-9-4z" fill="#e0736a"/><circle cx="60" cy="92" r="2.4" fill="#b8554d"/></svg>';
+const DS_SAY = ['Fresh stock, just in.', 'Gems on the shelf, rarities in the case.', 'New stock at midnight. Don’t miss it.', 'Everything here was polished this morning.',
+  'The glass case only takes accolades.', 'Back tomorrow with something new.', 'Spell well, spend well.'];
+const DS_R = { common: 'Common', rare: 'Rare', epic: 'Epic', legendary: 'Legendary' };
+const DS_KIND = { tile: 'Letter tiles', icon: 'Profile icon', theme: 'Board theme' };
+const DS_GEM = { common: 150, rare: 400, epic: 900 }, DS_ACC = { epic: 8, legendary: 15 };
+// Six gem items on two shelves (three common, two rare, one epic), two accolade items in the case.
+const DS_SLOTS = [['g', 'common'], ['g', 'common'], ['g', 'rare'], ['g', 'common'], ['g', 'rare'], ['g', 'epic'], ['a', 'legendary'], ['a', 'legendary']];
+const DS_THEME_R = { tower: 'legendary', dive: 'legendary', blocks: 'legendary', maker: 'legendary' };
+function dsPool() {
+  return [
+    ...SKINS.filter(k => k.id !== 'classic').map(k => ({ kind: 'tile', id: k.id, name: k.name, r: !k.price ? 'common' : k.price >= 500 ? 'epic' : 'rare' })),
+    ...ICONS.filter(i => i.id !== 'tile' && !ICON_ALIAS[i.id]).map(i => ({ kind: 'icon', id: i.id, name: i.name, r: i.r })),
+    ...THEMES.filter(t => t.id !== 'classic').map(t => ({ kind: 'theme', id: t.id, name: t.name, r: DS_THEME_R[t.id] || (t.price ? 'epic' : 'rare') })),
+  ];
+}
+let dsMemo = null;
+function dsStock(day = todayStr()) {
+  if (dsMemo && dsMemo.day === day) return dsMemo.items;
+  const rng = mulberry32(hashStr('wordfall-shop:' + day)), pool = dsPool(), used = new Set(), items = [];
+  const order = ['common', 'rare', 'epic', 'legendary'];
+  for (const [cur, r] of DS_SLOTS) {
+    // That rarity if there's one left, else the nearest rarity that has one.
+    const near = order.slice().sort((a, b) => Math.abs(order.indexOf(a) - order.indexOf(r)) - Math.abs(order.indexOf(b) - order.indexOf(r)));
+    let cand = [];
+    for (const rr of near) { cand = pool.filter(it => it.r === rr && !used.has(it.kind + ':' + it.id)); if (cand.length) break; }
+    if (!cand.length) continue;
+    for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+    // Mix it up: avoid the same kind twice in a row on a shelf.
+    const last = items.length ? items[items.length - 1].kind : '';
+    const it = cand.find(c => c.kind !== last) || cand[0];
+    used.add(it.kind + ':' + it.id);
+    const price = cur === 'a' ? DS_ACC[it.r] || DS_ACC.epic : DS_GEM[it.r] || DS_GEM.epic;
+    items.push({ ...it, cur, price, key: it.kind + ':' + it.id });
+  }
+  dsMemo = { day, items, say: DS_SAY[Math.floor(rng() * DS_SAY.length)] };
+  return items;
+}
+function dsOwned(it) {
+  if (it.kind === 'tile') return ownedSkins.has(it.id);
+  if (it.kind === 'icon') return ownedIcons.has(it.id);
+  const t = THEMES.find(q => q.id === it.id);
+  return !!prog().own['theme:' + it.id] || !!(t && t.ok(fullStats()));
+}
+// Accolades are earned on Today's drop (the server keeps the total). What you spend here is kept on this device
+// and never lowers your place on the all-time board.
+const accMine = () => { const d = lb.uid && lb.docs.find(x => x.id === lb.uid); return d ? Math.max(0, +d.acc || 0) : 0; };
+const accSpentMap = () => { const m = readJSON('wordfall-acc-spent', {}); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; };
+const accBal = () => Math.max(0, accMine() - Object.values(accSpentMap()).reduce((a, b) => a + (+b || 0), 0));
+const dsArt = (it, big) => it.kind === 'tile' ? `<span class="ds-fan">${['a', 'b', 'c'].map(ch => tileHTML(ch, it.id)).join('')}</span>`
+  : it.kind === 'icon' ? iconHTML(it.id, big ? 'xxl' : 'xl') : themeThumb(it.id);
+const dsCur = (it, n) => `${it.cur === 'a' ? accIcon() : GEM_SVG}<b>${n0(n == null ? it.price : n)}</b>`;
+function dsBody() {
+  const items = dsStock(), say = dsMemo.say;
+  if (!items.some(it => it.key === shopPick.daily)) shopPick.daily = items[0] && items[0].key;
+  const card = it => `<button type="button" class="ds-it r-${it.r}${it.key === shopPick.daily ? ' on' : ''}" data-k="${esc(it.key)}" aria-pressed="${it.key === shopPick.daily}">
+      <span class="ds-art ${it.kind}">${dsArt(it)}</span><b>${esc(it.name)}</b><small>${DS_KIND[it.kind]} · ${DS_R[it.r]}</small>
+      <span class="ds-tag">${dsCur(it)}</span>${dsOwned(it) ? '<em class="ds-own">Owned</em>' : ''}</button>`;
+  const gem = items.filter(it => it.cur === 'g'), acc = items.filter(it => it.cur === 'a');
+  return `<div class="ds">
+    <div class="ds-room"><span class="ds-lamp" aria-hidden="true"><i></i></span>
+      <div class="ds-sign"><b>Daily shop</b><span>New stock in <b id="dsLeft">${esc(nextDropIn())}</b></span></div>
+      <p class="ds-say">${esc(say)}</p>
+      <div class="ds-keep">${DS_KEEPER}</div><span class="ds-counter" aria-hidden="true"></span></div>
+    <div class="ds-shelves"><div class="ds-shelf">${gem.slice(0, 3).map(card).join('')}</div><div class="ds-shelf">${gem.slice(3).map(card).join('')}</div></div>
+    <div class="ds-case"><h3>Accolade case<small>The rarest stock, for accolades</small></h3><div class="ds-shelf">${acc.map(card).join('')}</div></div>
+  </div>`;
+}
+function dsSide() {
+  const it = dsStock().find(x => x.key === shopPick.daily);
+  if (!it) return '';
+  const own = dsOwned(it), have = it.cur === 'a' ? accBal() : prog().gems, can = have >= it.price;
+  const blurb = it.kind === 'tile' ? SKIN_BY_ID[it.id].blurb : it.kind === 'theme' ? (THEMES.find(t => t.id === it.id) || {}).blurb || '' : `A ${DS_R[it.r].toLowerCase()} profile icon. It shows next to your name everywhere.`;
+  const use = it.kind === 'tile' ? 'Use on every letter' : it.kind === 'icon' ? (it.id === myIcon ? '' : 'Use as my icon') : ((document.documentElement.dataset.skin || 'classic') === it.id ? '' : 'Use this theme');
+  return `<div class="sh-prev r-${it.r}"><span class="tc-k">${DS_KIND[it.kind]} · ${DS_R[it.r]}</span><div class="ds-big ${it.kind}">${dsArt(it, true)}</div>
+    <b class="sh-pn">${esc(it.name)}</b><p class="set-note">${esc(blurb)}</p>
+    <p class="ds-price">${dsCur(it)}<span>${it.cur === 'a' ? 'accolades' : 'gems'}</span></p>
+    ${own ? `<p class="set-note ok">You already have this.</p>${use ? `<button class="btn" id="dsUse" type="button">${use}</button>` : ''}`
+      : `<button class="btn" id="dsBuy" type="button"${can ? '' : ' disabled'}>Buy · ${n0(it.price)} ${it.cur === 'a' ? 'accolades' : 'gems'}</button>
+        <p class="set-note">You have ${n0(have)} ${it.cur === 'a' ? 'accolades' : 'gems'}.${can ? '' : it.cur === 'a' ? ' Place on Today’s drop and claim accolades from your Inbox to earn more.' : ' Gems come from Quests.'}</p>`}
+    <p class="set-note">${it.cur === 'a' ? 'Spending accolades doesn’t lower your place on the all-time board.' : 'Stock changes every day at midnight.'}</p></div>`;
+}
+function wireDs() {
+  pqa('.ds-it').forEach(b => { b.onclick = () => { shopPick.daily = b.dataset.k; renderShopPage(); const nb = pq(`.ds-it[data-k="${b.dataset.k}"]`); if (nb) nb.focus(); }; });
+  const it = dsStock().find(x => x.key === shopPick.daily);
+  if (!it) return;
+  if (pq('#dsUse')) pq('#dsUse').onclick = () => {
+    if (it.kind === 'tile') { setLetterSkin(ABC, it.id); toast(`${it.name} on every letter`, 'o'); }
+    else if (it.kind === 'icon') setMyIcon(it.id);
+    else applySkin(it.id);
+    renderShopPage();
+  };
+  if (pq('#dsBuy')) pq('#dsBuy').onclick = () => {
+    const S = prog();
+    if (dsOwned(it)) return;
+    if (it.cur === 'a') {
+      if (accBal() < it.price) return;
+      const m = accSpentMap(); m['ds:' + it.key] = (+m['ds:' + it.key] || 0) + it.price; store.set('wordfall-acc-spent', JSON.stringify(m));
+    } else {
+      if (S.gems < it.price) return;
+      S.buy['ds:' + it.key] = (+S.buy['ds:' + it.key] || 0) + it.price;
+    }
+    if (it.kind === 'tile') { ownedSkins.add(it.id); saveSkins(); }
+    else if (it.kind === 'icon') { ownedIcons.add(it.id); saveIcons(); }
+    else S.own['theme:' + it.id] = 1;
+    saveProg();
+    toast(`Bought ${it.name} (${DS_KIND[it.kind].toLowerCase()})`, 'o');
+    renderShopPage();
+  };
+}
+// The countdown on the shop sign, and fresh stock when the day turns.
+setInterval(() => {
+  if (curPage !== 'shop' || shopCat !== 'daily') return;
+  if (dsMemo && dsMemo.day !== todayStr()) { renderShopPage(); return; }
+  const el = pq('#dsLeft'); if (el) setText(el, nextDropIn());
+}, 20000);
+const shopPick = { tiles: 'paper', icons: 'spark', themes: null, daily: '' };
 function renderShopPage() {
   const fresh = checkIconUnlocks();
   if (pageOpt.cat) { shopCat = pageOpt.cat; pageOpt.cat = null; }
   const gems = prog().gems;
-  setPgHead('Shop', 'Most things are free. 💎 items come from Quests, or spend gems on them.', `<span class="gem-bal" title="Your gems">💎 <b>${n0(gems)}</b></span>`);
+  setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case.' : 'Most things are free. 💎 items come from Quests, or spend gems on them.',
+    `<span class="gem-bal" title="Your gems">${GEM_SVG}<b>${n0(gems)}</b></span>` + (shopCat === 'daily' ? `<span class="gem-bal acc-bal" title="Your accolades to spend">${accIcon()}<b>${n0(accBal())}</b></span>` : ''));
   const x = fullStats();
-  const cats = [['tiles', 'Letter tiles', `${ownedSkins.size}/${SKINS.length}`], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['letters', 'Your letters', '']];
+  const cats = [['daily', 'Daily shop', nextDropIn()], ['tiles', 'Letter tiles', `${ownedSkins.size}/${SKINS.length}`], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['letters', 'Your letters', '']];
   const rail = `<nav class="pg-nav" aria-label="Shop sections">${cats.map(([id, n, c]) => `<button type="button" data-c="${id}" aria-current="${id === shopCat ? 'true' : 'false'}"><span>${n}</span>${c ? `<small>${c}</small>` : ''}</button>`).join('')}</nav>`;
   let main = '', side = '';
-  if (shopCat === 'tiles') {
+  if (shopCat === 'daily') { main = dsBody(); side = dsSide(); }
+  else if (shopCat === 'tiles') {
     if (!SKIN_BY_ID[shopPick.tiles]) shopPick.tiles = 'paper';
     main = `<div class="sh-grid">${SKINS.map(k => `<button type="button" class="sh-item${k.id === shopPick.tiles ? ' on' : ''}" data-id="${k.id}">
         <span class="row">${['w', 'o', 'r', 'd'].map(ch => tileHTML(ch, k.id)).join('')}</span><b>${k.name}</b>
@@ -15148,7 +15347,8 @@ function renderShopPage() {
   pgBody.innerHTML = `<div class="pg-side sh-page${shopCat === 'letters' ? ' wide' : ''}">${rail}<div class="sh-main">${main}</div>${side ? `<aside class="pg-card sh-side">${side}</aside>` : ''}</div>`;
   pqa('.pg-nav button').forEach(b => { b.onclick = () => { shopCat = b.dataset.c; renderShopPage(); }; });
   const pick = (cat, sel) => pqa(sel).forEach(b => { b.onclick = () => { shopPick[cat] = b.dataset.id; renderShopPage(); const nb = pq(`${sel}[data-id="${b.dataset.id}"]`); if (nb) nb.focus(); }; });
-  if (shopCat === 'tiles') {
+  if (shopCat === 'daily') wireDs();
+  else if (shopCat === 'tiles') {
     pick('tiles', '.sh-item');
     const id = shopPick.tiles;
     if (pq('#shGet')) pq('#shGet').onclick = () => { ownedSkins.add(id); saveSkins(); toast(`🛍 ${SKIN_BY_ID[id].name} tiles added`, 'o'); renderShopPage(); };
@@ -15323,6 +15523,17 @@ function wireAcct() {
   }
   if (pq('#acOut')) pq('#acOut').onclick = () => acctSignOut();
 }
+// Your look: your board theme, your letter tiles and your letters board, each a shortcut into the Shop.
+function lookRow() {
+  const cur = document.documentElement.dataset.skin || 'classic', t = THEMES.find(q => q.id === cur) || THEMES[0];
+  const n = ABC.filter(ch => letterSkins[ch]).length;
+  return `<div class="pf-look">
+    <button type="button" class="pf-lk" data-c="themes">${themeThumb(cur)}<b>Board themes</b><small>Using ${esc(t.name)}</small></button>
+    <button type="button" class="pf-lk" data-c="tiles"><span class="pf-lk-t">${['w', 'o', 'r', 'd'].map(ch => tileHTML(ch, letterSkins[ch] || 'classic')).join('')}</span><b>Letter tiles</b><small>${ownedSkins.size} of ${SKINS.length} owned</small></button>
+    <button type="button" class="pf-lk" data-c="letters"><span class="pf-lk-abc">${ABC.map(ch => tileHTML(ch, letterSkins[ch] || 'classic')).join('')}</span><b>Your letters</b><small>${n ? `${n} letter${n === 1 ? '' : 's'} styled` : 'All Cream for now'}</small></button>
+  </div>`;
+}
+const wireLook = () => pqa('.pf-lk').forEach(b => { b.onclick = () => openPage('shop', { cat: b.dataset.c }); });
 function renderSettingsPage() {
   if (pageOpt.sec) { setSec = pageOpt.sec; pageOpt.sec = null; }
   checkIconUnlocks();
@@ -15341,7 +15552,8 @@ function renderSettingsPage() {
       <div class="ic-pick">${ICONS.map(i => { const own = ownedIcons.has(i.id);
         return `<button type="button" class="ic-b" data-id="${i.id}" aria-pressed="${i.id === myIcon}" ${own ? '' : 'aria-disabled="true"'} title="${esc(i.name)}${own ? '' : ' · ' + esc(i.ok ? i.need : 'Get it free in the Shop')}">${iconHTML(i.id, 'xl' + (own ? '' : ' lock'))}<span>${i.name}</span></button>`; }).join('')}</div>
       <p class="set-note" id="sIcMsg">Locked icons come from the Shop or from achievements.</p>
-      <div class="btnrow"><button class="btn sm ghostb" id="sIcShop" type="button">🛍 Get more icons</button></div>`;
+      <div class="btnrow"><button class="btn sm ghostb" id="sIcShop" type="button">🛍 Get more icons</button></div>
+      <h3>Your look</h3>${lookRow()}`;
   } else if (setSec === 'sound') {
     body = `<label class="set-row"><span>Music volume</span><input type="range" id="sMusic" min="0" max="100" step="5" value="${settings.music}"><b id="sMusicV">${settings.music}%</b></label>
       <label class="set-row"><span>Sound effects</span><input type="range" id="sSfx" min="0" max="100" step="5" value="${settings.sfx}"><b id="sSfxV">${settings.sfx}%</b></label>
@@ -15392,6 +15604,7 @@ function renderSettingsPage() {
       setMyIcon(i.id); renderSettingsPage(); pq(`.ic-b[data-id="${i.id}"]`).focus();
     }; });
     pq('#sIcShop').onclick = () => openPage('shop', { cat: 'icons' });
+    wireLook();
   } else if (setSec === 'sound') {
     const vol = (id, key, after) => {
       const r = pq('#' + id);
