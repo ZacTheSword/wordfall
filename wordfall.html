@@ -572,6 +572,7 @@ body:not(.rot) .rot-only{display:none}
 .c.tile.crt.cr2{animation:crtShake 1.4s ease-in-out infinite}
 @keyframes crtShake{0%,86%,100%{transform:none}90%{transform:translateX(-1px)}94%{transform:translateX(1px)}}
 .c.tile.ice.cracked{background:linear-gradient(115deg,transparent 44%,#ffffffee 45%,transparent 48%),linear-gradient(40deg,transparent 52%,#4f97bdcc 53%,transparent 56%),linear-gradient(160deg,#e6f7ff 0%,#a9dcf7 55%,#7cc4ea 100%)}
+.c.tile.bank.ice{box-shadow:inset 0 -4px 0 #2f9fd6,inset 0 0 0 2px #ffffff,0 0 0 2px var(--bank),0 0 16px 1px #f1cf74cc}
 .c.cur.ice{box-shadow:inset 0 -4px 0 #2f9fd6,0 0 0 2px #38c6ff,0 0 16px 1px #5fd4ffcc}
 .c.snowy::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:var(--snow);background:radial-gradient(circle at 28% 30%,#fff 0 14%,transparent 16%),radial-gradient(circle at 70% 62%,#fff 0 12%,transparent 14%),linear-gradient(#fbfdff,#dcecfb)}
 .blizzard{position:absolute;inset:-10px 0 0;pointer-events:none;z-index:3;opacity:0;transition:opacity 1.6s ease;overflow:hidden;border-radius:12px}
@@ -4292,7 +4293,7 @@ function setDims(v, size) {
   if (typeof rebuildWell === 'function') rebuildWell();
 }
 const emptyGrid = () => Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-const solid = c => c && !c.stone && !c.ice;
+const solid = c => c && !c.stone;   // ice letters spell words like any letter (as cracked tiles do)
 function normalize(b) {
   const mx = Math.min(...b.map(o => o.x)), my = Math.min(...b.map(o => o.y));
   return b.map(o => ({ ...o, x: o.x - mx, y: o.y - my }));
@@ -4467,11 +4468,8 @@ function botRotValue(B, pl) {
     if (warm.has(x + ',' + y)) { v += 15; continue; }          // ignited piece melts it: x1.5 words
     let above = 0;
     for (let k = y - 1; k >= 0 && g[k][x]; k--) above++;
-    if (above >= 2) v -= tall ? 15 : 140; else if (above === 1) v -= 8;   // a second letter on top shatters ice (fine when the stack is tall)
-  }
-  if (B.season === 'winter') {
-    const thawed = g.map(r => r.map(c => c && c.ice ? { ...c, ice: false } : c));
-    for (const h of wordsAcross(thawed)) if (h.cells.some(([x, y]) => g[y][x] && g[y][x].ice)) v += 0.6 * (H_POINTS[h.len] || H_POINTS[5]);
+    // A second letter on top shatters ice after a landing that scores nothing (fine when the stack is tall).
+    if (above >= 2) v -= pl.pts ? 8 : tall ? 15 : 140; else if (above === 1) v -= 8;
   }
   // New words using an ignited letter score x3.
   const had = new Set(B.banked.map(h => h.key)), placed = new Set(cells.map(c => c.x + ',' + c.y));
@@ -4796,7 +4794,7 @@ class Board {
       }
       if (p.fire) this.h('emberLit', this.cellsOf(p).map(c => [c.x, c.y]));
       this.meltNearEmbers();
-      this.checkIce();
+      this.checkIce(false);   // just the cracked look for now; it breaks (or not) in settle, once the words are in
     }
     this.crkDue = true; this.landWords = false;   // cracked tiles are checked once the landing's words are in (see settle)
     this.chain = 0;
@@ -5020,11 +5018,14 @@ class Board {
       return;
     }
 
-    // Cracked tiles: now the landing's words are in, one under CRACK_HOLD letters breaks if nothing scored (what falls
+    // Cracked tiles and ice: now the landing's words are in, an overloaded one breaks if nothing scored (what falls
     // can still spell words).
     if (this.crkDue) {
       this.crkDue = false;
-      if (this.grid.some(r => r.some(c => c && c.crk)) && this.checkCracks(!this.landWords)) { this.h('changed'); this.settle(); return; }
+      const brk = !this.landWords;
+      const cr = this.grid.some(r => r.some(c => c && c.crk)) && this.checkCracks(brk);
+      const ic = this.grid.some(r => r.some(c => c && c.ice)) && this.checkIce(brk);
+      if (cr || ic) { this.h('changed'); this.settle(); return; }
     }
     if (this.chain > 1) { this.h('toast', `Chain ×${this.chain}`, 'f'); this.run.chains++; this.run.maxChain = Math.max(this.run.maxChain, this.chain); }
     if (this.keepCur) {
@@ -5571,8 +5572,10 @@ class Board {
     }
     return false;
   }
-  // Ice can hold one letter on top. Stack a second on it and it shatters.
-  checkIce() {
+  // Ice holds one letter on top (it cracks). With two or more on it, it shatters after the next landing that scores no
+  // word, the same as a cracked tile (brk); a landing that scores keeps it whole, and its words are paid first.
+  // Returns whether any shattered.
+  checkIce(brk = true) {
     const broke = [];
     for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) {
       const c = this.grid[y][x];
@@ -5582,7 +5585,7 @@ class Board {
       c.cracked = above >= 1;
       if (above >= 2) broke.push([x, y]);
     }
-    if (!broke.length) return;
+    if (!broke.length || !brk) return false;
     for (const [x, y] of broke) this.grid[y][x] = null;
     for (let x = 0; x < COLS; x++) {
       let w = ROWS - 1;
@@ -5592,8 +5595,9 @@ class Board {
     this.h('iceBreak', broke);
     this.h('toast', `❄ ${broke.length} ice letter${broke.length > 1 ? 's' : ''} shattered`, 'bad');
     this.checkIce();
+    return true;
   }
-  // End of the blizzard: ice turns to ordinary letters and any words it completes score double.
+  // End of the blizzard: ice turns to ordinary letters, and any new word it completes then scores the ice bonus.
   thaw() {
     let n = 0;
     for (const row of this.grid) for (const c of row) { if (c) c.fresh = false; if (c && c.ice) { c.ice = false; c.cracked = false; c.bonus = true; n++; } }
@@ -6550,7 +6554,7 @@ function botWotdLine(B, g) {
   let v = 0;
   for (let y = 0; y < ROWS; y++) {
     let m = 0, bad = false;
-    for (let x = 0; x < COLS && !bad; x++) { const c = g[y][x]; if (!c) continue; if (c.stone || c.ice || c.ch !== w[x]) bad = true; else m++; }
+    for (let x = 0; x < COLS && !bad; x++) { const c = g[y][x]; if (!c) continue; if (c.stone || c.ch !== w[x]) bad = true; else m++; }
     if (!bad && m >= 3) v += 5 * m * m;
   }
   return v;
@@ -6862,7 +6866,7 @@ const TUTS = {
       { t: 'Bank a word', b: 'Drop <b>WE</b> and <b>BS</b> along the bottom to bank <b>WEBS</b>.', tgt: cells(11, [0, 1, 2, 3]), done: (B, s0) => B.placed >= s0.placed + 2 },
       { t: 'Summer rots', b: 'In summer, gold words slowly <b>rot</b> into rubble, fastest next to <i class="rotchip"></i> <b>rot tiles</b>. Keep playing and watch it creep in. Cash words in before they rot.', done: B => rotted(B) || B.season === 'winter' },
       { t: 'Here comes winter', b: 'Keep going until the blizzard hits. The music turns and the board frosts over.', done: B => B.season === 'winter' },
-      { t: 'Ice and snow', b: 'Blizzards slow the drops and put an <b>ice letter</b> in every piece. Ice holds one letter: land a second on it and it shatters. Letters you leave alone snow over after 10 seconds. Ice that survives scores <b>×1.5</b> at the thaw.' },
+      { t: 'Ice and snow', b: 'Blizzards slow the drops and put an <b>ice letter</b> in every piece. Ice letters count in words like any letter. Ice holds one letter: with a second on it, it shatters after your next drop that scores nothing. Letters you leave alone snow over after 10 seconds.' },
       { t: 'Hold out', b: 'Use the ice letters in words and survive until the thaw.', done: B => B.season === 'summer' },
       { t: 'Rot tiles and Ignite', b: 'Every fifth piece carries a <i class="rotchip"></i> <b>rot tile</b>, the only power here. Score a word with it to earn 🔥 Ignite, then press <kbd>F</kbd>: your next block burns away rot it touches, melts ice, and its words score <b>×3</b>.', done: (B, s0) => pwSum(B) > s0.pw },
       { t: 'You’ve got it', b: 'In a real game each season lasts 40 seconds and summer speeds up as it goes. Pick <b>❄ Rot &amp; Thaw</b> under Game mode for Practice, Vs bots or Online.', end: true },
@@ -7209,7 +7213,7 @@ function render(now) {
           if (c.rubble && cls !== 'c') cls += ' rubble';
         }
         else if (B.fx && B.fx.keys.has(k)) cls = `c tile ${B.fx.cls}`;
-        else if (bankedKeys.has(k)) cls = 'c tile bank' + (B.pulse && B.pulse.keys.has(k) ? ' new' : '') + (c.crk ? ` crt cr${c.crkN || 0}` : '');
+        else if (bankedKeys.has(k)) cls = 'c tile bank' + (B.pulse && B.pulse.keys.has(k) ? ' new' : '') + (c.crk ? ` crt cr${c.crkN || 0}` : '') + (c.ice ? ' ice' + (c.cracked ? ' cracked' : '') : '');
         else if (c.lit) cls = 'c tile lit' + (c.litOk ? '' : ' ban') + (c.litH && c.litV ? ' litx' : '') + (B.pulse && B.pulse.keys.has(k) ? ' new' : '');
         else if (c.ice) cls = 'c tile ice' + (c.cracked ? ' cracked' : '');
         else { cls = `c tile k-${c.k}` + (c.orb ? ` orb o-${c.orb}` : skinCls(c.ch)) + (c.tm ? ' tmt' : '') + (c.crk ? ` crt cr${c.crkN || 0}` : ''); if (c.orb) o = ORB[c.orb].icon; }
@@ -8570,7 +8574,7 @@ const ROT_GUIDE = [
   { t: 'Two seasons', art: `<div class="rg-season"><span class="sum">☀ Summer<small>40s · speeds up</small></span><b>⇄</b><span class="win">❄ Blizzard<small>40s · slows down</small></span></div>`,
     p: `<p>The seasons swap every <b>40 seconds</b>. The <b>Season</b> row on the left shows which one you're in and how long is left.</p><p>Summer gets faster the longer it lasts. Blizzards slow everything down. Hazards build up half as fast as in Classic.</p>` },
   { t: 'Blizzard: ice letters', art: rgArt(['_ _ s _ _', '_ _ o _ e', 'a:ice _ n:ice.crk _ ✷:shat', '>holds · cracked · shatters']),
-    p: `<p>Every piece that falls in a blizzard has at least one <b>ice letter</b>. Ice doesn't count in words yet.</p><p>Ice is fragile: it holds <b>one</b> letter on top (it cracks), but stack a second and it <b>shatters</b>.</p>` },
+    p: `<p>Every piece that falls in a blizzard has at least one <b>ice letter</b>. Ice counts in words like any letter, so spell with it.</p><p>Ice is fragile: it holds <b>one</b> letter on top (it cracks). Stack a second and it <b>shatters</b> after your next drop that scores nothing; a drop that spells a word pays out first and keeps it whole.</p>` },
   { t: 'Blizzard: snow', art: rgArt(['_ _ i n _', 'c:snow a:snow t:snow s:half _', '>old letters vanish · new ones stay clear']),
     p: `<p>Letters already on the board <b>snow over</b> and are hidden completely after <b>10 seconds</b>.</p><p>Landing next to them won't uncover them. Letters you land during the blizzard stay clear until the thaw.</p>` },
   { t: 'The thaw', art: rgArt(['c a:ice t', '>☀ thaw', 'c:bank a:bank t:bank', '>❄ ×1.5']),
@@ -8691,7 +8695,7 @@ const HOWTO_HTML = `
       <li><b>🌀 Chaos Carnage:</b> every 35 seconds a rule takes over for 25: Tilt, Bombs, Backwards, Wildcards, Giants, Vowel drought, Hyper, Jackpot or Rockslide. The panel above the board shows it, and a chip warns you 5 seconds ahead. Hazards build half as fast.</li>
       <li><b>Gold Rush:</b> the board starts with four layers of rock, and every word you score hits the rock touching its letters. Soft rock breaks (anything above falls in, which can set off a chain), hard rock cracks first, gold pays 150, gems 400, and TNT blasts all the rock around it. A new layer pushes up after 25 seconds, then a second sooner each time (down to every 12): anything pushed off the top buries you. Clear pays out the ore in your bottom row. No hazards.</li>
       <li><b>Blitz:</b> a clock starts at 60 seconds and runs down, 10% faster every 30 seconds. Words add time (1.5 to 3.5 seconds across, 6 for a full row, 1.5 for each word a cash-in crosses), clock tiles on every fourth piece add 4, and the Freeze power stops the clock for 6. Score again within 6 seconds to build a combo up to ×2. When the clock reaches zero the game is over. No hazards.</li>
-      <li><b>❄ Rot &amp; Thaw mode</b> (pick it on the menu for Practice, Vs bots or Online; Today's drop sometimes rolls it): the seasons turn every 40s. <b>Blizzards</b> slow the drops, put a fragile <b>ice letter</b> in every piece (it holds one letter, a second shatters it) and snow over the letters already on the board. Ice counts at the <b>thaw</b>, where its words score <b>×1.5</b>. <b>Summer</b> speeds up and <b>rots</b> banked words into rubble, fastest next to the burning red <i class="rotchip"></i> <b>rot tiles</b>. Score a word with a rot tile to earn 🔥 <b>Ignite</b>, the only power: the ignited block burns away rot it touches, melts ice, and its words score <b>×3</b>. The <b>Tutorial</b> button on the menu walks you through it.</li>
+      <li><b>❄ Rot &amp; Thaw mode</b> (pick it on the menu for Practice, Vs bots or Online; Today's drop sometimes rolls it): the seasons turn every 40s. <b>Blizzards</b> slow the drops, put a fragile <b>ice letter</b> in every piece (it spells words like any letter and holds one letter on top; with a second, it shatters after a drop that scores nothing) and snow over the letters already on the board. <b>Summer</b> speeds up and <b>rots</b> banked words into rubble, fastest next to the burning red <i class="rotchip"></i> <b>rot tiles</b>. Score a word with a rot tile to earn 🔥 <b>Ignite</b>, the only power: the ignited block burns away rot it touches, melts ice, and its words score <b>×3</b>. The <b>Tutorial</b> button on the menu walks you through it.</li>
       <li><b>Shop:</b> pick up letter skins (free for now) and choose a look for each letter in Inventory. Words you line up still turn gold and power-up letters still glow, so the board stays easy to read.</li>
       <li><b>Playing solo, a hazard joins the meter every 10 blocks</b>, cycling through the same three: a stretched piece, stones, then 12s of fast drops. <b>They ramp up:</b> from block 40 they come every 7 blocks with 3 stones, from 80 every 5, and from 120 every 4 with 4 stones. The Hazards panel counts down to the next one.</li>
       <li><b>Pieces lock quickly once they touch down:</b> you get a few moves or turns on the ground, then it sticks.</li>
@@ -9468,7 +9472,7 @@ const GM_BLOCKS = {
     ['s:pw.clr', 'Clear', 'A glowing letter. Score a word with it, then use it to wipe your bottom row.'],
     ['m:pw.scr', 'Scramble', 'A glowing letter that shuffles the patch where your piece is about to land.'],
     ['#:stone', 'Stone', 'A hazard that lands on your stack. Score a word while it waits in the meter to block it.']],
-  rot: [['a:ice', 'Ice letter', 'In every Blizzard piece. It holds one letter, a second shatters it, and its words score ×1.5 at the thaw.'],
+  rot: [['a:ice', 'Ice letter', 'In every Blizzard piece. It spells words like any letter and holds one letter on top; with a second, it shatters after a drop that scores nothing.'],
     ['c:snow', 'Snow', 'Blizzards bury the letters already on your board.'],
     ['k:orb', 'Rot tile', 'Rots the words beside it in summer. Spell a word with it to earn Ignite.'],
     ['#:rub', 'Rubble', 'What summer leaves of a banked word. Only fire burns it away.'],
