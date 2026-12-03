@@ -10099,17 +10099,19 @@ function prog() {
     store.set('wordfall-level', lv);
   }
   if (lv === 'ask') lv = '';
-  progS = { level: lv, tut: !!q.tut, done: ob(q.done), unl: ob(q.unl), own: ob(q.own), st: ob(q.st),
+  progS = { level: lv, tut: !!q.tut, done: ob(q.done), unl: ob(q.unl), own: ob(q.own), st: ob(q.st), earn: questEarn(q),
     fresh: Array.isArray(q.fresh) ? q.fresh.filter(x => typeof x === 'string') : [], buy: questBuy(q),
     // Gems: earned from finished quests, minus everything bought.
-    get gems() { return Math.max(0, questEarned(this.done) - Object.values(this.buy).reduce((a, b) => a + (+b || 0), 0)); },
+    get gems() { return Math.max(0, questEarned(this.done) + Object.values(this.earn).reduce((a, b) => a + (+b || 0), 0) - Object.values(this.buy).reduce((a, b) => a + (+b || 0), 0)); },
     set gems(v) { this.buy.adj = (+this.buy.adj || 0) + (this.gems - Math.floor(+v || 0)); } };
   // Puzzle Box, Bounty, Chaos Carnage and Amnesia became quest unlocks later: a mode you've already played stays open.
   const played = new Set([...(Array.isArray(rd('wordfall-runs')) ? rd('wordfall-runs') : []).map(x => x && x.variant), ...Object.keys(rd('wordfall-modebest') || {})]);
   for (const k of ['puzzle', 'bounty', 'chaos', 'amnesia']) if (played.has(k)) progS.unl[k] = 1;
   return progS;
 }
-function saveProg() { const S = prog(); store.set('wordfall-quests', JSON.stringify({ tut: S.tut, done: S.done, unl: S.unl, own: S.own, st: S.st, fresh: S.fresh, buy: S.buy, gems: S.gems })); }
+function saveProg() { const S = prog(); store.set('wordfall-quests', JSON.stringify({ tut: S.tut, done: S.done, unl: S.unl, own: S.own, st: S.st, fresh: S.fresh, buy: S.buy, earn: S.earn, gems: S.gems })); }
+// Gems earned outside quests (one entry per run, keyed by when it ended): only whole positive numbers count.
+function questEarn(q) { const e = {}; if (q && q.earn && typeof q.earn === 'object' && !Array.isArray(q.earn)) for (const [k, v] of Object.entries(q.earn)) if (Number.isFinite(+v) && +v > 0) e[k] = Math.floor(+v); return e; }
 function questEarned(done) { return QUESTS.reduce((a, q) => a + (done && done[q.id] && done[q.id] !== 'free' ? q.gems : 0), 0); }
 // Purchases, by item. Progress saved before purchases were kept item by item keeps what it had spent.
 function questBuy(q) {
@@ -10636,6 +10638,8 @@ function mergeQuests(x, y) {
   const o = v => isObj(v) ? v : {}, bx = questBuy(x), by = questBuy(y), out = { tut: !!(x.tut || y.tut), done: {}, unl: { ...o(y.unl), ...o(x.unl) },
     own: { ...o(y.own), ...o(x.own) }, st: { ...o(y.st) }, buy: { ...by }, fresh: [...new Set([...[].concat(x.fresh || []), ...[].concat(y.fresh || [])])] };
   for (const [k, v] of Object.entries(bx)) out.buy[k] = Math.max(+out.buy[k] || 0, v);
+  out.earn = { ...questEarn(y) };
+  for (const [k, v] of Object.entries(questEarn(x))) out.earn[k] = Math.max(+out.earn[k] || 0, v);
   // A quest done on either device is done; one that paid its reward beats one done for free.
   for (const [id, v] of [...Object.entries(o(y.done)), ...Object.entries(o(x.done))]) {
     const p = out.done[id];
@@ -11948,7 +11952,18 @@ function recordRun(B, extra = {}) {
   for (const [w, p] of r.list) { const e = Array.isArray(ws.w[w]) ? ws.w[w] : (ws.w[w] = [0, 0, 0]); e[0]++; e[1] += p; e[2] = Math.max(e[2], p); }
   store.set(WSTATS_KEY, JSON.stringify(ws));
   game.questNews = QUESTS_WIP ? [] : questsAfterRun(entry);
+  const gems = runGems(entry);
+  if (gems > 0) { const S = prog(); S.earn['run:' + entry.at] = gems; saveProg(); game.questNews.push(`+${gems} gems`); }
   return entry;
+}
+// Gems for a finished run: 1 for every 250 points (at least 2 once you score, at most 60), and 15 more for winning a battle.
+const RUN_GEM_PTS = 250, RUN_GEM_MAX = 60, RUN_GEM_WIN = 15;
+function runGems(r) {
+  if (!r || game.tut) return 0;
+  const sc = Math.max(0, +r.score || 0);
+  let g = sc > 0 ? Math.min(RUN_GEM_MAX, Math.max(2, Math.floor(sc / RUN_GEM_PTS))) : 0;
+  if (+r.place === 1 && (+r.players || 0) > 1) g += RUN_GEM_WIN;
+  return g;
 }
 const MODE_NAME = r => r.mode === 'daily' ? "Today's drop" : r.mode === 'practice' ? (r.rnd ? 'Random' : 'Practice') : r.mode === 'online' ? 'Online' : (r.rnd ? 'Random · ' : '') + (r.royale ? `Battle of ${+r.players || 8}` : 'Duel');
 const fmtWhen = t => new Date(+t || 0).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -15253,7 +15268,7 @@ function dsSide() {
     <p class="ds-price">${dsCur(it)}<span>${it.cur === 'a' ? 'accolades' : 'gems'}</span></p>
     ${own ? `<p class="set-note ok">You already have this.</p>${use ? `<button class="btn" id="dsUse" type="button">${use}</button>` : ''}`
       : `<button class="btn" id="dsBuy" type="button"${can ? '' : ' disabled'}>Buy · ${n0(it.price)} ${it.cur === 'a' ? 'accolades' : 'gems'}</button>
-        <p class="set-note">You have ${n0(have)} ${it.cur === 'a' ? 'accolades' : 'gems'}.${can ? '' : it.cur === 'a' ? ' Place on Today’s drop and claim accolades from your Inbox to earn more.' : ' Gems come from Quests.'}</p>`}
+        <p class="set-note">You have ${n0(have)} ${it.cur === 'a' ? 'accolades' : 'gems'}.${can ? '' : it.cur === 'a' ? ' Place on Today’s drop and claim accolades from your Inbox to earn more.' : ' Every run you finish earns gems.'}</p>`}
     <p class="set-note">${it.cur === 'a' ? 'Spending accolades doesn’t lower your place on the all-time board.' : 'Stock changes every day at midnight.'}</p></div>`;
 }
 function wireDs() {
@@ -15295,7 +15310,7 @@ function renderShopPage() {
   const fresh = checkIconUnlocks();
   if (pageOpt.cat) { shopCat = pageOpt.cat; pageOpt.cat = null; }
   const gems = prog().gems;
-  setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case.' : 'Most things are free. 💎 items come from Quests, or spend gems on them.',
+  setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case. Every run you finish earns gems.' : 'Most things are free. 💎 items come from Quests, or spend gems on them.',
     `<span class="gem-bal" title="Your gems">${GEM_SVG}<b>${n0(gems)}</b></span>` + (shopCat === 'daily' ? `<span class="gem-bal acc-bal" title="Your accolades to spend">${accIcon()}<b>${n0(accBal())}</b></span>` : ''));
   const x = fullStats();
   const cats = [['daily', 'Daily shop', nextDropIn()], ['tiles', 'Letter tiles', `${ownedSkins.size}/${SKINS.length}`], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['letters', 'Your letters', '']];
