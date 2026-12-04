@@ -10487,23 +10487,25 @@ const msCrown = w => w.nodes[MS_STEPS - 1];
 const msPrev = n => n.i ? msWOf(n).nodes[n.i - 1] : null;
 const msNext = n => n.i < MS_STEPS - 1 ? msWOf(n).nodes[n.i + 1] : null;
 
-// Daily quests (3 a day: 10, 20 and 30 points) and weekly quests (4 a week: 60 points and 50 gems each) fill this
-// week's track. Its last tier, the accolade, needs half of what dailies can give in a week plus every weekly:
+// Daily quests (3 a day: 10, 20 and 30 points, 30, 40 and 50 gems) and weekly quests (4 a week: 60 points and 150
+// gems each) fill this week's track. Every run pays gems too (runGems: 2 to 60, about 15 to 25 for a typical run),
+// so a day's dailies pay 120 and a weekly 150 to stay worth chasing. The track's last tier, the accolade, needs half
+// of what dailies can give in a week plus every weekly:
 // 420 / 2 + 240 = 450 points, 10 tiers of 45. The week starts on Monday, local time.
 const MS_DAILY = [
-  { id: 'd1', name: 'Today’s drop', desc: 'Play Today’s drop.', ic: 'cal', goal: 1, pts: 10, unit: 'Today’s drop played', f: r => r.mode === 'daily' ? 1 : 0 },
-  { id: 'd2', name: 'Long words', desc: 'Spell 10 words of 5 or more letters.', ic: 'star', goal: 10, pts: 20, unit: 'Words of 5 or more letters', f: r => msLenAtLeast(r, 5) },
-  { id: 'd3', name: 'Big score', desc: 'Score 4,000 in one run.', ic: 'bolt', goal: 4000, pts: 30, unit: 'Best run today', max: true, f: r => +r.score || 0 },
+  { id: 'd1', name: 'Today’s drop', desc: 'Play Today’s drop.', ic: 'cal', goal: 1, pts: 10, gems: 30, unit: 'Today’s drop played', f: r => r.mode === 'daily' ? 1 : 0 },
+  { id: 'd2', name: 'Long words', desc: 'Spell 10 words of 5 or more letters.', ic: 'star', goal: 10, pts: 20, gems: 40, unit: 'Words of 5 or more letters', f: r => msLenAtLeast(r, 5) },
+  { id: 'd3', name: 'Big score', desc: 'Score 4,000 in one run.', ic: 'bolt', goal: 4000, pts: 30, gems: 50, unit: 'Best run today', max: true, f: r => +r.score || 0 },
 ];
 const MS_WEEKLY = [
-  { id: 'w1', name: 'Regular', desc: 'Play 20 games in any mode.', ic: 'play', goal: 20, pts: 60, gems: 50, unit: 'Games played', f: () => 1 },
-  { id: 'w2', name: 'Banker', desc: 'Cash in 25 gold words.', ic: 'target', goal: 25, pts: 60, gems: 50, unit: 'Gold words cashed in', f: r => +r.cashed || 0 },
-  { id: 'w3', name: 'Competitor', desc: 'Win 5 Duels or battles.', ic: 'swords', goal: 5, pts: 60, gems: 50, unit: 'Duels and battles won', f: r => (r.mode === 'bot' || r.mode === 'online') && msWon(r) ? 1 : 0 },
-  { id: 'w4', name: 'Climber', desc: 'Claim 2 mastery steps.', ic: 'wells', goal: 2, pts: 60, gems: 50, unit: 'Mastery steps claimed', f: () => 0 },
+  { id: 'w1', name: 'Regular', desc: 'Play 20 games in any mode.', ic: 'play', goal: 20, pts: 60, gems: 150, unit: 'Games played', f: () => 1 },
+  { id: 'w2', name: 'Banker', desc: 'Cash in 25 gold words.', ic: 'target', goal: 25, pts: 60, gems: 150, unit: 'Gold words cashed in', f: r => +r.cashed || 0 },
+  { id: 'w3', name: 'Competitor', desc: 'Win 5 Duels or battles.', ic: 'swords', goal: 5, pts: 60, gems: 150, unit: 'Duels and battles won', f: r => (r.mode === 'bot' || r.mode === 'online') && msWon(r) ? 1 : 0 },
+  { id: 'w4', name: 'Climber', desc: 'Claim 2 mastery steps.', ic: 'wells', goal: 2, pts: 60, gems: 150, unit: 'Mastery steps claimed', f: () => 0 },
 ];
 const MS_QUEST = {}; [...MS_DAILY, ...MS_WEEKLY].forEach(q => { MS_QUEST[q.id] = q; q.k = MS_DAILY.includes(q) ? 'd' : 'w'; });
 const MS_DAYS = 7, MS_DAILY_MAX = MS_DAILY.reduce((a, q) => a + q.pts, 0) * MS_DAYS, MS_WEEKLY_MAX = MS_WEEKLY.reduce((a, q) => a + q.pts, 0);
-const MS_TRACK_MAX = MS_DAILY_MAX / 2 + MS_WEEKLY_MAX, MS_TIER_GEMS = [10, 10, 15, 15, 20, 20, 25, 25, 30, 0], MS_TIERS = MS_TIER_GEMS.length, MS_STEP_PTS = MS_TRACK_MAX / MS_TIERS;
+const MS_TRACK_MAX = MS_DAILY_MAX / 2 + MS_WEEKLY_MAX, MS_TIER_GEMS = [20, 20, 30, 30, 40, 40, 50, 50, 60, 0], MS_TIERS = MS_TIER_GEMS.length, MS_STEP_PTS = MS_TRACK_MAX / MS_TIERS;
 const MS_QCOL = { d: '#58c4e0', w: '#b8a7ff', t: '#ffc94a' };
 
 // ---------- saved state ----------
@@ -10599,8 +10601,9 @@ function msQBump(q, by, news) {
   m[q.id] = Math.min(q.goal, q.max ? Math.max(+m[q.id] || 0, by) : (+m[q.id] || 0) + by);
   if (was || !msQDone(q)) return;
   if (q.k === 'd') S.q.dd[S.q.day] = (+S.q.dd[S.q.day] || 0) + q.pts;
-  else if (q.gems) { const P = prog(); P.earn['mq:' + S.q.wk + ':' + q.id] = q.gems; saveProg(); }
-  if (news) news.push(`Quest done: ${q.name} · +${q.pts} track points${q.gems ? ` · +${q.gems} gems` : ''}`);
+  // Paid once per day (dailies) or week (weeklies), keyed so two devices don't pay it twice.
+  if (q.gems) { const P = prog(); P.earn['mq:' + (q.k === 'd' ? S.q.day : S.q.wk) + ':' + q.id] = q.gems; saveProg(); }
+  if (news) news.push(`Quest done: ${q.name} · +${q.gems} gems · +${q.pts} track points`);
 }
 function msAfterRun(r) {
   const news = [];
@@ -10632,7 +10635,7 @@ const MS_TABS = {
   multi: { name: 'Multiplayer', icon: 'players', how: ['Duels and Battles are open from the start.', 'Win a Duel against a Normal or Hard bot to open Online.', 'Crowns here pay gems. Tokens come from Gamemodes.'],
     howPro: ['Duels, Battles and Online are open from the start.', 'Every step pays gems once it’s claimed.', 'Ranked gets its well when it arrives.'] },
   prestige: { name: 'Prestige', icon: 'medal', how: ['Clear a mode’s well to the end to open its prestige well.', 'Its steps are tougher goals in that mode.', 'Its crown earns the mode’s prestige star.'] },
-  quests: { name: 'Quests', icon: 'quests', how: ['Finish daily and weekly quests to earn points.', 'Points fill this week’s track. Every tier pays gems, and weekly quests pay gems too.', 'Reach the last tier for this week’s accolade.'] },
+  quests: { name: 'Quests', icon: 'quests', how: ['Every quest pays gems the moment it’s done, on top of what the run earns.', 'Quests add points to this week’s track too, and every tier pays more gems.', 'Reach the last tier for this week’s accolade.'] },
 };
 const MS_ST_NAME = { locked: 'Coming up', open: 'Next up', ready: 'Ready to claim', claimed: 'Claimed' };
 const msUI = { view: 'modes', sel: '', qsel: 'track', drawn: '', fresh: null };
@@ -10828,7 +10831,7 @@ function msQCard(q) {
   return `<button class="ms-qc${dn ? ' ms-dn' : ''}${msUI.qsel === 'q:' + q.id ? ' ms-qsel' : ''}" type="button" data-quest="${q.id}" style="--mc:${MS_QCOL[q.k]}">`
     + msTile({ st: dn ? 'claimed' : 'open', kind: 'sq', ic: q.ic, f: v / q.goal, col: MS_QCOL[q.k], mini: 1 })
     + `<span class="ms-qc-t"><b>${esc(q.name)}</b><small>${esc(q.desc)}</small><span class="ms-qc-bar"><i style="width:${Math.round(v / q.goal * 100)}%"></i></span></span>`
-    + `<span class="ms-qc-r"><em>+${q.pts} pts</em>${q.gems ? `<em class="ms-gm">${msSvg('gem')}${q.gems}</em>` : ''}</span></button>`;
+    + `<span class="ms-qc-r">${q.gems ? `<em class="ms-gm">${msSvg('gem')}${q.gems}</em>` : ''}<em>+${q.pts} pts</em></span></button>`;
 }
 function msQList(k) {
   const L = k === 'd' ? MS_DAILY : MS_WEEKLY, done = L.filter(msQDone).length;
@@ -10877,7 +10880,7 @@ function msQuestSide() {
       <div class="ms-hero">${msTile({ st: dn ? 'claimed' : 'open', kind: 'sq', ic: q.ic, f: v / q.goal, col: MS_QCOL[q.k], mini: 1 })}<div><h3>${esc(q.name)}</h3><span class="ms-pill ms-p-${dn ? 'claimed' : 'open'}">${dn ? 'Done' : 'In progress'}</span></div></div>
       <p class="ms-desc">${esc(q.desc)}</p>
       <div><h4>Goals</h4><ul class="ms-reqs"><li class="${dn ? 'ms-ok' : ''}"><span class="ms-rq-l">${dn ? msSvg('check') : ''}<span>${esc(q.unit)}</span></span><b>${q.goal === 1 ? (dn ? 'Done' : 'Not yet') : `${msFmt(v)} / ${msFmt(q.goal)}`}</b><span class="ms-bar"><i style="width:${Math.round(v / q.goal * 100)}%"></i></span></li></ul></div>
-      <div><h4>Rewards</h4><div class="ms-chips"><span class="ms-chip">${msSvg('star')}${q.pts} track points</span>${q.gems ? `<span class="ms-chip">${msSvg('gem', 'ms-gmi')}${q.gems} gems</span>` : ''}</div></div>
+      <div><h4>Rewards</h4><div class="ms-chips">${q.gems ? `<span class="ms-chip">${msSvg('gem', 'ms-gmi')}${q.gems} gems</span>` : ''}<span class="ms-chip">${msSvg('star')}${q.pts} track points</span></div></div>
     </div><div class="ms-sd-foot"><p class="ms-hint">${dn ? 'Done. Its points are on the track.' : 'Its rewards land as soon as it’s done. Nothing to claim.'}</p></div>`;
   }
   const dP = Math.min(MS_DAILY_MAX, msDailyPts()), wP = msWeeklyPts(), tc = msS().q.tc, reached = Math.min(MS_TIERS, Math.floor(pts / MS_STEP_PTS)), na = msAccolades();
@@ -10885,7 +10888,7 @@ function msQuestSide() {
   const row = (lb, v, g) => `<li class="${v >= g ? 'ms-ok' : ''}"><span class="ms-rq-l"><span>${lb}</span></span><b>${v} / ${g}</b><span class="ms-bar"><i style="width:${Math.round(Math.min(1, v / g) * 100)}%"></i></span></li>`;
   return `<div class="ms-sd-body">${back}<p class="ms-eye">This week’s track</p>
     <div class="ms-hero">${msTile({ st: tc >= MS_TIERS ? 'claimed' : 'open', kind: 'crown', ic: 'laurel', f: pts / MS_TRACK_MAX, col: MS_QCOL.t, mini: 1 })}<div><h3>${pts} of ${MS_TRACK_MAX} points</h3><span class="ms-pill ms-p-${tc >= MS_TIERS ? 'claimed' : 'open'}">Tier ${reached} of ${MS_TIERS}</span></div></div>
-    <p class="ms-desc">Daily and weekly quests add points. Every tier pays gems, and the last tier is this week’s accolade.</p>
+    <p class="ms-desc">Every daily and weekly quest pays gems when it’s done and adds points here. Every tier pays more gems, and the last tier is this week’s accolade.</p>
     <div><h4>Points this week</h4><ul class="ms-reqs">${row('From daily quests', dP, MS_DAILY_MAX)}${row('From weekly quests', wP, MS_WEEKLY_MAX)}</ul></div>
     <div><h4>The accolade</h4><p class="ms-t">Tier ${MS_TIERS} needs ${MS_TRACK_MAX} points: about half of what daily quests can give this week (${MS_DAILY_MAX / 2} of ${MS_DAILY_MAX}) plus every weekly quest (${MS_WEEKLY_MAX}). You’ve earned ${na} from the track so far.</p></div>
     <div><h4>Resets</h4><p class="ms-t">Daily quests in ${msDayLeft()}. The track and weekly quests in ${msWeekLeft()}.</p></div>
@@ -16149,7 +16152,7 @@ function dsSide() {
     <p class="ds-price">${dsCur(it)}<span>${it.cur === 'a' ? 'accolades' : 'gems'}</span></p>
     ${own ? `<p class="set-note ok">You already have this.</p>${use ? `<button class="btn" id="dsUse" type="button">${use}</button>` : ''}`
       : `<button class="btn" id="dsBuy" type="button"${can ? '' : ' disabled'}>Buy · ${n0(it.price)} ${it.cur === 'a' ? 'accolades' : 'gems'}</button>
-        <p class="set-note">You have ${n0(have)} ${it.cur === 'a' ? 'accolades' : 'gems'}.${can ? '' : it.cur === 'a' ? ' Place on Today’s drop and claim accolades from your Inbox to earn more.' : ' Every run you finish earns gems.'}</p>`}
+        <p class="set-note">You have ${n0(have)} ${it.cur === 'a' ? 'accolades' : 'gems'}.${can ? '' : it.cur === 'a' ? ' Place on Today’s drop and claim accolades from your Inbox to earn more.' : ' Runs, quests and Mastery steps earn gems.'}</p>`}
     <p class="set-note">${it.cur === 'a' ? 'Spending accolades doesn’t lower your place on the all-time board.' : 'Stock changes every day at midnight.'}</p></div>`;
 }
 function wireDs() {
@@ -16191,7 +16194,7 @@ function renderShopPage() {
   const fresh = checkIconUnlocks();
   if (pageOpt.cat) { shopCat = pageOpt.cat; pageOpt.cat = null; }
   const gems = prog().gems;
-  setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case. Every run you finish earns gems.' : 'Most things are free. 💎 items come from Quests, or spend gems on them.',
+  setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case. Runs, quests and Mastery steps earn gems.' : 'Most things are free. Spend gems on the 💎 items.',
     `<span class="gem-bal" title="Your gems">${GEM_SVG}<b>${n0(gems)}</b></span>` + (shopCat === 'daily' ? `<span class="gem-bal acc-bal" title="Your accolades to spend">${accIcon()}<b>${n0(accBal())}</b></span>` : ''));
   const x = fullStats();
   const cats = [['daily', 'Daily shop', nextDropIn()], ['tiles', 'Letter tiles', `${ownedSkins.size}/${SKINS.length}`], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['letters', 'Your letters', '']];
