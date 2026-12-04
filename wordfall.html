@@ -1249,7 +1249,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .pc-row>.off{visibility:hidden}
 .t-play.locked{background:linear-gradient(#3b3566,#29244f);border-color:#ff9f43;color:#ffd9b0;font-size:20px;box-shadow:inset 0 -4px 0 #0004}
 .pk-card.qlock{filter:saturate(.45) brightness(.82)}
-.pk-card.qlock::after{content:'🔒 Quest';position:absolute;top:22px;right:-38px;transform:rotate(35deg);background:#ff9f43;color:#2a1400;font:800 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;padding:4px 42px;z-index:2}
+.pk-card.qlock::after{content:'Locked';position:absolute;top:22px;right:-38px;transform:rotate(35deg);background:#ff9f43;color:#2a1400;font:800 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;padding:4px 42px;z-index:2}
 .pk-card.qlock:hover,.pk-card.qlock:focus-visible{transform:none;filter:saturate(.6) brightness(.92)}
 .mt.qlock{border-style:dashed}.mt.qlock:not(.on)>b{color:var(--muted)}.mt.qlock:not(.on) .mi{opacity:.55;filter:saturate(.6)}
 .mt.qlock::after{content:'🔒';position:absolute;top:-8px;right:6px;font-size:10px;line-height:1;padding:2px 4px;border-radius:4px;background:#2a2650}
@@ -2008,6 +2008,261 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .hq-ring circle{fill:none;stroke:#ffffff22;stroke-width:10}
 .hq-ring circle.on{stroke:var(--mc);stroke-linecap:round}
 .hq-ring b{font:400 21px var(--f-display)}
+/* ===== Mastery page: a rail, a Next up bar over a row of wells (or the quest track), and a side bar ===== */
+.ms-ic{display:block;flex:none;width:1em;height:1em}
+.mi.ms-mx{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 50%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 65%,#000));color:#141130;box-shadow:inset 0 -.2em 0 #0005}
+.mi.ms-mx .ms-ic{width:72%;height:72%}
+.mi .ms-pb{position:absolute;right:-6px;bottom:-6px;width:15px;height:15px;display:block;color:var(--bank);filter:drop-shadow(0 1px 0 #000a)}
+.mi .ms-pb .ms-ic{width:15px;height:15px}
+.ms-root{--msH:clamp(560px,calc(100dvh - 205px),820px);container:ms / inline-size;position:relative;height:var(--msH);display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:0 30px 80px -30px #000c}
+:where(.ms-root) button{font:inherit;color:inherit}
+.ms-tok{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 6px;border-radius:999px;border:1.5px solid var(--line2);background:var(--well);font:700 13px var(--f-ui);color:var(--muted);cursor:pointer}
+.ms-tok .ms-ic{width:22px;height:22px}
+.ms-tok b{color:var(--fg)}
+.ms-tok.ms-has{border-color:var(--bank);color:var(--fg);box-shadow:0 0 14px -4px var(--bank)}
+.ms-tok.ms-has b{color:var(--bank)}
+.ms-gemp,.ms-mast{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 9px;border-radius:999px;border:1.5px solid var(--line2);background:var(--well);font:700 13px var(--f-ui);color:var(--muted);white-space:nowrap}
+.ms-mast{padding-left:12px}
+.ms-gemp .ms-ic{width:17px;height:17px}
+.ms-gemp b,.ms-mast b{color:var(--fg);font-variant-numeric:tabular-nums}
+.ms-gmi{color:#6fe8ff}
+.ms-goldic{color:var(--bank)}
+
+.ms-body{flex:1;min-height:0;display:grid;grid-template-columns:88px minmax(0,1fr) 320px;position:relative}
+.ms-rail{display:flex;flex-direction:column;gap:6px;padding:10px 6px;border-right:1px solid var(--line);background:var(--bg)}
+.ms-rt{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;border-radius:12px;border:1.5px solid transparent;background:none;color:var(--muted);font:700 10.5px/1.2 var(--f-ui);text-align:center;cursor:pointer}
+.ms-rt .ms-ic{width:24px;height:24px}
+.ms-rt[aria-pressed="true"]{background:var(--well);border-color:var(--line2);color:var(--fg)}
+.ms-rt:hover:not([aria-pressed="true"]){color:var(--fg)}
+.ms-stage{position:relative;min-width:0;min-height:0;overflow:auto;background:radial-gradient(ellipse 80% 55% at 50% 0%,color-mix(in srgb,var(--glow) 70%,var(--bg)) 0%,var(--bg) 72%)}
+
+/* Next up: the one thing to do now */
+.ms-map{display:flex;flex-direction:column;gap:12px;padding:14px 18px;min-height:100%}
+.ms-nx{flex:none;height:60px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:14px;border:1.5px solid var(--line2);background:color-mix(in srgb,var(--panel) 80%,var(--well))}
+.ms-nx.ms-gold{border-color:var(--bank);box-shadow:0 0 24px -12px var(--bank)}
+.ms-nx-ic{flex:none;width:42px;height:42px;display:grid;place-items:center}
+.ms-nx-ic>.ms-ic{width:38px;height:38px;color:var(--mc)}
+.ms-nx.ms-gold .ms-nx-ic>.ms-ic{color:var(--bank)}
+.ms-nx-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ms-nx-t small{font:800 10.5px/1.2 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--mc)}
+.ms-nx.ms-gold .ms-nx-t small{color:var(--bank)}
+.ms-nx-t b{font:700 14px/1.3 var(--f-ui);color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-nx-t em{font-style:normal;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.ms-go{flex:none;height:40px;padding:0 16px;border-radius:11px;border:0;background:var(--bank);color:#3a2a00;font:400 14px var(--f-display);letter-spacing:.03em;box-shadow:inset 0 -3px 0 var(--bankedge);cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.ms-go .ms-ic{width:18px;height:18px}
+.ms-go.ms-alt{background:var(--well);border:1.5px solid var(--mc);color:var(--fg);box-shadow:none;font:800 13px var(--f-ui)}
+.ms-go:hover{filter:brightness(1.08)}
+
+/* The wells: one per mode, side by side, read top to bottom */
+.ms-wells{position:relative;display:grid;grid-template-columns:repeat(var(--n),max(64px,min(calc((100% - 70px) / 8),calc((var(--msH) - 272px) / 5))));gap:10px;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:thin}
+.ms-wl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ms-wl-hd{height:56px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;text-align:center;border-radius:8px}
+.ms-wl-hd .mi{width:28px;height:28px;border-radius:7px;font-size:15px}
+.ms-wl-hd b{font:400 11px/1.15 var(--f-display);color:var(--mc);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.ms-wl-hd:hover b{text-decoration:underline}
+.ms-wl.ms-lk .ms-wl-hd .mi{filter:grayscale(1) brightness(.75)}
+.ms-wl.ms-lk .ms-wl-hd b{color:#8a85b8}
+.ms-wl-bd{display:flex;flex-direction:column;padding:5px;border-radius:12px;background:var(--well);border:2px solid var(--line);box-shadow:0 18px 40px -22px #000c}
+.ms-wl.ms-lk .ms-wl-bd{cursor:pointer}
+.ms-wl.ms-done .ms-wl-bd{border-color:var(--bankedge);box-shadow:0 0 0 1px #f1cf7433,0 0 26px -10px var(--bank)}
+.ms-wl.ms-wsel .ms-wl-bd{outline:2px solid var(--fg);outline-offset:3px}
+.ms-wl-ft{height:36px;display:grid;place-items:center}
+/* the trail between two steps */
+.ms-tr{position:relative;flex:none;display:block;width:5px;height:14px;margin:0 auto;border-radius:3px}
+.ms-tr-gold{background:var(--bank);box-shadow:0 0 6px #f1cf7488}
+.ms-tr-lead{height:9px;margin-bottom:5px;background:repeating-linear-gradient(180deg,var(--mc) 0 3px,transparent 3px 5px);background-size:100% 5px;animation:msFlow .5s linear infinite}
+.ms-tr-lead::after{content:'';position:absolute;left:50%;top:8px;transform:translateX(-50%);border:5px solid transparent;border-top:6px solid var(--mc);border-bottom:0}
+@keyframes msFlow{to{background-position:0 5px}}
+.ms-tr-off{background:repeating-linear-gradient(180deg,var(--line2) 0 3px,transparent 3px 6px)}
+.ms-tr-stone{background:#2a2740;width:4px}
+/* in a well the trail starts under the tile's base, and the tiles give up 4px so the wells stay the same height */
+.ms-wl-bd .ms-tl{width:calc(100% - 4px);margin-inline:auto}
+.ms-wl-bd .ms-tr{height:11px;margin:7px auto 0}
+.ms-wl-bd .ms-tr-lead{height:4px;margin:6px auto 8px}
+.ms-wl-bd .ms-tr-lead::after{top:4px;border-width:4px 4px 0;border-top-width:5px}
+.ms-tr.ms-drop{animation:msTrIn .3s ease backwards;animation-delay:var(--d,0ms)}
+@keyframes msTrIn{from{opacity:0}}
+.ms-wl-st{display:flex;align-items:center;gap:5px;font:700 11.5px var(--f-ui);color:var(--muted);white-space:nowrap}
+.ms-wl-st .ms-ic{width:13px;height:13px}
+.ms-wl.ms-done .ms-wl-st{color:var(--bank)}
+.ms-unl{width:100%;height:34px;padding:0 3px;border-radius:10px;border:1.5px solid var(--line2);background:var(--well);color:var(--muted);font:800 11px var(--f-ui);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;cursor:pointer}
+.ms-unl .ms-ic{width:15px;height:15px}
+.ms-unl.ms-can{border-color:var(--bank);color:var(--bank);background:#3a321440;animation:msCan 2s ease-in-out infinite}
+@keyframes msCan{50%{box-shadow:0 0 16px -2px #f1cf74aa}}
+
+/* Steps: a dark tile with the step's icon, in a chamfered bevel that fills from the bottom with progress (--msp)
+   and stands on a base (--th thick). Every icon is in the mode's colour; only the step you're on (or can claim)
+   and the selected step glow. */
+@property --msp{syntax:'<percentage>';inherits:false;initial-value:0%}
+.ms-tl{--msp:0%;--bw:7px;--th:5px;--be:#5d5978;--bd:color-mix(in srgb,var(--be) 42%,#000);position:relative;width:100%;aspect-ratio:1/1;flex:none;border:0;padding:0;border-radius:14px;display:block;color:inherit;
+  background:conic-gradient(from -45deg,#ffffff80 0 86deg,#ffffff00 94deg 176deg,#00000052 184deg 266deg,#ffffff26 274deg 356deg,#ffffff80 360deg),linear-gradient(to top,var(--mc,#5d5978) var(--msp),var(--be) var(--msp));
+  box-shadow:inset 0 0 0 1px #ffffff33,0 var(--th) 0 var(--bd),0 0 0 1.5px #06050f,0 calc(var(--th) + 1.5px) 0 1.5px #06050f,0 12px 18px -8px #000}
+.ms-tl.ms-st-open{background:conic-gradient(from -45deg,#ffffff80 0 86deg,#ffffff00 94deg 176deg,#00000052 184deg 266deg,#ffffff26 274deg 356deg,#ffffff80 360deg),linear-gradient(to top,transparent calc(var(--msp) - 2px),#ffffffb0 calc(var(--msp) - 2px) var(--msp),transparent var(--msp)),linear-gradient(to top,var(--mc,#5d5978) var(--msp),var(--be) var(--msp))}
+.ms-tl.ms-st-ready,.ms-tl.ms-st-claimed{--bd:color-mix(in srgb,var(--mc) 45%,#000)}
+button.ms-tl{cursor:pointer;transition:transform .15s ease}
+button.ms-tl:hover{transform:translateY(-2px)}
+.ms-fc{position:absolute;inset:var(--bw);border-radius:8px;display:grid;place-items:center;overflow:hidden;--ic:color-mix(in srgb,var(--mc,#b9b4e0) 70%,#fff);
+  background:linear-gradient(#1b1842,#0e0c24);box-shadow:0 0 0 1px #0000008c,inset 0 -3px 0 #00000059,inset 0 1px 0 #ffffff1f}
+.ms-fc .ms-ic{width:46%;height:46%;color:var(--ic);filter:drop-shadow(0 1px 0 #000a)}
+.ms-tl.ms-crown .ms-fc .ms-ic{width:54%;height:54%}
+.ms-tl.ms-mini{width:42px;height:42px;--bw:4px;--th:3px;border-radius:9px}
+.ms-tl.ms-mini .ms-fc{border-radius:5px;box-shadow:0 0 0 1px #0000008c,inset 0 -2px 0 #00000059,inset 0 1px 0 #ffffff1f}
+.ms-tl.ms-st-locked{--be:#46425f}
+.ms-tl.ms-st-locked .ms-fc{--ic:color-mix(in srgb,var(--mc) 38%,#3a3660)}
+.ms-tl:is(.ms-st-open,.ms-st-ready,.ms-sel) .ms-fc,.ms-hero .ms-tl .ms-fc{--ic:color-mix(in srgb,var(--mc) 70%,#fff);background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--mc) 40%,transparent),transparent 68%),linear-gradient(#1b1842,#0e0c24)}
+.ms-tl:is(.ms-st-open,.ms-st-ready,.ms-sel) .ms-fc .ms-ic,.ms-hero .ms-tl .ms-fc .ms-ic{filter:drop-shadow(0 0 5px var(--mc))}
+.ms-tl.ms-stone{--be:#3f3b58}
+.ms-fc.ms-bstone{background:var(--stone);background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--stone2) 5px 7px);--ic:#8a85a8;box-shadow:0 0 0 1px #0000005c,inset 0 -3px 0 #00000033,inset 0 1px 0 #ffffff1a}
+.ms-bstone .ms-ic{width:28%;height:28%}
+/* rings: the selected step gets a white ring, a step that's ready to claim a glowing one in its colour */
+.ms-tl::before{position:absolute;inset:-4px -4px calc(-5.5px - var(--th));border-radius:17px;pointer-events:none;box-sizing:border-box}
+.ms-tl.ms-sel::before,.ms-tl.ms-st-ready::before{content:''}
+.ms-tl.ms-sel{z-index:1}
+.ms-tl.ms-sel::before{border:3px solid var(--fg)}
+.ms-tl.ms-st-ready::before{border:2px solid color-mix(in srgb,var(--mc) 45%,#fff);box-shadow:0 0 18px 2px var(--mc);animation:msLit 1.4s ease-in-out infinite}
+.ms-tl.ms-st-ready.ms-sel::before{border:3px solid #fff}
+@keyframes msLit{50%{border-color:#fff;box-shadow:0 0 30px 7px var(--mc)}}
+.ms-tl.ms-st-ready::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#ffffff80 48%,transparent 60%);background-size:260% 100%;animation:msSheen 2.2s ease-in-out infinite}
+@keyframes msSheen{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
+.ms-tl.ms-mini::before{inset:-3px -3px calc(-4.5px - var(--th));border-radius:12px}
+.ms-tl.ms-mini.ms-st-ready::before{animation:none;box-shadow:0 0 10px 1px var(--mc)}
+.ms-tl.ms-drop{animation:msDrop .5s cubic-bezier(.3,1.35,.5,1) backwards;animation-delay:var(--d,0ms)}
+@keyframes msDrop{0%{transform:translateY(-70px);opacity:0}50%{opacity:1}}
+
+/* Quests: this week's track over the daily and weekly lists */
+.ms-tkp{flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:14px;background:var(--well);border:2px solid var(--line)}
+.ms-tk-hd{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+.ms-tk-hd button{padding:0;border:0;background:none;font:400 15px var(--f-display);color:var(--fg);cursor:pointer}
+.ms-tk-hd button:hover{text-decoration:underline}
+.ms-tk-hd span{font:700 12.5px var(--f-ui);color:var(--muted)}
+.ms-tk-hd span b{color:var(--bank);font-variant-numeric:tabular-nums}
+.ms-tk-rs{margin-left:auto;display:inline-flex;align-items:center;gap:5px}
+.ms-tk-rs .ms-ic{width:13px;height:13px}
+.ms-trk-wrap{overflow-x:auto;padding:4px;margin:-4px;scrollbar-width:thin}
+.ms-trk{display:grid;grid-template-columns:repeat(9,minmax(54px,1fr) 14px) minmax(54px,1fr);row-gap:11px;align-items:center}
+.ms-trk>.ms-tl,.ms-trk>.ms-tr{grid-row:1}
+.ms-trk .ms-tr{width:100%;height:5px;margin:0}
+.ms-trk .ms-tr-lead{width:auto;height:5px;margin:0 6px 0 0;background:repeating-linear-gradient(90deg,var(--mc) 0 3px,transparent 3px 5px);background-size:5px 100%;animation:msFlowX .5s linear infinite}
+.ms-trk .ms-tr-lead::after{left:auto;right:-6px;top:50%;transform:translateY(-50%);border:5px solid transparent;border-left:6px solid var(--mc);border-right:0}
+@keyframes msFlowX{to{background-position:5px 0}}
+.ms-trk .ms-tr-off{background:repeating-linear-gradient(90deg,var(--line2) 0 3px,transparent 3px 6px)}
+.ms-tk-l{grid-row:2;text-align:center;font:600 10.5px var(--f-mono);color:var(--muted)}
+.ms-tk-l.ms-on{color:var(--bank)}
+.ms-qcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ms-ql{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ms-ql-hd{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.ms-ql-hd h3{margin:0;font:400 14px var(--f-display);color:var(--mc)}
+.ms-ql-hd span{font:600 12px var(--f-ui);color:var(--muted)}
+.ms-qc{display:flex;align-items:center;gap:10px;height:64px;padding:0 12px 0 10px;border-radius:12px;border:1.5px solid var(--line2);background:color-mix(in srgb,var(--panel) 80%,var(--well));text-align:left;cursor:pointer;min-width:0}
+.ms-qc:hover{border-color:var(--mc)}
+.ms-qc.ms-qsel{outline:2px solid var(--fg);outline-offset:2px}
+.ms-qc.ms-dn{border-color:#b88a1c99}
+.ms-qc-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ms-qc-t b{font:800 13px/1.2 var(--f-ui)}
+.ms-qc-t small{font:600 11.5px/1.25 var(--f-ui);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-qc-bar{display:block;height:4px;border-radius:2px;background:var(--well);overflow:hidden;margin-top:3px}
+.ms-qc-bar i{display:block;height:100%;background:var(--mc);border-radius:inherit}
+.ms-qc.ms-dn .ms-qc-bar i{background:var(--bank)}
+.ms-qc-r{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.ms-qc-r em{display:inline-flex;align-items:center;gap:3px;padding:3px 7px;border-radius:999px;background:var(--well);border:1px solid var(--line2);font:800 11px/1.1 var(--f-ui);font-style:normal;color:var(--bank);white-space:nowrap}
+.ms-qc-r em .ms-ic{width:11px;height:11px}
+.ms-qc-r em.ms-gm{color:#6fe8ff}
+
+.ms-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:4px}
+.ms-how div{display:flex;align-items:center;gap:10px;font:600 12.5px/1.35 var(--f-ui);color:var(--muted)}
+.ms-how i{flex:none;width:24px;height:25px;border-radius:5px;background:var(--tile);color:var(--ink);display:grid;place-items:center;font:900 12px/1 var(--f-ui);font-style:normal;box-shadow:inset 0 -3px 0 #c4ae7f}
+
+/* Side bar */
+.ms-side{border-left:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 72%,var(--well));display:flex;flex-direction:column;min-height:0;min-width:0}
+.ms-sd-body{flex:1;min-height:0;overflow:auto;padding:18px 18px 10px;display:flex;flex-direction:column;gap:16px}
+.ms-sd-foot{padding:14px 18px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ms-sd-foot:empty{display:none}
+.ms-back{display:none;align-self:flex-start;align-items:center;gap:6px;border:1.5px solid var(--line2);background:var(--well);border-radius:10px;padding:6px 12px 6px 8px;font:700 13px var(--f-ui);cursor:pointer}
+.ms-back .ms-ic{width:16px;height:16px}
+.ms-eye{margin:0;font:700 11px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--mc)}
+.ms-hero{display:flex;gap:14px;align-items:center}
+.ms-hero .ms-tl.ms-mini{width:60px;height:60px;--bw:6px;--th:4px;border-radius:12px}
+.ms-hero .ms-tl.ms-mini .ms-fc{border-radius:7px}
+.ms-hero .ms-bigtok{width:60px;height:60px;flex:none}
+.ms-wic{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--pc) 20%,#16132e);border:1.5px solid color-mix(in srgb,var(--pc) 60%,transparent)}
+.ms-wic .mi{width:38px;height:38px;border-radius:10px;font-size:21px}
+.ms-wic.ms-lkd{filter:grayscale(1) brightness(.8)}
+.ms-side h3{margin:0 0 6px;font:400 20px/1.1 var(--f-display);text-wrap:balance;color:var(--fg)}
+.ms-side h4{margin:0;font:700 11px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ms-pill{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font:800 11px var(--f-ui);letter-spacing:.05em;text-transform:uppercase}
+.ms-p-locked{background:#2a2650;color:var(--muted)}
+.ms-p-open{background:color-mix(in srgb,var(--mc) 20%,transparent);color:var(--mc)}
+.ms-p-ready{background:var(--bank);color:#3a2a00}
+.ms-p-claimed{background:#3a3214;color:var(--bank)}
+.ms-desc{margin:0;font-size:14px;line-height:1.5;color:var(--fg)}
+.ms-side p.ms-t{margin:6px 0 0;font-size:13px;color:var(--fg)}
+.ms-reqs{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.ms-reqs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;font-size:13px}
+.ms-rq-l{display:flex;align-items:center;gap:6px;min-width:0}
+.ms-rq-l .ms-ic{width:14px;height:14px;color:var(--bank)}
+.ms-reqs b{font:600 12px var(--f-mono);font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.ms-reqs li.ms-ok b{color:var(--bank)}
+.ms-bar{grid-column:1/-1;height:6px;border-radius:3px;background:var(--well);overflow:hidden}
+.ms-bar i{display:block;height:100%;background:var(--mc);border-radius:inherit}
+.ms-reqs li.ms-ok .ms-bar i{background:var(--bank)}
+.ms-opens{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.ms-opens li{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.ms-opens .ms-ic{width:15px;height:15px;margin-top:2px;color:var(--mc)}
+.ms-ulist{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ms-ulist button{width:100%;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line2);background:color-mix(in srgb,var(--well) 50%,transparent);cursor:pointer;text-align:left;font:700 13px var(--f-ui)}
+.ms-ulist button:hover{border-color:var(--bank)}
+.ms-ulist .mi{width:24px;height:24px;border-radius:6px;font-size:13px;filter:grayscale(1) brightness(.8)}
+.ms-ulist em{margin-left:auto;font:800 11px var(--f-ui);font-style:normal;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ms-ulist.ms-can em{color:var(--bank)}
+.ms-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ms-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;font:700 12px/1.3 var(--f-ui);background:#3a321480;border:1.5px solid var(--bank);color:var(--fg)}
+.ms-chip .ms-ic{width:15px;height:15px}
+.ms-none{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.ms-claim{height:50px;border-radius:12px;border:0;font:400 17px var(--f-display);letter-spacing:.04em;background:var(--bank);color:#3a2a00;box-shadow:inset 0 -4px 0 var(--bankedge);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.ms-claim .ms-ic{width:22px;height:22px}
+.ms-claim:hover:not(:disabled){filter:brightness(1.06)}
+.ms-claim:disabled{background:#2a2650;color:var(--muted);box-shadow:none;cursor:not-allowed}
+.ms-claim.ms-alt{background:color-mix(in srgb,var(--mc) 85%,#fff);box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--mc) 60%,#000);color:var(--ink)}
+.ms-hint{margin:0;font-size:12px;color:var(--muted);text-align:center}
+
+.ms-toast{position:absolute;left:50%;bottom:18px;z-index:9;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:min(460px,calc(100% - 32px));padding:10px 16px;border-radius:12px;background:var(--well);border:1.5px solid var(--bank);color:var(--fg);font:700 13px/1.35 var(--f-ui);text-align:center;box-shadow:0 12px 30px -10px #000;transition:opacity .2s,transform .2s}
+.ms-toast.ms-on{opacity:1;transform:translate(-50%,0)}
+
+/* Narrower windows: the wells keep their size and the row scrolls sideways (open wells are on the left) */
+@container ms (max-width:1080px){
+  .ms-body{grid-template-columns:80px minmax(0,1fr) 272px}
+  .ms-map{padding:14px 12px}
+  .ms-wells{grid-template-columns:repeat(var(--n),max(64px,min(88px,calc((var(--msH) - 272px) / 5))));gap:8px;scroll-snap-type:x proximity;scroll-padding-inline:6px}
+  .ms-wl{scroll-snap-align:start}
+  .ms-how div{font-size:11.5px;gap:8px}
+}
+/* Phone: the rail becomes a switch above the map, the wells scroll sideways, and the side bar covers the page */
+@container ms (max-width:760px){
+  .ms-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);position:static}
+  .ms-rail{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:6px 8px;gap:4px}
+  .ms-rt{flex:1;min-width:0;gap:3px;padding:6px 2px}
+  .ms-rt .ms-ic{width:20px;height:20px}
+  .ms-map{padding:12px 0 16px;gap:12px}
+  .ms-nx{height:116px;margin:0 12px;padding:10px;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 36px;gap:8px 10px;align-items:center}
+  .ms-nx-t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}
+  .ms-go{grid-column:1/-1;height:36px;justify-content:center}
+  .ms-wells{grid-template-columns:repeat(var(--n),104px);gap:10px;padding:6px 12px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:12px}
+  .ms-wl{scroll-snap-align:start}
+  .ms-how,.ms-tkp,.ms-qcols{margin:0 12px}
+  .ms-how{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ms-qcols{grid-template-columns:minmax(0,1fr)}
+  .ms-side{position:absolute;inset:0;z-index:6;border-left:0;transform:translateX(104%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+  .ms-root.ms-sheet .ms-side{transform:none;visibility:visible;transition:transform .25s ease}
+  .ms-back{display:inline-flex}
+}
+@media (max-width:760px){.ms-root{--msH:clamp(520px,calc(100dvh - 150px),760px);border-radius:14px}.pg-act .ms-mast{display:none}}
+.calm .ms-root :is(.ms-tr-lead,.ms-unl.ms-can,.ms-tl,.ms-tr),.calm .ms-root .ms-tl::before,.calm .ms-root .ms-tl::after{animation:none!important}
+.calm .ms-root :is(.ms-side,.ms-toast,button.ms-tl){transition:none}
+@media (prefers-reduced-motion:reduce){
+  .ms-root :is(.ms-tr-lead,.ms-unl.ms-can,.ms-tl,.ms-tr),.ms-root .ms-tl::before,.ms-root .ms-tl::after{animation:none!important}
+  .ms-root :is(.ms-side,.ms-toast,button.ms-tl){transition:none}
+}
+.pg-tabs button i .ms-ic{width:1.05em;height:1.05em}
 /* Quests locked as a work in progress (QUESTS_WIP) */
 .hq-ring.wip{border-radius:50%;border:10px solid #ffffff14;box-sizing:border-box;color:#ffd994}
 .hq-ring .hq-lock,.hq-lock{position:static;transform:none;width:34px;height:34px;margin-top:-8px;filter:drop-shadow(0 0 8px #ffb84d66)}
@@ -3752,7 +4007,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
   <div class="t-bar">
     <div class="hb-me">
       <button class="t-icb t-me" id="tMe" type="button" title="Your profile"></button>
-      <button class="hb-lv" id="hbLvBtn" type="button" title="Quests done"><span class="hb-lvk" id="hbLv">Pro</span><span class="hb-bar"><i id="hbBar"></i></span><span class="hb-q" id="hbQ">0 / 15 quests</span></button>
+      <button class="hb-lv" id="hbLvBtn" type="button" title="Mastery"><span class="hb-lvk" id="hbLv">Pro</span><span class="hb-bar"><i id="hbBar"></i></span><span class="hb-q" id="hbQ">0 / 8 mastered</span></button>
     </div>
     <div class="scn-row"><div class="scn" id="scnBox" role="group" aria-label="Background scene">
       <span class="scn-set" data-for="blocks"><button type="button" class="scn-auto" data-z="" aria-expanded="false" data-t="Rotating through the realms. Click to pick one" data-o="Back to rotating through the realms" title="Rotating through the realms. Click to pick one" aria-label="Rotating through the realms. Click to pick one"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><span class="scn-nums"><i class="scn-sep"></i><button type="button" data-z="surface" aria-pressed="false" title="1: Surface" aria-label="Scene 1, Surface">1</button><button type="button" data-z="lush" aria-pressed="false" title="2: Lush hollow" aria-label="Scene 2, Lush hollow">2</button><button type="button" data-z="mine" aria-pressed="false" title="3: Mineshaft" aria-label="Scene 3, Mineshaft">3</button><button type="button" data-z="deep" aria-pressed="false" title="4: Glow deep" aria-label="Scene 4, Glow deep">4</button><button type="button" data-z="ember" aria-pressed="false" title="5: Ember depths" aria-label="Scene 5, Ember depths">5</button><button type="button" data-z="void" aria-pressed="false" title="6: Starfall isles" aria-label="Scene 6, Starfall isles">6</button></span></span>
@@ -3842,7 +4097,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
   </section>
   <div class="t-hub2">
     <div class="h2t m-hist"><div class="ht-art" id="hbHist"></div><div class="ht-cap"><button class="h2-btn" id="tHistory" type="button"><b>History</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
-    <div class="h2t m-quest" id="tQuestsTile"><div class="ht-art" id="hbQuest"></div><div class="ht-cap"><button class="h2-btn" id="tQuests" type="button"><b>Quests</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
+    <div class="h2t m-quest" id="tQuestsTile"><div class="ht-art" id="hbQuest"></div><div class="ht-cap"><button class="h2-btn" id="tQuests" type="button"><b>Mastery</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
     <div class="h2t m-modes"><div class="ht-art" id="hbModes"></div><div class="ht-cap"><button class="h2-btn" id="tModes" type="button" aria-haspopup="dialog"><b>Change mode</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
     <div class="h2t m-shop"><div class="ht-art" id="hbShop"></div><div class="ht-cap"><button class="h2-btn" id="tShop" type="button"><b>Shop</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
     <section class="hchat" id="hChat" aria-label="Chat and announcements">
@@ -5070,6 +5325,7 @@ class Board {
       const got = this.pts(pts);
       this.score += got; this.words++; this.noteWord(v.word);
       this.topStack = Math.max(this.topStack, stack);
+      this.run.cashed = (this.run.cashed || 0) + stack;
       this.addLog('v', v.word, got, stack * chainMult);
       this.checkWotd(v.word);
       this.h('toast', `↓ ${v.rev ? '↩ ' : ''}${v.word.toUpperCase()}  ×${stack * chainMult}  +${got}${vb.tag}${lx > 1 ? `  LONG ×${lx}` : ''}${this.multTag()}`, 'v');
@@ -6879,7 +7135,7 @@ function finishBattle(reason, heard) {
   const unlocked = newlyUnlocked(before);
   if (game.mode === 'online' && net.r) net.r.presence({ st: meAlive ? 'done' : 'out', score: me.score, b: me.encode() }).catch(() => {});
   document.body.classList.remove('finale'); $('#app').classList.remove('ot');
-  if (real) recordRun(me, { place, players: ranked.length, tl: tlPack(ranked) });
+  if (real) recordRun(me, { place, players: ranked.length, tl: tlPack(ranked), kos: (game.vs && game.vs.ko && game.vs.ko.me) || 0, ...(isHost() ? { host: true } : {}) });
   updatePanels();
   const unl = [...unlocked, ...checkIconUnlocks()];
   endSequence(() => showBattleEnd(ranked, place, reason, unl));
@@ -8498,35 +8754,6 @@ function renderHist() {
   } else $('#hbHist').innerHTML = '<span class="ha-k">No runs yet</span><span class="ha-s">Finish a game and it shows up here, with every word you scored.</span>';
   if (!$('#hbShop').firstChild) $('#hbShop').innerHTML = shopPile();
 }
-// Quests tile: how many are done, and the next one to go for.
-const Q_LOCK_SVG = '<svg class="hq-lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="10.5" width="14" height="10" rx="2.4" fill="currentColor"/><rect x="11" y="14" width="2" height="3.6" rx="1" fill="#1a1206"/></svg>';
-function renderQuestTile() {
-  const S = prog(), qd = QUESTS.filter(q => S.done[q.id]).length, nx = QUESTS.find(q => !S.done[q.id]);
-  if (QUESTS_WIP) {
-    $('#hbQuest').innerHTML = `<span class="hq-ring wip">${Q_LOCK_SVG}<em class="hq-wipb">WIP</em></span>`
-      + '<span class="ha-s"><b>Work in progress</b> · Quests are locked while we rework them. Everything is unlocked for now.</span>';
-    $('#tQuestsTile').classList.remove('new');
-    const L = LEVELS.find(l => l[0] === S.level);
-    setText($('#hbLv'), L ? L[2] : 'Player');
-    $('#hbBar').style.width = '0%';
-    setText($('#hbQ'), 'Quests: WIP');
-    $('#hbLvBtn').title = 'Quests: work in progress';
-    setText($('#hbGems'), n0(S.gems));
-    return;
-  }
-  const C = 2 * Math.PI * 42, f = qd / QUESTS.length;
-  $('#hbQuest').innerHTML = `<span class="hq-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="on" cx="50" cy="50" r="42" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${qd}/${QUESTS.length}</b></span>`
-    + (nx ? `<span class="ha-s"><b>Next: ${nx.icon} ${esc(nx.name)}</b> · ${esc(nx.desc)}</span>` : '<span class="ha-s"><b>Every quest done</b></span>')
-    + `<span class="ha-s hq-gems" id="srQuest"></span>`;
-  setText($('#srQuest'), S.fresh.length ? `🎉 ${S.fresh.length} quest${S.fresh.length === 1 ? '' : 's'} done · see rewards` : `💎 ${n0(S.gems)} gems`);
-  $('#tQuestsTile').classList.toggle('new', S.fresh.length > 0);
-  // Top bar: level, quests done, gems.
-  const L = LEVELS.find(l => l[0] === S.level);
-  setText($('#hbLv'), L ? L[2] : 'Player');
-  $('#hbBar').style.width = (f * 100).toFixed(1) + '%';
-  setText($('#hbQ'), `${qd} / ${QUESTS.length} quests`);
-  setText($('#hbGems'), n0(S.gems));
-}
 // Change mode tile: switch in place. Today's drop, the six modes and Ranked; a seed for your own games; Solo or VS.
 // Picking a mode while on Today's drop or Ranked plays it the way you last picked (Solo or VS).
 const QS_LATER = ['dig', 'blitz'];   // the newest modes: on the Change mode page, not the quick switch (yet)
@@ -8798,7 +9025,7 @@ const netUp = () => { try { return !!net; } catch (e) { return false; } };
 const roomOthers = () => netUp() && net.r ? roomPeers().filter(p => !p.sameTab && p.presence.st !== 'play') : [];
 function onlineState(join) {
   if (onlineForce && net.ready && net.lobby) return { ok: true };
-  if (!has('online') && !join) return { why: 'Playing with friends unlocks with a quest.', act: ['quest', 'See quests'] };
+  if (!has('online') && !join) return { why: 'Playing with friends opens when you claim a Duel win in Mastery.', act: ['quest', 'See Mastery'] };
   if (!net.ready) return { why: 'Connecting…' };
   if (!net.lobby) return { why: window.claude ? 'Playing with friends needs you signed in to claude.ai, with access to this page.' : "This copy can't host online rooms." };
   if (!window.claude && (!acct.ready || !acct.user || !acctName())) return !acct.ready ? { why: 'Checking your account…' } : { why: acct.user ? 'Pick a username to play with friends.' : 'Sign in to play with friends.', act: ['sign', acct.user ? 'Pick a username' : 'Sign in'] };
@@ -9050,7 +9277,7 @@ $('#tPlay').onclick = () => {
   const tc = tutCard();
   if (tc === 'tut') { startTutorial(prog().level === 'mid' ? 'refresh' : 'basics', { onboard: true }); return; }
   if (tc === 'run') { startSolo('practice', false, { onboard: true }); return; }
-  // Still locked behind a quest: show that quest.
+  // Still locked: show the Mastery well that opens it.
   const lk = playLock();
   if (lk) { openPage('quests', { q: LOCK_Q[lk] }); return; }
   if (playTab === 'ranked') return;
@@ -9843,7 +10070,7 @@ $('#pkCards').querySelectorAll('.pk-card').forEach(c => {
     }
     if (!has(c.dataset.m)) {
       c.classList.remove('nope'); void c.offsetWidth; c.classList.add('nope');
-      setText($('#pkMsg'), `🔒 ${lockMsg(c.dataset.m)} See the Quests page.`);
+      setText($('#pkMsg'), lockMsg(c.dataset.m));
       return;
     }
     const m = c.dataset.m, go = () => { setPlayTab(m); pkMark(); setText($('#pkMsg'), ''); };
@@ -10120,23 +10347,714 @@ function questBuy(q) {
   else if (q.gems != null) { const sp = questEarned(q.done && typeof q.done === 'object' ? q.done : {}) - Math.floor(+q.gems || 0); if (sp > 0) b.legacy = sp; }
   return b;
 }
+/* ================= Mastery =================
+   Mastery replaces the Quests board. Every game mode has a well of five steps, read top to bottom like the board,
+   with a crown at the bottom. A Multiplayer tab has wells for Duels, Battles and Online (Ranked is coming soon), a
+   Prestige tab has a tougher well for each mode, and a Quests tab holds the daily and weekly quests and this week's
+   track. Finished runs fill the steps' goals (msAfterRun) in every open well; steps are claimed in order on the
+   Mastery page. A mode's crown pays a mastery token, and a token unlocks any locked mode.
+   Beginners start with Classic (its first step is the tutorial) and Duels and Battles; a Duel win opens Online.
+   Experienced players start with every well open at its first step. A mode's prestige well opens once its own crown
+   is claimed, for everyone. Saved as wordfall-mastery (synced). Gems go in prog().earn, keyed by what paid them, so
+   two devices add up instead of paying twice; weekly accolades count toward the accolades you can spend. */
+const MS_KEY = 'wordfall-mastery', MS_STEPS = 5, MS_DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MS_MODES = ['classic', 'puzzle', 'bounty', 'rot', 'chaos', 'amnesia', 'dig', 'blitz'];
+const MS_IC = {
+  play: '<path d="M8 5.2v13.6L19 12z" fill="currentColor"/>',
+  star: '<path d="M12 2.8l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.4l-5.4 2.9 1.2-6-4.5-4.2 6.1-.7z" fill="currentColor"/>',
+  flag: '<path d="M6 21V3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.6 4.4h11.4l-2.7 4 2.7 4H6.6z" fill="currentColor"/>',
+  cap: '<path d="M12 4 1.8 9 12 14l10.2-5z" fill="currentColor"/><path d="M5.6 11v5.2c1.6 1.8 4 2.8 6.4 2.8s4.8-1 6.4-2.8V11L12 14.2z" fill="currentColor" opacity=".75"/><path d="M21.2 9.4v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  bolt: '<path d="M13.6 2.4 4.8 13.6h6.1l-1.3 8 8.8-11.4h-6.1z" fill="currentColor"/>',
+  clock: '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7.2V12l3.4 2.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  crown: '<path d="M3.4 7.8l4.8 3.8L12 4.6l3.8 7 4.8-3.8-1.9 10.4H5.3z" fill="currentColor"/><rect x="5.3" y="19.4" width="13.4" height="2.2" rx="1.1" fill="currentColor"/>',
+  lock: '<rect x="5" y="10.4" width="14" height="10.2" rx="2.4" fill="currentColor"/><path d="M8.2 10.4V8a3.8 3.8 0 0 1 7.6 0v2.4" fill="none" stroke="currentColor" stroke-width="2.4"/>',
+  check: '<path d="M5 12.6l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  gem: '<path d="M7 4h10l4.2 5.2L12 20.4 2.8 9.2z" fill="currentColor"/><path d="M2.8 9.2h18.4M9.2 4 12 20.4 14.8 4" fill="none" stroke="#0005" stroke-width="1.2"/>',
+  gift: '<rect x="3.6" y="9.4" width="16.8" height="11.2" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.8 9.4h18.4M12 9.4v11.2" stroke="currentColor" stroke-width="2"/><path d="M12 9.2C9.6 9.2 7 8.4 7 6.4S10.4 4.4 12 9.2C13.6 4.4 17 4.4 17 6.4s-2.6 2.8-5 2.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  slots: '<rect x="3.4" y="3.4" width="7.6" height="7.6" rx="2" fill="currentColor"/><rect x="13" y="3.4" width="7.6" height="7.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3.4" y="13" width="7.6" height="7.6" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="13" width="7.6" height="7.6" rx="2" fill="currentColor"/>',
+  // the Gamemodes tab: three wells side by side, filling with gold
+  wells: '<rect x="2.6" y="3.4" width="5.2" height="17.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.4" y="3.4" width="5.2" height="17.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="16.2" y="3.4" width="5.2" height="17.2" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="5" width="2" height="3.4" rx=".6" fill="currentColor"/><rect x="11" y="9.6" width="2" height="3.4" rx=".6" fill="currentColor"/><rect x="4.2" y="5" width="2" height="3.4" rx=".6" fill="currentColor"/>',
+  // the Multiplayer tab: two players
+  players: '<circle cx="8.6" cy="7.8" r="3.5" fill="currentColor"/><path d="M2.4 19.8c.6-3.7 3-5.8 6.2-5.8s5.6 2.1 6.2 5.8z" fill="currentColor"/><circle cx="16.8" cy="8.6" r="2.9" fill="currentColor" opacity=".65"/><path d="M15.7 14.1c3.2-.5 5.5 1.5 6.1 5.7h-5.1c-.2-2.3-.5-4-1-5.7z" fill="currentColor" opacity=".65"/>',
+  // the Prestige tab: a medal on a ribbon
+  medal: '<path d="M6.6 2.6h4.2l2.4 5.8-3.5 1.6zM17.4 2.6h-4.2l-1 2.5 2.2 5z" fill="currentColor" opacity=".65"/><circle cx="12" cy="15.2" r="6.6" fill="currentColor"/><path d="M12 11.1l1.25 2.6 2.8.35-2.05 1.95.5 2.8L12 17.45l-2.5 1.35.5-2.8-2.05-1.95 2.8-.35z" fill="#14122a"/>',
+  // the Quests tab: a clipboard with ticks
+  quests: '<rect x="4.4" y="3.8" width="15.2" height="17.6" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8.6" y="2.2" width="6.8" height="3.6" rx="1.2" fill="currentColor"/><path d="M7.6 10.6l1.6 1.6 2.8-3M7.6 16.2l1.6 1.6 2.8-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.8 10.8h3M13.8 16.4h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  // a word step: a letter tile
+  spell: '<rect x="3.4" y="3.4" width="17.2" height="17.2" rx="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8.3 16.8 12 7.4l3.7 9.4M9.7 13.5h4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  // long words: a row of letter tiles
+  long: '<rect x="1.6" y="7.4" width="6.2" height="9.2" rx="1.6" fill="currentColor"/><rect x="8.9" y="7.4" width="6.2" height="9.2" rx="1.6" fill="currentColor" opacity=".8"/><rect x="16.2" y="7.4" width="6.2" height="9.2" rx="1.6" fill="currentColor" opacity=".6"/><path d="M2 19.6h20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+  cal: '<rect x="3.6" y="5" width="16.8" height="15.4" rx="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.6 9.6h16.8" stroke="currentColor" stroke-width="2"/><path d="M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="13.4" y="13" width="4" height="4" rx="1" fill="currentColor"/>',
+  // the accolade: a laurel wreath round a star
+  laurel: '<path d="M7.2 19.6C3.6 17.4 2.6 12.6 4.6 8.4M16.8 19.6c3.6-2.2 4.6-7 2.6-11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.2 12.4c-1.6-.6-2.4-1.9-2.2-3.4 1.5.2 2.6 1.2 2.9 2.7zM5.4 15.8c-1.7 0-2.9-.9-3.3-2.4 1.5-.2 2.8.5 3.5 1.9zM8 18.6c-1.5.6-3 .3-3.9-.9 1.3-.8 2.8-.7 3.9.3zM19.8 12.4c1.6-.6 2.4-1.9 2.2-3.4-1.5.2-2.6 1.2-2.9 2.7zM18.6 15.8c1.7 0 2.9-.9 3.3-2.4-1.5-.2-2.8.5-3.5 1.9zM16 18.6c1.5.6 3 .3 3.9-.9-1.3-.8-2.8-.7-3.9.3z" fill="currentColor"/><path d="M12 6.2l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="currentColor"/>',
+  // a prestige star (its own colours)
+  pstar: '<path d="M12 2.4l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17l-5.8 3.2 1.2-6.5-4.8-4.5 6.5-.8z" fill="#f1cf74" stroke="#8a5a00" stroke-width="1.3" stroke-linejoin="round"/>',
+  duel: '<rect x="2.4" y="4.2" width="8" height="15.6" rx="2" fill="currentColor"/><rect x="13.6" y="4.2" width="8" height="15.6" rx="2" fill="currentColor" opacity=".55"/><rect x="4.2" y="14.4" width="4.4" height="3.6" rx=".8" fill="#fff" opacity=".7"/><rect x="15.4" y="12.2" width="4.4" height="5.8" rx=".8" fill="#fff" opacity=".5"/>',
+  swords: '<path d="M4.2 4.2l10.6 10.6M19.8 4.2 9.2 14.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M13 17.6l4.6-4.6M6.4 13l4.6 4.6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M16.4 16.4l3.4 3.4M7.6 16.4l-3.4 3.4" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>',
+  globe: '<circle cx="12" cy="12" r="8.8" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="3.8" ry="8.8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.6 9h16.8M3.6 15h16.8" stroke="currentColor" stroke-width="1.8"/>',
+  snow: '<path d="M12 2.6v18.8M3.9 7.3l16.2 9.4M3.9 16.7l16.2-9.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M9.4 4.2 12 6.6l2.6-2.4M9.4 19.8 12 17.4l2.6 2.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',
+  flame: '<path d="M12 2.4c1 3.5 5.8 5.8 5.8 11a5.8 5.8 0 0 1-11.6 0c0-2.7 1.4-4.4 2.7-5.6.2 1.9.9 3 2.1 3.5-.4-3.3.2-6.2 1-8.9z" fill="currentColor"/>',
+  target: '<circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/>',
+  pick: '<path d="M3.2 9.6C6.8 4.4 13.6 2.8 19.4 5c-4.8.5-9.4 2.7-13 6.8z" fill="currentColor"/><path d="M10.4 8.4 20.4 20.6" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>',
+  eye: '<path d="M2.6 12S6 5.8 12 5.8 21.4 12 21.4 12 18 18.2 12 18.2 2.6 12 2.6 12z" fill="none" stroke="currentColor" stroke-width="2.1"/><circle cx="12" cy="12" r="3" fill="currentColor"/><path d="M4.2 19.8 19.8 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  warn: '<path d="M12 3.2 21.6 20H2.4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9.6v4.8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.4" fill="currentColor"/>',
+  clear: '<rect x="3" y="15" width="18" height="5.6" rx="1.6" fill="currentColor"/><path d="M12 12.4V3.6M8 7.4l4-3.8 4 3.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>',
+  scramble: '<path d="M3 7h4.4c3.2 0 4.6 10 8.2 10H21M3 17h4.4c3.2 0 4.6-10 8.2-10H21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M18.4 4.4 21 7l-2.6 2.6M18.4 14.4 21 17l-2.6 2.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+  back: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+  // the mastery token: a gold coin stamped with a crown (its own colours)
+  token: '<circle cx="12" cy="12" r="10" fill="#b88a1c"/><circle cx="12" cy="11.4" r="9.4" fill="#f1cf74"/><circle cx="12" cy="11.4" r="7.2" fill="none" stroke="#c99a26" stroke-width="1.3"/><path d="M7.4 9.4l2.3 1.8L12 7.2l2.3 4 2.3-1.8-.9 5.2H8.3z" fill="#8a5a00"/><rect x="8.3" y="15.2" width="7.4" height="1.4" rx=".7" fill="#8a5a00"/>',
+};
+const msSvg = (k, cls = '') => `<svg class="ms-ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${MS_IC[k] || ''}</svg>`;
+const msFmt = n => Math.round(+n || 0).toLocaleString('en-US');
+const msLenAtLeast = (r, n) => (r.list || []).filter(x => x && String(x[0]).length >= n).length;
+const msSaid = (r, w) => (r.list || []).some(x => x && x[0] === w);
+const msDuel = r => r.mode === 'bot' && !r.royale, msWon = r => r.place === 1;
+// A step: goals (reqs: [label, target]), what one run adds (f: run -> values, or null when the run doesn't count
+// for it), whether values add up across runs (sum) or come from your best single run, and the gems it pays.
+const MSN = (id, name, desc, ic, reqs, f, sum, gems) => ({ id, name, desc, ic, reqs, f, sum: !!sum, gems: gems || 0 });
+const msInMode = (k, g) => r => r.variant === k ? g(r) : null;
+const msArm = (p, k, mode, words, sc, sp, crown) => [
+  MSN(`${p}-tut`, 'First game', `Play a game of ${mode}.`, 'play', [[`${mode} games`, 1]], msInMode(k, () => [1]), 1, 0),
+  MSN(`${p}-words`, `${words[0]} and ${words[1]}`, `Spell ${words[0]} and ${words[1]} in one ${mode} run.`, 'spell', [[words[0], 1], [words[1], 1]],
+    msInMode(k, r => words.map(w => msSaid(r, w.toLowerCase()) ? 1 : 0)), 0, 25),
+  MSN(`${p}-score`, 'High score', `Score ${msFmt(sc)} in one ${mode} run.`, 'star', [['Points in one run', sc]], msInMode(k, r => [+r.score || 0]), 0, 40),
+  MSN(`${p}-sp`, sp[0], sp[1], sp[2], [[sp[3], sp[4]]], msInMode(k, r => [sp[5](r)]), 0, 60),
+  MSN(`${p}-crown`, `${mode} master`, `Score ${msFmt(crown)} in one ${mode} run.`, 'crown', [['Points in one run', crown]], msInMode(k, r => [+r.score || 0]), 0, 100)];
+const MS_TREES = [
+  { k: 'classic', name: 'Classic', col: '#f1cf74', blurb: 'Spell across to bank gold words, then cash them in by spelling down through them.', nodes: [
+    { ...MSN('cl-first', 'First steps', 'Finish the tutorial. Claiming it is your first step in Mastery.', 'flag', [['Tutorial', 1]], null, 0, 0), live: () => [prog().tut || prog().level !== 'new' ? 1 : 0] },
+    MSN('cl-warm', 'Warm up', 'Play 5 games of Classic.', 'play', [['Classic games', 5]], msInMode('classic', () => [1]), 1, 25),
+    MSN('cl-daily', 'Daily habit', 'Score 2,500 in one Classic run.', 'star', [['Points in one run', 2500]], msInMode('classic', r => [+r.score || 0]), 0, 40),
+    MSN('cl-fast', 'Need for speed', 'Score 5,000 in one Classic run.', 'bolt', [['Points in one run', 5000]], msInMode('classic', r => [+r.score || 0]), 0, 60),
+    MSN('cl-crown', 'Classic master', 'Score 10,000 in one Classic run.', 'crown', [['Points in one run', 10000]], msInMode('classic', r => [+r.score || 0]), 0, 100)] },
+  { k: 'puzzle', name: 'Puzzle Box', col: '#6fe3c4', blurb: 'Five minutes in a box at Slow speed. Every word you build lights up, scores and stays.',
+    nodes: msArm('pz', 'puzzle', 'Puzzle Box', ['FIT', 'TIME'], 5000, ['Wild thing', 'Use the Wildcard power 3 times in one Puzzle Box run.', 'star', 'Wildcards used', 3, r => +r.wildsUsed || 0], 9000) },
+  { k: 'bounty', name: 'Bounty', col: '#ffc94a', blurb: 'Spell the bounty words before their timers run out to raise your multiplier.',
+    nodes: msArm('bo', 'bounty', 'Bounty', ['HUNT', 'LOOT'], 4000, ['Multiplier', 'Reach a ×3 bounty multiplier in one run.', 'target', 'Bounty multiplier', 3, r => +r.bountyMax || 1], 10000) },
+  { k: 'rot', name: 'Rot & Thaw', col: '#e0736a', blurb: 'The seasons turn every 40 seconds: summer rots your words, blizzards bring ice and snow.',
+    nodes: msArm('rt', 'rot', 'Rot & Thaw', ['ROT', 'THAW'], 5000, ['Fire starter', 'Use Ignite 3 times in one Rot & Thaw run.', 'flame', 'Ignites in one run', 3, r => (r.powers && +r.powers.ignite) || 0], 12000) },
+  { k: 'chaos', name: 'Chaos Carnage', col: '#ff4f9a', blurb: 'Every 35 seconds a new rule takes over the board for 25.',
+    nodes: msArm('ch', 'chaos', 'Chaos Carnage', ['RIOT', 'MESS'], 5000, ['Ride it out', 'Last through 3 rule changes in one Chaos Carnage run.', 'warn', 'Rules survived', 3, r => +r.events || 0], 12000) },
+  { k: 'amnesia', name: 'Amnesia', col: '#b8a7ff', blurb: 'Letters are forgotten as you play, and words that use them score ×1.5.',
+    nodes: msArm('am', 'amnesia', 'Amnesia', ['LOST', 'MIND'], 6000, ['Total recall', 'Score 5 words with forgotten letters in one Amnesia run.', 'eye', 'Glowing-letter words', 5, r => +r.memWords || 0], 14000) },
+  { k: 'dig', name: 'Gold Rush', col: '#ff9a4d', blurb: 'Dig through layers of rock with your words to mine gold and gems.',
+    nodes: msArm('gr', 'dig', 'Gold Rush', ['GOLD', 'MINE'], 5000, ['Strike gold', 'Mine 5 gold in one Gold Rush run.', 'pick', 'Gold mined', 5, r => +r.oreGold || 0], 12000) },
+  { k: 'blitz', name: 'Blitz', col: '#c8f560', blurb: 'A clock that only words refill, running faster every 30 seconds.',
+    nodes: msArm('bz', 'blitz', 'Blitz', ['FAST', 'TICK'], 4000, ['Overtime', 'Keep the clock going for 3 minutes in one Blitz run.', 'clock', 'Minutes', 3, r => Math.floor((+r.time || 0) / 60000)], 10000) },
+].map(t => ({ ...t, tab: 'modes', em: `<i class="mi" data-i="${t.k}"></i>` }));
+const msMx = (ic, col) => `<i class="mi ms-mx" style="--c:${col}">${msSvg(ic)}</i>`;
+const msCount = g => r => g(r) ? [1] : null;
+const MS_MULTI = [
+  { k: 'mp-duel', name: 'Duels', col: '#7aa8ff', em: msMx('duel', '#7aa8ff'), blurb: 'You against one bot. The higher score wins, and topping out loses.', nodes: [
+    MSN('du-1', 'First duel', 'Play a Duel against a bot.', 'play', [['Duels played', 1]], r => msDuel(r) ? [1] : null, 1, 0),
+    MSN('du-2', 'Ready for rivals', 'Win a Duel against a Normal or Hard bot.', 'flag', [['Wins against Normal or Hard', 1]], msCount(r => msDuel(r) && msWon(r) && ['normal', 'hard'].includes(r.botLv)), 1, 30),
+    MSN('du-3', 'Hat trick', 'Win 3 Duels.', 'star', [['Duels won', 3]], msCount(r => msDuel(r) && msWon(r)), 1, 40),
+    MSN('du-4', 'Step up', 'Win a Duel against a Hard bot.', 'bolt', [['Wins against Hard', 1]], msCount(r => msDuel(r) && msWon(r) && r.botLv === 'hard'), 1, 60),
+    MSN('du-crown', 'Duel master', 'Win 10 Duels.', 'crown', [['Duels won', 10]], msCount(r => msDuel(r) && msWon(r)), 1, 150)] },
+  { k: 'mp-battle', name: 'Battles', col: '#ff7a7a', em: msMx('swords', '#ff7a7a'), blurb: 'Up to 16 players for five minutes. Long words send stones at your rivals.', nodes: [
+    MSN('ba-1', 'Into the fray', 'Play a battle.', 'play', [['Battles played', 1]], r => r.royale ? [1] : null, 1, 0),
+    MSN('ba-2', 'Podium', 'Finish in the top 3 of a battle.', 'star', [['Top 3 finishes', 1]], msCount(r => r.royale && r.place >= 1 && r.place <= 3), 1, 30),
+    MSN('ba-3', 'Knockout', 'Knock out 3 players in battles.', 'target', [['Knockouts', 3]], r => r.royale ? [+r.kos || 0] : null, 1, 40),
+    MSN('ba-4', 'Last one standing', 'Win a battle of 4 or more players.', 'flag', [['Wins with 4 or more', 1]], msCount(r => r.royale && msWon(r) && (+r.players || 0) >= 4), 1, 60),
+    MSN('ba-crown', 'Champion', 'Win a battle of 8 or more players.', 'crown', [['Wins with 8 or more', 1]], msCount(r => r.royale && msWon(r) && (+r.players || 0) >= 8), 1, 150)] },
+  { k: 'mp-online', name: 'Online', col: '#4fd1e8', em: msMx('globe', '#4fd1e8'), gate: 'du-2', blurb: 'Rooms with friends and other players, in any mode you have unlocked.', nodes: [
+    MSN('on-1', 'Say hello', 'Play a match in an online room.', 'play', [['Online matches', 1]], r => r.mode === 'online' ? [1] : null, 1, 0),
+    MSN('on-2', 'Regular', 'Play 5 online matches.', 'clock', [['Online matches', 5]], r => r.mode === 'online' ? [1] : null, 1, 30),
+    MSN('on-3', 'Rival', 'Win an online match.', 'flag', [['Online wins', 1]], msCount(r => r.mode === 'online' && msWon(r)), 1, 40),
+    MSN('on-4', 'Host', 'Host an online match with 3 or more players.', 'star', [['Players in your match', 3]], r => r.mode === 'online' && r.host ? [+r.players || 0] : null, 0, 60),
+    MSN('on-crown', 'Online master', 'Win 10 online matches.', 'crown', [['Online wins', 10]], msCount(r => r.mode === 'online' && msWon(r)), 1, 150)] },
+  { k: 'mp-ranked', name: 'Ranked', col: '#b8a7ff', em: '<i class="mi" data-i="ranked"></i>', soon: true, blurb: 'Rated matches against other players and ranked bots. Climb the tiers each season.', nodes: [
+    MSN('rk-1', 'Placement', 'Play your placement matches.', 'play', [['Placement matches', 5]], null, 1, 0),
+    MSN('rk-2', 'Bronze', 'Reach Bronze.', 'star', [['Tier', 1]], null, 0, 0),
+    MSN('rk-3', 'Silver', 'Reach Silver.', 'star', [['Tier', 1]], null, 0, 0),
+    MSN('rk-4', 'Gold', 'Reach Gold.', 'star', [['Tier', 1]], null, 0, 0),
+    MSN('rk-crown', 'Ranked master', 'Reach the top tier in a season.', 'crown', [['Tier', 1]], null, 0, 0)] },
+].map(w => ({ ...w, tab: 'multi' }));
+// Prestige: tougher goals in a mode, opened by claiming that mode's crown. Its crown is the mode's prestige star.
+const msPrest = (p, k, mode, cs) => [
+  MSN(`${p}-1`, 'Seasoned', `Play 25 games of ${mode}.`, 'play', [[`${mode} games`, 25]], msInMode(k, () => [1]), 1, 50),
+  MSN(`${p}-2`, 'Long words', `Spell 3 words of 7 or more letters in one ${mode} run.`, 'long', [['Words of 7 or more letters', 3]], msInMode(k, r => [msLenAtLeast(r, 7)]), 0, 75),
+  MSN(`${p}-3`, 'Battle-tested', `Win 5 battles in ${mode}.`, 'flag', [[`${mode} battle wins`, 5]], msInMode(k, r => [r.royale && msWon(r) ? 1 : 0]), 1, 100),
+  MSN(`${p}-4`, 'Record run', `Score ${msFmt(cs * 1.5)} in one ${mode} run.`, 'star', [['Points in one run', cs * 1.5]], msInMode(k, r => [+r.score || 0]), 0, 150),
+  MSN(`${p}-crown`, `${mode} prestige`, `Score ${msFmt(cs * 2)} in one ${mode} run.`, 'crown', [['Points in one run', cs * 2]], msInMode(k, r => [+r.score || 0]), 0, 250)];
+const MS_PRESTIGE = MS_TREES.map(t => ({ k: 'pr-' + t.k, mode: t.k, tab: 'prestige', name: t.name, col: t.col, gate: t.nodes[MS_STEPS - 1].id,
+  em: `<i class="mi" data-i="${t.k}"><b class="ms-pb">${msSvg('pstar')}</b></i>`, blurb: `Tougher goals in ${t.name}, once you have mastered it.`,
+  nodes: msPrest('pr-' + t.k, t.k, t.name, t.nodes[MS_STEPS - 1].reqs[0][1]) }));
+const MS_WELLS = [...MS_TREES, ...MS_MULTI, ...MS_PRESTIGE], MS_WELL = {}, MS_NODE = {};
+MS_WELLS.forEach((w, wi) => { MS_WELL[w.k] = w; w.nodes.forEach((n, i) => { Object.assign(n, { w: wi, i, kind: i === MS_STEPS - 1 ? 'crown' : 'sq' }); MS_NODE[n.id] = n; }); });
+const msWOf = n => MS_WELLS[n.w];
+const msCrown = w => w.nodes[MS_STEPS - 1];
+const msPrev = n => n.i ? msWOf(n).nodes[n.i - 1] : null;
+const msNext = n => n.i < MS_STEPS - 1 ? msWOf(n).nodes[n.i + 1] : null;
+
+// Daily quests (3 a day: 10, 20 and 30 points) and weekly quests (4 a week: 60 points and 50 gems each) fill this
+// week's track. Its last tier, the accolade, needs half of what dailies can give in a week plus every weekly:
+// 420 / 2 + 240 = 450 points, 10 tiers of 45. The week starts on Monday, local time.
+const MS_DAILY = [
+  { id: 'd1', name: 'Today’s drop', desc: 'Play Today’s drop.', ic: 'cal', goal: 1, pts: 10, unit: 'Today’s drop played', f: r => r.mode === 'daily' ? 1 : 0 },
+  { id: 'd2', name: 'Long words', desc: 'Spell 10 words of 5 or more letters.', ic: 'star', goal: 10, pts: 20, unit: 'Words of 5 or more letters', f: r => msLenAtLeast(r, 5) },
+  { id: 'd3', name: 'Big score', desc: 'Score 4,000 in one run.', ic: 'bolt', goal: 4000, pts: 30, unit: 'Best run today', max: true, f: r => +r.score || 0 },
+];
+const MS_WEEKLY = [
+  { id: 'w1', name: 'Regular', desc: 'Play 20 games in any mode.', ic: 'play', goal: 20, pts: 60, gems: 50, unit: 'Games played', f: () => 1 },
+  { id: 'w2', name: 'Banker', desc: 'Cash in 25 gold words.', ic: 'target', goal: 25, pts: 60, gems: 50, unit: 'Gold words cashed in', f: r => +r.cashed || 0 },
+  { id: 'w3', name: 'Competitor', desc: 'Win 5 Duels or battles.', ic: 'swords', goal: 5, pts: 60, gems: 50, unit: 'Duels and battles won', f: r => (r.mode === 'bot' || r.mode === 'online') && msWon(r) ? 1 : 0 },
+  { id: 'w4', name: 'Climber', desc: 'Claim 2 mastery steps.', ic: 'wells', goal: 2, pts: 60, gems: 50, unit: 'Mastery steps claimed', f: () => 0 },
+];
+const MS_QUEST = {}; [...MS_DAILY, ...MS_WEEKLY].forEach(q => { MS_QUEST[q.id] = q; q.k = MS_DAILY.includes(q) ? 'd' : 'w'; });
+const MS_DAYS = 7, MS_DAILY_MAX = MS_DAILY.reduce((a, q) => a + q.pts, 0) * MS_DAYS, MS_WEEKLY_MAX = MS_WEEKLY.reduce((a, q) => a + q.pts, 0);
+const MS_TRACK_MAX = MS_DAILY_MAX / 2 + MS_WEEKLY_MAX, MS_TIER_GEMS = [10, 10, 15, 15, 20, 20, 25, 25, 30, 0], MS_TIERS = MS_TIER_GEMS.length, MS_STEP_PTS = MS_TRACK_MAX / MS_TIERS;
+const MS_QCOL = { d: '#58c4e0', w: '#b8a7ff', t: '#ffc94a' };
+
+// ---------- saved state ----------
+// c: steps claimed (when), v: each step's progress, u: modes bought with tokens, acc: weeks whose accolade you
+// earned, q: this week's quests (day, today's dailies, week, weeklies, daily points by day, tiers claimed).
+var msSt = null;
+function msClean(o) {
+  const ob = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {}, num = v => Object.fromEntries(Object.entries(ob(v)).filter(([, x]) => Number.isFinite(+x)).map(([k, x]) => [k, +x]));
+  o = ob(o); const q = ob(o.q), vals = {};
+  for (const [id, a] of Object.entries(ob(o.v))) if (MS_NODE[id] && Array.isArray(a)) vals[id] = a.map(x => Math.max(0, +x || 0));
+  return { c: Object.fromEntries(Object.entries(num(o.c)).filter(([id]) => MS_NODE[id])), v: vals, u: Object.fromEntries(Object.keys(ob(o.u)).filter(k => MS_MODES.includes(k)).map(k => [k, 1])),
+    acc: Object.fromEntries(Object.keys(ob(o.acc)).filter(k => MS_DAY_RE.test(k)).map(k => [k, 1])),
+    q: { day: MS_DAY_RE.test(q.day) ? q.day : '', d: num(q.d), wk: MS_DAY_RE.test(q.wk) ? q.wk : '', w: num(q.w), dd: num(q.dd), tc: Math.max(0, Math.min(MS_TIERS, Math.floor(+q.tc || 0))) } };
+}
+function msS() {
+  if (msSt) return msSt;
+  let o = null; try { o = JSON.parse(store.get(MS_KEY) || 'null'); } catch { o = null; }
+  msSt = msClean(o); msRoll(true);
+  return msSt;
+}
+function msSave() { store.set(MS_KEY, JSON.stringify(msS())); }
+// Two devices: every claim and unlock is kept, progress keeps the higher value, and this week's quests merge.
+function mergeMastery(a, b) {
+  const x = msClean(a), y = msClean(b), out = msClean({});
+  for (const s of [x, y]) {
+    for (const [id, t] of Object.entries(s.c)) out.c[id] = out.c[id] ? Math.min(out.c[id], t) : t;
+    for (const [id, v] of Object.entries(s.v)) out.v[id] = v.map((n, j) => Math.max(n, +(out.v[id] || [])[j] || 0));
+    Object.assign(out.u, s.u); Object.assign(out.acc, s.acc);
+  }
+  const [qa, qb] = x.q.wk === y.q.wk ? [x.q, y.q] : x.q.wk > y.q.wk ? [x.q, null] : [y.q, null];
+  out.q = { ...qa, d: { ...qa.d }, w: { ...qa.w }, dd: { ...qa.dd } };
+  if (qb) {
+    if (qb.day > qa.day) { out.q.day = qb.day; out.q.d = { ...qb.d }; } else if (qb.day === qa.day) for (const [k, v] of Object.entries(qb.d)) out.q.d[k] = Math.max(+out.q.d[k] || 0, v);
+    for (const [k, v] of Object.entries(qb.w)) out.q.w[k] = Math.max(+out.q.w[k] || 0, v);
+    for (const [k, v] of Object.entries(qb.dd)) out.q.dd[k] = Math.max(+out.q.dd[k] || 0, v);
+    out.q.tc = Math.max(qa.tc, qb.tc);
+  }
+  return out;
+}
+// Dates: today and the Monday this week started on, both local.
+const msDayStr = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function msWeekStart(d = new Date()) { const m = new Date(d.getFullYear(), d.getMonth(), d.getDate()); m.setDate(m.getDate() - ((m.getDay() + 6) % 7)); return m; }
+// A new day clears the dailies; a new week clears the weeklies, the track and its daily points.
+function msRoll(quiet) {
+  const S = msSt || msS(), now = new Date(), day = msDayStr(now), wk = msDayStr(msWeekStart(now));
+  let ch = false;
+  if (S.q.wk !== wk) { S.q.wk = wk; S.q.w = {}; S.q.dd = {}; S.q.tc = 0; ch = true; }
+  if (S.q.day !== day) { S.q.day = day; S.q.d = {}; ch = true; }
+  if (ch && !quiet) msSave();
+  return ch;
+}
+const msUntil = ms => { const m = Math.max(1, Math.ceil(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d ? `${d}d ${h}h` : h ? `${h}h ${m % 60}m` : `${m}m`; };
+const msDayLeft = () => { const n = new Date(); return msUntil(new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1) - n); };
+const msWeekLeft = () => { const m = msWeekStart(); m.setDate(m.getDate() + 7); return msUntil(m - new Date()); };
+const msWeekDay = () => (new Date().getDay() + 6) % 7 + 1;
+
+// ---------- reading it ----------
+const msPro = () => prog().level !== 'new';
+function msOpenW(w) {
+  if (w.tab === 'modes') return msPro() || w.k === 'classic' || !!msS().u[w.k] || !!prog().unl[w.k];
+  if (w.tab === 'prestige') return !!msS().c[w.gate];
+  if (w.soon) return false;
+  if (w.gate) return msPro() || !!msS().c[w.gate] || !!prog().unl.online;
+  return true;
+}
+const msOpenMode = k => msOpenW(MS_WELL[k]);
+const msMastered = w => !!msS().c[msCrown(w).id];
+const msTokens = () => Math.max(0, MS_TREES.filter(msMastered).length - Object.keys(msS().u).length);
+const msVal = (n, j) => n.live ? n.live()[j] || 0 : +((msS().v[n.id] || [])[j]) || 0;
+const msMet = n => n.reqs.every(([, g], j) => msVal(n, j) >= g);
+const msFrac = n => n.reqs.reduce((a, [, g], j) => a + Math.min(1, msVal(n, j) / g), 0) / n.reqs.length;
+const msFracOf = (n, v) => n.reqs.reduce((a, [, g], j) => a + Math.min(1, (+v[j] || 0) / g), 0) / n.reqs.length;
+function msStatus(n) {
+  if (msS().c[n.id]) return 'claimed';
+  const p = msPrev(n);
+  if (!msOpenW(msWOf(n)) || (p && !msS().c[p.id])) return 'locked';
+  return msMet(n) ? 'ready' : 'open';
+}
+const msReady = () => MS_WELLS.filter(msOpenW).map(w => w.nodes.find(n => !msS().c[n.id])).filter(n => n && msStatus(n) === 'ready');
+const msQVal = q => Math.min(q.goal, +(q.k === 'd' ? msS().q.d : msS().q.w)[q.id] || 0), msQDone = q => msQVal(q) >= q.goal;
+const msDailyPts = () => Object.values(msS().q.dd).reduce((a, b) => a + (+b || 0), 0);
+const msWeeklyPts = () => MS_WEEKLY.filter(msQDone).reduce((a, q) => a + q.pts, 0);
+const msQPts = () => Math.min(MS_TRACK_MAX, msDailyPts() + msWeeklyPts());
+function msTierSt(i) { const pts = msQPts(), tc = msS().q.tc; if (i <= tc) return 'claimed'; if (pts >= i * MS_STEP_PTS) return 'ready'; return i === Math.floor(pts / MS_STEP_PTS) + 1 ? 'open' : 'locked'; }
+const msReadyTiers = () => Array.from({ length: MS_TIERS }, (_, j) => j + 1).filter(i => msTierSt(i) === 'ready');
+const msAccolades = () => Object.keys(msS().acc).length;
+
+// ---------- after a run ----------
+// Every open well's unclaimed steps take the run (so a later step can already be done when you reach it), then
+// the daily and weekly quests. Returns lines for the results screen.
+function msQBump(q, by, news) {
+  const S = msS(), m = q.k === 'd' ? S.q.d : S.q.w, was = msQDone(q);
+  m[q.id] = Math.min(q.goal, q.max ? Math.max(+m[q.id] || 0, by) : (+m[q.id] || 0) + by);
+  if (was || !msQDone(q)) return;
+  if (q.k === 'd') S.q.dd[S.q.day] = (+S.q.dd[S.q.day] || 0) + q.pts;
+  else if (q.gems) { const P = prog(); P.earn['mq:' + S.q.wk + ':' + q.id] = q.gems; saveProg(); }
+  if (news) news.push(`Quest done: ${q.name} · +${q.pts} track points${q.gems ? ` · +${q.gems} gems` : ''}`);
+}
+function msAfterRun(r) {
+  const news = [];
+  if (!r || r.quit || (game && game.tut)) return news;
+  msRoll();
+  const S = msS(), was = new Set(msReady().map(n => n.id)), tiersWere = msReadyTiers().length;
+  for (const w of MS_WELLS) {
+    if (!msOpenW(w)) continue;
+    for (const n of w.nodes) {
+      if (S.c[n.id] || !n.f) continue;
+      const v = n.f(r); if (!v) continue;
+      const old = S.v[n.id] || [];
+      if (n.sum) S.v[n.id] = n.reqs.map(([, g], j) => Math.min(g, (+old[j] || 0) + (+v[j] || 0)));
+      else if (msFracOf(n, v) > msFracOf(n, old)) S.v[n.id] = n.reqs.map(([, g], j) => Math.min(g, +v[j] || 0));
+    }
+  }
+  for (const q of [...MS_DAILY, ...MS_WEEKLY]) { const x = q.f(r); if (x > 0) msQBump(q, x, news); }
+  msSave();
+  for (const n of msReady()) if (!was.has(n.id)) news.push(`Mastery: ${n.name} is ready to claim`);
+  if (msReadyTiers().length > tiersWere) news.push('Mastery: a track tier is ready to claim');
+  return news;
+}
+
+// Mastery page: a rail (Gamemodes, Multiplayer, Prestige, Quests), a Next up bar over a row of wells (open wells on
+// the left) or the quest track, and a side bar with the selected step. On a phone the side bar opens over the page.
+const MS_TABS = {
+  modes: { name: 'Gamemodes', icon: 'wells', how: ['Work down a well one step at a time. Each step’s bevel fills up as you go.', 'Claim the crown at the bottom to earn a mastery token.', 'Spend the token on any stone well to unlock that mode.'],
+    howPro: ['Work down a well one step at a time. Each step’s bevel fills up as you go.', 'Every mode’s well is open from its first step.', 'Claim a mode’s crown to open its prestige well.'] },
+  multi: { name: 'Multiplayer', icon: 'players', how: ['Duels and Battles are open from the start.', 'Win a Duel against a Normal or Hard bot to open Online.', 'Crowns here pay gems. Tokens come from Gamemodes.'],
+    howPro: ['Duels, Battles and Online are open from the start.', 'Every step pays gems once it’s claimed.', 'Ranked gets its well when it arrives.'] },
+  prestige: { name: 'Prestige', icon: 'medal', how: ['Clear a mode’s well to the end to open its prestige well.', 'Its steps are tougher goals in that mode.', 'Its crown earns the mode’s prestige star.'] },
+  quests: { name: 'Quests', icon: 'quests', how: ['Finish daily and weekly quests to earn points.', 'Points fill this week’s track. Every tier pays gems, and weekly quests pay gems too.', 'Reach the last tier for this week’s accolade.'] },
+};
+const MS_ST_NAME = { locked: 'Coming up', open: 'Next up', ready: 'Ready to claim', claimed: 'Claimed' };
+const msUI = { view: 'modes', sel: '', qsel: 'track', drawn: '', fresh: null };
+const msq = s => pgBody.querySelector(s);
+const msPhone = () => { const r = msq('#msRoot'); return !!r && r.clientWidth <= 760; };
+const msAnim = (el, ks, o) => { if (el && !fxCalm()) el.animate(ks, o); };
+const msSorted = tab => { const ws = MS_WELLS.filter(w => w.tab === tab); return [...ws.filter(msOpenW), ...ws.filter(w => !msOpenW(w))]; };
+const msWellName = w => w.tab === 'prestige' ? `${w.name} prestige` : w.name;
+const msOpensBy = n => MS_WELLS.filter(x => x.gate === n.id && !msOpenW(x));
+const msCanUnlock = () => !msPro() && MS_TREES.some(t => !msOpenW(t));
+
+// A step is a square tile: a dark tile with the step's icon, in a bevel that fills with progress (--p).
+function msTile(o) {
+  const p = o.st === 'claimed' || o.st === 'ready' ? 100 : o.st === 'open' ? Math.round(Math.min(1, o.f || 0) * 100) : 0;
+  const cls = `ms-tl ms-${o.kind} ms-st-${o.st}${o.sel ? ' ms-sel' : ''}${o.mini ? ' ms-mini' : ''}${o.drop != null ? ' ms-drop' : ''}`;
+  const sty = `--mc:${o.col};--msp:${p}%${o.drop != null ? `;--d:${o.drop}ms` : ''}`;
+  const inner = `<span class="ms-fc">${msSvg(o.ic)}</span>`;
+  const attr = o.data || (o.id ? `data-id="${o.id}"` : '');
+  return attr ? `<button class="${cls}" type="button" ${attr} style="${sty}" title="${esc(o.title || '')}" aria-label="${esc(o.label)}">${inner}</button>`
+    : `<span class="${cls}" style="${sty}" aria-hidden="true">${inner}</span>`;
+}
+function msTileHtml(n, opts = {}) {
+  const w = msWOf(n), st = msStatus(n);
+  return msTile({ st, kind: n.kind, ic: n.ic, f: msFrac(n), col: w.col, id: opts.mini ? null : n.id, sel: !opts.mini && msUI.sel === n.id, mini: opts.mini, drop: opts.drop,
+    title: n.name, label: `${w.name}, step ${n.i + 1} of ${MS_STEPS}: ${n.name}. ${MS_ST_NAME[st]}` });
+}
+// After a claim: the trail into the claimed step draws in, the step flashes, the trail on to the next step draws
+// itself in, and the next step wakes up. axis 'y' for a well, 'x' for the quest track.
+function msStepFx(el, nxt, axis) {
+  if (!el || fxCalm()) return;
+  const trOf = t => t && t.previousElementSibling && t.previousElementSibling.classList.contains('ms-tr') ? t.previousElementSibling : null;
+  const S = axis === 'y' ? 'scaleY' : 'scaleX', O = axis === 'y' ? 'center top' : 'left center', above = trOf(el), below = trOf(nxt);
+  if (above) { above.style.transformOrigin = O; above.animate([{ transform: `${S}(0)` }, { transform: 'none' }], { duration: 280, easing: 'ease-out', fill: 'backwards' }); }
+  el.animate([{ transform: 'none', filter: 'none' }, { transform: 'scale(1.14)', filter: 'brightness(1.8)', offset: .35 }, { transform: 'none', filter: 'none' }], { duration: 520, delay: 180, easing: 'ease-out' });
+  if (below) { below.style.transformOrigin = O; below.animate([{ transform: `${S}(0)` }, { transform: 'none' }], { duration: 340, delay: 600, easing: 'ease-in-out', fill: 'backwards' }); }
+  if (nxt) nxt.animate([{ filter: 'grayscale(1) brightness(.5)', transform: 'scale(.86)' }, { filter: 'brightness(1.45)', transform: 'scale(1.08)', offset: .6 }, { filter: 'none', transform: 'none' }],
+    { duration: 560, delay: 900, easing: 'ease-out', fill: 'backwards' });
+}
+// The trail between two steps: gold once the lower one is claimed, a moving arrow into the step you're on, dashes after that.
+const msTrail = (a, b) => msS().c[b.id] ? 'gold' : msS().c[a.id] ? 'lead' : 'off';
+function msWellHtml(w, tk) {
+  const open = msOpenW(w), m = msMastered(w), done = w.nodes.filter(n => msS().c[n.id]).length, fresh = msUI.fresh === w.k;
+  const body = open
+    ? w.nodes.map((n, i) => (i ? `<i class="ms-tr ms-tr-${msTrail(w.nodes[i - 1], n)}${fresh ? ' ms-drop' : ''}" style="--mc:${w.col};--d:${520 + i * 70}ms"></i>` : '') + msTileHtml(n, { drop: fresh ? 480 + i * 70 : undefined })).join('')
+    : w.nodes.map((n, i) => (i ? '<i class="ms-tr ms-tr-stone"></i>' : '') + `<span class="ms-tl ms-stone ms-${n.kind}"><span class="ms-fc ms-bstone">${i === 2 ? msSvg(w.soon ? 'clock' : 'lock') : ''}</span></span>`).join('');
+  const lbl = w.tab === 'prestige' ? 'Master it' : 'Win a Duel';
+  const ft = open ? `<span class="ms-wl-st">${m ? msSvg('check') + (w.tab === 'modes' ? 'Mastered' : 'Complete') : `${done} of ${MS_STEPS} claimed`}</span>`
+    : w.tab === 'modes' ? `<button class="ms-unl${tk ? ' ms-can' : ''}" type="button" data-gate="${w.k}">${msSvg(tk ? 'token' : 'lock')}${tk ? 'Unlock' : 'Locked'}</button>`
+    : `<button class="ms-unl" type="button" data-gate="${w.k}">${msSvg(w.soon ? 'clock' : 'lock')}${w.soon ? 'Soon' : lbl}</button>`;
+  return `<section class="ms-wl${open ? '' : ' ms-lk'}${m ? ' ms-done' : ''}${msUI.sel === 'gate:' + w.k ? ' ms-wsel' : ''}" data-well="${w.k}" style="--mc:${w.col}">`
+    + `<button class="ms-wl-hd" type="button" data-gate="${w.k}" aria-label="${esc(w.name)}: ${m ? 'complete' : open ? `${done} of ${MS_STEPS} claimed` : w.soon ? 'coming soon' : 'locked'}">${w.em}<b>${esc(w.name)}</b></button>`
+    + `<div class="ms-wl-bd"${open ? '' : ` data-gate="${w.k}"`}>${body}</div><div class="ms-wl-ft">${ft}</div></section>`;
+}
+// The one thing to do now in this tab: a step ready to claim, then a token to spend, then the open step you're closest to.
+function msNextUp(tab) {
+  const ws = MS_WELLS.filter(w => w.tab === tab);
+  const cur = ws.filter(msOpenW).map(w => w.nodes.find(n => !msS().c[n.id])).filter(Boolean);
+  const r = cur.find(n => msStatus(n) === 'ready'); if (r) return { k: 'ready', n: r };
+  if (tab === 'modes') { const tk = msTokens(); if (tk && msCanUnlock()) return { k: 'token', tk }; }
+  if (cur.length) return { k: 'open', n: cur.slice().sort((a, b) => msFrac(b) - msFrac(a))[0] };
+  if (tab === 'prestige' && ws.some(w => !msOpenW(w))) return { k: 'pre', any: ws.some(msOpenW) };
+  return { k: 'done' };
+}
+function msDefaultSel(tab) {
+  const x = msNextUp(tab);
+  if (x.n) return x.n.id;
+  if (x.k === 'token') return 'hub';
+  const ws = msSorted(tab); return 'gate:' + (ws.find(w => !msOpenW(w)) || ws[0]).k;
+}
+const msGoBtn = n => {
+  const w = msWOf(n);
+  if (n.id === 'cl-first' && !prog().tut && !msPro()) return `<button class="ms-go ms-alt" type="button" data-tutorial="1">${msSvg('cap')}Tutorial</button>`;
+  if (w.tab === 'modes' || w.tab === 'prestige') return `<button class="ms-go ms-alt" type="button" data-playmode="${w.tab === 'modes' ? w.k : w.mode}">${msSvg('play')}Play</button>`;
+  return `<button class="ms-go ms-alt" type="button" data-show="${n.id}">Details</button>`;
+};
+function msNextHtml() {
+  const tab = msUI.view, x = msNextUp(tab);
+  if (x.k === 'token') return `<div class="ms-nx ms-gold"><span class="ms-nx-ic">${msSvg('token')}</span><span class="ms-nx-t"><small>You have ${x.tk} mastery token${x.tk === 1 ? '' : 's'}</small><b>Spend it on any stone well. Its mode and its steps open.</b></span><button class="ms-go" type="button" data-hub="1">Unlock a new mode</button></div>`;
+  if (x.k === 'pre') return `<div class="ms-nx" style="--mc:#f1cf74"><span class="ms-nx-ic">${msSvg('pstar')}</span><span class="ms-nx-t"><small>Prestige</small><b>${x.any ? 'Clear another mode’s well in Gamemodes to open its prestige well.' : 'Clear a mode’s well to the end in Gamemodes to open its prestige well.'}</b></span><button class="ms-go ms-alt" type="button" data-view="modes">Go to Gamemodes</button></div>`;
+  if (x.k === 'done') return `<div class="ms-nx ms-gold"><span class="ms-nx-ic">${msSvg('crown')}</span><span class="ms-nx-t"><small>All done</small><b>${tab === 'modes' ? 'Every mode is mastered.' : tab === 'multi' ? 'Every multiplayer well is complete. Ranked is coming soon.' : 'Every prestige well is complete.'}</b></span></div>`;
+  const n = x.n, w = msWOf(n), tok = n.kind === 'crown' && tab === 'modes';
+  if (x.k === 'ready') return `<div class="ms-nx ms-gold" style="--mc:${w.col}"><span class="ms-nx-ic">${msTileHtml(n, { mini: 1 })}</span><span class="ms-nx-t"><small>Ready to claim · ${esc(w.name)}</small><b>${esc(n.name)} <em>${tok ? 'Earns a mastery token.' : esc(n.desc)}</em></b></span><button class="ms-go" type="button" data-claim="${n.id}">${tok ? msSvg('token') : ''}Claim</button></div>`;
+  const g = n.reqs[0][1], pr = n.reqs.length === 1 && g > 1 ? ` <em>${msFmt(Math.min(msVal(n, 0), g))} / ${msFmt(g)}</em>` : '';
+  return `<div class="ms-nx" style="--mc:${w.col}"><span class="ms-nx-ic">${msTileHtml(n, { mini: 1 })}</span><span class="ms-nx-t"><small>Next up · ${esc(w.name)}</small><b>${esc(n.desc)}${pr}</b></span>${msGoBtn(n)}</div>`;
+}
+const msHowHtml = tab => `<div class="ms-how">${(msPro() && MS_TABS[tab].howPro || MS_TABS[tab].how).map((t, i) => `<div><i>${i + 1}</i><span>${t}</span></div>`).join('')}</div>`;
+function msRenderMap() {
+  const map = msq('#msMap'), old = map.querySelector('.ms-wells'), sl = old && msUI.drawn === msUI.view ? old.scrollLeft : 0, tk = msCanUnlock() ? msTokens() : 0, ws = msSorted(msUI.view);
+  map.innerHTML = msNextHtml() + `<div class="ms-wells" style="--n:${ws.length}">${ws.map(w => msWellHtml(w, tk)).join('')}</div>` + msHowHtml(msUI.view);
+  map.querySelector('.ms-wells').scrollLeft = sl; msUI.drawn = msUI.view;
+}
+// Bring the selected well into view when the row scrolls (phone, narrow windows).
+function msFocusSel(smooth = true) {
+  if (msUI.view === 'quests') return msFocusTrack(smooth);
+  const W = msq('.ms-wells'); if (!W) return;
+  const k = msUI.sel === 'hub' ? null : msUI.sel.startsWith('gate:') ? msUI.sel.slice(5) : MS_NODE[msUI.sel] ? msWOf(MS_NODE[msUI.sel]).k : null;
+  const el = k ? W.querySelector(`[data-well="${k}"]`) : W.querySelector('.ms-wl.ms-lk');
+  if (!el) return;
+  const l = el.offsetLeft - 12, r = el.offsetLeft + el.offsetWidth + 12;
+  if (l < W.scrollLeft || r > W.scrollLeft + W.clientWidth) W.scrollTo({ left: Math.max(0, l), behavior: smooth && !fxCalm() ? 'smooth' : 'auto' });
+}
+function msRewards(n) {
+  const w = msWOf(n), out = [];
+  if (n.kind === 'crown' && w.tab === 'modes') out.push(`<span class="ms-chip">${msSvg('token')}1 mastery token</span>`);
+  if (n.gems) out.push(`<span class="ms-chip">${msSvg('gem', 'ms-gmi')}${n.gems} gems</span>`);
+  if (n.kind === 'crown' && w.tab === 'prestige') out.push(`<span class="ms-chip">${msSvg('pstar', 'ms-goldic')}${esc(w.name)} prestige star</span>`);
+  return out.length ? `<div class="ms-chips">${out.join('')}</div>` : '<p class="ms-none">No reward of its own. It opens the next step.</p>';
+}
+const msBack = (t = 'the wells') => `<button class="ms-back" type="button" data-back="1">${msSvg('back')}Back to ${t}</button>`;
+function msRenderSide() {
+  const side = msq('#msSide');
+  if (msUI.view === 'quests') { side.innerHTML = msQuestSide(); return; }
+  if (msUI.sel === 'hub') { side.style.setProperty('--mc', '#f1cf74'); side.innerHTML = msHubSide(); return; }
+  if (msUI.sel.startsWith('gate:')) { const w = MS_WELL[msUI.sel.slice(5)]; side.style.setProperty('--mc', w.col); side.innerHTML = msGateSide(w); return; }
+  const n = MS_NODE[msUI.sel], w = msWOf(n), st = msStatus(n), lk = !msOpenW(w), p = msPrev(n), nx = msNext(n), also = msOpensBy(n);
+  side.style.setProperty('--mc', w.col);
+  const reqs = n.reqs.map(([lb, g], j) => {
+    const v = st === 'claimed' ? g : Math.min(msVal(n, j), g), ok = v >= g;
+    return `<li class="${ok ? 'ms-ok' : ''}"><span class="ms-rq-l">${ok ? msSvg('check') : ''}<span>${esc(lb)}</span></span><b>${g === 1 ? (ok ? 'Done' : 'Not yet') : `${msFmt(v)} / ${msFmt(g)}`}</b><span class="ms-bar"><i style="width:${Math.round(v / g * 100)}%"></i></span></li>`;
+  }).join('');
+  const opens = lk ? `<p class="ms-t">${esc(msWellName(w))} is locked.</p>` : p && !msS().c[p.id] ? `<p class="ms-t">Claim <b>${esc(p.name)}</b>, the step above, first.</p>` : '';
+  const after = nx ? esc(nx.name) : w.tab === 'modes' ? (msCanUnlock() ? 'A mastery token, to unlock any mode you choose' : `${esc(w.name)}’s prestige well`) : w.tab === 'prestige' ? `${esc(w.name)}’s prestige star` : 'This is the last step in the well';
+  const tok = n.kind === 'crown' && w.tab === 'modes' && msCanUnlock();
+  const btn = st === 'ready' ? `<button class="ms-claim" type="button" data-doclaim="${n.id}">${tok ? msSvg('token') : ''}Claim</button>`
+    : lk ? `<button class="ms-claim" type="button" data-sel="gate:${w.k}">See how to open ${esc(msWellName(w))}</button>`
+    : `<button class="ms-claim" type="button" disabled>${st === 'claimed' ? 'Claimed' : 'Claim'}</button>`;
+  const play = st === 'open' || (st === 'locked' && !lk) ? msGoBtn(n).replace('ms-go ms-alt', 'ms-claim ms-alt').replace('>Details<', ' hidden>Details<') : '';
+  const hint = st === 'open' ? '<p class="ms-hint">Claim lights up when every goal is done.</p>' : st === 'locked' && !lk ? '<p class="ms-hint">Claim the step above it to open this one.</p>' : '';
+  side.innerHTML = `<div class="ms-sd-body">${msBack()}
+      <p class="ms-eye">${esc(msWellName(w))} · ${n.kind === 'crown' ? `Crown, step ${MS_STEPS} of ${MS_STEPS}` : `Step ${n.i + 1} of ${MS_STEPS}`}</p>
+      <div class="ms-hero">${msTileHtml(n, { mini: 1 })}<div><h3>${esc(n.name)}</h3><span class="ms-pill ms-p-${st}">${lk ? 'Well locked' : MS_ST_NAME[st]}</span></div></div>
+      <p class="ms-desc">${esc(n.desc)}</p>
+      <div><h4>Goals</h4><ul class="ms-reqs">${reqs}</ul></div>
+      ${opens ? `<div><h4>To open it</h4>${opens}</div>` : ''}
+      <div><h4>Rewards</h4>${msRewards(n)}</div>
+      <div><h4>Leads to</h4><p class="ms-t">${after}</p>${also.length ? `<p class="ms-t">Also opens ${also.map(x => `<b>${esc(msWellName(x))}</b>`).join(', ')}${also[0].tab !== w.tab ? ` in ${MS_TABS[also[0].tab].name}` : ''}.</p>` : ''}</div>
+    </div>
+    <div class="ms-sd-foot">${play}${btn}${hint}</div>`;
+}
+function msHubSide() {
+  const tk = msTokens(), locked = MS_TREES.filter(t => !msOpenW(t));
+  return `<div class="ms-sd-body">${msBack()}<p class="ms-eye">Mastery tokens</p>
+    <div class="ms-hero"><svg class="ms-ic ms-bigtok" viewBox="0 0 24 24" aria-hidden="true">${MS_IC.token}</svg><div><h3>${tk ? `${tk} token${tk === 1 ? '' : 's'} to spend` : 'No tokens yet'}</h3><span class="ms-pill ms-p-${tk ? 'ready' : 'locked'}">${tk ? 'Ready to spend' : 'Claim a crown'}</span></div></div>
+    <p class="ms-desc">Claim the crown at the bottom of any mode’s well to earn a token. Spend it on any locked mode: that opens the mode to play and its well.</p>
+    <div><h4>Locked modes · ${locked.length}</h4>${locked.length ? `<ul class="ms-ulist${tk ? ' ms-can' : ''}">${locked.map(t => `<li><button type="button" data-sel="gate:${t.k}">${t.em}${esc(t.name)}<em>${tk ? 'Unlock' : 'Locked'}</em></button></li>`).join('')}</ul>` : '<p class="ms-t">Every mode is unlocked.</p>'}</div>
+  </div><div class="ms-sd-foot"></div>`;
+}
+function msGateSide(w) {
+  const open = msOpenW(w), m = msMastered(w), tk = msTokens(), done = w.nodes.filter(n => msS().c[n.id]).length, nextN = w.nodes.find(n => !msS().c[n.id]);
+  const pill = m ? `<span class="ms-pill ms-p-claimed">${w.tab === 'modes' ? 'Mastered' : 'Complete'}</span>` : open ? `<span class="ms-pill ms-p-open">${done} of ${MS_STEPS} claimed</span>` : `<span class="ms-pill ms-p-locked">${w.soon ? 'Coming soon' : 'Locked'}</span>`;
+  const hero = `<div class="ms-hero"><span class="ms-wic${open ? '' : ' ms-lkd'}" style="--pc:${w.col}">${w.em}</span><div><h3>${esc(msWellName(w))}</h3>${pill}</div></div>`;
+  if (!open && w.tab === 'modes') return `<div class="ms-sd-body">${msBack()}<p class="ms-eye">Locked mode</p>${hero}<p class="ms-desc">${esc(w.blurb)}</p>
+      <div><h4>Unlocking it opens</h4><ul class="ms-opens">
+        <li>${msSvg('play')}<span>${esc(w.name)} to play, solo, against bots and online</span></li>
+        <li>${msSvg('crown')}<span>Its well: five steps down to a crown, which earns another token</span></li></ul></div></div>
+    <div class="ms-sd-foot">${tk ? `<button class="ms-claim" type="button" data-unlock="${w.k}">${msSvg('token')}Unlock for 1 token</button><p class="ms-hint">You have ${tk} token${tk === 1 ? '' : 's'}.</p>` : '<button class="ms-claim" type="button" disabled>Needs a mastery token</button><p class="ms-hint">Claim the crown of any open mode to earn one.</p>'}</div>`;
+  if (!open && w.soon) return `<div class="ms-sd-body">${msBack()}<p class="ms-eye">Coming soon</p>${hero}<p class="ms-desc">${esc(w.blurb)}</p>
+      <div><h4>When it arrives</h4><p class="ms-t">Its well opens here, with five steps down to a crown.</p></div></div><div class="ms-sd-foot"></div>`;
+  if (!open) {
+    // The button goes where you can make progress: the gate step itself, the step you're on before it, or the locked mode.
+    const gn = MS_NODE[w.gate], gw = msWOf(gn), cur = gw.nodes.find(n => !msS().c[n.id]) || gn;
+    const go = !msOpenW(gw) ? `<button class="ms-claim" type="button" data-gw="${gw.k}">Go to ${esc(gw.name)}</button>`
+      : `<button class="ms-claim" type="button" data-go="${msStatus(gn) === 'locked' ? cur.id : gn.id}">Go to ${esc(msStatus(gn) === 'locked' ? gw.name : gn.name)}</button>`;
+    return `<div class="ms-sd-body">${msBack()}<p class="ms-eye">Locked</p>${hero}<p class="ms-desc">${esc(w.blurb)}</p>
+      <div><h4>To open it</h4><p class="ms-t">Claim <b>${esc(gn.name)}</b>, step ${gn.i + 1} in ${esc(msWellName(gw))}${gw.tab !== w.tab ? ` (${MS_TABS[gw.tab].name})` : ''}. No token needed.</p></div></div>
+    <div class="ms-sd-foot">${go}</div>`;
+  }
+  const eye = w.k === 'classic' && !msPro() ? 'Opened by the tutorial' : w.tab === 'modes' ? 'Mode' : w.tab === 'prestige' ? 'Prestige well' : 'Open';
+  return `<div class="ms-sd-body">${msBack()}<p class="ms-eye">${eye}</p>${hero}<p class="ms-desc">${esc(w.blurb)}</p>
+      <div><h4>${m ? 'Crown' : 'Next step'}</h4><p class="ms-t">${m ? (w.tab === 'modes' ? 'Claimed. This mode is mastered.' : 'Claimed. This well is complete.') : esc(nextN.name) + ': ' + esc(nextN.desc)}</p></div></div>
+    <div class="ms-sd-foot">${m ? '' : `<button class="ms-claim" type="button" data-go="${nextN.id}">Go to ${esc(nextN.name)}</button>`}</div>`;
+}
+
+// ---------- the Quests tab ----------
+function msQNextHtml() {
+  const r = msReadyTiers(), pts = msQPts(), tc = msS().q.tc;
+  if (r.length) {
+    const g = r.reduce((a, i) => a + MS_TIER_GEMS[i - 1], 0), acc = r.includes(MS_TIERS);
+    return `<div class="ms-nx ms-gold" style="--mc:${MS_QCOL.t}"><span class="ms-nx-ic">${msTierTile(r[r.length - 1], { mini: 1 })}</span><span class="ms-nx-t"><small>Ready to claim · Tier${r.length > 1 ? `s ${r[0]} to ${r[r.length - 1]}` : ` ${r[0]}`}</small><b>${acc ? `This week’s accolade${g ? ` and ${g} gems` : ''}` : `${g} gems`}</b></span><button class="ms-go" type="button" data-claimtiers="1">Claim</button></div>`;
+  }
+  if (tc >= MS_TIERS) return `<div class="ms-nx ms-gold" style="--mc:${MS_QCOL.t}"><span class="ms-nx-ic">${msSvg('laurel', 'ms-goldic')}</span><span class="ms-nx-t"><small>Track complete</small><b>You have this week’s accolade. A new track starts in ${msWeekLeft()}.</b></span></div>`;
+  const n = Math.min(MS_TIERS, Math.max(tc, Math.floor(pts / MS_STEP_PTS)) + 1), need = n * MS_STEP_PTS - pts;
+  return `<div class="ms-nx" style="--mc:${MS_QCOL.t}"><span class="ms-nx-ic">${msTierTile(n, { mini: 1 })}</span><span class="ms-nx-t"><small>Next tier · Tier ${n} of ${MS_TIERS}</small><b>${need} more points for ${n === MS_TIERS ? 'this week’s accolade' : `${MS_TIER_GEMS[n - 1]} gems`} <em>${pts} / ${n * MS_STEP_PTS}</em></b></span><button class="ms-go ms-alt" type="button" data-tier="${n}">Details</button></div>`;
+}
+function msTierTile(i, o = {}) {
+  const st = msTierSt(i), acc = i === MS_TIERS, pts = msQPts();
+  return msTile({ st, kind: acc ? 'crown' : 'sq', ic: acc ? 'laurel' : 'gem', col: MS_QCOL.t, title: acc ? 'Accolade' : `Tier ${i}: ${MS_TIER_GEMS[i - 1]} gems`,
+    f: st === 'open' ? (pts - (i - 1) * MS_STEP_PTS) / MS_STEP_PTS : 0, mini: o.mini, data: o.mini ? '' : `data-tier="${i}"`, sel: !o.mini && msUI.qsel === 'tier:' + i,
+    label: `Tier ${i} of ${MS_TIERS}, ${i * MS_STEP_PTS} points: ${acc ? 'the accolade' : MS_TIER_GEMS[i - 1] + ' gems'}. ${MS_ST_NAME[st]}` });
+}
+function msQCard(q) {
+  const v = msQVal(q), dn = msQDone(q);
+  return `<button class="ms-qc${dn ? ' ms-dn' : ''}${msUI.qsel === 'q:' + q.id ? ' ms-qsel' : ''}" type="button" data-quest="${q.id}" style="--mc:${MS_QCOL[q.k]}">`
+    + msTile({ st: dn ? 'claimed' : 'open', kind: 'sq', ic: q.ic, f: v / q.goal, col: MS_QCOL[q.k], mini: 1 })
+    + `<span class="ms-qc-t"><b>${esc(q.name)}</b><small>${esc(q.desc)}</small><span class="ms-qc-bar"><i style="width:${Math.round(v / q.goal * 100)}%"></i></span></span>`
+    + `<span class="ms-qc-r"><em>+${q.pts} pts</em>${q.gems ? `<em class="ms-gm">${msSvg('gem')}${q.gems}</em>` : ''}</span></button>`;
+}
+function msQList(k) {
+  const L = k === 'd' ? MS_DAILY : MS_WEEKLY, done = L.filter(msQDone).length;
+  return `<section class="ms-ql" style="--mc:${MS_QCOL[k]}"><div class="ms-ql-hd"><h3>${k === 'd' ? 'Daily quests' : 'Weekly quests'}</h3><span>${done} of ${L.length} done · new in ${k === 'd' ? msDayLeft() : msWeekLeft()}</span></div>${L.map(msQCard).join('')}</section>`;
+}
+function msRenderQuests() {
+  const map = msq('#msMap'), pts = msQPts(), old = map.querySelector('.ms-trk-wrap'), sl = old && msUI.drawn === 'quests' ? old.scrollLeft : 0;
+  let trk = '';
+  for (let i = 1; i <= MS_TIERS; i++) {
+    if (i > 1) { const a = msTierSt(i - 1), b = msTierSt(i); trk += `<i class="ms-tr ms-tr-${b === 'claimed' ? 'gold' : a === 'claimed' || a === 'ready' ? 'lead' : 'off'}"></i>`; }
+    trk += msTierTile(i);
+  }
+  for (let i = 1; i <= MS_TIERS; i++) trk += `<span class="ms-tk-l${pts >= i * MS_STEP_PTS ? ' ms-on' : ''}" style="grid-column:${2 * i - 1}">${i * MS_STEP_PTS}</span>`;
+  map.innerHTML = msQNextHtml()
+    + `<section class="ms-tkp"><div class="ms-tk-hd"><button type="button" data-track="1">This week’s track</button><span><b>${pts}</b> / ${MS_TRACK_MAX} points</span><span class="ms-tk-rs">${msSvg('clock')}Day ${msWeekDay()} of ${MS_DAYS} · resets in ${msWeekLeft()}</span></div>`
+    + `<div class="ms-trk-wrap"><div class="ms-trk" style="--mc:${MS_QCOL.t}">${trk}</div></div></section>`
+    + `<div class="ms-qcols">${msQList('d')}${msQList('w')}</div>` + msHowHtml('quests');
+  map.querySelector('.ms-trk-wrap').scrollLeft = sl; msUI.drawn = 'quests';
+}
+// Narrow screens: bring the next tier on the track into view.
+function msFocusTrack(smooth) {
+  const W = msq('.ms-trk-wrap'); if (!W) return;
+  const i = msUI.qsel.startsWith('tier:') ? +msUI.qsel.slice(5) : Math.min(MS_TIERS, msS().q.tc + 1), el = W.querySelector(`[data-tier="${i}"]`);
+  if (!el) return;
+  const x = el.offsetLeft - W.offsetLeft;
+  if (x < W.scrollLeft || x + el.offsetWidth > W.scrollLeft + W.clientWidth) W.scrollTo({ left: Math.max(0, x - 60), behavior: smooth && !fxCalm() ? 'smooth' : 'auto' });
+}
+function msQuestSide() {
+  const side = msq('#msSide'), pts = msQPts(), r = msReadyTiers(), back = msBack('the quests');
+  const claimBtn = r.length ? `<button class="ms-claim" type="button" data-claimtiers="1">Claim ${r.length > 1 ? `${r.length} tiers` : `tier ${r[0]}`}</button>` : '';
+  if (msUI.qsel.startsWith('tier:')) {
+    const i = +msUI.qsel.slice(5), st = msTierSt(i), acc = i === MS_TIERS, need = i * MS_STEP_PTS, v = Math.min(pts, need);
+    side.style.setProperty('--mc', MS_QCOL.t);
+    return `<div class="ms-sd-body">${back}<p class="ms-eye">This week’s track · Tier ${i} of ${MS_TIERS}</p>
+      <div class="ms-hero">${msTierTile(i, { mini: 1 })}<div><h3>${acc ? 'Accolade' : `${MS_TIER_GEMS[i - 1]} gems`}</h3><span class="ms-pill ms-p-${st}">${MS_ST_NAME[st]}</span></div></div>
+      <p class="ms-desc">Reach ${need} points on this week’s track.</p>
+      <div><h4>Goals</h4><ul class="ms-reqs"><li class="${v >= need ? 'ms-ok' : ''}"><span class="ms-rq-l">${v >= need ? msSvg('check') : ''}<span>Points this week</span></span><b>${v} / ${need}</b><span class="ms-bar"><i style="width:${Math.round(v / need * 100)}%"></i></span></li></ul></div>
+      <div><h4>Reward</h4><div class="ms-chips">${acc ? `<span class="ms-chip">${msSvg('laurel', 'ms-goldic')}This week’s accolade</span>` : `<span class="ms-chip">${msSvg('gem', 'ms-gmi')}${MS_TIER_GEMS[i - 1]} gems</span>`}</div></div>
+      ${acc ? `<div><h4>How to reach it</h4><p class="ms-t">About half of the daily quests (${MS_DAILY_MAX / 2} of ${MS_DAILY_MAX} points) plus every weekly quest (${MS_WEEKLY_MAX}). Accolades can be spent in the Daily shop.</p></div>` : ''}
+    </div><div class="ms-sd-foot">${st === 'ready' ? claimBtn : `<button class="ms-claim" type="button" disabled>${st === 'claimed' ? 'Claimed' : 'Claim'}</button>`}${st === 'open' || st === 'locked' ? `<p class="ms-hint">${need - pts} more points to go.</p>` : ''}</div>`;
+  }
+  if (msUI.qsel.startsWith('q:')) {
+    const q = MS_QUEST[msUI.qsel.slice(2)], v = msQVal(q), dn = msQDone(q);
+    side.style.setProperty('--mc', MS_QCOL[q.k]);
+    return `<div class="ms-sd-body">${back}<p class="ms-eye">${q.k === 'd' ? `Daily quest · new in ${msDayLeft()}` : `Weekly quest · new in ${msWeekLeft()}`}</p>
+      <div class="ms-hero">${msTile({ st: dn ? 'claimed' : 'open', kind: 'sq', ic: q.ic, f: v / q.goal, col: MS_QCOL[q.k], mini: 1 })}<div><h3>${esc(q.name)}</h3><span class="ms-pill ms-p-${dn ? 'claimed' : 'open'}">${dn ? 'Done' : 'In progress'}</span></div></div>
+      <p class="ms-desc">${esc(q.desc)}</p>
+      <div><h4>Goals</h4><ul class="ms-reqs"><li class="${dn ? 'ms-ok' : ''}"><span class="ms-rq-l">${dn ? msSvg('check') : ''}<span>${esc(q.unit)}</span></span><b>${q.goal === 1 ? (dn ? 'Done' : 'Not yet') : `${msFmt(v)} / ${msFmt(q.goal)}`}</b><span class="ms-bar"><i style="width:${Math.round(v / q.goal * 100)}%"></i></span></li></ul></div>
+      <div><h4>Rewards</h4><div class="ms-chips"><span class="ms-chip">${msSvg('star')}${q.pts} track points</span>${q.gems ? `<span class="ms-chip">${msSvg('gem', 'ms-gmi')}${q.gems} gems</span>` : ''}</div></div>
+    </div><div class="ms-sd-foot"><p class="ms-hint">${dn ? 'Done. Its points are on the track.' : 'Its rewards land as soon as it’s done. Nothing to claim.'}</p></div>`;
+  }
+  const dP = Math.min(MS_DAILY_MAX, msDailyPts()), wP = msWeeklyPts(), tc = msS().q.tc, reached = Math.min(MS_TIERS, Math.floor(pts / MS_STEP_PTS)), na = msAccolades();
+  side.style.setProperty('--mc', MS_QCOL.t);
+  const row = (lb, v, g) => `<li class="${v >= g ? 'ms-ok' : ''}"><span class="ms-rq-l"><span>${lb}</span></span><b>${v} / ${g}</b><span class="ms-bar"><i style="width:${Math.round(Math.min(1, v / g) * 100)}%"></i></span></li>`;
+  return `<div class="ms-sd-body">${back}<p class="ms-eye">This week’s track</p>
+    <div class="ms-hero">${msTile({ st: tc >= MS_TIERS ? 'claimed' : 'open', kind: 'crown', ic: 'laurel', f: pts / MS_TRACK_MAX, col: MS_QCOL.t, mini: 1 })}<div><h3>${pts} of ${MS_TRACK_MAX} points</h3><span class="ms-pill ms-p-${tc >= MS_TIERS ? 'claimed' : 'open'}">Tier ${reached} of ${MS_TIERS}</span></div></div>
+    <p class="ms-desc">Daily and weekly quests add points. Every tier pays gems, and the last tier is this week’s accolade.</p>
+    <div><h4>Points this week</h4><ul class="ms-reqs">${row('From daily quests', dP, MS_DAILY_MAX)}${row('From weekly quests', wP, MS_WEEKLY_MAX)}</ul></div>
+    <div><h4>The accolade</h4><p class="ms-t">Tier ${MS_TIERS} needs ${MS_TRACK_MAX} points: about half of what daily quests can give this week (${MS_DAILY_MAX / 2} of ${MS_DAILY_MAX}) plus every weekly quest (${MS_WEEKLY_MAX}). You’ve earned ${na} from the track so far.</p></div>
+    <div><h4>Resets</h4><p class="ms-t">Daily quests in ${msDayLeft()}. The track and weekly quests in ${msWeekLeft()}.</p></div>
+  </div><div class="ms-sd-foot">${claimBtn}</div>`;
+}
+
+// ---------- drawing the page ----------
+function msHeadAct() {
+  const tk = msTokens(), m = MS_TREES.filter(msMastered).length, can = msCanUnlock();
+  return (can ? `<button class="ms-tok${tk && can ? ' ms-has' : ''}" type="button" data-mshub="1" aria-label="Mastery tokens: ${tk}. See what they unlock">${msSvg('token')}<span><b>${tk}</b> mastery token${tk === 1 ? '' : 's'}</span></button>` : '')
+    + `<span class="ms-gemp" title="Gems">${msSvg('gem', 'ms-gmi')}<span><b>${n0(prog().gems)}</b> gems</span></span><span class="ms-mast"><b>${m}</b> of ${MS_TREES.length} modes mastered</span>`;
+}
+function msRenderAll() {
+  if (curPage !== 'quests' || !msq('#msRoot')) return;
+  $('#pgAct').innerHTML = msHeadAct();
+  msq('.ms-rail').querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === msUI.view)));
+  if (msUI.view === 'quests') msRenderQuests(); else msRenderMap();
+  msRenderSide();
+}
+function msToast(msg) {
+  const el = msq('#msToast'); if (!el) return;
+  el.textContent = msg; el.classList.add('ms-on'); clearTimeout(msToast.t); msToast.t = setTimeout(() => el.classList.remove('ms-on'), 3400);
+}
+function msSelect(sel) { msUI.sel = sel; msRenderAll(); msFocusSel(); if (msPhone()) msq('#msRoot').classList.add('ms-sheet'); }
+function msSelectQ(x) { msUI.qsel = x; msRenderAll(); msFocusTrack(true); if (msPhone()) msq('#msRoot').classList.add('ms-sheet'); }
+function msShowTab(v, sel) {
+  msUI.view = v; msq('#msRoot').classList.remove('ms-sheet');
+  if (v === 'quests') msUI.qsel = sel || 'track'; else msUI.sel = sel || msDefaultSel(v);
+  msRenderAll(); requestAnimationFrame(() => msFocusSel(false));
+}
+const msGoNode = id => msShowTab(msWOf(MS_NODE[id]).tab, id);
+// Claim a step: its gems land at once, a crown in Gamemodes adds a token, and the light moves on to the next step.
+function msClaim(id) {
+  const n = MS_NODE[id]; if (!n || msStatus(n) !== 'ready') return;
+  const S = msS(), w = msWOf(n), also = msOpensBy(n);
+  S.c[id] = Date.now();
+  if (n.gems) { const P = prog(); P.earn['ms:' + id] = n.gems; saveProg(); }
+  const qn = []; msQBump(MS_QUEST.w4, 1, qn);
+  msSave();
+  const extra = (n.gems ? ` +${n.gems} gems.` : '') + (also.length ? ` ${also.map(msWellName).join(', ')} ${also.length === 1 ? 'is' : 'are'} now open${also[0].tab !== w.tab ? ` in ${MS_TABS[also[0].tab].name}` : ''}.` : '') + (qn.length ? ` ${qn[0]}.` : '');
+  if (n.kind === 'crown' && w.tab === 'modes') {
+    const can = msCanUnlock();
+    msToast(`${w.name} mastered.${can ? ' +1 mastery token: spend it on any stone well.' : ''}${extra}`);
+    msUI.sel = can ? 'hub' : id;
+  } else if (n.kind === 'crown') { msToast(`${msWellName(w)} complete.${extra}`); msUI.sel = id; }
+  else { msToast(`Claimed ${n.name}.${extra}`); msUI.sel = msNext(n).id; }
+  msq('#msRoot').classList.remove('ms-sheet');
+  msRenderAll(); renderQuestTile();
+  const map = msq('#msMap');
+  msStepFx(map.querySelector(`[data-id="${id}"]`), msNext(n) && map.querySelector(`[data-id="${msNext(n).id}"]`), 'y');
+  if (n.kind === 'crown') {
+    // Cash in: the gold runs down the well, and a token lands in the header.
+    map.querySelectorAll(`[data-well="${w.k}"] .ms-tl, [data-well="${w.k}"] .ms-tr`).forEach((el, i) => msAnim(el, [{ filter: 'none' }, { filter: 'brightness(1.45) drop-shadow(0 0 10px #f1cf74)' }, { filter: 'none' }], { duration: 520, delay: i * 50, easing: 'ease-out' }));
+    if (w.tab === 'modes') msAnim($('#pgAct .ms-tok'), [{ transform: 'none' }, { transform: 'scale(1.2)' }, { transform: 'none' }], { duration: 480, delay: 560, easing: 'cubic-bezier(.2,.8,.3,1.2)' });
+    msFocusSel();
+  }
+}
+// Spend a token on a locked mode: its stones crack and fall, the well slides over to join the open ones, and its steps drop in.
+function msUnlock(k) {
+  const w = MS_WELL[k]; if (!w || w.tab !== 'modes' || msOpenW(w) || msTokens() < 1) return;
+  const map = msq('#msMap');
+  const go = () => {
+    const was = {}; map.querySelectorAll('.ms-wl').forEach(el => { was[el.dataset.well] = el.getBoundingClientRect().left; });
+    msS().u[k] = 1; msSave(); msUI.fresh = k; msUI.sel = w.nodes[0].id;
+    msToast(`${w.name} unlocked: the mode and its well are open.`);
+    msRenderAll(); renderQuestTile(); msFocusSel(false);
+    if (typeof syncVariant === 'function') syncVariant();
+    if (!fxCalm()) map.querySelectorAll('.ms-wl').forEach(el => { const dx = (was[el.dataset.well] ?? 0) - el.getBoundingClientRect().left; if (Math.abs(dx) > 1) el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,.9,.3,1)' }); });
+    setTimeout(() => { msUI.fresh = null; }, 1300);
+  };
+  msq('#msRoot').classList.remove('ms-sheet');
+  const st = [...map.querySelectorAll(`[data-well="${k}"] .ms-tl.ms-stone, [data-well="${k}"] .ms-tr`)];
+  if (fxCalm() || !st.length) return go();
+  st.forEach((s, i) => s.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${i % 2 ? 10 : -10}px,${30 + i * 4}px) rotate(${i % 2 ? 14 : -12}deg)`, opacity: 0 }],
+    { duration: 380, delay: i * 30, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }));
+  setTimeout(go, 380 + st.length * 30);
+}
+function msClaimTiers() {
+  const r = msReadyTiers(); if (!r.length) return;
+  const S = msS(), P = prog(), g = r.reduce((a, i) => a + MS_TIER_GEMS[i - 1], 0), acc = r.includes(MS_TIERS);
+  for (const i of r) if (MS_TIER_GEMS[i - 1]) P.earn['mt:' + S.q.wk + ':' + i] = MS_TIER_GEMS[i - 1];
+  if (acc) S.acc[S.q.wk] = 1;
+  S.q.tc = r[r.length - 1]; saveProg(); msSave();
+  msToast(acc ? `Track complete: this week’s accolade is yours${g ? `, with ${g} gems` : ''}. Spend accolades in the Daily shop.` : `Claimed tier${r.length > 1 ? `s ${r[0]} to ${r[r.length - 1]}` : ` ${r[0]}`}: +${g} gems.`);
+  msq('#msRoot').classList.remove('ms-sheet'); msUI.qsel = 'track'; msRenderAll(); renderQuestTile();
+  const map = msq('#msMap'), last = r[r.length - 1];
+  r.slice(0, -1).forEach((i, j) => msAnim(map.querySelector(`[data-tier="${i}"]`), [{ transform: 'scale(1.14)', filter: 'brightness(1.6)' }, { transform: 'none', filter: 'none' }], { duration: 440, delay: j * 90, easing: 'ease-out' }));
+  msStepFx(map.querySelector(`[data-tier="${last}"]`), last < MS_TIERS && map.querySelector(`[data-tier="${last + 1}"]`), 'x');
+  msAnim($('#pgAct .ms-gemp'), [{ transform: 'none' }, { transform: 'scale(1.18)' }, { transform: 'none' }], { duration: 440, delay: 200, easing: 'cubic-bezier(.2,.8,.3,1.2)' });
+}
+// Quests page id stays 'quests', so older links (locks, the top bar) land here. pageOpt.q names a well to show.
+function renderQuestsPage() {
+  msRoll();
+  const o = LOCK_Q[pageOpt.q] || pageOpt.q; pageOpt.q = null;
+  if (o && MS_WELL[o]) { msUI.view = MS_WELL[o].tab; msUI.sel = 'gate:' + o; }
+  const ok = s => s === 'hub' || (s.startsWith('gate:') && MS_WELL[s.slice(5)]) || MS_NODE[s];
+  if (msUI.view !== 'quests' && (!msUI.sel || !ok(msUI.sel))) msUI.sel = msDefaultSel(msUI.view);
+  setPgHead('Mastery', msPro() ? 'Work down every mode’s well. Claim a crown to open that mode’s prestige well.' : 'Claim a crown to earn a token. Spend it to unlock any mode.', '');
+  msUI.drawn = '';
+  pgBody.innerHTML = `<div class="ms-root" id="msRoot"><div class="ms-body">
+      <nav class="ms-rail" aria-label="Mastery views">${Object.entries(MS_TABS).map(([v, t]) => `<button class="ms-rt" type="button" data-view="${v}" aria-pressed="false">${msSvg(t.icon)}<span>${t.name}</span></button>`).join('')}</nav>
+      <div class="ms-stage"><div class="ms-map" id="msMap"></div></div>
+      <aside class="ms-side" id="msSide" aria-live="polite"></aside>
+    </div><div class="ms-toast" id="msToast" role="status"></div></div>`;
+  const root = msq('#msRoot');
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    const d = b.dataset;
+    if (d.view) msShowTab(d.view);
+    else if (d.claimtiers) msClaimTiers();
+    else if (d.tier || d.quest || d.track) msSelectQ(d.tier ? 'tier:' + d.tier : d.quest ? 'q:' + d.quest : 'track');
+    else if (d.claim || d.doclaim) msClaim(d.claim || d.doclaim);
+    else if (d.unlock) msUnlock(d.unlock);
+    else if (d.go) msGoNode(d.go);
+    else if (d.gw) msShowTab(MS_WELL[d.gw].tab, 'gate:' + d.gw);
+    else if (d.back) root.classList.remove('ms-sheet');
+    else if (d.playmode) { const k = d.playmode; closeOv(true); quickPick(k); }
+    else if (d.tutorial) { closeOv(true); startTutorial('basics', { onboard: true }); }
+    else if (d.sel) msSelect(d.sel);
+    else if (d.hub) msSelect('hub');
+    else if (d.gate) msSelect('gate:' + d.gate);
+    else if (d.id || d.show) msSelect(d.id || d.show);
+  });
+  $('#pgAct').onclick = e => { if (curPage !== 'quests' || !e.target.closest('[data-mshub]')) return; if (msUI.view !== 'modes') msShowTab('modes', 'hub'); else msSelect('hub'); };
+  msRenderAll();
+  requestAnimationFrame(() => msFocusSel(false));
+}
+// Home tile and top bar: modes mastered, what's ready, and the step to go for next.
+function renderQuestTile() {
+  const S = prog(), m = MS_TREES.filter(msMastered).length, steps = MS_TREES.reduce((a, t) => a + t.nodes.filter(n => msS().c[n.id]).length, 0), all = MS_TREES.length * MS_STEPS;
+  const rd = msReady(), tk = msCanUnlock() ? msTokens() : 0, tiers = msReadyTiers().length, nx = msNextUp('modes');
+  const C = 2 * Math.PI * 42, f = steps / all;
+  const line = rd.length ? `<b>${rd.length} step${rd.length === 1 ? '' : 's'} ready to claim</b> · ${esc(rd[0].name)}`
+    : tk ? `<b>${tk} mastery token${tk === 1 ? '' : 's'} to spend</b> · Unlock a new mode`
+    : tiers ? '<b>A track tier is ready to claim</b> · Quests'
+    : nx.n ? `<b>Next: ${esc(nx.n.name)}</b> · ${esc(nx.n.desc)}` : '<b>Every mode mastered</b> · Try Prestige';
+  $('#hbQuest').innerHTML = `<span class="hq-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="on" cx="50" cy="50" r="42" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${m}/${MS_TREES.length}</b></span>`
+    + `<span class="ha-s">${line}</span><span class="ha-s hq-gems" id="srQuest"></span>`;
+  setText($('#srQuest'), `${n0(S.gems)} gems`);
+  $('#tQuestsTile').classList.toggle('new', rd.length > 0 || tk > 0 || tiers > 0);
+  const L = LEVELS.find(l => l[0] === S.level);
+  setText($('#hbLv'), L ? L[2] : 'Player');
+  $('#hbBar').style.width = (f * 100).toFixed(1) + '%';
+  setText($('#hbQ'), `${m} / ${MS_TREES.length} mastered`);
+  $('#hbLvBtn').title = 'Mastery';
+  setText($('#hbGems'), n0(S.gems));
+}
+
 // What each level starts with; experienced players (and anyone not asked yet) have everything.
 const LOCKABLE = ['normal', 'fast', 'practice', 'daily', 'bot', 'online', 'rot', 'puzzle', 'bounty', 'chaos', 'amnesia'];
-// Quests are a work in progress for now: they're locked (no progress, no rewards), and every level, beginners
-// included, starts with every speed, mode and way to play. Saved quest progress and gems are kept for later.
-const QUESTS_WIP = true;
+// The old quests are retired: Mastery (above) decides what a beginner has. Beginners start with Classic, every
+// speed and Duels and Battles; a mastery token opens each other mode, and claiming a Duel win in Mastery opens
+// Online. Experienced players start with everything. Old quest unlocks still count.
 const LV_START = { new: [], mid: ['normal', 'practice', 'daily', 'online'] };
-function has(k) { const S = prog(); return QUESTS_WIP || !LOCKABLE.includes(k) || !LV_START[S.level] || LV_START[S.level].includes(k) || !!S.unl[k]; }
-const LOCK_Q = { practice: 'first', normal: 'first', daily: 'daily', fast: 'fast', bot: 'bots', online: 'online', rot: 'rot', puzzle: 'puzzle', bounty: 'bounty', chaos: 'chaos', amnesia: 'amnesia' };
+function has(k) { if (msPro()) return true; if (MS_MODES.includes(k)) return msOpenMode(k); if (k === 'online') return msOpenW(MS_WELL['mp-online']); return true; }
+const LOCK_Q = { ...Object.fromEntries(MS_MODES.map(k => [k, k])), online: 'mp-online' };   // what's locked -> the Mastery well that opens it
 const UNLOCK_NAME = { practice: '🎯 Practice', normal: 'Normal speed', daily: "📅 Today's drop", fast: 'Fast speed', bot: '🤖 Vs bots', online: '👥 Online', rot: '❄ Rot & Thaw', puzzle: '🧩 Puzzle Box', bounty: '🎯 Bounty', chaos: '🌀 Chaos Carnage', amnesia: '🧠 Amnesia' };
 const questById = id => QUESTS.find(q => q.id === id);
-function lockMsg(k) { const q = questById(LOCK_Q[k]); return q ? `${q.icon} Quest: ${q.name}. ${q.desc}` : ''; }
+function lockMsg(k) {
+  const w = MS_WELL[LOCK_Q[k]]; if (!w || has(k)) return '';
+  if (w.tab === 'modes') return `Locked: unlock ${w.name} with a mastery token. Claim a mode's crown in Mastery to earn one.`;
+  const g = MS_NODE[w.gate]; return `Locked: claim ${g.name} in Mastery (${g.desc.replace(/\.$/, '').toLowerCase()}) to open ${w.name}.`;
+}
 // The Tutorial card: new players see it until their first run is done (lessons first, then the run);
 // intermediate players until they finish or skip the refresher.
 function tutCard() {
   const S = prog();
-  // While quests are a work in progress, finishing the tutorial is enough to move a beginner on.
-  if (S.level === 'new') return S.done.first || (QUESTS_WIP && S.tut) ? '' : S.tut ? 'run' : 'tut';
+  // Finishing the tutorial moves a beginner on (it's the first step in Mastery).
+  if (S.level === 'new') return S.done.first || S.tut ? '' : 'tut';
   return '';
 }
 function paceLock(k) { return k === 'slow' || has(k) ? '' : k === 'normal' ? 'After the tutorial' : 'Score 5,000'; }
@@ -10228,8 +11146,8 @@ function questNews() { const n = (game && game.questNews) || []; if (game) game.
 const LV_SPROUT = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 29V15" fill="none" stroke="#3f9a4e" stroke-width="3" stroke-linecap="round"/><path d="M16 18C16 12 12 9 5 9c0 6.5 4 9 11 9z" fill="#7be08a"/><path d="M16 15c0-6.5 4-10 11-10 0 6.5-4 10-11 10z" fill="#4cc46a"/></svg>';
 const LV_CUP = '<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M9 7H5v2.5a5.5 5.5 0 0 0 5.5 5.5M23 7h4v2.5a5.5 5.5 0 0 1-5.5 5.5" fill="none" stroke="#f0b400" stroke-width="2.6"/><path d="M9 4h14v7.5a7 7 0 0 1-14 0z" fill="#ffd23f"/><path d="M14 18h4v5h-4z" fill="#e0a800"/><rect x="9.5" y="23" width="13" height="4.5" rx="1.6" fill="#ffd23f"/></svg>';
 const LEVELS = [
-  ['new', LV_SPROUT, 'Beginner', "I'm new to Wordfall.", ['A guided tutorial at Slow speed first', 'Then a tour of the menu, step by step', 'Every speed and mode open for now']],
-  ['pro', LV_CUP, 'Experienced', 'I know how to play.', ['Everything unlocked from the start', 'A quick tour of the menu: where things are, solo, multiplayer and switching modes']],
+  ['new', LV_SPROUT, 'Beginner', "I'm new to Wordfall.", ['A guided tutorial at Slow speed first', 'Then a tour of the menu, step by step', 'Then Classic, with new modes to unlock in Mastery']],
+  ['pro', LV_CUP, 'Experienced', 'I know how to play.', ['Every mode and Mastery well open from the start', 'A quick tour of the menu: where things are, solo, multiplayer and switching modes']],
 ];
 let lvFrom = null;
 function askLevel() { if (!chalOn && !prog().level && titleShown() && !openOv && modal.hidden) showLevelPick(); }
@@ -10273,13 +11191,13 @@ $('#lvSignIn').onclick = () => openPage('settings', { sec: 'profile' });
    tour), done. Settings › Gameplay can show it again. */
 const TOUR_KEY = 'wordfall-tour';
 const TOUR_TAIL = [
-  { sel: '.h2t.m-modes', t: 'Switch modes', b: lv => `Classic, Puzzle Box, Bounty and the rest: tap one here to switch the play card straight to it. The <b>Change mode</b> button on the play card does the same, with a description of each.${lv === 'new' && !QUESTS_WIP ? ' Locked modes say which quest opens them.' : ''}` },
-  { sel: '#tQuestsTile', t: 'Quests', b: lv => QUESTS_WIP ? 'Quests are a <b>work in progress</b>: they’re locked while we rework them, and everything is unlocked for now.' : lv === 'new' ? 'Quests unlock new modes and speeds as you play, and earn <b>gems</b>.' : 'Quests earn <b>gems</b> as you play. Everything is already unlocked for you.' },
+  { sel: '.h2t.m-modes', t: 'Switch modes', b: lv => `Classic, Puzzle Box, Bounty and the rest: tap one here to switch the play card straight to it. The <b>Change mode</b> button on the play card does the same, with a description of each.${lv === 'new' ? ' Locked modes open with a mastery token from Mastery.' : ''}` },
+  { sel: '#tQuestsTile', t: 'Mastery', b: lv => lv === 'new' ? 'Work down each mode’s well to its crown. A crown earns a <b>mastery token</b>, and a token unlocks a new mode. Daily and weekly <b>quests</b> are here too, and every step pays <b>gems</b>.' : 'Every mode’s well is open: work down it to the crown, and a crown opens that mode’s <b>prestige</b> well. Daily and weekly <b>quests</b> are here too, and every step pays <b>gems</b>.' },
   { sel: '.h2t.m-hist', t: 'History', b: () => 'Your recent games with every word you scored, plus your stats and your most-used words.' },
   { sel: '.h2t.m-shop', t: 'Shop', b: () => 'Spend gems on themes, letter tiles and icons.' },
   { sel: '.t-lbr', t: 'Leaderboard', b: () => '<b>Daily</b> ranks everyone on <b>Today’s drop</b>, the same board for everyone. Placing there earns <b>Accolades</b>, and <b>Full leaderboard</b> has a board for each mode too.' },
   { sel: '#hChat', t: 'Chat', b: () => 'Announcements, chat with everyone, your friends and your messages.' },
-  { sel: '.hb-me', t: 'You', b: () => 'Your icon and name: click to see your profile. The bar fills as you finish quests.' },
+  { sel: '.hb-me', t: 'You', b: () => 'Your icon and name: click to see your profile. The bar fills as you claim Mastery steps.' },
   { sel: '.tt-right', t: 'Help and settings', b: () => '<b>Guide</b> explains every mode, the gear opens Settings (sound, controls, your player level) and <b>?</b> has the full rules. That’s the tour: have fun!' },
 ];
 // The quick guide for a new player arriving from a Beat my run link: the controls and the parts of the game screen.
@@ -10629,7 +11547,7 @@ function acctSignOut() { return acct.sb.auth.signOut().catch(() => {}); }
    Signing in merges the account's copy with this device; after that each change is saved back.
    Needs supabase/player-sync.sql; until it has run, everything stays on the device as before. */
 var syncSt = null;
-const SYNC_KEYS = ['wordfall-quests', 'wordfall-level', 'wordfall-best', 'wordfall-modebest', 'wordfall-stats', 'wordfall-wordstats', 'wordfall-skins-owned',
+const SYNC_KEYS = ['wordfall-quests', 'wordfall-mastery', 'wordfall-level', 'wordfall-best', 'wordfall-modebest', 'wordfall-stats', 'wordfall-wordstats', 'wordfall-skins-owned',
   'wordfall-letter-skins', 'wordfall-icons-owned', 'wordfall-skin', 'wordfall-tut', 'wordfall-rotguide', 'wordfall-guides', 'wordfall-dranks'];
 const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
 const jsonOr = (t, d) => { try { const v = JSON.parse(t); return v == null ? d : v; } catch { return d; } };
@@ -10669,6 +11587,7 @@ function mergeKey(k, a, b) {
     return JSON.stringify({ ...x, ...y, wins: mx('wins'), bigWins: mx('bigWins'), maxStreak: mx('maxStreak'), streak: +late.streak || 0, lastDaily: late.lastDaily || '' });
   }
   if (k === 'wordfall-quests') return JSON.stringify(mergeQuests(jsonOr(a, {}), jsonOr(b, {})));
+  if (k === MS_KEY) return JSON.stringify(mergeMastery(jsonOr(a, {}), jsonOr(b, {})));
   if (k === 'wordfall-dranks') {
     // Each day keeps the rank seen latest (the board with more players on it), then the better score.
     const x = jsonOr(a, {}), y = jsonOr(b, {}), out = isObj(y) ? { ...y } : {};
@@ -10723,7 +11642,7 @@ async function syncStart() {
 }
 // Bring what's in memory in line with storage after a merge.
 function syncReload() {
-  progS = null;
+  progS = null; msSt = null;
   ownedSkins = new Set(['classic', ...[].concat(readJSON('wordfall-skins-owned', [])).filter(id => SKIN_BY_ID[id])]);
   letterSkins = {};
   { const m = readJSON('wordfall-letter-skins', {}); for (const ch of ABC) if (m && ownedSkins.has(m[ch]) && m[ch] !== 'classic') letterSkins[ch] = m[ch]; }
@@ -11937,7 +12856,7 @@ function recordRun(B, extra = {}) {
     words: B.words, placed: B.placed, topStack: B.topStack, longest: B.longest, wotd: B.wotd, wotdHit: B.wotdHit,
     len: r.len, chains: r.chains, maxChain: r.maxChain, vert: r.vert, full: r.full, iceWords: r.iceWords, fireWords: r.fireWords,
     iceThawed: r.iceThawed, iceShattered: r.iceShattered, iceMelted: r.iceMelted, rotted: r.rotted, rottedWords: r.rottedWords,
-    burned: r.burned, powers: r.powers, list: r.list.slice(0, 400), ...modeStats(B, game.variant),
+    burned: r.burned, cashed: r.cashed || 0, powers: r.powers, list: r.list.slice(0, 400), ...modeStats(B, game.variant),
     ...(game.seed != null ? { seed: game.seed >>> 0 } : {}), ...(game.seedWords ? { sw: game.seedWords } : {}), ...(game.mode === 'daily' ? { day: game.day } : {}), ...extra,
   };
   game.recorded = entry;
@@ -11951,7 +12870,7 @@ function recordRun(B, extra = {}) {
   ws.w = ws.w && typeof ws.w === 'object' ? ws.w : {};
   for (const [w, p] of r.list) { const e = Array.isArray(ws.w[w]) ? ws.w[w] : (ws.w[w] = [0, 0, 0]); e[0]++; e[1] += p; e[2] = Math.max(e[2], p); }
   store.set(WSTATS_KEY, JSON.stringify(ws));
-  game.questNews = QUESTS_WIP ? [] : questsAfterRun(entry);
+  game.questNews = msAfterRun(entry);
   const gems = runGems(entry);
   if (gems > 0) { const S = prog(); S.earn['run:' + entry.at] = gems; saveProg(); game.questNews.push(`+${gems} gems`); }
   return entry;
@@ -14534,7 +15453,7 @@ $('#tShop').onclick = () => openPage('shop');
 /* ================= Full-page menu screens ================= */
 // Leaderboard, History, Shop, Online, Settings and Guide each fill the screen over the menu.
 // A tab strip hops between them; Esc or ‹ Menu goes back.
-const PAGE_LIST = [['lb', '🏆', 'Leaderboard'], ['quests', '🎯', 'Quests'], ['hist', '📜', 'History'], ['shop', '🛍', 'Shop'], ['online', '👥', 'Online'], ['settings', '⚙', 'Settings'], ['guide', '📖', 'Guide']];
+const PAGE_LIST = [['lb', '🏆', 'Leaderboard'], ['quests', msSvg('crown'), 'Mastery'], ['hist', '📜', 'History'], ['shop', '🛍', 'Shop'], ['online', '👥', 'Online'], ['settings', '⚙', 'Settings'], ['guide', '📖', 'Guide']];
 /* ARTIFACT-ONLY */ PAGE_LIST.splice(PAGE_LIST.length - 2, 0, ['samples', '🧪', 'Samples']); /* /ARTIFACT-ONLY */
 const PAGE_HIDDEN = ['player'];   // pages opened from elsewhere (a player's profile), with no tab
 let curPage = null, pageOpt = {};
@@ -14553,44 +15472,6 @@ function openPage(id, opt = {}) {
   renderPage();
   if (openOv !== pgEl) showOv(pgEl, $('#pgTabs [aria-current="page"]'));
   pgEl.scrollTop = 0;
-}
-// Quests page: the unlock path first, then challenges. Each card shows the closest run so far.
-function renderQuestsPage() {
-  const S = prog(), fresh = new Set(S.fresh);
-  if (QUESTS_WIP) {
-    setPgHead('Quests', 'Work in progress: quests are locked while we rework them.');
-    pgBody.innerHTML = `<div class="q-page"><div class="pg-card q-wip">${Q_LOCK_SVG}<em class="gm-wip" style="position:static">Work in progress</em>
-      <h3>Quests are on hold</h3>
-      <p>We're reworking quests, so for now they're locked and every speed, mode and way to play is open to everyone, beginners included.</p>
-      <p>Quests you've already finished and your gems are kept for when quests come back.</p></div></div>`;
-    return;
-  }
-  if (S.fresh.length) { S.fresh = []; saveProg(); }
-  const done = QUESTS.filter(q => S.done[q.id]).length;
-  setPgHead('Quests', 'Finish challenges in any run to earn 💎 gems, new ways to play, themes and tiles.', `<span class="gem-bal" title="Your gems">💎 <b>${n0(S.gems)}</b></span>`);
-  const card = q => {
-    const ok = !!S.done[q.id], st = S.st[q.id], base = q.parts({ score: 0, list: [], len: {}, time: 0 });
-    const vals = ok ? base.map(p => p[2]) : st && Array.isArray(st.v) ? st.v : base.map(() => 0);
-    const pct = ok ? 100 : Math.round((st ? +st.p || 0 : 0) * 100), free = q.path && (ok ? S.done[q.id] === 'free' : S.level === 'pro');
-    const need = !ok && q.needs && !has(q.needs) ? `Needs ${UNLOCK_NAME[q.needs]}` : '';
-    const parts = base.map(([lb, , g], i) => { const v = +vals[i] || 0;
-      return `<span class="qp${v >= g ? ' ok' : ''}">${esc(lb)} <b>${g === 1 ? (v >= 1 ? '✓' : '–') : `${n0(Math.min(v, g))} / ${n0(g)}`}</b></span>`; }).join('');
-    return `<article class="qc${ok ? ' done' : ''}${fresh.has(q.id) ? ' fresh' : ''}" id="q-${q.id}">
-      <span class="qc-ic" aria-hidden="true">${q.mode ? `<i class="mi" data-i="${q.mode}"></i>` : q.icon}</span>
-      <div class="qc-main"><h4>${esc(q.name)}</h4><p>${esc(q.desc)}</p>
-        <div class="qc-bar" role="progressbar" aria-label="${esc(q.name)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
-        <div class="qc-parts">${parts}</div></div>
-      <div class="qc-side"><span class="qc-st">${ok ? (fresh.has(q.id) ? '🎉 Just done' : '✓ Done') : need ? '🔒 ' + esc(need) : pct ? `Closest run ${pct}%` : 'Not started'}</span>
-        <div class="qc-rw">${free ? '<span class="qr none">No reward: yours from the start</span>' : questRewards(q).map(x => `<span class="qr">${esc(x)}</span>`).join('')}</div></div>
-    </article>`;
-  };
-  pgBody.innerHTML = `<div class="q-page">
-    <div class="pg-card q-top"><p><b>${done} of ${QUESTS.length}</b> quests done. Rewards arrive as soon as a run finishes a quest. Spend 💎 gems in the Shop on themes and tiles.</p>
-      <button class="btn sm ghostb" id="qShop" type="button">🛍 Spend gems</button></div>
-    <section><h3 class="rs-h">Unlock the game</h3><div class="q-list">${QUESTS.filter(q => q.path).map(card).join('')}</div></section>
-    <section><h3 class="rs-h">Challenges</h3><div class="q-list">${QUESTS.filter(q => !q.path).map(card).join('')}</div></section></div>`;
-  pq('#qShop').onclick = () => openPage('shop', { cat: 'themes' });
-  if (pageOpt.q) { const el = pq('#q-' + pageOpt.q); pageOpt.q = null; if (el) { el.classList.add('focus'); requestAnimationFrame(() => el.scrollIntoView({ block: 'center' })); } }
 }
 function setPgHead(title, sub, act = '') {
   setText($('#pgTitle'), title);
@@ -15237,7 +16118,7 @@ function dsOwned(it) {
 // and never lowers your place on the all-time board.
 const accMine = () => { const d = lb.uid && lb.docs.find(x => x.id === lb.uid); return d ? Math.max(0, +d.acc || 0) : 0; };
 const accSpentMap = () => { const m = readJSON('wordfall-acc-spent', {}); return m && typeof m === 'object' && !Array.isArray(m) ? m : {}; };
-const accBal = () => Math.max(0, accMine() - Object.values(accSpentMap()).reduce((a, b) => a + (+b || 0), 0));
+const accBal = () => Math.max(0, accMine() + msAccolades() - Object.values(accSpentMap()).reduce((a, b) => a + (+b || 0), 0));
 const dsArt = (it, big) => it.kind === 'tile' ? `<span class="ds-fan">${['a', 'b', 'c'].map(ch => tileHTML(ch, it.id)).join('')}</span>`
   : it.kind === 'icon' ? iconHTML(it.id, big ? 'xxl' : 'xl') : themeThumb(it.id);
 const dsCur = (it, n) => `${it.cur === 'a' ? accIcon() : GEM_SVG}<b>${n0(n == null ? it.price : n)}</b>`;
@@ -15395,8 +16276,8 @@ function skinUse(id) {
 function renderOnlinePage() {
   if (!net.r && !has('online')) {
     setPgHead('Online', 'Race friends who have this page open, with a room code.');
-    pgBody.innerHTML = `<div class="pg-card on-msg q-lock"><h3>🔒 Online unlocks with a quest</h3><p>${esc(lockMsg('online'))}</p>
-      <div class="btnrow"><button class="btn" id="onQ" type="button">🎯 See quests</button></div></div>`;
+    pgBody.innerHTML = `<div class="pg-card on-msg q-lock"><h3>Online opens through Mastery</h3><p>${esc(lockMsg('online'))}</p>
+      <div class="btnrow"><button class="btn" id="onQ" type="button">See Mastery</button></div></div>`;
     pq('#onQ').onclick = () => openPage('quests', { q: 'online' });
     return;
   }
@@ -15578,7 +16459,7 @@ function renderSettingsPage() {
       <label class="set-tog"><input type="checkbox" id="sCalm"${settings.calm ? ' checked' : ''}><span><b>Reduce motion</b><small>Stops the falling letters and menu animations.</small></span></label>
       <h3>Player level</h3>
       <div class="lv-set"><span>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[1])[1]} <b>${(LEVELS.find(l => l[0] === prog().level) || LEVELS[1])[2]}</b></span><button class="btn sm ghostb" id="sLevel" type="button">Change level</button></div>
-      <p class="set-note">${QUESTS_WIP ? 'Quests are a work in progress, so every level starts with everything unlocked for now. Beginners still get the guided tutorial and the step-by-step tour.' : 'Beginners unlock speeds and modes through Quests. Experienced players start with everything.'} Changing level keeps your quests, gems and unlocks.</p>
+      <p class="set-note">Beginners start with Classic and unlock the other modes with mastery tokens. Experienced players start with every mode and every Mastery well open. Changing level keeps your Mastery steps, gems and unlocks.</p>
       <div class="btnrow"><button class="btn sm ghostb" id="sTutAgain" type="button">🎓 Play the tutorial again</button><button class="btn sm ghostb" id="sTour" type="button">Show the menu tour</button></div>`;
   } else {
     body = `<p class="set-note">Click a key to change it, × to remove it, or + to add another. P and Esc pause the game, and M mutes the music.</p>
@@ -17445,6 +18326,6 @@ if (chal) setTimeout(chalBoot, 400);
 
 /* Test hook for automated checks. Only on this computer (localhost or a file), never on the website or claude.ai,
    where it would let anyone set their level, score or saved data from the console. */
-if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, spell: SPELL, blk: BLK, botStep, BOT_LEVELS, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, DIVE, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList, inkCentre };
+if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:') window.__wordfall = { get game() { return game; }, spell: SPELL, blk: BLK, botStep, BOT_LEVELS, endSting, tlSample, tlHit, playStep, get net() { return net; }, joinRoom, leaveRoom, get paused() { return paused; }, set paused(v) { paused = !!v; }, tutTick, startTutorialNow, musicTick, get music() { return music; }, Board, wordsAcross, wordDown, placements, startBot, startSolo, usePower, showMenu, renderBoard, get lb() { return lb; }, battlers, finishBattle, showThemes, applySkin, getStats, showShop, acct, openPage, get curPage() { return curPage; }, ms: { has, prog, S: () => msS(), afterRun: msAfterRun, ready: msReady, claim: msClaim, tokens: msTokens, canUnlock: () => msCanUnlock(), openW: k => msOpenW(MS_WELL[k]), showTab: msShowTab, select: msSelect, ui: msUI }, checkIconUnlocks, setMyName, setMyIcon, get letterSkins() { return letterSkins; }, botRotValue, DICT, store, prog, setLevel, showLevelPick, tutToRun, questsAfterRun, mergeKey, syncStart, get syncSt() { return syncSt; }, get QUESTS() { return QUESTS; }, get pace() { return pace; }, chat, chatInit, chatAdmin, renderChat, chatOpen, onNetStart, setPlayTab, setVariant, get playTab() { return playTab; }, get fr() { return fr; }, DIVE, roomHost, renderVsRoom, roomGo, roomGuard, set onlineForce(v) { onlineForce = !!v; }, get roomCount() { return roomCount; }, renderLobbyList, inkCentre };
 })();
 </script>
