@@ -252,7 +252,7 @@ body.solo .vs-only{display:none!important}
 #sSeason.soon{animation:swchip 1s ease-in-out infinite}
 /* The 3, 2, 1, GO before a game: each number drops onto the board as a letter tile, GO as two gold ones. */
 .count{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:6;container-type:size}
-.cd-t{display:grid;place-items:center;width:96px;width:clamp(64px,34cqw,132px);aspect-ratio:1;border-radius:18%;background:var(--tile);color:var(--ink);font:800 56px/1 var(--f-ui);font-size:clamp(40px,21cqw,84px);font-style:normal;box-shadow:inset 0 -8px 0 var(--cdc,#58c4e0),0 18px 40px #000c;animation:cdrop .65s cubic-bezier(.3,.1,.5,1) both}
+.cd-t{display:grid;place-items:center;width:96px;width:clamp(64px,34cqw,132px);aspect-ratio:1;border-radius:18%;background:var(--tile);color:var(--ink);font:800 56px/1 var(--f-ui);font-size:clamp(40px,21cqw,84px);font-style:normal;box-shadow:inset 0 -8px 0 var(--cdc,#f1cf74),0 18px 40px #000c;animation:cdrop .65s cubic-bezier(.3,.1,.5,1) both}
 .cd-go{display:flex;justify-content:center;gap:10px;gap:clamp(6px,2.5cqw,12px);width:100%}
 .cd-go .cd-t{width:84px;width:clamp(56px,30cqw,116px);font-size:clamp(36px,19cqw,76px);background:var(--bank);box-shadow:inset 0 -8px 0 var(--bankedge),0 0 44px var(--bank);animation:cdgo .76s cubic-bezier(.3,.1,.5,1) both}
 .cd-go .cd-t+.cd-t{animation-delay:.05s}
@@ -1061,7 +1061,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 /* Every mode's play card has a half-played stack along the bottom, like Rot & Thaw's: real board cells in the
    mode's colours, with a glow and a few things drifting behind the card. cardDeco() builds it. */
 .rc[data-k]:not([data-k="rot"]){background:linear-gradient(transparent 55%,color-mix(in srgb,var(--dc) 16%,transparent))}
-.rc[data-k="classic"]{--dc:#58c4e0}.rc[data-k="daily"]{--dc:#f1cf74}.rc[data-k="amnesia"]{--dc:#b8a7ff}
+.rc[data-k="classic"]{--dc:#f1cf74}.rc[data-k="daily"]{--dc:#f1cf74}.rc[data-k="amnesia"]{--dc:#b8a7ff}
 .rc[data-k="bounty"]{--dc:#ffc94a}.rc[data-k="puzzle"]{--dc:#6fe3c4}.rc[data-k="chaos"]{--dc:#ff4f9a}
 .rc[data-k]:not([data-k="rot"]) .c.k-D{--pc:#58c4e0}.rc[data-k]:not([data-k="rot"]) .c.k-L{--pc:#b27be6}
 .rc .c.gem{font-size:0}
@@ -1603,7 +1603,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .hx-m[data-m="all"][aria-pressed="true"]{--rc:var(--accent)}
 .hx-m:disabled{opacity:.38;cursor:default}
 .hx-all{position:relative;width:24px;height:24px;border-radius:6px;background:var(--well);box-shadow:inset 0 0 0 1px var(--line2)}
-.hx-all::before{content:'';position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:2px;background:#58c4e0;box-shadow:9px 0 0 #ff4f9a,0 9px 0 #6fe3c4,9px 9px 0 #ffc94a}
+.hx-all::before{content:'';position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:2px;background:#f1cf74;box-shadow:9px 0 0 #ff4f9a,0 9px 0 #6fe3c4,9px 9px 0 #e0736a}
 .hx-kinds{flex:none}
 .hx-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
 .hx-st{font:600 12px var(--f-ui);color:var(--muted)}
@@ -9920,7 +9920,7 @@ function rotDeco() {
       const left = (h(k, 9) * 100).toFixed(1), dur = (6 + h(k, 4) * 6).toFixed(1), del = (h(k, 2) * 12).toFixed(1), o = (0.35 + h(k, 6) * 0.55).toFixed(2);
       if (kind === 'daily') out += `<i class="twk" style="left:${left}%;top:${(4 + h(k, 3) * (H - 140)).toFixed(0)}px;--o:${o};animation-duration:${(2 + h(k, 4) * 3).toFixed(1)}s;animation-delay:-${(h(k, 2) * 5).toFixed(1)}s">✦</i>`;
       else if (kind === 'amnesia' || kind === 'puzzle') out += `<i class="mote" style="left:${left}%;--o:${o};--rise:${H - 60}px;animation-duration:${dur}s;animation-delay:-${del}s">${kind === 'amnesia' ? DECO_LETTERS[Math.floor(h(k, 8) * DECO_LETTERS.length)] : '+'}</i>`;
-      else out += `<i class="bit" style="left:${left}%;--fall:${H + 10}px;--bc:${kind === 'chaos' ? (k % 2 ? '#ff4f9a' : '#ffc94a') : kind === 'bounty' ? '#ffc94a' : kind === 'dig' ? (k % 2 ? '#ffd34d' : '#c98a55') : kind === 'blitz' ? (k % 3 ? '#c8f560' : '#f4ffd0') : k % 3 ? '#f2e9d6' : '#58c4e0'};animation-duration:${dur}s;animation-delay:-${del}s;opacity:${o}"></i>`;
+      else out += `<i class="bit" style="left:${left}%;--fall:${H + 10}px;--bc:${kind === 'chaos' ? (k % 2 ? '#ff4f9a' : '#ffc94a') : kind === 'bounty' ? '#ffc94a' : kind === 'dig' ? (k % 2 ? '#ffd34d' : '#c98a55') : kind === 'blitz' ? (k % 3 ? '#c8f560' : '#f4ffd0') : k % 3 ? '#f2e9d6' : '#f1cf74'};animation-duration:${dur}s;animation-delay:-${del}s;opacity:${o}"></i>`;
     }
     d.innerHTML = out;
     return;
@@ -15030,7 +15030,7 @@ const curStreak = () => { const x = getStats(), y = new Date(); y.setDate(y.getD
 /* Runs by mode: each mode has a colour (rows, charts, its name), History filters by mode and by how you
    played, and the chart compares one mode at a time. Dailies get their own chart: your place on each
    day's leaderboard, saved whenever the board loads (wordfall-dranks, synced with your account). */
-const MODE_COL = { classic: '#58c4e0', rot: '#e0736a', puzzle: '#6fe3c4', chaos: '#ff4f9a', amnesia: '#b8a7ff', bounty: '#ffc94a', dig: '#ff9a4d', blitz: '#c8f560' };
+const MODE_COL = { classic: '#f1cf74', rot: '#e0736a', puzzle: '#6fe3c4', chaos: '#ff4f9a', amnesia: '#b8a7ff', bounty: '#ffc94a', dig: '#ff9a4d', blitz: '#c8f560' };
 const DAILY_COL = '#f1cf74', DRANK_KEY = 'wordfall-dranks';
 const runVar = r => MODES[r.variant] ? r.variant : 'classic';
 const runKind = r => r.ranked || r.mode === 'ranked' ? 'ranked' : r.mode === 'daily' ? 'daily' : r.mode === 'bot' || r.mode === 'online' ? 'multi' : 'solo';
