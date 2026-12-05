@@ -19112,6 +19112,8 @@ async function rkPoll() {
   }
   if (R.q !== q) return;
   q.errs = 0;
+  // A match without a player list comes from the one-on-one server: call it off until ranked-battles.sql has run.
+  if (d && d.state === 'match' && !Array.isArray(d.players)) { R.q = null; R.missing = true; rkRpc('ranked_cancel').catch(() => {}); rkDraw(); toast(rkGate().why, 'bad'); return; }
   if (d && d.state === 'match') { R.q = null; rkMatch(d); return; }
   q.w = d && typeof d === 'object' ? d : null;
   rkDraw();
