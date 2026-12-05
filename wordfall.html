@@ -18730,7 +18730,10 @@ var RK_EPOCH = Date.UTC(2026, 11, 5), RK_LEN = 28 * 864e5;
 function rk() { return RK_ST || (RK_ST = { me: null, meAt: 0, err: '', missing: false, loading: null, q: null, m: null, join: null, sum: {}, rows: null, rowsP: null, lrow: null, tok: '' }); }
 function rkBusy() { const R = RK_ST; return !!(R && (R.q || R.m)); }
 function rkNope() { toast(RK_ST && RK_ST.q ? 'Your setup is locked while you search for a ranked match. Cancel the search to change it.' : 'Your setup is locked during a ranked match.', 'bad'); }
-function rkWhere() { return window.claude ? 'ai' : lb.self ? 'web' : ''; }
+// The account, boards and rooms are declared further down the page. While the page is still starting up (the play card
+// can open on Ranked before they exist), Ranked reads as connecting.
+function rkLive() { try { return !!(acct && lb && net); } catch (e) { return false; } }
+function rkWhere() { return !rkLive() ? '' : window.claude ? 'ai' : lb.self ? 'web' : ''; }
 
 // ---------- tiers ----------
 // Bronze under 1200, then 200 points a tier up to Master at 2000. Each tier below Master has divisions III, II, I.
@@ -18824,6 +18827,7 @@ async function rkRpc(fn, args) {
 const rkWhy = e => e && e.code === 'P0001' && e.message ? e.message.replace(/\.?$/, '.') : "Ranked can't reach the server right now. Try again in a moment.";
 // What stops you playing Ranked here, if anything.
 function rkGate() {
+  if (!rkLive()) return { why: 'Connecting…', off: true };
   const R = rk(), w = rkWhere();
   if (!w) return { why: "This copy of the game can't play Ranked.", off: true };
   if (!lb.ready || (w === 'web' && !acct.ready)) return { why: 'Connecting…', off: true };
