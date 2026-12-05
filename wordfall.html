@@ -2005,41 +2005,42 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .m-modes{--mc:var(--full)}
 .h2t.new .h2-go{animation:qpulse 1.4s ease-in-out infinite alternate}
 .m-quest{--mc:var(--bank)}
-.h2t.new .hq-line b{color:var(--bank)}
-/* Mastery card: the eight mode wells in miniature, open wells first like the page. Claimed steps fill with the
-   mode's colour, the step you're on fills from the bottom as you go and glows when it's ready, and a mastered
-   well gets a gold rim. Stones size to the card (container units), so the card never changes size. */
-.m-quest .ht-art{background:radial-gradient(ellipse 70% 38% at 50% 100%,color-mix(in srgb,var(--bank) 42%,transparent),transparent 74%),repeating-conic-gradient(from 180deg at 50% 112%,#f1cf7412 0 5deg,transparent 5deg 13deg),radial-gradient(ellipse at 50% -12%,#8f7be82e,transparent 62%),linear-gradient(172deg,color-mix(in srgb,var(--panel) 70%,#2a2160),var(--well))}
-#hbQuest{container-type:inline-size;justify-content:stretch;gap:10px;padding:14px 10px 12px}
-.hq-wells{--g:6px;--p:3px;--bd:1.5px;--sg:4px;--hg:6px;flex:1;min-height:0;width:100%;container-type:size;display:flex;justify-content:center;align-items:center;gap:var(--g)}
-.hq-w{--e:min(24px,calc((100cqw - 7 * var(--g)) / 8 - 4px));--s:min(30px,calc((100cqw - 7 * var(--g)) / 8 - 2 * var(--p) - 2 * var(--bd)),calc((100cqh - var(--e) - var(--hg) - 4 * var(--sg) - 2 * var(--p) - 2 * var(--bd)) / 5));display:flex;flex-direction:column;align-items:center;gap:var(--hg);min-width:0}
-.hq-w .mi{width:var(--e);height:var(--e);border-radius:calc(var(--e) * .27);font-size:calc(var(--e) * .55)}
-.hq-tr{display:flex;flex-direction:column;gap:var(--sg);padding:var(--p);border-radius:calc(var(--s) * .3 + var(--p));background:color-mix(in srgb,var(--mc) 9%,var(--well));border:var(--bd) solid color-mix(in srgb,var(--mc) 34%,transparent);box-shadow:inset 0 2px 6px #0006,0 6px 14px -8px #000}
-.hq-st{position:relative;display:block;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .27);color:color-mix(in srgb,var(--mc) 40%,var(--line2));
-  background:color-mix(in srgb,var(--mc) 16%,var(--line));box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #0000004d}
-.hq-st .ms-ic{position:absolute;inset:20%;width:60%;height:60%}
-.hq-st.hq-o{color:color-mix(in srgb,var(--mc) 70%,#fff);background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 34%,var(--line2)),color-mix(in srgb,var(--mc) 20%,var(--line)));box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #00000066}
-.hq-st:is(.hq-o,.hq-cur):last-child{color:var(--bank)}
-.hq-st:is(.hq-cur,.hq-rd){color:color-mix(in srgb,var(--mc) 75%,#fff);background:linear-gradient(to top,color-mix(in srgb,var(--mc) 55%,transparent) var(--f,0%),transparent var(--f,0%)),radial-gradient(circle,color-mix(in srgb,var(--mc) 34%,transparent),transparent 72%),var(--well);
-  box-shadow:inset 0 0 0 2px var(--mc),0 0 10px -2px var(--mc)}
-.hq-st.hq-rd{--f:100%;color:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mc) 40%,#fff),0 0 12px 1px var(--mc);animation:hqLit 1.4s ease-in-out infinite}
-@keyframes hqLit{50%{box-shadow:inset 0 0 0 2px #fff,0 0 18px 4px var(--mc)}}
-.hq-st.hq-c{color:color-mix(in srgb,var(--mc) 30%,#000);background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 55%,#fff),var(--mc) 52%,color-mix(in srgb,var(--mc) 72%,#000));box-shadow:inset 0 1px 0 #ffffff8c,inset 0 -2px 0 #00000059,0 0 8px -3px var(--mc)}
-.hq-w.hq-lk>*{filter:saturate(.3) brightness(.78)}
-.hq-w.hq-done .hq-tr{border-color:var(--bankedge);box-shadow:inset 0 2px 6px #0006,0 0 12px -3px var(--bank)}
-.calm .hq-st.hq-rd{animation:none}
-@media (prefers-reduced-motion:reduce){.hq-st.hq-rd{animation:none}}
-.hq-ft{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
-.hq-ct{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:999px;background:#0d0b1fcc;border:1px solid var(--bankedge);color:var(--muted);font:700 12px var(--f-ui);white-space:nowrap}
-.hq-ct .ms-ic{width:16px;height:16px;color:var(--bank);filter:drop-shadow(0 0 4px #f1cf7466)}
-.hq-ct b{font:400 15px var(--f-display);color:var(--bank)}
-.h2t .hq-line{text-align:left;max-width:30ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-@container (max-width:250px){
-  .hq-wells{--g:3px;--p:0px;--bd:0px;--sg:3px;--hg:4px}
-  .hq-tr{background:none;border:0;box-shadow:none}
-  .hq-w.hq-done .hq-tr{box-shadow:0 0 10px -3px var(--bank);border-radius:4px}
-  .hq-ct{display:none}
-  .h2t .hq-line{text-align:center;font-size:11px}
+/* Mastery card: the one thing to do next, as a big stone from the Mastery page, with its mode, its name, where
+   it stands and a row of eight crowns lit for the modes you've mastered. The card is tinted with that mode's
+   colour (--nc) from the top, like the other home cards; the stone shrinks to fit the card, never the other way. */
+.m-quest .ht-art{background:radial-gradient(ellipse 90% 70% at 50% -8%,color-mix(in srgb,var(--nc,var(--bank)) 30%,transparent),transparent 70%),linear-gradient(170deg,color-mix(in srgb,var(--nc,var(--bank)) 15%,var(--well)),var(--well))}
+#hbQuest{--nc:var(--bank);padding:12px 8px}
+.hm-in{flex:1 1 0;min-height:0;width:100%;container:hmin/size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.hm-k{display:flex;align-items:center;gap:7px;max-width:100%;font:800 10.5px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--nc);white-space:nowrap}
+.hm-k>span{overflow:hidden;text-overflow:ellipsis}
+.hm-k em{font-style:normal;color:var(--muted)}
+.hm-k .mi{flex:none;width:22px;height:22px;font-size:12px;border-radius:6px}
+.hm-k>.ms-ic{width:20px;height:20px;color:var(--nc)}
+.hm-big{flex:0 1 104px;min-height:0;width:100%;container-type:size;display:grid;place-items:center}
+.hm-big .ms-tl{--t:max(0px,min(82px,calc(100cqh - 20px)));width:var(--t);height:var(--t);--bw:calc(var(--t) * .11);--th:calc(var(--t) * .075);border-radius:calc(var(--t) * .22);margin-bottom:var(--th);filter:drop-shadow(0 10px 10px #0007)}
+.hm-big .ms-tl::before{inset:-4px -4px calc(-5.5px - var(--th));border-radius:calc(var(--t) * .22 + 4px)}
+.hm-big .ms-fc{border-radius:calc(var(--t) * .13)}
+.hm-n{max-width:100%;font:400 21px/1.05 var(--f-display);text-transform:uppercase;color:var(--fg);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hm-badge{display:inline-flex;height:21px;align-items:center;padding:0 10px;border-radius:999px;background:color-mix(in srgb,var(--nc) 22%,transparent);border:1px solid var(--nc);color:color-mix(in srgb,var(--nc) 60%,#fff);font:800 10.5px var(--f-ui);text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.hm-badge.hm-dim{background:#0d0b1f99;border-color:color-mix(in srgb,var(--nc) 40%,var(--line2));color:var(--fg)}
+.hm-cr{display:flex;align-items:center;gap:3px;margin-top:3px}
+.hm-cr i{width:15px;height:15px;color:#ffffff2a}
+.hm-cr i.on{color:var(--bank);filter:drop-shadow(0 0 4px #f1cf74aa)}
+.hm-cr .ms-ic{width:100%;height:100%}
+.hm-cr small{margin-left:5px;font:700 11px var(--f-ui);color:var(--muted)}
+.calm .m-quest .ms-tl::before,.calm .m-quest .ms-tl::after{animation:none}
+@media (prefers-reduced-motion:reduce){.m-quest .ms-tl::before,.m-quest .ms-tl::after{animation:none}}
+@container hmin (max-height:205px){.hm-cr{display:none}}
+@container hmin (max-width:234px){
+  .hm-in{gap:5px}
+  .hm-k{font-size:9px;gap:5px}
+  .hm-k em{display:none}
+  .hm-k .mi,.hm-k>.ms-ic{width:16px;height:16px;font-size:9px;border-radius:4px}
+  .hm-big{flex-basis:76px}
+  .hm-big .ms-tl{--t:max(0px,min(54px,calc(100cqh - 14px)))}
+  .hm-n{font-size:14px}
+  .hm-badge{height:17px;font-size:9px;padding:0 7px}
+  .hm-cr{display:none}
 }
 /* ===== Mastery page: a rail, a Next up bar over a row of wells (or the quest track), and a side bar ===== */
 .ms-ic{display:block;flex:none;width:1em;height:1em}
@@ -11046,26 +11047,24 @@ function renderQuestsPage() {
   msRenderAll();
   requestAnimationFrame(() => msFocusSel(false));
 }
-// Home tile and top bar: modes mastered, what's ready, and the step to go for next.
+// Home tile and top bar: the one thing to do next in Mastery, and the modes mastered.
 function renderQuestTile() {
   const S = prog(), m = MS_TREES.filter(msMastered).length, steps = MS_TREES.reduce((a, t) => a + t.nodes.filter(n => msS().c[n.id]).length, 0), all = MS_TREES.length * MS_STEPS;
-  const rd = msReady(), tk = msCanUnlock() ? msTokens() : 0, tiers = msReadyTiers().length, nx = msNextUp('modes');
-  const f = steps / all;
-  const line = rd.length ? `<b>${rd.length} step${rd.length === 1 ? '' : 's'} ready to claim</b> · ${esc(rd[0].name)}`
-    : tk ? `<b>${tk} mastery token${tk === 1 ? '' : 's'} to spend</b> · Unlock a new mode`
-    : tiers ? '<b>A track tier is ready to claim</b> · Quests'
-    : nx.n ? `<b>Next: ${esc(nx.n.name)}</b> · ${esc(nx.n.desc)}` : '<b>Every mode mastered</b> · Try Prestige';
-  // The wells in miniature: claimed (c), the step you're on (cur, or rd when it's ready), open (o) or locked.
-  const wells = msSorted('modes').map(w => {
-    const open = msOpenW(w), cur = open ? w.nodes.find(n => !msS().c[n.id]) : null;
-    const st = w.nodes.map((n, i) => {
-      const k = msS().c[n.id] ? 'c' : !open ? 'l' : n !== cur ? 'o' : msStatus(n) === 'ready' ? 'rd' : 'cur';
-      return `<i class="hq-st hq-${k}"${k === 'cur' ? ` style="--f:${Math.round(msFrac(n) * 100)}%"` : ''}>${i === MS_STEPS - 1 ? msSvg('crown') : ''}</i>`;
-    }).join('');
-    return `<span class="hq-w${open ? '' : ' hq-lk'}${msMastered(w) ? ' hq-done' : ''}" style="--mc:${w.col}">${w.em}<span class="hq-tr">${st}</span></span>`;
-  }).join('');
-  $('#hbQuest').innerHTML = `<div class="hq-wells" aria-hidden="true">${wells}</div>`
-    + `<div class="hq-ft"><span class="hq-ct">${msSvg('crown')}<b>${m}/${MS_TREES.length}</b>mastered</span><span class="ha-s hq-line">${line}</span></div>`;
+  const rd = msReady(), tk = msCanUnlock() ? msTokens() : 0, tiers = msReadyTiers().length, x = msNextUp('modes'), f = steps / all, gold = '#f1cf74';
+  // In order: a step ready to claim, a token to spend, a quest track tier to claim, the open step you're closest
+  // to, then a crown once every mode is mastered.
+  const kick = (em, a, b) => `<span class="hm-k">${em}<span>${a}${b ? `<em> · ${b}</em>` : ''}</span></span>`;
+  const step = n => { const w = msWOf(n); return { col: w.col, k: kick(w.em, esc(w.name), `step ${n.i + 1} of ${MS_STEPS}`), t: msTile({ st: msStatus(n), kind: n.kind, ic: n.ic, f: msFrac(n), col: w.col }), name: esc(n.name) }; };
+  let c, badge, dim = false;
+  if (x.k === 'ready') { c = step(x.n); badge = 'Ready to claim'; }
+  else if (tk) { c = { col: gold, k: kick(msSvg('token'), 'Mastery token'), t: msTile({ st: 'ready', kind: 'crown', ic: 'token', col: gold }), name: 'Unlock a mode' }; badge = `${tk} token${tk === 1 ? '' : 's'} to spend`; }
+  else if (tiers) { c = { col: gold, k: kick(msSvg('quests'), 'Quests', 'this week'), t: msTile({ st: 'ready', kind: 'step', ic: 'gift', col: gold }), name: 'Track tier' }; badge = 'Ready to claim'; }
+  else if (x.n) { const n = x.n, g = n.reqs[0][1]; c = step(n); dim = true; badge = n.reqs.length === 1 && g > 1 ? `${msFmt(Math.min(msVal(n, 0), g))} / ${msFmt(g)}` : 'Next up'; }
+  else { c = { col: gold, k: kick(msSvg('crown'), 'Mastery'), t: msTile({ st: 'claimed', kind: 'crown', ic: 'crown', col: gold }), name: 'All mastered' }; badge = 'Try Prestige'; }
+  const q = $('#hbQuest');
+  q.style.setProperty('--nc', c.col);
+  q.innerHTML = `<div class="hm-in">` + c.k + `<span class="hm-big">${c.t}</span><b class="hm-n">${c.name}</b><span class="hm-badge${dim ? ' hm-dim' : ''}">${badge}</span>`
+    + `<span class="hm-cr" title="${m} of ${MS_TREES.length} modes mastered">${MS_TREES.map(t => `<i${msMastered(t) ? ' class="on"' : ''} aria-hidden="true">${msSvg('crown')}</i>`).join('')}<small>${m}/${MS_TREES.length} mastered</small></span></div>`;
   $('#tQuestsTile').classList.toggle('new', rd.length > 0 || tk > 0 || tiers > 0);
   const L = LEVELS.find(l => l[0] === S.level);
   setText($('#hbLv'), L ? L[2] : 'Player');
