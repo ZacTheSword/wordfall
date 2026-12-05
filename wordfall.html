@@ -1519,6 +1519,8 @@ html:not(.ingame) #app{content-visibility:hidden}
 .pg-side{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
 .pg-side.sh-page{grid-template-columns:190px minmax(0,1fr) 280px}
 .pg-side.sh-page.wide{grid-template-columns:190px minmax(0,1fr)}
+.pg-side.set-look{grid-template-columns:200px minmax(0,1fr) 280px}
+.pg-side.set-look.wide{grid-template-columns:200px minmax(0,1fr)}
 .pg-nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:0}
 .pg-nav button{display:flex;align-items:center;gap:10px;justify-content:space-between;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 70%,transparent);color:var(--muted);font:800 14px var(--f-ui);cursor:pointer}
 .pg-nav button small{font:600 11px var(--f-mono);color:var(--muted)}
@@ -1751,7 +1753,7 @@ html:not(.ingame) #app{content-visibility:hidden}
   .ds-art .th-thumb{max-width:92px}
   .ds-case h3{flex-direction:column;align-items:flex-start;gap:3px}
 }
-/* Your look: shortcuts from your profile into the Shop */
+/* Your look: shortcuts from your profile into Settings */
 .pf-look{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .pf-lk{all:unset;box-sizing:border-box;display:grid;align-content:start;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line2);background:var(--well);cursor:pointer;min-width:0}
 .pf-lk:hover{border-color:var(--accent)}
@@ -1761,7 +1763,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .pf-lk small{font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pf-lk-t{display:flex;gap:4px;height:56px;align-items:center}
 .pf-lk-t .lt{width:30px;height:30px;font-size:14px}
-.pf-lk-abc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;height:56px;align-content:center}
+.pf-lk-abc{display:grid;grid-template-columns:repeat(9,16px);gap:2px;height:56px;align-content:center}
 .pf-lk-abc .lt{width:100%;height:auto;aspect-ratio:1;font-size:8px;border-radius:2px;box-shadow:inset 0 -2px 0 #bbb}
 @media (max-width:560px){.pf-look{grid-template-columns:1fr}}
 .sh-prev{display:flex;flex-direction:column;gap:10px;align-items:stretch}
@@ -1815,6 +1817,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .gd-next{align-self:flex-end}
 @media (max-width:1000px){
   .pg-side.sh-page{grid-template-columns:170px minmax(0,1fr)}
+  .pg-side.set-look{grid-template-columns:200px minmax(0,1fr)}
   .sh-side{grid-column:2;position:static}
   .hp-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -1825,7 +1828,7 @@ html:not(.ingame) #app{content-visibility:hidden}
   .pg-tabs button{padding:7px 11px;font-size:12.5px}
   .pg-title{font-size:28px}
   .pg-sub{font-size:13px}
-  .pg-split,.pg-side,.pg-side.sh-page,.pg-side.sh-page.wide,.hp-split,.on-grid,.gd-two{grid-template-columns:minmax(0,1fr)}
+  .pg-split,.pg-side,.pg-side.sh-page,.pg-side.sh-page.wide,.pg-side.set-look,.pg-side.set-look.wide,.hp-split,.on-grid,.gd-two{grid-template-columns:minmax(0,1fr)}
   .sh-side{grid-column:auto}
   .pg-nav{flex-direction:row;overflow-x:auto;position:static;scrollbar-width:none}
   .pg-nav::-webkit-scrollbar{display:none}
@@ -2000,14 +2003,44 @@ html:not(.ingame) #app{content-visibility:hidden}
 .h2-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:#0d0b1fcc;color:var(--fg);font:700 12px var(--f-ui)}
 button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{border-color:var(--mc);outline:none}
 .m-modes{--mc:var(--full)}
-.m-quest{--mc:var(--o-clear)}
 .h2t.new .h2-go{animation:qpulse 1.4s ease-in-out infinite alternate}
-.h2t.new .hq-gems{color:#ffd34d;font-weight:700}
-.hq-ring{position:relative;width:92px;height:92px;display:grid;place-items:center}
-.hq-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.hq-ring circle{fill:none;stroke:#ffffff22;stroke-width:10}
-.hq-ring circle.on{stroke:var(--mc);stroke-linecap:round}
-.hq-ring b{font:400 21px var(--f-display)}
+.m-quest{--mc:var(--bank)}
+.h2t.new .hq-line b{color:var(--bank)}
+/* Mastery card: the eight mode wells in miniature, open wells first like the page. Claimed steps fill with the
+   mode's colour, the step you're on fills from the bottom as you go and glows when it's ready, and a mastered
+   well gets a gold rim. Stones size to the card (container units), so the card never changes size. */
+.m-quest .ht-art{background:radial-gradient(ellipse 70% 38% at 50% 100%,color-mix(in srgb,var(--bank) 42%,transparent),transparent 74%),repeating-conic-gradient(from 180deg at 50% 112%,#f1cf7412 0 5deg,transparent 5deg 13deg),radial-gradient(ellipse at 50% -12%,#8f7be82e,transparent 62%),linear-gradient(172deg,color-mix(in srgb,var(--panel) 70%,#2a2160),var(--well))}
+#hbQuest{container-type:inline-size;justify-content:stretch;gap:10px;padding:14px 10px 12px}
+.hq-wells{--g:6px;--p:3px;--bd:1.5px;--sg:4px;--hg:6px;flex:1;min-height:0;width:100%;container-type:size;display:flex;justify-content:center;align-items:center;gap:var(--g)}
+.hq-w{--e:min(24px,calc((100cqw - 7 * var(--g)) / 8 - 4px));--s:min(30px,calc((100cqw - 7 * var(--g)) / 8 - 2 * var(--p) - 2 * var(--bd)),calc((100cqh - var(--e) - var(--hg) - 4 * var(--sg) - 2 * var(--p) - 2 * var(--bd)) / 5));display:flex;flex-direction:column;align-items:center;gap:var(--hg);min-width:0}
+.hq-w .mi{width:var(--e);height:var(--e);border-radius:calc(var(--e) * .27);font-size:calc(var(--e) * .55)}
+.hq-tr{display:flex;flex-direction:column;gap:var(--sg);padding:var(--p);border-radius:calc(var(--s) * .3 + var(--p));background:color-mix(in srgb,var(--mc) 9%,var(--well));border:var(--bd) solid color-mix(in srgb,var(--mc) 34%,transparent);box-shadow:inset 0 2px 6px #0006,0 6px 14px -8px #000}
+.hq-st{position:relative;display:block;width:var(--s);height:var(--s);border-radius:calc(var(--s) * .27);color:color-mix(in srgb,var(--mc) 40%,var(--line2));
+  background:color-mix(in srgb,var(--mc) 16%,var(--line));box-shadow:inset 0 1px 0 #ffffff14,inset 0 -2px 0 #0000004d}
+.hq-st .ms-ic{position:absolute;inset:20%;width:60%;height:60%}
+.hq-st.hq-o{color:color-mix(in srgb,var(--mc) 70%,#fff);background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 34%,var(--line2)),color-mix(in srgb,var(--mc) 20%,var(--line)));box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #00000066}
+.hq-st:is(.hq-o,.hq-cur):last-child{color:var(--bank)}
+.hq-st:is(.hq-cur,.hq-rd){color:color-mix(in srgb,var(--mc) 75%,#fff);background:linear-gradient(to top,color-mix(in srgb,var(--mc) 55%,transparent) var(--f,0%),transparent var(--f,0%)),radial-gradient(circle,color-mix(in srgb,var(--mc) 34%,transparent),transparent 72%),var(--well);
+  box-shadow:inset 0 0 0 2px var(--mc),0 0 10px -2px var(--mc)}
+.hq-st.hq-rd{--f:100%;color:#fff;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mc) 40%,#fff),0 0 12px 1px var(--mc);animation:hqLit 1.4s ease-in-out infinite}
+@keyframes hqLit{50%{box-shadow:inset 0 0 0 2px #fff,0 0 18px 4px var(--mc)}}
+.hq-st.hq-c{color:color-mix(in srgb,var(--mc) 30%,#000);background:linear-gradient(160deg,color-mix(in srgb,var(--mc) 55%,#fff),var(--mc) 52%,color-mix(in srgb,var(--mc) 72%,#000));box-shadow:inset 0 1px 0 #ffffff8c,inset 0 -2px 0 #00000059,0 0 8px -3px var(--mc)}
+.hq-w.hq-lk>*{filter:saturate(.3) brightness(.78)}
+.hq-w.hq-done .hq-tr{border-color:var(--bankedge);box-shadow:inset 0 2px 6px #0006,0 0 12px -3px var(--bank)}
+.calm .hq-st.hq-rd{animation:none}
+@media (prefers-reduced-motion:reduce){.hq-st.hq-rd{animation:none}}
+.hq-ft{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.hq-ct{flex:none;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:999px;background:#0d0b1fcc;border:1px solid var(--bankedge);color:var(--muted);font:700 12px var(--f-ui);white-space:nowrap}
+.hq-ct .ms-ic{width:16px;height:16px;color:var(--bank);filter:drop-shadow(0 0 4px #f1cf7466)}
+.hq-ct b{font:400 15px var(--f-display);color:var(--bank)}
+.h2t .hq-line{text-align:left;max-width:30ch;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@container (max-width:250px){
+  .hq-wells{--g:3px;--p:0px;--bd:0px;--sg:3px;--hg:4px}
+  .hq-tr{background:none;border:0;box-shadow:none}
+  .hq-w.hq-done .hq-tr{box-shadow:0 0 10px -3px var(--bank);border-radius:4px}
+  .hq-ct{display:none}
+  .h2t .hq-line{text-align:center;font-size:11px}
+}
 /* ===== Mastery page: a rail, a Next up bar over a row of wells (or the quest track), and a side bar ===== */
 .ms-ic{display:block;flex:none;width:1em;height:1em}
 .mi.ms-mx{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 50%,#fff),var(--c) 55%,color-mix(in srgb,var(--c) 65%,#000));color:#141130;box-shadow:inset 0 -.2em 0 #0005}
@@ -2264,8 +2297,6 @@ button.ms-tl:hover{transform:translateY(-2px)}
 }
 .pg-tabs button i .ms-ic{width:1.05em;height:1.05em}
 /* Quests locked as a work in progress (QUESTS_WIP) */
-.hq-ring.wip{border-radius:50%;border:10px solid #ffffff14;box-sizing:border-box;color:#ffd994}
-.hq-ring .hq-lock,.hq-lock{position:static;transform:none;width:34px;height:34px;margin-top:-8px;filter:drop-shadow(0 0 8px #ffb84d66)}
 .hq-wipb{position:absolute;bottom:13px;padding:2px 7px;border-radius:999px;background:#4a2c08;border:1px solid #ffb84d99;color:#ffd994;font:800 9.5px/1.2 var(--f-mono);font-style:normal;letter-spacing:.08em}
 .q-wip{display:grid;justify-items:center;gap:10px;text-align:center;padding:28px 18px}
 .q-wip .hq-lock{width:44px;height:44px;margin:0;color:#ffd994}
@@ -2494,7 +2525,6 @@ button.ms-tl:hover{transform:translateY(-2px)}
   .h2t .ha-big{font-size:28px}
   .h2-btn{font-size:15px}
   .lbr-sc{flex-wrap:wrap;justify-content:center;gap:3px 6px}
-  .hq-ring{width:68px;height:68px}.hq-ring b{font-size:16px}
   .h2-chips{gap:5px}.h2-chip{height:26px;padding:0 7px;font-size:11px}
   .t-lbr{display:flex}
   .t-lbr .lbr-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -11020,14 +11050,22 @@ function renderQuestsPage() {
 function renderQuestTile() {
   const S = prog(), m = MS_TREES.filter(msMastered).length, steps = MS_TREES.reduce((a, t) => a + t.nodes.filter(n => msS().c[n.id]).length, 0), all = MS_TREES.length * MS_STEPS;
   const rd = msReady(), tk = msCanUnlock() ? msTokens() : 0, tiers = msReadyTiers().length, nx = msNextUp('modes');
-  const C = 2 * Math.PI * 42, f = steps / all;
+  const f = steps / all;
   const line = rd.length ? `<b>${rd.length} step${rd.length === 1 ? '' : 's'} ready to claim</b> · ${esc(rd[0].name)}`
     : tk ? `<b>${tk} mastery token${tk === 1 ? '' : 's'} to spend</b> · Unlock a new mode`
     : tiers ? '<b>A track tier is ready to claim</b> · Quests'
     : nx.n ? `<b>Next: ${esc(nx.n.name)}</b> · ${esc(nx.n.desc)}` : '<b>Every mode mastered</b> · Try Prestige';
-  $('#hbQuest').innerHTML = `<span class="hq-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><circle class="on" cx="50" cy="50" r="42" stroke-dasharray="${(C * f).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${m}/${MS_TREES.length}</b></span>`
-    + `<span class="ha-s">${line}</span><span class="ha-s hq-gems" id="srQuest"></span>`;
-  setText($('#srQuest'), `${n0(S.gems)} gems`);
+  // The wells in miniature: claimed (c), the step you're on (cur, or rd when it's ready), open (o) or locked.
+  const wells = msSorted('modes').map(w => {
+    const open = msOpenW(w), cur = open ? w.nodes.find(n => !msS().c[n.id]) : null;
+    const st = w.nodes.map((n, i) => {
+      const k = msS().c[n.id] ? 'c' : !open ? 'l' : n !== cur ? 'o' : msStatus(n) === 'ready' ? 'rd' : 'cur';
+      return `<i class="hq-st hq-${k}"${k === 'cur' ? ` style="--f:${Math.round(msFrac(n) * 100)}%"` : ''}>${i === MS_STEPS - 1 ? msSvg('crown') : ''}</i>`;
+    }).join('');
+    return `<span class="hq-w${open ? '' : ' hq-lk'}${msMastered(w) ? ' hq-done' : ''}" style="--mc:${w.col}">${w.em}<span class="hq-tr">${st}</span></span>`;
+  }).join('');
+  $('#hbQuest').innerHTML = `<div class="hq-wells" aria-hidden="true">${wells}</div>`
+    + `<div class="hq-ft"><span class="hq-ct">${msSvg('crown')}<b>${m}/${MS_TREES.length}</b>mastered</span><span class="ha-s hq-line">${line}</span></div>`;
   $('#tQuestsTile').classList.toggle('new', rd.length > 0 || tk > 0 || tiers > 0);
   const L = LEVELS.find(l => l[0] === S.level);
   setText($('#hbLv'), L ? L[2] : 'Player');
@@ -15432,8 +15470,7 @@ function invBody() {
     ${ownedSkins.size < 2 ? '<p class="set-note">You only have Cream so far. Get more under Letter tiles.</p>' : ''}
     <div class="btnrow"><button class="btn sm ghostb" id="invReset" type="button">Reset every letter to Cream</button></div></div>`;
 }
-function wireInv() {
-  const refresh = () => renderShopPage();
+function wireInv(refresh = renderShopPage) {
   pqa('#invLetters button').forEach(b => { b.onclick = () => {
     const ch = b.dataset.ch; if (invSel.has(ch)) invSel.delete(ch); else invSel.add(ch);
     refresh(); const nb = pq(`#invLetters [data-ch="${ch}"]`); if (nb) nb.focus();
@@ -16190,18 +16227,12 @@ setInterval(() => {
   const el = pq('#dsLeft'); if (el) setText(el, nextDropIn());
 }, 20000);
 const shopPick = { tiles: 'paper', icons: 'spark', themes: null, daily: '' };
-function renderShopPage() {
-  const fresh = checkIconUnlocks();
-  if (pageOpt.cat) { shopCat = pageOpt.cat; pageOpt.cat = null; }
-  const gems = prog().gems;
-  setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case. Runs, quests and Mastery steps earn gems.' : 'Most things are free. Spend gems on the 💎 items.',
-    `<span class="gem-bal" title="Your gems">${GEM_SVG}<b>${n0(gems)}</b></span>` + (shopCat === 'daily' ? `<span class="gem-bal acc-bal" title="Your accolades to spend">${accIcon()}<b>${n0(accBal())}</b></span>` : ''));
-  const x = fullStats();
-  const cats = [['daily', 'Daily shop', nextDropIn()], ['tiles', 'Letter tiles', `${ownedSkins.size}/${SKINS.length}`], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['letters', 'Your letters', '']];
-  const rail = `<nav class="pg-nav" aria-label="Shop sections">${cats.map(([id, n, c]) => `<button type="button" data-c="${id}" aria-current="${id === shopCat ? 'true' : 'false'}"><span>${n}</span>${c ? `<small>${c}</small>` : ''}</button>`).join('')}</nav>`;
+// The Shop's look sections (Letter tiles, Board themes and Your letters), also tabs in Settings: the main column and
+// the side card for one of them.
+function lookCatHTML(cat) {
+  const gems = prog().gems, x = fullStats();
   let main = '', side = '';
-  if (shopCat === 'daily') { main = dsBody(); side = dsSide(); }
-  else if (shopCat === 'tiles') {
+  if (cat === 'tiles') {
     if (!SKIN_BY_ID[shopPick.tiles]) shopPick.tiles = 'paper';
     main = `<div class="sh-grid">${SKINS.map(k => `<button type="button" class="sh-item${k.id === shopPick.tiles ? ' on' : ''}" data-id="${k.id}">
         <span class="row">${['w', 'o', 'r', 'd'].map(ch => tileHTML(ch, k.id)).join('')}</span><b>${k.name}</b>
@@ -16213,7 +16244,51 @@ function renderShopPage() {
       ${own ? `<button class="btn" id="shAll" type="button">Use on every letter</button><button class="btn ghostb" id="shPick" type="button">Use on some letters</button>`
             : k.price ? `<button class="btn" id="shBuy" type="button"${gems < k.price ? ' disabled' : ''}>Get · 💎 ${n0(k.price)}</button><p class="set-note">You have 💎 ${n0(gems)}.${gems < k.price ? ' Earn more in Quests.' : ''}</p>`
             : `<button class="btn" id="shGet" type="button">Get · free</button>`}</div>`;
-  } else if (shopCat === 'icons') {
+  } else if (cat === 'themes') {
+    const cur = document.documentElement.dataset.skin || 'classic';
+    if (!THEMES.some(t => t.id === shopPick.themes)) shopPick.themes = cur;
+    main = `<div class="skins">${THEMES.map(t => { const ok = t.ok(x);
+        return `<button class="skin${t.id === shopPick.themes ? ' on' : ''}" data-skin="${t.id}" data-id="${t.id}" type="button">
+        ${themeThumb(t.id)}<b>${t.name}</b>
+        <span class="sk-st">${ok ? (t.id === cur ? 'In use' : 'Unlocked') : t.price ? '💎 ' + n0(t.price) : '🔒 Locked'}</span></button>`; }).join('')}</div>`;
+    const t = THEMES.find(q => q.id === shopPick.themes), ok = t.ok(x);
+    side = `<div class="sh-prev"><span class="tc-k">Board theme</span><span class="skin big" data-skin="${t.id}">${themeThumb(t.id)}</span>
+      <b class="sh-pn">${t.name}</b><p class="set-note">${ok ? `${esc(t.blurb)}` : `Unlock it: ${esc(t.need)}${t.prog(x) ? ` (${esc(t.prog(x))})` : ''}.`}</p>
+      ${t.id === cur ? '<p class="set-note ok">✓ In use</p>' : ok ? '<button class="btn" id="shTheme" type="button">Use this theme</button>'
+        : t.price ? `<button class="btn" id="shBuyTheme" type="button"${gems < t.price ? ' disabled' : ''}>Get · 💎 ${n0(t.price)}</button><p class="set-note">You have 💎 ${n0(gems)}.${gems < t.price ? ' Earn more in Quests.' : ''}</p>` : ''}</div>`;
+  } else main = invBody();
+  return { main, side };
+}
+function wireLookCat(cat, re, go) {
+  const pick = (k, sel) => pqa(sel).forEach(b => { b.onclick = () => { shopPick[k] = b.dataset.id; re(); const nb = pq(`${sel}[data-id="${b.dataset.id}"]`); if (nb) nb.focus(); }; });
+  if (cat === 'tiles') {
+    pick('tiles', '.sh-item');
+    const id = shopPick.tiles;
+    if (pq('#shGet')) pq('#shGet').onclick = () => { ownedSkins.add(id); saveSkins(); toast(`🛍 ${SKIN_BY_ID[id].name} tiles added`, 'o'); re(); };
+    if (pq('#shAll')) pq('#shAll').onclick = () => { setLetterSkin(ABC, id); toast(`${SKIN_BY_ID[id].name} on every letter`, 'o'); re(); };
+    if (pq('#shPick')) pq('#shPick').onclick = () => go('letters');
+    if (pq('#shGetAll')) pq('#shGetAll').onclick = () => { for (const k of SKINS) if (!k.price) ownedSkins.add(k.id); saveSkins(); re(); };
+    if (pq('#shBuy')) pq('#shBuy').onclick = () => { const k = SKIN_BY_ID[id], S = prog(); if (S.gems < k.price || ownedSkins.has(id)) return;
+      S.buy['tile:' + id] = k.price; saveProg(); ownedSkins.add(id); saveSkins(); toast(`🛍 ${k.name} tiles added`, 'o'); re(); };
+  } else if (cat === 'themes') {
+    pick('themes', '.skin');
+    if (pq('#shTheme')) pq('#shTheme').onclick = () => { applySkin(shopPick.themes); re(); };
+    if (pq('#shBuyTheme')) pq('#shBuyTheme').onclick = () => { const t = THEMES.find(q => q.id === shopPick.themes), S = prog(); if (!t || !t.price || S.gems < t.price) return;
+      S.buy['theme:' + t.id] = t.price; S.own['theme:' + t.id] = 1; saveProg(); applySkin(t.id); re(); };
+  } else wireInv(re);
+}
+function renderShopPage() {
+  const fresh = checkIconUnlocks();
+  if (pageOpt.cat) { shopCat = pageOpt.cat; pageOpt.cat = null; }
+  const gems = prog().gems;
+  setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case. Runs, quests and Mastery steps earn gems.' : 'Most things are free. Spend gems on the 💎 items.',
+    `<span class="gem-bal" title="Your gems">${GEM_SVG}<b>${n0(gems)}</b></span>` + (shopCat === 'daily' ? `<span class="gem-bal acc-bal" title="Your accolades to spend">${accIcon()}<b>${n0(accBal())}</b></span>` : ''));
+  const x = fullStats();
+  const cats = [['daily', 'Daily shop', nextDropIn()], ['tiles', 'Letter tiles', `${ownedSkins.size}/${SKINS.length}`], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['letters', 'Your letters', '']];
+  const rail = `<nav class="pg-nav" aria-label="Shop sections">${cats.map(([id, n, c]) => `<button type="button" data-c="${id}" aria-current="${id === shopCat ? 'true' : 'false'}"><span>${n}</span>${c ? `<small>${c}</small>` : ''}</button>`).join('')}</nav>`;
+  let main = '', side = '';
+  if (shopCat === 'daily') { main = dsBody(); side = dsSide(); }
+  else if (shopCat === 'icons') {
     if (!ICON_BY[shopPick.icons] || ICON_ALIAS[shopPick.icons]) shopPick.icons = 'spark';
     const S = achStats(), pr = i => !ownedIcons.has(i.id) && i.prog ? i.prog(S) : null;
     const bar = p => `<span class="sh-pb"><i style="width:${Math.min(100, Math.max(0, p[0] / p[1] * 100)).toFixed(1)}%"></i></span>`;
@@ -16228,45 +16303,17 @@ function renderShopPage() {
       <b class="sh-pn">${i.name}<span class="rar">${RARITY[i.r]}</span></b><p class="set-note">${i.ok ? (own ? `Earned: ${esc(i.need)}.` : `Unlock it: ${esc(i.need)}.`) : 'A starter icon, free to pick.'}</p>
       ${p ? `<div class="sh-prog"><span>${n0(Math.min(p[0], p[1]))} / ${n0(p[1])}</span>${bar(p)}</div>` : ''}
       ${i.id === myIcon ? '<p class="set-note ok">✓ This is your icon</p>' : own ? '<button class="btn" id="shUse" type="button">Use as my icon</button>' : i.ok ? '' : '<button class="btn" id="shGetIc" type="button">Get · free</button>'}</div>`;
-  } else if (shopCat === 'themes') {
-    const cur = document.documentElement.dataset.skin || 'classic';
-    if (!THEMES.some(t => t.id === shopPick.themes)) shopPick.themes = cur;
-    main = `<div class="skins">${THEMES.map(t => { const ok = t.ok(x);
-        return `<button class="skin${t.id === shopPick.themes ? ' on' : ''}" data-skin="${t.id}" data-id="${t.id}" type="button">
-        ${themeThumb(t.id)}<b>${t.name}</b>
-        <span class="sk-st">${ok ? (t.id === cur ? 'In use' : 'Unlocked') : t.price ? '💎 ' + n0(t.price) : '🔒 Locked'}</span></button>`; }).join('')}</div>`;
-    const t = THEMES.find(q => q.id === shopPick.themes), ok = t.ok(x);
-    side = `<div class="sh-prev"><span class="tc-k">Board theme</span><span class="skin big" data-skin="${t.id}">${themeThumb(t.id)}</span>
-      <b class="sh-pn">${t.name}</b><p class="set-note">${ok ? `${esc(t.blurb)}` : `Unlock it: ${esc(t.need)}${t.prog(x) ? ` (${esc(t.prog(x))})` : ''}.`}</p>
-      ${t.id === cur ? '<p class="set-note ok">✓ In use</p>' : ok ? '<button class="btn" id="shTheme" type="button">Use this theme</button>'
-        : t.price ? `<button class="btn" id="shBuyTheme" type="button"${gems < t.price ? ' disabled' : ''}>Get · 💎 ${n0(t.price)}</button><p class="set-note">You have 💎 ${n0(gems)}.${gems < t.price ? ' Earn more in Quests.' : ''}</p>` : ''}</div>`;
-  } else {
-    main = invBody();
-  }
+  } else ({ main, side } = lookCatHTML(shopCat));
   pgBody.innerHTML = `<div class="pg-side sh-page${shopCat === 'letters' ? ' wide' : ''}">${rail}<div class="sh-main">${main}</div>${side ? `<aside class="pg-card sh-side">${side}</aside>` : ''}</div>`;
   pqa('.pg-nav button').forEach(b => { b.onclick = () => { shopCat = b.dataset.c; renderShopPage(); }; });
   const pick = (cat, sel) => pqa(sel).forEach(b => { b.onclick = () => { shopPick[cat] = b.dataset.id; renderShopPage(); const nb = pq(`${sel}[data-id="${b.dataset.id}"]`); if (nb) nb.focus(); }; });
   if (shopCat === 'daily') wireDs();
-  else if (shopCat === 'tiles') {
-    pick('tiles', '.sh-item');
-    const id = shopPick.tiles;
-    if (pq('#shGet')) pq('#shGet').onclick = () => { ownedSkins.add(id); saveSkins(); toast(`🛍 ${SKIN_BY_ID[id].name} tiles added`, 'o'); renderShopPage(); };
-    if (pq('#shAll')) pq('#shAll').onclick = () => { setLetterSkin(ABC, id); toast(`${SKIN_BY_ID[id].name} on every letter`, 'o'); renderShopPage(); };
-    if (pq('#shPick')) pq('#shPick').onclick = () => { shopCat = 'letters'; renderShopPage(); };
-    if (pq('#shGetAll')) pq('#shGetAll').onclick = () => { for (const k of SKINS) if (!k.price) ownedSkins.add(k.id); saveSkins(); renderShopPage(); };
-    if (pq('#shBuy')) pq('#shBuy').onclick = () => { const k = SKIN_BY_ID[id], S = prog(); if (S.gems < k.price || ownedSkins.has(id)) return;
-      S.buy['tile:' + id] = k.price; saveProg(); ownedSkins.add(id); saveSkins(); toast(`🛍 ${k.name} tiles added`, 'o'); renderShopPage(); };
-  } else if (shopCat === 'icons') {
+  else if (shopCat === 'icons') {
     pick('icons', '.sh-item');
     const id = shopPick.icons;
     if (pq('#shGetIc')) pq('#shGetIc').onclick = () => { ownedIcons.add(id); saveIcons(); toast(`🛍 ${ICON_BY[id].name} icon added`, 'o'); renderShopPage(); };
     if (pq('#shUse')) pq('#shUse').onclick = () => { setMyIcon(id); renderShopPage(); };
-  } else if (shopCat === 'themes') {
-    pick('themes', '.skin');
-    if (pq('#shTheme')) pq('#shTheme').onclick = () => { applySkin(shopPick.themes); renderShopPage(); };
-    if (pq('#shBuyTheme')) pq('#shBuyTheme').onclick = () => { const t = THEMES.find(q => q.id === shopPick.themes), S = prog(); if (!t || !t.price || S.gems < t.price) return;
-      S.buy['theme:' + t.id] = t.price; S.own['theme:' + t.id] = 1; saveProg(); applySkin(t.id); renderShopPage(); };
-  } else wireInv();
+  } else wireLookCat(shopCat, renderShopPage, c => { shopCat = c; renderShopPage(); });
   if (fresh.length) toast(`🎁 Unlocked: ${fresh.join(', ')}`, 'o');
 }
 // Which of your letters wear a skin, for the shop's status line.
@@ -16385,7 +16432,8 @@ function showLobby() { openPage('online'); }
 
 /* ---------- Settings page ---------- */
 let setSec = 'profile';
-const SET_SECS = [['profile', 'Profile'], ['sound', 'Sound'], ['game', 'Gameplay'], ['controls', 'Controls']];
+const SET_SECS = [['profile', 'Profile'], ['themes', 'Board themes'], ['tiles', 'Letter tiles'], ['letters', 'Your letters'], ['sound', 'Sound'], ['game', 'Gameplay'], ['controls', 'Controls']];
+const SET_LOOK = ['themes', 'tiles', 'letters'];   // the Shop's look sections, as Settings tabs
 function acctHTML() {
   if (!lb.self) return '';
   if (!acct.ready) return `<div class="acct"><p class="set-note">Checking your account…</p></div>`;
@@ -16422,7 +16470,7 @@ function wireAcct() {
   }
   if (pq('#acOut')) pq('#acOut').onclick = () => acctSignOut();
 }
-// Your look: your board theme, your letter tiles and your letters board, each a shortcut into the Shop.
+// Your look (on your own profile): your board theme, your letter tiles and your letters, each a shortcut to its Settings tab.
 function lookRow() {
   const cur = document.documentElement.dataset.skin || 'classic', t = THEMES.find(q => q.id === cur) || THEMES[0];
   const n = ABC.filter(ch => letterSkins[ch]).length;
@@ -16432,12 +16480,21 @@ function lookRow() {
     <button type="button" class="pf-lk" data-c="letters"><span class="pf-lk-abc">${ABC.map(ch => tileHTML(ch, letterSkins[ch] || 'classic')).join('')}</span><b>Your letters</b><small>${n ? `${n} letter${n === 1 ? '' : 's'} styled` : 'All Cream for now'}</small></button>
   </div>`;
 }
-const wireLook = () => pqa('.pf-lk').forEach(b => { b.onclick = () => openPage('shop', { cat: b.dataset.c }); });
+const wireLook = () => pqa('.pf-lk').forEach(b => { b.onclick = () => openPage('settings', { sec: b.dataset.c }); });
 function renderSettingsPage() {
   if (pageOpt.sec) { setSec = pageOpt.sec; pageOpt.sec = null; }
   checkIconUnlocks();
   keyCap = null; kbMsg = '';
   setPgHead('Settings', 'Saved on this device as you change them.');
+  const nav = `<nav class="pg-nav" aria-label="Settings sections">${SET_SECS.map(([id, n]) => `<button type="button" data-s="${id}" aria-current="${id === setSec ? 'true' : 'false'}"><span>${n}</span></button>`).join('')}</nav>`;
+  const wireNav = () => pqa('.pg-nav button').forEach(b => { b.onclick = () => { setSec = b.dataset.s; renderSettingsPage(); pq(`.pg-nav [data-s="${setSec}"]`).focus(); }; });
+  if (SET_LOOK.includes(setSec)) {
+    const L = lookCatHTML(setSec);
+    pgBody.innerHTML = `<div class="pg-side set-page set-look${L.side ? '' : ' wide'}">${nav}<div class="sh-main">${L.main}</div>${L.side ? `<aside class="pg-card sh-side">${L.side}</aside>` : ''}</div>`;
+    wireNav();
+    wireLookCat(setSec, renderSettingsPage, c => { setSec = c; renderSettingsPage(); });
+    return;
+  }
   let body = '';
   if (setSec === 'profile') {
     const fixed = acct.user && acct.kind === 'name' && acctName();
@@ -16451,8 +16508,7 @@ function renderSettingsPage() {
       <div class="ic-pick">${ICONS.map(i => { const own = ownedIcons.has(i.id);
         return `<button type="button" class="ic-b" data-id="${i.id}" aria-pressed="${i.id === myIcon}" ${own ? '' : 'aria-disabled="true"'} title="${esc(i.name)}${own ? '' : ' · ' + esc(i.ok ? i.need : 'Get it free in the Shop')}">${iconHTML(i.id, 'xl' + (own ? '' : ' lock'))}<span>${i.name}</span></button>`; }).join('')}</div>
       <p class="set-note" id="sIcMsg">Locked icons come from the Shop or from achievements.</p>
-      <div class="btnrow"><button class="btn sm ghostb" id="sIcShop" type="button">🛍 Get more icons</button></div>
-      <h3>Your look</h3>${lookRow()}`;
+      <div class="btnrow"><button class="btn sm ghostb" id="sIcShop" type="button">🛍 Get more icons</button></div>`;
   } else if (setSec === 'sound') {
     body = `<label class="set-row"><span>Music volume</span><input type="range" id="sMusic" min="0" max="100" step="5" value="${settings.music}"><b id="sMusicV">${settings.music}%</b></label>
       <label class="set-row"><span>Sound effects</span><input type="range" id="sSfx" min="0" max="100" step="5" value="${settings.sfx}"><b id="sSfxV">${settings.sfx}%</b></label>
@@ -16478,9 +16534,9 @@ function renderSettingsPage() {
       <div id="sSoftWrap"${settings.softHold ? '' : ' style="display:none"'}><label class="set-row"><span>Drop speed</span><input type="range" id="sSoft" min="${SOFT_MIN}" max="${SOFT_MAX}" step="10" value="${settings.soft}"><b id="sSoftV">${settings.soft}ms</b></label>
       <p class="set-note">The time between each row while you hold soft drop. Drag left to drop faster, right to drop slower. A quick tap always moves just one row.</p></div>`;
   }
-  pgBody.innerHTML = `<div class="pg-side set-page"><nav class="pg-nav" aria-label="Settings sections">${SET_SECS.map(([id, n]) => `<button type="button" data-s="${id}" aria-current="${id === setSec ? 'true' : 'false'}"><span>${n}</span></button>`).join('')}</nav>
+  pgBody.innerHTML = `<div class="pg-side set-page">${nav}
     <section class="pg-card set-sec"><h3>${SET_SECS.find(s => s[0] === setSec)[1]}</h3>${body}</section></div>`;
-  pqa('.pg-nav button').forEach(b => { b.onclick = () => { setSec = b.dataset.s; renderSettingsPage(); pq(`.pg-nav [data-s="${setSec}"]`).focus(); }; });
+  wireNav();
   if (setSec === 'profile') {
     const save = async () => {
       const v = pq('#sNick').value;
@@ -16503,7 +16559,6 @@ function renderSettingsPage() {
       setMyIcon(i.id); renderSettingsPage(); pq(`.ic-b[data-id="${i.id}"]`).focus();
     }; });
     pq('#sIcShop').onclick = () => openPage('shop', { cat: 'icons' });
-    wireLook();
   } else if (setSec === 'sound') {
     const vol = (id, key, after) => {
       const r = pq('#' + id);
