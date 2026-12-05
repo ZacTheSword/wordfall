@@ -1254,7 +1254,6 @@ html:not(.ingame) #app{content-visibility:hidden}
 .mt.qlock{border-style:dashed}.mt.qlock:not(.on)>b{color:var(--muted)}.mt.qlock:not(.on) .mi{opacity:.55;filter:saturate(.6)}
 .mt.qlock::after{content:'🔒';position:absolute;top:-8px;right:6px;font-size:10px;line-height:1;padding:2px 4px;border-radius:4px;background:#2a2650}
 .m-quest{--mc:#ff9f43}
-@keyframes qpulse{to{box-shadow:inset 0 -3px 0 #0004,0 0 0 2px #ffd34d,0 0 16px #ffd34d}}
 .gem-bal{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid color-mix(in srgb,#7fdcff 60%,var(--line2));background:color-mix(in srgb,#7fdcff 14%,var(--well));font:700 14px var(--f-ui);white-space:nowrap}
 .gem-bal b{font:800 16px var(--f-ui);color:#bfeaff}
 .q-page{display:grid;gap:18px}
@@ -1992,6 +1991,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .h2t .ht-cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px 12px}
 .h2-btn{all:unset;cursor:pointer;font:400 19px/1.1 var(--f-display);color:var(--fg);text-transform:uppercase;letter-spacing:.02em}
 .h2-btn::after{content:'';position:absolute;inset:0;z-index:1;border-radius:14px}
+.h2-btn:focus-visible{outline:none}
 .h2-btn:focus-visible::after{outline:2px solid var(--mc);outline-offset:-3px}
 .h2-btn b{font:inherit}
 .h2-go{font:800 22px/1 var(--f-ui);color:var(--mc)}
@@ -2003,7 +2003,6 @@ html:not(.ingame) #app{content-visibility:hidden}
 .h2-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:8px;border:1px solid var(--line2);background:#0d0b1fcc;color:var(--fg);font:700 12px var(--f-ui)}
 button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{border-color:var(--mc);outline:none}
 .m-modes{--mc:var(--full)}
-.h2t.new .h2-go{animation:qpulse 1.4s ease-in-out infinite alternate}
 .m-quest{--mc:var(--bank)}
 /* Mastery card: the one thing to do next, as a big stone from the Mastery page, with its mode, its name, where
    it stands and a row of eight crowns lit for the modes you've mastered. The card is tinted with that mode's
@@ -2539,7 +2538,7 @@ button.ms-tl:hover{transform:translateY(-2px)}
   .lbr-row.pay .lbr-you{position:absolute;top:-7px;left:50%;transform:translateX(-50%);background:var(--panel);padding:1px 5px;font-size:8px}
   .pk-mode .pc-mode{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.h2t{transition:none}.h2t.new .h2-go{animation:none}}
+@media (prefers-reduced-motion:reduce){.h2t{transition:none}}
 .calm .h2t{transition:none}
 /* ---------- The newer modes: Amnesia (lilac), Bounty (gold), Puzzle Box (teal), Chaos Carnage (pink) ---------- */
 .mode-panel{--mpc:var(--fg);align-self:stretch;width:0;min-width:100%;position:relative;display:flex;align-items:center;gap:8px;height:34px;box-sizing:border-box;padding:0 10px;background:var(--panel);border:2px solid color-mix(in srgb,var(--mpc) 35%,var(--line));border-radius:12px;overflow:hidden;white-space:nowrap;font:600 11.5px var(--f-ui);color:var(--muted)}
@@ -11050,7 +11049,7 @@ function renderQuestsPage() {
 // Home tile and top bar: the one thing to do next in Mastery, and the modes mastered.
 function renderQuestTile() {
   const S = prog(), m = MS_TREES.filter(msMastered).length, steps = MS_TREES.reduce((a, t) => a + t.nodes.filter(n => msS().c[n.id]).length, 0), all = MS_TREES.length * MS_STEPS;
-  const rd = msReady(), tk = msCanUnlock() ? msTokens() : 0, tiers = msReadyTiers().length, x = msNextUp('modes'), f = steps / all, gold = '#f1cf74';
+  const tk = msCanUnlock() ? msTokens() : 0, tiers = msReadyTiers().length, x = msNextUp('modes'), f = steps / all, gold = '#f1cf74';
   // In order: a step ready to claim, a token to spend, a quest track tier to claim, the open step you're closest
   // to, then a crown once every mode is mastered.
   const kick = (em, a, b) => `<span class="hm-k">${em}<span>${a}${b ? `<em> · ${b}</em>` : ''}</span></span>`;
@@ -11065,7 +11064,6 @@ function renderQuestTile() {
   q.style.setProperty('--nc', c.col);
   q.innerHTML = `<div class="hm-in">` + c.k + `<span class="hm-big">${c.t}</span><b class="hm-n">${c.name}</b><span class="hm-badge${dim ? ' hm-dim' : ''}">${badge}</span>`
     + `<span class="hm-cr" title="${m} of ${MS_TREES.length} modes mastered">${MS_TREES.map(t => `<i${msMastered(t) ? ' class="on"' : ''} aria-hidden="true">${msSvg('crown')}</i>`).join('')}<small>${m}/${MS_TREES.length} mastered</small></span></div>`;
-  $('#tQuestsTile').classList.toggle('new', rd.length > 0 || tk > 0 || tiers > 0);
   const L = LEVELS.find(l => l[0] === S.level);
   setText($('#hbLv'), L ? L[2] : 'Player');
   $('#hbBar').style.width = (f * 100).toFixed(1) + '%';
