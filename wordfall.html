@@ -4627,7 +4627,7 @@ const paceOf = p => PACES[p] ? p : 'normal';
 const blocksToTop = p => paceStepAt(paceOf(p), TOP_RUNG - PACES[paceOf(p)].start);
 const INCOMING_MS = 3000;         // attacks wait this long in the meter before they land
 const FINALE_MS = 60000;          // the last minute before overtime speeds everyone up             // you can hold one Clear at a time            // how long a speed-up attack lasts
-const ATTACKS = ['stretch', 'stones', 'speed'];  // in a battle every power letter you score also fires one of these, in turn
+const ATTACKS = ['stretch', 'stones', 'speed'];  // in a battle every power letter you score, and every clear of 2 or more words, fires these in turn
 // Battles: long words hit harder. 5 letters score x1.5 and send a stone, 6 or more (down) score x2 and send two.
 const longX = len => len >= 6 ? 2 : len === 5 ? 1.5 : 1;
 const longStones = len => len >= 6 ? 2 : len === 5 ? 1 : 0;
@@ -5393,6 +5393,12 @@ class Board {
       }
     }
   }
+  // Battles: clearing several words at once fires the next attacks in turn. 2 words fire 1 attack, 3 or 4 fire 2, 5 or
+  // more fire 3. A word down counts itself and every gold word it crosses; each clear in a chain counts on its own.
+  multiAttack(n, pts, x, y) {
+    if (!this.attacks) return;
+    for (let i = 0, k = n >= 5 ? 3 : n >= 3 ? 2 : n >= 2 ? 1 : 0; i < k; i++) { this.h('attack', ATTACKS[this.attackIdx % ATTACKS.length], pts || 0, x, y); this.attackIdx++; }
+  }
   flash(cells, cls, done) {
     this.fx = { keys: new Set(cells.map(([x, y]) => x + ',' + y)), cls };
     setTimeout(() => {
@@ -5433,6 +5439,7 @@ class Board {
       this.score += got * full.length; this.words += full.length;
       full.forEach(h => { this.noteWord(h.word); this.addLog('f', h.word, got, chainMult > 1 ? chainMult : 0); this.h('toast', `FULL ROW  ${h.rev ? '↩ ' : ''}${h.word.toUpperCase()}  +${got}${bx.tag}${mx}`, 'f'); this.checkWotd(h.word); });
       this.grant(cells, each);
+      this.multiAttack(full.length, each, cells[0][0], cells[0][1]);
       this.block(stonesFor(each) * full.length);
       this.h('bigplay', Math.min(4, 1 + full.length + (chainMult > 1 ? 1 : 0)));
       this.banked = this.banked.filter(b => !full.some(f => f.key === b.key));
@@ -5497,6 +5504,7 @@ class Board {
       for (let i = 0; i < v.len; i++) add([v.x, v.y0 + i]);
       v.crossed.forEach(h => h.cells.forEach(add));
       this.grant(cells, pts);
+      this.multiAttack(stack + 1, pts, v.x, v.y0);
       this.block(stonesFor(pts));
       if (this.attacks && longStones(v.len)) this.h('longword', longStones(v.len));
       if (stack >= 3) this.h('bigplay', Math.min(4, stack - 1 + (chainMult > 1 ? 1 : 0)));
@@ -7373,7 +7381,7 @@ const TUTS = {
       { t: 'Take the lead', b: 'Drop <b>CA</b> and <b>TS</b> along the bottom to bank <b>CATS</b>, or score any word.', tgt: cells(11, [0, 1, 2, 3]), done: (B, s0) => B.score > s0.score || B.banked.length > s0.banked },
       { t: 'Powers attack', b: 'In versus, every glowing power letter you score also fires an attack at your target, taking turns: <span class="orbkey o-stretch">⇲</span> a stretched piece, <span class="orbkey o-stones">▦</span> stones, <span class="orbkey o-speed">⚡</span> fast drops.', done: (B, s0) => (game.tut.sent || 0) > s0.sent },
       { t: 'Incoming!', b: 'Your rival just sent you <b>stones</b>. They wait in the red meter beside your board for 3 seconds: score any word to block them.', enter: () => { const b = game.bots[0]; if (b) deliver({ kind: 'me' }, 'stones', 2, { id: b.id, name: b.name, kind: 'bot' }); }, done: (B, s0, ms) => ms > 4000 && !B.incoming.length },
-      { t: 'Big plays fight back', b: 'Long words hit hardest: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two. A full row, or a word down through 3 or more gold words, sends stones too. A row of stone rises under everyone at 4:00, and two more at 7:00.' },
+      { t: 'Big plays fight back', b: 'Long words hit hardest: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two. A full row, or a word down through 3 or more gold words, sends stones too. Clearing several words at once fires attacks: 2 words fire 1, 3 or 4 fire 2, 5 or more fire 3, and each clear in a chain counts again. A row of stone rises under everyone at 4:00, and two more at 7:00.' },
       { t: 'Finish the duel', b: 'Play out the match or leave whenever you like. Nothing in a tutorial counts toward your stats.', end: true },
     ],
   },
@@ -9149,7 +9157,7 @@ const HOWTO_HTML = `
       <li><b>Pick a speed on the play card with − and +.</b> All three climb to the same top speed. <b>Slow</b> starts at half speed and eases in, <b>Normal</b> is the classic game, and <b>Fast</b> starts at double speed. Points get a bonus for the speed you pick: Slow ×0.8, Normal ×1, Fast ×1.25.</li>
       <li><b>Every 10 blocks you place, the game gets 1.25× faster</b> (Slow’s first three speed-ups take 20), up to about ×9.3. Once you’re past Normal’s starting speed, <b>word points go up</b> with each speed-up, up to 3 times as much at the top. The Speed and Points chips under your score show where you are.</li>
       <li><b>Incoming attacks queue in the meter</b> beside your board: the first lands after 3 seconds, the rest one by one after it. Score any word to block them: bigger words block more.</li>
-      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target. In battles, <b>long words hit hardest</b>: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two.</li>
+      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target. In versus, <b>clearing several words at once</b> also fires attacks in turn: 2 words fire 1 attack, 3 or 4 fire 2, and 5 or more fire 3 (a word down counts itself and every gold word it crosses). Each clear in a chain counts again, so a chain that clears 3 words twice fires 4. In battles, <b>long words hit hardest</b>: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two.</li>
       <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Battles run 5 minutes on a countdown, and the speed climbs every 30 seconds for everyone, up to ×9.8. For the first minute attacks land at half strength and give you 8 seconds to block them; from 1:00 (mid game) they’re full strength with 5 seconds, and stretched pieces carry a power letter. From 3:00 (end game) layers of bedrock form under everyone (no word breaks it, Clear can’t lift it): at 3:00, 3:40 and 4:20, and a fourth as <b>overtime</b> starts at 5:00, when the speed jumps to ×12 until the match is decided. There are no hazards of their own: every attack comes from another player. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
       <li><b>⭐ Word of the day:</b> every game shows a six-letter bonus word above the board (Today's drop shares one word for everyone; practice and battles roll a random one). Spell it across (it fills the whole row, so it clears too) or down and your <b>final score doubles</b>.</li>
       <li><b>History</b> on the menu keeps your last 50 games with their stats (Runs) and every word you've ever scored (Wordstistics).</li>
