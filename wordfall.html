@@ -1831,6 +1831,88 @@ html:not(.ingame) #app{content-visibility:hidden}
 .on-ranked h3{font:400 20px/1 var(--f-display);text-transform:uppercase}
 .on-ranked p{color:var(--muted);font-size:13.5px;margin-top:4px}
 .on-soon{flex:none;padding:6px 11px;border-radius:999px;background:var(--accent);color:var(--ink);font:800 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+/* Ranked: tier badges (a hexagon per tier; Master wears a crown), the play card's art, boards, profile and results. */
+.rkb{display:inline-grid;place-items:center;width:var(--s,40px);height:calc(var(--s,40px) * 1.15);font:400 calc(var(--s,40px) * .38)/1 var(--f-display);font-style:normal;color:#1b1930;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex:none;position:relative;vertical-align:middle}
+.rkb::after{content:"";position:absolute;inset:calc(var(--s,40px) * .07);clip-path:inherit;background:linear-gradient(#ffffff38,transparent 55%);pointer-events:none}
+.rkb.bz{background:linear-gradient(#e7a36c,#9c5a2c)}.rkb.sv{background:linear-gradient(#ffffff,#a9b3c9)}.rkb.gd{background:linear-gradient(#fff0b0,#e0b440)}
+.rkb.pt{background:linear-gradient(#d6fff6,#4fbfa9)}.rkb.dm{background:linear-gradient(#dfe9ff,#6f8dff)}.rkb.ms{background:linear-gradient(#ffd6f5,#b46cff)}
+.rkb svg{width:50%;height:50%;fill:#1b1930}
+.rkb.dim{opacity:.55;filter:saturate(.6)}
+.rkb.rk-slot{background:#2a2650;color:#cfc8ff;font-size:calc(var(--s,40px) * .34)}
+.rkb.rk-slot svg{fill:none;stroke:#1b1930;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.rkb.rk-slot.w{background:linear-gradient(#d6ffd9,#57c26a)}.rkb.rk-slot.l{background:linear-gradient(#ffd0d0,#d06a6a)}.rkb.rk-slot.d{background:linear-gradient(#f3f0ff,#a9a2c9)}
+.rk-art{display:grid;justify-items:center;gap:14px;width:100%}
+.rk-badges{display:flex;align-items:center;justify-content:center;gap:12px}
+.rk-slots{gap:8px}
+.rk-sp{width:54px}
+.rk-vs{font:400 20px var(--f-display);color:var(--muted);text-transform:uppercase}
+.rk-prog{display:grid;gap:6px;width:min(250px,90%);justify-items:center}
+.rk-prog-l{width:100%;justify-items:start;margin:2px 0 4px}
+.rk-bar{width:100%;height:10px;border-radius:6px;background:#0d0b1fcc;border:1px solid var(--line);overflow:hidden}
+.rk-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#9d8bff,#d2c8ff)}
+.rk-bar.bz i{background:linear-gradient(90deg,#9c5a2c,#e7a36c)}.rk-bar.sv i{background:linear-gradient(90deg,#a9b3c9,#fff)}.rk-bar.gd i{background:linear-gradient(90deg,#e0b440,#fff0b0)}
+.rk-bar.pt i{background:linear-gradient(90deg,#4fbfa9,#d6fff6)}.rk-bar.dm i{background:linear-gradient(90deg,#6f8dff,#dfe9ff)}.rk-bar.ms i{background:linear-gradient(90deg,#b46cff,#ffd6f5)}
+.rk-k{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rk-k b{color:var(--fg)}
+.rk-ring{position:relative;display:grid;place-items:center}
+.rk-ring::before{content:"";position:absolute;inset:-14px;border-radius:50%;border:2px dashed color-mix(in srgb,#9d8bff 70%,transparent);animation:rkspin 6s linear infinite}
+@keyframes rkspin{to{transform:rotate(360deg)}}
+.rkb.rk-pulse{animation:rkpulse 1.4s ease-in-out infinite}
+@keyframes rkpulse{50%{opacity:.55}}
+.calm .rk-ring::before,.calm .rkb.rk-pulse{animation:none}
+@media (prefers-reduced-motion:reduce){.rk-ring::before,.rkb.rk-pulse{animation:none}}
+#tPlay.rk-cancel{filter:saturate(.25) brightness(.85)}
+.rk-row-sc .rkb{--s:18px;font-size:8px}
+.rk-th,.rk-tr{display:grid;grid-template-columns:28px 26px minmax(0,1fr) 150px 70px 64px 52px;gap:10px;align-items:center;padding:7px 10px;border-radius:9px}
+.rk-th{list-style:none;font:700 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:4px}
+.rk-th span:nth-child(n+5){text-align:right}
+.rk-tr{background:#0d0b1fa6}.rk-tr .pi{--ps:26px}
+.rk-tr.me{box-shadow:inset 0 0 0 1.5px var(--o-clear)}
+.rk-tr.rk-top .tb-rk{background:linear-gradient(#fff0b0,#e0b440);color:#1b1930;border-radius:6px;text-align:center}
+.rk-tr .tb-sc{text-align:right}.rk-wl{color:var(--muted)}
+.rk-tier{display:flex;align-items:center;gap:8px;font:700 13px var(--f-ui);min-width:0;white-space:nowrap}
+.rk-gap{list-style:none;text-align:center;color:var(--muted);font:600 12px/1 var(--f-mono);padding:6px 0 2px}
+.rk-me-top{display:flex;align-items:center;gap:14px;margin:4px 0 2px}.rk-me-top>div{display:grid;gap:5px}.rk-me-top b{font:400 26px/1 var(--f-display);text-transform:uppercase}
+@media (max-width:620px){.rk-th,.rk-tr{grid-template-columns:24px 22px minmax(0,1fr) 30px 56px 52px;gap:7px}.rk-th span:nth-child(7),.rk-tr>:nth-child(7){display:none}.rk-tier span{display:none}}
+.pp-page .pg-card.rk-pf{text-align:left;display:grid;grid-template-columns:auto minmax(0,1.1fr) minmax(0,1.6fr) auto;gap:22px;align-items:center}
+.rk-pf h4{margin:2px 0 6px;font:400 26px/1 var(--f-display);text-transform:uppercase}
+.rk-pf .lbm-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+.rk-past{display:grid;gap:8px}.rk-past-row{display:flex;gap:10px;align-items:flex-end}
+.rk-pst{display:grid;justify-items:center;gap:3px}.rk-pst small{font:700 10px var(--f-mono);color:var(--muted)}
+@media (max-width:760px){.pp-page .pg-card.rk-pf{grid-template-columns:auto minmax(0,1fr);gap:14px}.rk-pf .lbm-stats,.rk-past{grid-column:1/-1}}
+.on-ranked{border-style:solid}.on-ranked .btn{flex:none;margin-left:auto}
+.es-main.rk{gap:0}
+.rke{display:grid;gap:14px;width:min(1160px,100%);margin:0 auto;padding-bottom:20px}
+.rke-hero{display:grid;justify-items:center;gap:2px;margin-top:-6px;text-align:center}
+.rke-hero h2{margin:0;font:400 clamp(48px,7vw,86px)/1 var(--f-display);letter-spacing:.03em;text-transform:uppercase}
+.rke-hero.win h2{color:var(--bank);text-shadow:0 4px 0 #0006,0 0 30px color-mix(in srgb,var(--bank) 45%,transparent)}
+.rke-hero.loss h2{color:#e57c7c;text-shadow:0 4px 0 #0006}
+.rke-hero.draw h2{color:#cfc8ff;text-shadow:0 4px 0 #0006}
+.rke-hero p{margin:0;color:var(--muted);font-size:14px}
+.rke-vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center}
+.rke-p{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-radius:14px;background:#0d0b1fb3;border:1px solid var(--line)}
+.rke-p.r{direction:rtl}.rke-p.r>*{direction:ltr}
+.rke-p.won{border-color:var(--bank);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bank) 50%,transparent)}
+.rke-who{display:grid;gap:4px;min-width:0}.rke-who b{font:800 16px var(--f-ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rke-who span{display:flex;align-items:center;gap:6px;font:700 12.5px var(--f-ui);color:var(--muted);white-space:nowrap}.rke-p.r .rke-who{text-align:right}.rke-p.r .rke-who span{justify-content:flex-end}
+.rke-sc{font:400 34px/1 var(--f-display);font-variant-numeric:tabular-nums}.rke-p.won .rke-sc{color:var(--bank)}
+.rke-x{font:400 20px var(--f-display);color:var(--muted);text-transform:uppercase}
+.rke-rank{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:20px;align-items:center;padding:14px 20px;border-radius:14px;background:#0d0b1fb3;border:1px solid color-mix(in srgb,#9d8bff 55%,var(--line))}
+.rke-rank h4{margin:0 0 6px;font:400 22px/1 var(--f-display);text-transform:uppercase}
+.rke-rank .rk-bar{margin:0 0 6px;max-width:420px}
+.rke-cap{display:block;margin-top:5px;color:var(--muted);font-size:12px}
+.rke-d{font:400 40px/1 var(--f-display);min-width:2.2ch;text-align:center}.rke-d.up{color:#7be38a}.rke-d.dn{color:#e57c7c}
+.rke-pl{display:grid;gap:3px;text-align:right;padding-left:20px;border-left:1px solid var(--line)}.rke-pl b{font:400 30px/1 var(--f-display)}.rke-pl small{color:var(--muted);font-size:12.5px}
+.rke-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+.rke-grid>.pg-card{margin:0;min-width:0}
+.rke-cmp{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rke-cmp th{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:9px 6px;white-space:nowrap}
+.rke-cmp td{font:700 15px var(--f-ui);padding:9px 6px;width:38%}.rke-cmp td:first-child{text-align:left}.rke-cmp td:last-child{text-align:right}
+.rke-cmp tr+tr{border-top:1px solid var(--line)}.rke-cmp td.up{color:var(--bank)}
+.rke-cmp thead td{font:800 13px var(--f-ui);color:var(--muted)}
+.rke-cmp small{display:block;font:600 11.5px var(--f-ui);color:var(--muted)}
+@media (max-width:820px){.rke-grid{grid-template-columns:minmax(0,1fr)}.rke-rank{grid-template-columns:auto minmax(0,1fr) auto;gap:14px}.rke-pl{grid-column:1/-1;text-align:left;border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
+@media (max-width:560px){.rke-vs{grid-template-columns:minmax(0,1fr)}.rke-x{text-align:center}.rke-p.r{direction:ltr}.rke-p.r .rke-who{text-align:left}.rke-p.r .rke-who span{justify-content:flex-start}.rke-sc{font-size:26px}.rke-rank>.rkb{--s:44px!important}.rke-d{font-size:30px}}
 .on-side{position:sticky;top:0}
 .on-inv{--mc:var(--accent);display:grid;gap:6px;margin:6px 0 12px}
 .on-inv:empty{display:none}
@@ -4150,10 +4232,11 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
     </div>
     <div class="pc-pane pd off" data-p="ranked">
       <div class="pd-info">
-        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="ranked"></span><div><span class="tc-k">Ranked · coming soon</span><b class="pm-name">Ranked</b></div></div>
-        <p class="pm-desc">Rated matches against other players and ranked bots. Climb the tiers each season, with your username and icon on your rank card.</p>
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="ranked"></span><div><span class="tc-k" id="rkK">Ranked</span><b class="pm-name" id="rkName">Ranked</b></div></div>
+        <p class="pm-desc" id="rkDesc">One-on-one duels against players near your rating. Climb the tiers each season.</p>
+        <div class="pd-stats" id="rkStats"><div><span class="tc-k">Rating</span><b>–</b></div><div><span class="tc-k">Season</span><b>–</b></div><div><span class="tc-k">Rank</span><b>–</b></div></div>
       </div>
-      <div class="pd-art" aria-hidden="true"><span class="pk-tiers rk-tiers"><i class="t1"></i><i class="t3">II</i><i class="t2"></i></span></div>
+      <div class="pd-art" id="rkArt" aria-hidden="true"></div>
     </div>
     <div class="pc-pane pd off" data-p="tut">
       <div class="pd-info">
@@ -4206,7 +4289,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
     <div class="lbr-views">
       <div class="lbr-v" id="hbLbV" role="tabpanel" aria-labelledby="hbTabTop"><ol class="lbr-list" id="hbLb"></ol><p class="lbr-note" id="hbLbNote"></p></div>
       <div class="lbr-v off" id="hbAccV" role="tabpanel" aria-labelledby="hbTabAcc"><ol class="lbr-list" id="hbAcc"></ol><p class="lbr-note" id="hbAccNote"></p></div>
-      <div class="lbr-v off" id="hbRkV" role="tabpanel" aria-labelledby="hbTabRk"><div class="lbr-soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg><b>Ranked is coming</b><span>Rated matches against players at your level. Until then, Today’s drop is the fair fight.</span></div></div>
+      <div class="lbr-v off" id="hbRkV" role="tabpanel" aria-labelledby="hbTabRk"><div class="lbr-soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg><b>Ranked</b><span>Loading this season’s board…</span></div></div>
     </div>
     <div class="lbr-tabs" role="tablist" aria-label="Today's leaderboard">
       <button type="button" role="tab" id="hbTabTop" data-v="today" aria-selected="true" aria-controls="hbLbV">Daily</button>
@@ -4236,7 +4319,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
         <button class="pk-card m-practice" data-m="practice" type="button" style="--i:1"><span class="pk-name">Practice</span><span class="pk-art"><span class="ha-board" aria-hidden="true"><i class="e"></i><i class="e"></i><i class="f">t</i><i class="f">h</i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i>o</i><i class="e"></i><i class="e"></i><i>r</i><i class="e"></i><i class="b">c</i><i class="b">a</i><i class="b">t</i><i class="b">e</i><i class="b">n</i><i class="b">d</i></span></span><span class="pk-desc">Random pieces and no clock. Learn the board and try ideas at your own pace.</span><span class="pk-foot">Classic or Rot &amp; Thaw</span></button>
         <button class="pk-card m-bot" data-m="bot" type="button" style="--i:2"><span class="pk-name">Vs bots</span><span class="pk-art"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">W</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">O</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">R</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">D</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">S</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">E</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">A</text></g><g class="av-fall"><g class="av-t"><rect x="34" y="52" width="17" height="17" rx="4"/><text x="42.5" y="64.6">G</text></g><g class="av-t"><rect x="53" y="52" width="17" height="17" rx="4"/><text x="61.5" y="64.6">O</text></g></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">B</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">E</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">E</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="101" width="17" height="17" rx="4"/><text x="162.5" y="113.6">0</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">1</text></g><g class="av-b"><rect x="192" y="101" width="17" height="17" rx="4"/><text x="200.5" y="113.6">0</text></g><g class="av-b"><rect x="192" y="82" width="17" height="17" rx="4"/><text x="200.5" y="94.6">1</text></g><rect class="av-tag" x="28" y="14" width="44" height="18" rx="9"/><text class="av-tagt" x="50" y="27">YOU</text><line class="av-ant" x1="170" y1="4" x2="170" y2="12"/><circle class="av-antd" cx="170" cy="4" r="3"/><rect class="av-head" x="148" y="12" width="44" height="28" rx="8"/><rect class="av-eye" x="156" y="20" width="10" height="8" rx="2.5"/><rect class="av-eye" x="174" y="20" width="10" height="8" rx="2.5"/><rect class="av-mouth" x="162" y="32" width="16" height="3" rx="1.5"/><path class="av-spark" d="M96 62l-8-6M124 62l8-6M96 108l-8 6M124 108l8 6"/><circle class="av-vs" cx="110" cy="85" r="18"/><text class="av-vst" x="110" y="91">VS</text></svg></span><span class="pk-desc">Duel one bot or battle seven. Highest score wins, and topping out ends your run.</span><span class="pk-foot">Easy · normal · hard</span></button>
         <button class="pk-card m-online" data-m="online" type="button" style="--i:3"><span class="pk-name">Online</span><span class="pk-art"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">L</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">I</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">V</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">E</text></g><g class="av-t"><rect x="15" y="101" width="17" height="17" rx="4"/><text x="23.5" y="113.6">R</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">A</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">C</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">E</text></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">L</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">A</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">Y</text></g><g class="av-b"><rect x="135" y="101" width="17" height="17" rx="4"/><text x="143.5" y="113.6">O</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">N</text></g><g class="av-b"><rect x="173" y="82" width="17" height="17" rx="4"/><text x="181.5" y="94.6">E</text></g><rect class="av-p1" x="35" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="50" cy="14" r="5"/><path class="av-pp" d="M41 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><rect class="av-p2" x="155" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="170" cy="14" r="5"/><path class="av-pp" d="M161 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><path class="av-link" d="M66 17C82 17 88 44 110 44S138 17 154 17"/><circle class="av-globe" cx="110" cy="85" r="18"/><path class="av-mer" d="M92 85h36M110 67c-9 9-9 27 0 36M110 67c9 9 9 27 0 36M95 76h30M95 94h30"/><circle class="av-ping" cx="110" cy="85" r="18"/></svg></span><span class="pk-desc">Race friends who have this page open, with a room code you share.</span><span class="pk-foot">Live · casual</span></button>
-        <button class="pk-card m-ranked" data-m="ranked" type="button" aria-disabled="true" style="--i:4"><span class="pk-soon">Coming soon</span><span class="pk-name">Ranked</span><span class="pk-art"><span class="pk-tiers"><i class="t1"></i><i class="t3">II</i><i class="t2"></i></span></span><span class="pk-desc">Climb tiers each season in rated matches against players and ranked bots.</span><span class="pk-foot">Season 1</span></button>
+        <button class="pk-card m-ranked" data-m="ranked" type="button" style="--i:4"><span class="pk-name">Ranked</span><span class="pk-art"><span class="pk-tiers"><i class="t1"></i><i class="t3">II</i><i class="t2"></i></span></span><span class="pk-desc">Climb tiers each season in rated matches against players and ranked bots.</span><span class="pk-foot">Season 1</span></button>
       </div>
       <p class="ov-msg" id="pkMsg" aria-live="polite"></p>
       <section class="pk-mode" aria-labelledby="pkModeH">
@@ -6759,11 +6842,13 @@ function markGuide(k) {
 }
 const runLabel = (mode, count) => mode === 'daily' ? "Today's drop" : mode === 'practice' ? 'Practice' : mode === 'online' ? 'Online match' : count > 1 ? `Battle of ${count + 1}` : 'Duel';
 function startSolo(mode, boot = false, opt = {}) {
+  if (!boot && rkBusy()) { rkNope(); return; }
   if (boot) { startSoloNow(mode, true); return; }
   if (opt.ch) { playTransition('Beat ' + opt.ch.n, () => startSoloNow(mode, false, opt), { variant: opt.ch.v }); return; }
   playTransition(randomPick && mode === 'practice' ? 'Random' : runLabel(mode), () => startSoloNow(mode, false, opt), { variant: mode === 'daily' ? dailyVariant(todayStr()) : variant });
 }
 function startBot(level, count = botCount) {
+  if (rkBusy()) { rkNope(); return; }
   const go = () => playTransition((randomPick ? 'Random · ' : '') + runLabel('bot', clampBots(count)), () => startBotNow(level, count), { variant, vs: true });
   if (MODE_GUIDES[variant] && !guideSeen(variant)) { markGuide(variant); showModeGuide(variant, () => { closeModal(); go(); }); return; }
   go();
@@ -6841,7 +6926,7 @@ function botHooks(b) {
       if (k === 'stones') n += koBoost(b.id);
       deliver(t, k, n, { id: b.id, name: b.name, kind: 'bot' });
       b.board.lastEvent = `${ORB[k].icon} → ${t.kind === 'me' ? 'you' : t.name}`;
-    }, BOT_LEVELS[b.level].attackDelay);
+    }, (b.lv || BOT_LEVELS[b.level]).attackDelay);
   };
   return {
     over: () => onBotOut(b),
@@ -7011,7 +7096,7 @@ function botPlan(B, piece, lvl, quick) {
   return top.concat(list.slice(top.length));
 }
 function botStep(b, dt) {
-  const B = b.board, ctl = b.ctl, lvl = BOT_LEVELS[b.level];
+  const B = b.board, ctl = b.ctl, lvl = b.lv || BOT_LEVELS[b.level];
   if (!B || B.phase !== 'play' || !B.cur) { ctl.plan = null; return; }
   if (ctl.piece !== B.cur) {
     ctl.piece = B.cur;
@@ -7217,6 +7302,7 @@ function finishBattle(reason, heard) {
   if (real) recordRun(me, { place, players: ranked.length, tl: tlPack(ranked), kos: (game.vs && game.vs.ko && game.vs.ko.me) || 0, ...(isHost() ? { host: true } : {}) });
   updatePanels();
   const unl = [...unlocked, ...checkIconUnlocks()];
+  if (game.rk && real) { rkEnd(ranked, place, reason, unl); return; }
   endSequence(() => showBattleEnd(ranked, place, reason, unl));
 }
 
@@ -8005,10 +8091,10 @@ function setLayout() {
   wellBox.classList.remove('pz-late', 'bz-frozen', 'bz-late', 'dig-warn', 'dig-shake');
   document.body.classList.toggle('has-mp', ['amnesia', 'bounty', 'puzzle', 'chaos', 'dig', 'blitz'].includes(game.variant) && !game.tut);
   $('#sTimeLbl').textContent = versus ? 'Round' : game.me && game.me.variant === 'blitz' ? 'Clock' : game.me && game.me.timeLimit ? 'Left' : 'Time';
-  $('#modePill').textContent = game.mode === 'daily' ? 'Daily ' + game.day : game.mode === 'practice' ? 'Practice'
+  $('#modePill').textContent = game.rk ? (game.rk.bot ? 'Ranked · vs bot' : 'Ranked') : game.mode === 'daily' ? 'Daily ' + game.day : game.mode === 'practice' ? 'Practice'
     : game.mode === 'bot' ? `${game.royale ? 'Battle of ' + (game.bots.length + 1) : 'Vs bot'} · ${BOT_LEVELS[botLevel].label}` : 'Online · ' + net.code.toUpperCase();
   if (modeTag(game.variant)) $('#modePill').textContent += ' · ' + modeTag(game.variant);
-  $('#btnPause').hidden = game.mode === 'online';
+  $('#btnPause').hidden = game.mode === 'online' || !!game.rk;
   $('#app').classList.toggle('online', game.mode === 'online');
   $('#scoreCard')._s = 0;
   syncKeyHints();
@@ -8841,6 +8927,7 @@ const GM_ORDER = ['daily', 'ranked', ...MODE_KEYS, 'random'];
 const QS_NAME = { daily: "Today's drop", ranked: 'Ranked', random: 'Random' };
 const QS_SHORT = { daily: 'Daily', classic: 'Classic', rot: 'Rot & Thaw', puzzle: 'Puzzle', chaos: 'Chaos', amnesia: 'Amnesia', bounty: 'Bounty', dig: 'Gold Rush', blitz: 'Blitz', ranked: 'Ranked' };
 function quickPick(k) {
+  if (rkBusy()) { rkNope(); return; }
   if (k === 'daily' || k === 'ranked') { setPlayTab(k); return; }
   if (k === 'random') {
     randomPick = true; store.set('wordfall-random', '1');
@@ -8853,7 +8940,7 @@ function quickPick(k) {
 function renderModesTile() {
   const el = $('#hbModes'); if (!el) return;
   if (!el.firstElementChild) {
-    el.innerHTML = `<div class="qs-grid" role="group" aria-label="Switch mode">${QS.map(k => `<button class="qs" type="button" data-q="${k}" aria-pressed="false" title="${esc(QS_NAME[k] || MODES[k].name)}${k === 'ranked' ? ' · coming soon' : isWip(k) ? ' · work in progress' : ''}"><i class="mi" data-i="${k}" aria-hidden="true"></i><span>${esc(QS_SHORT[k])}</span>${k === 'ranked' ? '<em class="qs-soon">Soon</em>' : isWip(k) ? '<em class="qs-soon qs-wip">WIP</em>' : ''}</button>`).join('')}</div>
+    el.innerHTML = `<div class="qs-grid" role="group" aria-label="Switch mode">${QS.map(k => `<button class="qs" type="button" data-q="${k}" aria-pressed="false" title="${esc(QS_NAME[k] || MODES[k].name)}${isWip(k) ? ' · work in progress' : ''}"><i class="mi" data-i="${k}" aria-hidden="true"></i><span>${esc(QS_SHORT[k])}</span>${isWip(k) ? '<em class="qs-soon qs-wip">WIP</em>' : ''}</button>`).join('')}</div>
       ${seedField('hbSeed')}
       <div class="seg qs-way" role="group" aria-label="Play solo or multiplayer"><button type="button" data-w="solo" aria-pressed="false">Solo</button><button type="button" data-w="vs" aria-pressed="false">Multiplayer</button></div>`;
     el.querySelectorAll('.qs').forEach(b => { b.onclick = () => b.dataset.q === 'daily' ? roomGuard(() => quickPick('daily')) : quickPick(b.dataset.q); });
@@ -8865,7 +8952,7 @@ function renderModesTile() {
     bindSeed(el.querySelector('.pc-seed'));
   }
   const tc = tutCard(), cur = playTab === 'daily' || playTab === 'ranked' ? playTab : pickMode;
-  el.querySelectorAll('.qs').forEach(b => { const on = !tc && b.dataset.q === cur, lk = b.dataset.q !== 'ranked' && !has(b.dataset.q);
+  el.querySelectorAll('.qs').forEach(b => { const on = !tc && b.dataset.q === cur, lk = !has(b.dataset.q);
     b.setAttribute('aria-pressed', String(on)); b.classList.toggle('qlock', lk); });
   // Today's drop and Ranked choose their own seed.
   const fixed = playTab === 'daily' || playTab === 'ranked', f = el.querySelector('.pc-seed'), inp = f.querySelector('input');
@@ -9086,6 +9173,7 @@ const HOWTO_HTML = `
 // Play box parts stay in the layout when switched off, so the box never changes size.
 function setOff(el, off) { el.classList.toggle('off', off); el.inert = off; el.setAttribute('aria-hidden', String(off)); }
 function setPlayTab(m) {
+  if (rkBusy() && m !== 'ranked') { rkNope(); m = 'ranked'; }
   playTab = PLAY_MODES.includes(m) ? m : 'daily';
   store.set('wordfall-playtab', playTab);
   if (playTab === 'practice' || playTab === 'bot' || playTab === 'online') { playVs = playTab !== 'practice'; store.set('wordfall-vs', playVs ? '1' : '0'); }
@@ -9115,6 +9203,7 @@ let vrMsg = '';
 const vrNote = t => { vrMsg = t; const n = $('#vrMsg'); if (n) setText(n, t); };
 let onlineForce = false;   // local test hook only
 async function roomOpen(code) {
+  if (rkBusy()) { rkNope(); return false; }
   const st = onlineState(!!code);
   if (!st.ok) { vrNote(st.why); return false; }
   if (net.r) return true;
@@ -9268,6 +9357,7 @@ function roomChatDraw() {
 function roomChanged() {
   if (!titleShown()) return;
   renderVsRoom(); syncBotSel(); syncPlayLabel();
+  rkPane(); rkPlayBtn();
   renderModesPage();
 }
 function renderVsRoom() {
@@ -9359,7 +9449,7 @@ $('#tPlay').onclick = () => {
   // Still locked: show the Mastery well that opens it.
   const lk = playLock();
   if (lk) { openPage('quests', { q: LOCK_Q[lk] }); return; }
-  if (playTab === 'ranked') return;
+  if (playTab === 'ranked') { rkPlay(); return; }
   // A solo game while in a room: leave the room first (asks).
   if (netUp() && net.r && (playTab === 'practice' || playTab === 'daily')) { roomGuard(() => $('#tPlay').click()); return; }
   // In a room with friends only the host starts; anyone else's Play opens the room lobby.
@@ -10005,10 +10095,10 @@ function renderModesPage(full) {
   }
   const tb = $('#tBest') ? $('#tBest').textContent.trim() : '';
   cards.querySelectorAll('.gm-card').forEach(b => {
-    const k = b.dataset.q, on = k === cur, soon = k === 'ranked' || isSoon(k), lock = !soon && !has(k), best = bests[k], rk = k === 'random';
+    const k = b.dataset.q, on = k === cur, soon = isSoon(k), lock = !soon && !has(k), best = bests[k], rk = k === 'random';
     b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
     b.classList.toggle('qlock', lock); b.classList.toggle('soon', soon);
-    setText(b.querySelector('.gm-best'), rk ? `${gmMixN(randPool().length)} in the mix` : soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
+    setText(b.querySelector('.gm-best'), rk ? `${gmMixN(randPool().length)} in the mix` : soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'ranked' ? rkShort() : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
     const lk = b.querySelector('.gm-lock'); lk.hidden = !soon && !lock; lk.classList.toggle('q', lock);
     if (lock) b.title = lockMsg(k); else b.removeAttribute('title');
   });
@@ -10017,11 +10107,11 @@ function renderModesPage(full) {
   if (!$('#gmDesc')._mx) { const gd = $('#gmDesc'); gd._mx = true;
     gd.addEventListener('click', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (m) gmMixToggle(m); });
     gd.addEventListener('keydown', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gmMixToggle(m); } }); }
-  $('#gmDesc').innerHTML = cur === 'ranked' ? '<b>Ranked</b>Rated matches against other players and ranked bots, with tiers to climb each season. Coming soon.'
+  $('#gmDesc').innerHTML = cur === 'ranked' ? '<b>Ranked</b>One-on-one duels against players near your rating, rated on the server, with tiers to climb each season. If nobody near you turns up within 20 seconds, a ranked bot takes the match.'
     : cur === 'daily' ? `<b>Today's drop · ${esc(MODES[dv].name)}</b>The same board, pieces and bonus word for everyone today, so scores compare fairly on the leaderboard.`
     : cur === 'random' ? `<span class="gm-dtx"><b>Random</b>${RANDOM_DESC}</span><span class="gm-dmix"><span class="gm-dmh"><b>Random</b>Tap a mode to leave it out · <b class="gm-mixn">${gmMixN(randPool().length)}</b> in</span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${gmMixChips()}</span></span>`
     : `<b>${esc(MODES[cur].name)}</b>${VDESC[cur] || ''}`;
-  setText($('#gmNow'), cur === 'daily' ? "Today's drop · Solo" : cur === 'ranked' ? 'Ranked · coming soon' : `${cur === 'random' ? 'Random' : MODES[cur].name} · ${vs ? 'Multiplayer' : 'Solo'}`);
+  setText($('#gmNow'), cur === 'daily' ? "Today's drop · Solo" : cur === 'ranked' ? (RK_ST && RK_ST.me ? 'Ranked · Season ' + RK_ST.me.season.id : 'Ranked') : `${cur === 'random' ? 'Random' : MODES[cur].name} · ${vs ? 'Multiplayer' : 'Solo'}`);
   // Options: Solo / VS (Today's drop and Ranked choose for you), bots for VS, a seed for your own games.
   const opts = $('#gmOpts');
   el.style.setProperty('--mc', gmCol(cur));
@@ -10257,6 +10347,7 @@ const MODE_BOARDS = {
 };
 const modeBoard = (k, cells) => `<span class="ha-board" data-for="${k}" aria-hidden="true">${cells.trim().split(/\s+/).map(t => { const [c, l = ''] = t.split('.'); return c === 'p' ? `<i>${l}</i>` : `<i class="${c.replace(/\+/g, ' ')}">${l}</i>`; }).join('')}</span>`;
 function setVariant(v) {
+  if (rkBusy()) { rkNope(); return; }
   if (randomPick) { randomPick = false; store.set('wordfall-random', '0'); }
   pickMode = MODES[v] ? v : 'classic';
   if (!isSoon(pickMode)) { variant = pickMode; store.set('wordfall-variant', variant); }
@@ -10362,11 +10453,12 @@ function syncVariant() {
   // mode still locked behind a quest says so, and Play opens that quest instead.
   const play = $('#tPlay'), lk = tc ? '' : playLock(), mid = prog().level === 'mid';
   const rk = playTab === 'ranked' && !tc;
-  play.disabled = (soon || rk) && !tc;
+  play.disabled = soon && !tc;
   play.classList.toggle('locked', !!lk);
+  play.classList.toggle('rk-cancel', rk && !!RK_ST && !!RK_ST.q);
   const WAY = { daily: 'Play Daily', practice: 'Practice', bot: 'Play Versus', online: 'Invite / Host', ranked: 'Ranked' };
-  play.textContent = tc === 'run' ? '▶ Play first run' : tc ? (mid ? '🎓 Start refresher' : '🎓 Start tutorial') : soon || rk ? '🔒 Coming soon' : lk ? '🔒 Unlock in Quests' : WAY[playTab] || 'Play';
-  if (rk) play.title = 'Ranked is coming soon'; else if (soon && !tc) play.title = `${MODES[shown].name} is coming soon`; else if (lk) play.title = lockMsg(lk); else play.removeAttribute('title');
+  play.textContent = tc === 'run' ? '▶ Play first run' : tc ? (mid ? '🎓 Start refresher' : '🎓 Start tutorial') : rk && !lk ? rkPlayLabel() : soon ? '🔒 Coming soon' : lk ? '🔒 Unlock in Quests' : WAY[playTab] || 'Play';
+  if (rk && !lk) play.removeAttribute('title'); else if (soon && !tc) play.title = `${MODES[shown].name} is coming soon`; else if (lk) play.title = lockMsg(lk); else play.removeAttribute('title');
   setOff($('#tGuide'), soon || rk || !!tc);
   setOff($('#tPace'), rk || !!tc);
   // Puzzle Box's picker sets the box size (fixed on Today's drop); redraw it when the card's mode changes.
@@ -10383,6 +10475,7 @@ function syncVariant() {
   const dTile = (k, cls, tag) => `<span class="mt ${cls}" aria-hidden="true"><i class="mi" data-i="${k}"></i><b>${esc(MODES[k].name)}</b><span class="mt-tag">${tag}</span></span>`;
   $('#tDailyMode').innerHTML = dTile(dv, 'on', 'Today') + dTile(nv, 'next', 'Tomorrow');
   renderVsRoom(); syncBotSel(); syncPlayLabel();
+  rkPane(); rkPlayBtn();
   renderModesPage();
   $('#tDailyMode').setAttribute('aria-label', `Today's game mode: ${MODES[dv].name}. Tomorrow: ${MODES[nv].name}.`);
 }
@@ -10542,12 +10635,12 @@ const MS_MULTI = [
     MSN('on-3', 'Rival', 'Win an online match.', 'flag', [['Online wins', 1]], msCount(r => r.mode === 'online' && msWon(r)), 1, 40),
     MSN('on-4', 'Host', 'Host an online match with 3 or more players.', 'star', [['Players in your match', 3]], r => r.mode === 'online' && r.host ? [+r.players || 0] : null, 0, 60),
     MSN('on-crown', 'Online master', 'Win 10 online matches.', 'crown', [['Online wins', 10]], msCount(r => r.mode === 'online' && msWon(r)), 1, 150)] },
-  { k: 'mp-ranked', name: 'Ranked', col: '#b8a7ff', em: '<i class="mi" data-i="ranked"></i>', soon: true, blurb: 'Rated matches against other players and ranked bots. Climb the tiers each season.', nodes: [
-    MSN('rk-1', 'Placement', 'Play your placement matches.', 'play', [['Placement matches', 5]], null, 1, 0),
-    MSN('rk-2', 'Bronze', 'Reach Bronze.', 'star', [['Tier', 1]], null, 0, 0),
-    MSN('rk-3', 'Silver', 'Reach Silver.', 'star', [['Tier', 1]], null, 0, 0),
-    MSN('rk-4', 'Gold', 'Reach Gold.', 'star', [['Tier', 1]], null, 0, 0),
-    MSN('rk-crown', 'Ranked master', 'Reach the top tier in a season.', 'crown', [['Tier', 1]], null, 0, 0)] },
+  { k: 'mp-ranked', name: 'Ranked', col: '#b8a7ff', em: '<i class="mi" data-i="ranked"></i>', gate: 'du-2', blurb: 'Rated duels against players near your level. Climb the tiers each season.', nodes: [
+    MSN('rk-1', 'First ranked', 'Play a ranked match.', 'play', [['Ranked matches', 1]], r => r.ranked ? [1] : null, 1, 0),
+    { ...MSN('rk-2', 'Placed', 'Finish your placement matches to get your first tier.', 'flag', [['Placement matches', 5]], null, 0, 30), live: () => [rkLife().pl] },
+    { ...MSN('rk-3', 'Climber', 'Win 10 ranked matches.', 'star', [['Ranked wins', 10]], null, 0, 40), live: () => [rkLifeWins()] },
+    { ...MSN('rk-4', 'Gold', 'Reach Gold in a season.', 'medal', [['Reach Gold', 1]], null, 0, 60), live: () => [rkLife().pk >= 1400 ? 1 : 0] },
+    { ...MSN('rk-crown', 'Ranked master', 'Reach Diamond in a season.', 'crown', [['Reach Diamond', 1]], null, 0, 150), live: () => [rkLife().pk >= 1800 ? 1 : 0] }] },
 ].map(w => ({ ...w, tab: 'multi' }));
 // Prestige: tougher goals in a mode, opened by claiming that mode's crown. Its crown is the mode's prestige star.
 const msPrest = (p, k, mode, cs) => [
@@ -10792,7 +10885,7 @@ function msNextHtml() {
   const tab = msUI.view, x = msNextUp(tab);
   if (x.k === 'token') return `<div class="ms-nx ms-gold"><span class="ms-nx-ic">${msSvg('token')}</span><span class="ms-nx-t"><small>You have ${x.tk} mastery token${x.tk === 1 ? '' : 's'}</small><b>Spend it on any stone well. Its mode and its steps open.</b></span><button class="ms-go" type="button" data-hub="1">Unlock a new mode</button></div>`;
   if (x.k === 'pre') return `<div class="ms-nx" style="--mc:#f1cf74"><span class="ms-nx-ic">${msSvg('pstar')}</span><span class="ms-nx-t"><small>Prestige</small><b>${x.any ? 'Clear another mode’s well in Gamemodes to open its prestige well.' : 'Clear a mode’s well to the end in Gamemodes to open its prestige well.'}</b></span><button class="ms-go ms-alt" type="button" data-view="modes">Go to Gamemodes</button></div>`;
-  if (x.k === 'done') return `<div class="ms-nx ms-gold"><span class="ms-nx-ic">${msSvg('crown')}</span><span class="ms-nx-t"><small>All done</small><b>${tab === 'modes' ? 'Every mode is mastered.' : tab === 'multi' ? 'Every multiplayer well is complete. Ranked is coming soon.' : 'Every prestige well is complete.'}</b></span></div>`;
+  if (x.k === 'done') return `<div class="ms-nx ms-gold"><span class="ms-nx-ic">${msSvg('crown')}</span><span class="ms-nx-t"><small>All done</small><b>${tab === 'modes' ? 'Every mode is mastered.' : tab === 'multi' ? 'Every multiplayer well is complete.' : 'Every prestige well is complete.'}</b></span></div>`;
   const n = x.n, w = msWOf(n), tok = n.kind === 'crown' && tab === 'modes';
   if (x.k === 'ready') return `<div class="ms-nx ms-gold" style="--mc:${w.col}"><span class="ms-nx-ic">${msTileHtml(n, { mini: 1 })}</span><span class="ms-nx-t"><small>Ready to claim · ${esc(w.name)}</small><b>${esc(n.name)} <em>${tok ? 'Earns a mastery token.' : esc(n.desc)}</em></b></span><button class="ms-go" type="button" data-claim="${n.id}">${tok ? msSvg('token') : ''}Claim</button></div>`;
   const g = n.reqs[0][1], pr = n.reqs.length === 1 && g > 1 ? ` <em>${msFmt(Math.min(msVal(n, 0), g))} / ${msFmt(g)}</em>` : '';
@@ -11136,8 +11229,8 @@ const LOCKABLE = ['normal', 'fast', 'practice', 'daily', 'bot', 'online', 'rot',
 // speed and Duels and Battles; a mastery token opens each other mode, and claiming a Duel win in Mastery opens
 // Online. Experienced players start with everything. Old quest unlocks still count.
 const LV_START = { new: [], mid: ['normal', 'practice', 'daily', 'online'] };
-function has(k) { if (msPro()) return true; if (MS_MODES.includes(k)) return msOpenMode(k); if (k === 'online') return msOpenW(MS_WELL['mp-online']); return true; }
-const LOCK_Q = { ...Object.fromEntries(MS_MODES.map(k => [k, k])), online: 'mp-online' };   // what's locked -> the Mastery well that opens it
+function has(k) { if (msPro()) return true; if (MS_MODES.includes(k)) return msOpenMode(k); if (k === 'online') return msOpenW(MS_WELL['mp-online']); if (k === 'ranked') return msOpenW(MS_WELL['mp-ranked']); return true; }
+const LOCK_Q = { ...Object.fromEntries(MS_MODES.map(k => [k, k])), online: 'mp-online', ranked: 'mp-ranked' };   // what's locked -> the Mastery well that opens it
 const UNLOCK_NAME = { practice: '🎯 Practice', normal: 'Normal speed', daily: "📅 Today's drop", fast: 'Fast speed', bot: '🤖 Vs bots', online: '👥 Online', rot: '❄ Rot & Thaw', puzzle: '🧩 Puzzle Box', bounty: '🎯 Bounty', chaos: '🌀 Chaos Carnage', amnesia: '🧠 Amnesia' };
 const questById = id => QUESTS.find(q => q.id === id);
 function lockMsg(k) {
@@ -11157,7 +11250,7 @@ function paceLock(k) { return k === 'slow' || has(k) ? '' : k === 'normal' ? 'Af
 // What still locks the play card's pick: the way to play, or its game mode.
 function playLock() {
   if (!has(playTab)) return playTab;
-  if (playTab !== 'daily' && !randomPick && !isSoon(pickMode) && !has(pickMode)) return pickMode;
+  if (playTab !== 'daily' && playTab !== 'ranked' && !randomPick && !isSoon(pickMode) && !has(pickMode)) return pickMode;
   return '';
 }
 const playTabOk = () => has(playTab) ? playTab : PLAY_MODES.find(m => has(m)) || playTab;
@@ -11464,6 +11557,7 @@ function drawPace() {
   document.querySelectorAll('.gm-pc > .tc-k').forEach(el => setText(el, variant === 'puzzle' && !rnd ? 'Box size' : 'Speed'));
 }
 function setPace(k, btn) {
+  if (rkBusy()) { rkNope(); return; }
   if (!PACES[k] || paceLock(k)) return;
   pace = paceOf(k); store.set('wordfall-pace', pace);
   drawPace();
@@ -11596,6 +11690,7 @@ function acctApply() {
   // Signing out takes you out of any room you're waiting in (a match in progress can finish).
   if (!acct.user && net.r && !(game && game.mode === 'online' && !game.over)) leaveRoom().then(() => { if (curPage === 'online') renderPage(); });
   if (curPage === 'settings' || curPage === 'lb' || curPage === 'online') renderPage();
+  rkAuth();
 }
 async function acctRename(n) {
   n = String(n || '').trim();
@@ -11891,7 +11986,7 @@ function runTicket(g) {
 function subscribeBoard() {
   const t = setTimeout(() => { lb.slow = true; renderBoard(); }, 10000);
   lb.db.collection('scores').orderBy('best', 'desc').limit(500).onSnapshot(snap => {
-    lb.docs = snap.docs.filter(d => d.exists).map(d => { const x = d.data() || {}; return { id: d.id, best: cleanScore(x.best), daily: cleanScore(x.daily), day: DAY_RE.test(x.day) ? x.day : '', name: cleanNick(x.name), icon: ICON_BY[x.icon] ? x.icon : '', dtl: x.dtl ? cleanTl(x.dtl) : null, bp: PACES[x.bp] ? x.bp : '', dp: PACES[x.dp] ? x.dp : '', acc: cleanAcc(x.acc), hist: x.hist && typeof x.hist === 'object' ? x.hist : null, accd: x.accd && typeof x.accd === 'object' ? x.accd : null, modes: cleanModes(x.modes || x.mb) }; });
+    lb.docs = snap.docs.filter(d => d.exists).map(d => { const x = d.data() || {}; return { id: d.id, best: cleanScore(x.best), daily: cleanScore(x.daily), day: DAY_RE.test(x.day) ? x.day : '', name: cleanNick(x.name), icon: ICON_BY[x.icon] ? x.icon : '', dtl: x.dtl ? cleanTl(x.dtl) : null, bp: PACES[x.bp] ? x.bp : '', dp: PACES[x.dp] ? x.dp : '', acc: cleanAcc(x.acc), hist: x.hist && typeof x.hist === 'object' ? x.hist : null, accd: x.accd && typeof x.accd === 'object' ? x.accd : null, modes: cleanModes(x.modes || x.mb), rk: x.rk && typeof x.rk === 'object' ? x.rk : null }; });
     if (!snap.metadata.fromCache) { clearTimeout(t); lb.loaded = true; lb.slow = false; lb.failed = false; syncLocalBest(); }
     renderBoard();
   }, () => { clearTimeout(t); lb.failed = true; renderBoard(); });
@@ -11951,6 +12046,7 @@ function submitScore(score, isDaily, dtl, sp, g = game) {
     next.mb = mb;
     if (next.best === prevBest && next.daily === prevDaily && cur.name === next.name && cur.icon === next.icon && JSON.stringify(mb) === was) return;
     Object.assign(next, accKeep(cur, next));
+    if (cur.rk && typeof cur.rk === 'object') next.rk = cur.rk;   // your ranked rating rides in the same doc
     await ref.set(next);
   }).catch(e => { if (e && e.code === 'invalid_argument') { lb.canWrite = false; renderBoard(); } });
 }
@@ -11973,10 +12069,12 @@ async function renderBoard() {
   const list = $('#tbList'), note = $('#tbNote'), pod = $('#tbPod'), all = lb.view === 'all', today = todayStr();
   const ranked = lb.view === 'ranked', mv = /^m:/.test(lb.view) ? lb.view.slice(2) : '', mName = mv ? MODES[mv].name : '';
   if (list) {
-    setText($('#tbSub'), all ? "Accolades · earned by your place on Today's drop" : ranked ? 'Ranked · coming soon' : mv ? `${mName} · everyone's best, any way they played it` : `Today's drop · ${fmtDay()}`);
+    setText($('#tbSub'), all ? "Accolades · earned by your place on Today's drop" : ranked ? rkSub() : mv ? `${mName} · everyone's best, any way they played it` : `Today's drop · ${fmtDay()}`);
     $('#tbSeg').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === lb.view)));
     document.querySelectorAll('#tbModes .hx-m').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mv)));
   }
+  // Ranked has its own board, so it never waits on the daily scores.
+  if (ranked && list) rkBoardPage();
   const ghosts = n => Array.from({ length: n }, () => '<li class="tb-ghost"></li>').join('');
   const wait = !lb.ready ? 'Connecting…'
     : !lb.db ? 'The leaderboard lives on the shared Wordfall page. Open it on claude.ai while signed in to see everyone\'s scores.'
@@ -11984,7 +12082,7 @@ async function renderBoard() {
     : !lb.loaded && !lb.docs.length ? (lb.slow ? 'Can\'t reach the scores yet. They\'ll appear once the connection is back.' : 'Loading scores…') : '';
   if (wait) {
     setText($('#hbLbNote'), wait); $('#hbLb').innerHTML = '';
-    if (list) { list.innerHTML = lb.ready && lb.db && !lb.failed ? ghosts(5) : ''; pod.innerHTML = ''; note.textContent = wait; renderLbMe(null, -1, null, -1); }
+    if (list && !ranked) { list.innerHTML = lb.ready && lb.db && !lb.failed ? ghosts(5) : ''; pod.innerHTML = ''; note.textContent = wait; renderLbMe(null, -1, null, -1); }
     return;
   }
   const tRows = lb.docs.filter(d => d.day === today && d.daily > 0).sort((p, q) => q.daily - p.daily);
@@ -11995,7 +12093,7 @@ async function renderBoard() {
   renderHomeLb(tRows, ti);
   renderHomeAcc();
   accOnBoard();
-  if (!list) return;
+  if (!list || ranked) return;
   const mOf = d => d.modes && d.modes[mv];
   const rows = ranked ? [] : lb.docs
     .map(d => ({ id: d.id, name: d.name, icon: d.icon, score: all ? d.acc || 0 : mv ? (mOf(d) ? mOf(d).s : 0) : (d.day === today ? d.daily : 0), sp: all ? '' : mv ? (mv === 'puzzle' || !mOf(d) ? '' : mOf(d).p) : d.dp }))
@@ -12021,7 +12119,7 @@ async function renderBoard() {
     const step = document.createElement('span'); step.className = 'lb-step'; step.textContent = rk;
     col.append(who, sc); if (r.sp) col.insertAdjacentHTML('beforeend', tagOf(r.sp)); col.append(step); pod.appendChild(col);
   }
-  list.innerHTML = ranked ? `<li class="lb-soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg><b>Ranked is coming</b><span>Rated matches against players at your level, with a rating that climbs as you win. Until then, Today’s drop is the fair fight.</span></li>` : '';
+  list.innerHTML = '';
   for (const r of show) {
     if (r.rank <= 3 && !r.gap) continue;
     if (r.gap) { const g = document.createElement('li'); g.className = 'tb-gap'; g.textContent = '···'; list.appendChild(g); }
@@ -12953,7 +13051,7 @@ function recordRun(B, extra = {}) {
     len: r.len, chains: r.chains, maxChain: r.maxChain, vert: r.vert, full: r.full, iceWords: r.iceWords, fireWords: r.fireWords,
     iceThawed: r.iceThawed, iceShattered: r.iceShattered, iceMelted: r.iceMelted, rotted: r.rotted, rottedWords: r.rottedWords,
     burned: r.burned, cashed: r.cashed || 0, powers: r.powers, list: r.list.slice(0, 400), ...modeStats(B, game.variant),
-    ...(game.seed != null ? { seed: game.seed >>> 0 } : {}), ...(game.seedWords ? { sw: game.seedWords } : {}), ...(game.mode === 'daily' ? { day: game.day } : {}), ...extra,
+    ...(game.seed != null ? { seed: game.seed >>> 0 } : {}), ...(game.seedWords ? { sw: game.seedWords } : {}), ...(game.mode === 'daily' ? { day: game.day } : {}), ...(game.rk ? { ranked: true, rk: { id: game.rk.id, o: game.rk.opp.name, b: game.rk.bot ? 1 : 0 } } : {}), ...extra,
   };
   game.recorded = entry;
   store.set(RUNS_KEY, JSON.stringify([entry, ...getRuns()].slice(0, RUNS_MAX)));
@@ -12980,7 +13078,7 @@ function runGems(r) {
   if (+r.place === 1 && (+r.players || 0) > 1) g += RUN_GEM_WIN;
   return g;
 }
-const MODE_NAME = r => r.mode === 'daily' ? "Today's drop" : r.mode === 'practice' ? (r.rnd ? 'Random' : 'Practice') : r.mode === 'online' ? 'Online' : (r.rnd ? 'Random · ' : '') + (r.royale ? `Battle of ${+r.players || 8}` : 'Duel');
+const MODE_NAME = r => r.ranked ? 'Ranked' + (r.rk && r.rk.b ? ' · vs bot' : '') : r.mode === 'daily' ? "Today's drop" : r.mode === 'practice' ? (r.rnd ? 'Random' : 'Practice') : r.mode === 'online' ? 'Online' : (r.rnd ? 'Random · ' : '') + (r.royale ? `Battle of ${+r.players || 8}` : 'Duel');
 const fmtWhen = t => new Date(+t || 0).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 const UP = w => esc(String(w || '').toUpperCase());
 const n0 = v => (+v || 0).toLocaleString();
@@ -15921,10 +16019,12 @@ function renderPlayerPage() {
       <div class="pp-id"><span class="tc-k">${w.me ? 'You' : 'Player'}</span><h3>${esc(w.name)}</h3><span class="pp-rel" id="pfRel"></span></div>
       <div class="pp-acts" id="pfActs"></div><p class="set-note pp-note" id="pfNote" aria-live="polite"></p></div>
     <div class="rs-grid pp-tiles">${tiles}</div>
+    <div id="pfRk" hidden></div>
     ${w.me ? `<div class="pg-card"><h3 class="rs-h">Your look</h3>${lookRow()}</div>` : ''}
     <div class="pg-card"><div class="hx-h"><h3 class="rs-h">Best in each mode</h3>${pf.m !== 'all' ? '<button class="btn sm ghostb" id="pfAll" type="button">All modes</button>' : `<span class="hx-st">${w.me ? 'Your' : 'Their'} all-time best in each mode. Pick one to see its runs.</span>`}</div><div class="hx-sum pp-modes">${modes}</div></div>
     ${runsHTML}</div>`;
   pfActs();
+  rkProfile(id);
   if (w.me) wireLook();
   pqa('.pp-modes .hx-s').forEach(b => { b.onclick = () => { pf.m = pf.m === b.dataset.m ? 'all' : b.dataset.m; pf.at = 0; renderPlayerPage(); }; });
   if (pq('#pfAll')) pq('#pfAll').onclick = () => { pf.m = 'all'; pf.at = 0; renderPlayerPage(); };
@@ -16069,7 +16169,7 @@ function histBarHTML(f) {
 }
 const KIND_WORD = { solo: 'solo ', multi: 'multiplayer ', ranked: 'ranked ', daily: 'daily ', all: '' };
 function histChartHTML(list, f, best) {
-  if (f.k === 'ranked') return `<div class="pg-card hp-chart"><div class="hx-h"><h3 class="rs-h">Ranked</h3></div><p class="set-note">Ranked is coming soon. Your ranked games and your rating over time will show up here.</p></div>`;
+  if (f.k === 'ranked') return rkHistChart(list);
   if (f.k === 'daily') {
     const E = dailyRanks(), best = E.reduce((b, e) => !b || e.rank < b.rank || (e.rank === b.rank && e.of > b.of) ? e : b, null);
     return `<div class="pg-card hp-chart" style="--rc:${DAILY_COL}"><div class="hx-h"><h3 class="rs-h">Daily ranking</h3><span class="hx-st">Every mode, since each day's drop picks its own</span></div>${rankSVG(E)}
@@ -16523,6 +16623,7 @@ function renderOnlinePage() {
   pq('#onEdit').onclick = () => openPage('settings', { sec: 'profile' });
   pq('#onReroll').onclick = () => { newCode = randCode(); setText(pq('#onNew'), newCode); };
   const go = async (raw, btn) => {
+    if (rkBusy()) { rkNope(); return; }
     const msg = pq('#onMsg');
     let nick = net.nick;
     if (!nick) { nick = cleanNick(pq('#onNick').value); if (!nick) { msg.textContent = 'Pick a username first so others know who you are.'; pq('#onNick').focus(); return; } setMyName(nick); }
@@ -16536,7 +16637,7 @@ function renderOnlinePage() {
   pq('#onJoin').onclick = e => go(pq('#onCode').value, e.currentTarget);
   pq('#onCode').onkeydown = e => { if (e.key === 'Enter') go(pq('#onCode').value, pq('#onJoin')); };
 }
-const rankedCard = () => `<div class="pg-card on-ranked"><span class="on-soon">Coming soon</span><div><h3>Ranked</h3><p>Rated matches against players and ranked bots, with tiers each season. Your username and icon will show on your rank card.</p></div></div>`;
+const rankedCard = () => rkOnlineCard();
 function renderLobbyPage() {
   const C = esc(net.code.toUpperCase());
   setPgHead(`Room ${C}`, 'Invite friends below or send them the code or link. They join from Change mode or the Versus card: pick Multiplayer, then type this code.');
@@ -16778,7 +16879,7 @@ function showHowTo() { openPage('guide', { ch: 'rules' }); }
 $('#tBots').oninput = () => { botCount = clampBots($('#tBots').value, +$('#tBots').min); store.set('wordfall-botcount', String(botCount)); syncBotSel(); syncPlayLabel(); };
 $('#specSkip').onclick = () => { if (game && game.mode === 'bot' && !game.over) finishBattle('skip'); };
 function pauseGame() {
-  if (!game || game.over || paused || game.mode === 'online' || game.me.phase === 'over') return;
+  if (!game || game.over || paused || game.mode === 'online' || game.rk || game.me.phase === 'over') return;
   paused = true;
   if (game.counting && countRun) { stopCount(); game.countHeld = true; }
 
@@ -16808,6 +16909,7 @@ function resumeGame() { paused = false; closeModal(); hideTitle(); }
 // Runs can't be saved, so leaving one mid-way ends it. Ask first.
 function confirmQuit() {
   if (!game || game.over) { showMenu(false); return; }
+  if (game.rk) { rkConfirmQuit(); return; }
   const online = game.mode === 'online';
   if (!online) paused = true;
   const sc = game.me.score, daily = game.mode === 'daily';
@@ -17099,19 +17201,19 @@ function endModeName(c) {
 }
 function renderEnd() {
   const c = endCtx; if (!c) return;
-  const tabs = [['run', 'This run'], ['hist', 'Match history'], ['stats', 'Your stats']];
+  const tabs = [['run', c.rk ? 'This match' : 'This run'], ['hist', 'Match history'], ['stats', 'Your stats']];
   // From a Beat my run link: a new player carries on to the menu (and its welcome); anyone else can try again.
   const fresh = c.ch && c.ch.fresh;
   const linkB = chOk(c.rec) ? `<button class="btn ghostb ch-link" type="button" data-a="link">${CH_ICON}${c.ch ? 'Send them yours' : 'Beat my run link'}</button>` : '';
-  const again = fresh ? '<button class="btn main" type="button" data-a="menu">Continue to the menu</button><button class="btn ghostb" type="button" data-a="again">Try again</button>'
+  const again = c.rk ? '<button class="btn main" type="button" data-a="rk">Find next match</button>' : fresh ? '<button class="btn main" type="button" data-a="menu">Continue to the menu</button><button class="btn ghostb" type="button" data-a="again">Try again</button>'
     : c.ch ? '<button class="btn main" type="button" data-a="again">Try again</button>'
     : c.kind === 'solo' ? `<button class="btn main" type="button" data-a="again">${c.mode === 'daily' ? 'Replay today' : 'Play again'}</button>`
     : c.online ? '<button class="btn main" type="button" data-a="lobby">Back to room</button>'
     : '<button class="btn main" type="button" data-a="again">Rematch</button>';
   endEl.innerHTML = `<div class="es-in">
-    <header class="es-top"><span class="es-k">${endModeName(c)} · ${modeName(MODES[c.v] ? c.v : 'classic')}</span>
+    <header class="es-top"><span class="es-k">${c.rk ? 'Ranked' + (c.rk.bot ? ' · vs bot' : '') : endModeName(c)} · ${modeName(MODES[c.v] ? c.v : 'classic')}</span>
       <nav class="seg es-tabs" aria-label="Results">${tabs.map(([id, nm]) => `<button type="button" data-t="${id}" aria-pressed="${id === endTab}">${nm}</button>`).join('')}</nav></header>
-    <div class="es-main"><section class="es-hero">${endHero(c)}</section><section class="es-body" id="esBody"></section></div>
+    <div class="es-main${c.rk ? ' rk' : ''}">${c.rk ? '' : `<section class="es-hero">${endHero(c)}</section>`}<section class="es-body" id="esBody"></section></div>
     <footer class="es-acts">${again}${linkB}<button class="btn ghostb" type="button" data-a="copy">Copy result</button>${fresh ? '' : '<button class="btn ghostb" type="button" data-a="menu">Menu</button>'}</footer>
     <pre class="es-share" id="esShare">${esc(c.share || '')}</pre></div>`;
   renderEndBody();
@@ -17129,6 +17231,8 @@ function renderEnd() {
   copyBtn(act.querySelector('[data-a="copy"]'), c.share || '', $('#esShare'));
   const ag = act.querySelector('[data-a="again"]');
   if (ag) ag.onclick = () => c.kind === 'solo' ? startSolo(c.mode, false, c.ch ? { ch: c.ch } : {}) : startBot(botLevel, c.stand ? clampBots(c.stand.length - 1) : botCount);
+  const rb = act.querySelector('[data-a="rk"]');
+  if (rb) rb.onclick = () => rkGoPlay();
   const lk = act.querySelector('[data-a="link"]');
   if (lk) chCopy(lk, c.rec);
   const lb = act.querySelector('[data-a="lobby"]');
@@ -17138,6 +17242,7 @@ function renderEndBody() {
   const c = endCtx, el = $('#esBody'); if (!c || !el) return;
   const runs = getRuns();
   if (endTab === 'run') {
+    if (c.rk) { el.innerHTML = rkEndHTML(c); return; }
     el.innerHTML = c.rec ? `<div class="pg-card">${runBody(c.rec, { seed: false })}</div>`
       : `<div class="pg-card"><p>This run wasn’t saved, so there are no details. Tutorials and runs with no blocks placed aren’t kept.</p></div>`;
   } else if (endTab === 'hist') {
@@ -17343,13 +17448,14 @@ async function leaveRoom() {
   net.offs.forEach(f => { try { f(); } catch {} });
   net.offs = [];
   if (net.r) { try { await net.r.leave(); } catch {} }
-  net.r = null; net.peers = []; net.match = null; net.played = false; net.chat = []; net.chatUnread = 0;
+  net.r = null; net.peers = []; net.match = null; net.played = false; net.rk = ''; net.chat = []; net.chatUnread = 0;
   roomCountEnd();
   roomChanged(); renderChat();
 }
 // A closing tab says goodbye, so the rest of the match counts it out at once instead of
 // waiting out the grace period, then leaves the room.
 addEventListener('pagehide', () => {
+  rkPageHide();
   if (!net.r) return;
   if (net.match && game && game.mode === 'online' && !game.over) net.r.emit('bye', { m: net.match.mid }).catch(() => {});
   leaveRoom();
@@ -17401,6 +17507,7 @@ function renderLobbyList() {
 function onNetStart(msg) {
   const d = msg.data || {};
   if (typeof d.seed !== 'number' || !Array.isArray(d.ids) || !d.ids.includes(net.myPeer)) return;
+  if (!rkNetOk(d)) return;
   // The same start heard twice, or a game still being played here: leave it. A player already knocked out of
   // the last match (watching the rest, or on its results) goes straight into the new one.
   if (net.match && typeof d.mid === 'number' && net.match.mid === d.mid >>> 0 && game && game.mode === 'online') return;
@@ -17425,6 +17532,7 @@ function onNetStart(msg) {
   hideEnd(); game = { mode: 'online', variant: nv, pzSize: pzSizeOf(d.pz), me: null, bots: [], over: false, outAt: {}, finale: false, seedWords: normSeed(typeof d.sw === 'string' ? d.sw : ''), seed, pace: paceFor(nv, paceOf(d.pace)), bans: nv === 'puzzle' ? new Set() : null };
   game.wotd = pickWotd(hashStr('wordfall-wotd:' + seed));
   game.me = new Board({ seed, ...modeOpts(nv, true), hooks: { ...myHooks(), changed: () => { updatePanels(); netPush(); } }, variant: nv, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
+  if (d.rk) rkOnStart(d);   // before the screen is laid out, so it reads as Ranked
   if (isHost()) game.bots = bots.map((b, i) => makeBot(b.id, b.name, b.level, seed ^ Math.imul(0x85ebca6b, i + 1)));
   game.best = +(store.get('wordfall-best') || 0);
   paused = false;
@@ -17435,7 +17543,7 @@ function onNetStart(msg) {
   net.r.presence({ st: 'play', score: 0, b: game.me.encode(), m: mid }).catch(() => {});
   // Counted from when the start arrived, not from when this screen gets through its loading screen.
   startCount(game, t0 + XF_REVEAL + COUNT_LEAD);
-  playTransition(runLabel('online'), null, { start: true, t0, variant: nv, vs: true });
+  playTransition(d.rk ? 'Ranked' : runLabel('online'), null, { start: true, t0, variant: nv, vs: true });
 }
 function netPush() {
   if (!net.r || !game || !game.me || game.mode !== 'online') return;
@@ -17524,6 +17632,7 @@ function netBan(w) {
 }
 function onNetAttack(msg) {
   const d = msg.data || {};
+  if (d.kind === 'sum') { rkSumIn(msg); return; }
   if (msg.sameTab || !game || game.mode !== 'online' || game.over || !net.match) return;
   if (d.kind === 'end') {
     if (d.m === net.match.mid) finishBattle(['time', 'last', 'out'].includes(d.why) ? d.why : 'time', true);
@@ -18597,6 +18706,870 @@ function frame(t) {
   if (draw) render(t);
   if (draw && game && game.me) hqTick();
   requestAnimationFrame(frame);
+}
+
+/* ================= Ranked =================
+   One-on-one duels rated with Glicko-2, in seasons of four weeks. On the website the server does it all
+   (supabase/ranked.sql): it pairs you with the waiting player nearest your rating, picks the match's mode, speed and
+   seed, and rates the match once both games report the same result. If nobody near you turns up within 20 seconds, a
+   ranked bot takes the match: its skill follows its rating, it counts half and it can't lift you past Gold. On
+   claude.ai, players meet in a shared queue room (wordfall-rankq) and each game rates itself, kept in the player's
+   scores doc (rk). While you search or play, the play card's setup (mode, speed, seed, solo or multiplayer) is locked.
+   Everything here is declared with function or var, so the play card can ask about Ranked before this part runs. */
+var RK_ST = null, RK_UP = false;
+var RK_TIERS = [['bz', 'Bronze'], ['sv', 'Silver'], ['gd', 'Gold'], ['pt', 'Platinum'], ['dm', 'Diamond'], ['ms', 'Master']];
+var RK_DIV = ['III', 'II', 'I'], RK_STEP = 200 / 3, RK_GEMS = [50, 100, 150, 250, 400, 600];
+var RK_CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+var RK_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg>';
+// The strongest ranked bot, for players rated 1900 and up (Hard is 1600; see rkBotLv).
+var RK_BOT_X = { label: 'Ranked', think: 700, pick: 1, clear: 1, attackDelay: 1000, blunder: 0, look: 6, hold: 1, smart: true, beat: 0.4, min: 350, panic: 0.12, half: 0.04, ot: 0.06 };
+// claude.ai seasons: four weeks each from this day (UTC).
+var RK_EPOCH = Date.UTC(2026, 11, 5), RK_LEN = 28 * 864e5;
+function rk() { return RK_ST || (RK_ST = { me: null, meAt: 0, err: '', missing: false, loading: null, q: null, m: null, join: null, sum: {}, rows: null, rowsP: null, lrow: null, tok: '', pend: null }); }
+function rkBusy() { const R = RK_ST; return !!(R && (R.q || R.m)); }
+function rkNope() { toast(RK_ST && RK_ST.q ? 'Your setup is locked while you search for a ranked match. Cancel the search to change it.' : 'Your setup is locked during a ranked match.', 'bad'); }
+function rkWhere() { return window.claude ? 'ai' : lb.self ? 'web' : ''; }
+
+// ---------- tiers ----------
+// Bronze under 1200, then 200 points a tier up to Master at 2000. Each tier below Master has divisions III, II, I.
+function rkTier(r) {
+  r = +r || 0;
+  const t = r < 1200 ? 0 : Math.min(5, Math.floor((r - 1000) / 200)), k = RK_TIERS[t][0], name = RK_TIERS[t][1];
+  if (t === 5) return { t, k, name, div: '', full: name, frac: 1, to: 0, toName: '' };
+  const lo = 1000 + 200 * t, d = Math.max(0, Math.min(2, Math.floor((r - lo) / RK_STEP))), top = lo + (d + 1) * RK_STEP;
+  return { t, k, name, div: RK_DIV[d], full: `${name} ${RK_DIV[d]}`, frac: Math.max(0, Math.min(1, (r - top + RK_STEP) / RK_STEP)),
+    to: Math.max(1, Math.ceil(top - r)), toName: d < 2 ? `${name} ${RK_DIV[d + 1]}` : RK_TIERS[t + 1][1] + (t + 1 < 5 ? ' III' : '') };
+}
+function rkBadge(T, s, cls = '') { return `<i class="rkb ${T.k}${cls ? ' ' + cls : ''}" style="--s:${s}px" aria-hidden="true">${T.k === 'ms' ? RK_CROWN : T.div || ''}</i>`; }
+const rkTierAt = (t, s, cls) => rkBadge({ k: RK_TIERS[t][0], div: '' }, s, cls);
+function rkPlaced(c) { return !!c && c.games >= c.need; }
+function rkLeft(ends) {
+  const ms = ends - Date.now() + ((RK_ST && RK_ST.me && RK_ST.me.skew) || 0);
+  if (ms <= 0) return 'ending now';
+  const d = Math.floor(ms / 864e5), h = Math.ceil(ms / 36e5);
+  return d >= 1 ? `${d} day${d === 1 ? '' : 's'}` : `${h} hour${h === 1 ? '' : 's'}`;
+}
+const rkSign = d => (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(Math.round(d));
+const rkBar = (T, cls = '') => `<div class="rk-bar ${T.k}${cls}"><i style="width:${Math.round(T.frac * 100)}%"></i></div>`;
+const rkToNext = (T, r) => T.t === 5 ? `<b>${n0(Math.round(r))}</b> · the top tier` : `<b>${T.to}</b> point${T.to === 1 ? '' : 's'} to ${esc(T.toName)}`;
+// The three badges on the play card: the tier below, yours, the tier above.
+function rkTrio(T, big, ring) {
+  const lo = Math.max(0, T.t - 1), hi = Math.min(5, T.t + 1);
+  return `<div class="rk-badges">${T.t > 0 ? rkTierAt(lo, Math.round(big * 0.56), 'dim') : '<i class="rk-sp"></i>'}<span class="${ring ? 'rk-ring' : ''}">${rkBadge(T, big)}</span>${T.t < 5 ? rkTierAt(hi, Math.round(big * 0.56), 'dim') : '<i class="rk-sp"></i>'}</div>`;
+}
+// Placement: one slot a match, a tick for a win and a cross for a loss (in the order played on this device when known).
+function rkSlots(c, s = 46) {
+  const need = c ? c.need : 5, done = c ? Math.min(need, c.games) : 0, seq = rkRecent(done);
+  const tick = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', cross = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>', eq = '<svg viewBox="0 0 24 24"><path d="M6 9.5h12M6 14.5h12"/></svg>';
+  return `<div class="rk-badges rk-slots">${Array.from({ length: need }, (_, i) => { const x = i < done ? seq[i] || (i < c.wins ? 'w' : i < c.wins + c.losses ? 'l' : 'd') : '';
+    return `<i class="rkb rk-slot${x ? ' ' + x : ''}" style="--s:${s}px">${x === 'w' ? tick : x === 'l' ? cross : x === 'd' ? eq : i + 1}</i>`; }).join('')}</div>`;
+}
+// Results of your last n ranked matches on this device, oldest first ('w', 'l' or 'd').
+function rkRecent(n) {
+  const out = []; if (!n) return out;
+  for (const r of getRuns()) { if (!r.ranked || !r.rk || r.rk.w == null) continue; out.unshift(r.rk.w === 1 ? 'w' : r.rk.w === 0 ? 'l' : 'd'); if (out.length >= n) break; }
+  return out.length === n ? out : [];
+}
+
+// ---------- bots ----------
+// A ranked bot's skill follows its rating: Easy at 1000, Normal at 1300, Hard at 1600, the strongest at 1900,
+// blended in between.
+function rkBotLv(r) {
+  const A = [[1000, BOT_LEVELS.easy], [1300, BOT_LEVELS.normal], [1600, BOT_LEVELS.hard], [1900, RK_BOT_X]];
+  const x = Math.max(1000, Math.min(1900, +r || 1500)), i = Math.min(2, Math.floor((x - 1000) / 300)), f = (x - A[i][0]) / 300, a = A[i][1], b = A[i + 1][1];
+  const mix = k => a[k] + (b[k] - a[k]) * f, out = { label: 'Ranked' };
+  for (const k of ['think', 'clear', 'attackDelay', 'blunder', 'hold', 'beat', 'min', 'panic', 'half', 'ot']) out[k] = mix(k);
+  out.pick = Math.round(mix('pick')); out.look = Math.round(mix('look')); out.smart = f < 0.5 ? a.smart : b.smart;
+  return out;
+}
+
+// ---------- server data ----------
+const rkNum = (v, lo, hi, d) => { const n = +v; return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : d; };
+function rkCardClean(c) {
+  if (!c || typeof c !== 'object') return null;
+  const i = (v, d = 0) => Math.floor(rkNum(v, 0, 1e7, d));
+  const p = c.place && typeof c.place === 'object' && +c.place.rank > 0 ? { rank: i(c.place.rank), of: i(c.place.of) } : null;
+  return { rating: rkNum(c.rating, 0, 5000, 1500), rd: rkNum(c.rd, 0, 400, 350), games: i(c.games), wins: i(c.wins), losses: i(c.losses), draws: i(c.draws),
+    need: i(c.need, 5), peak: rkNum(c.peak, 0, 5000, 0), streak: Math.floor(rkNum(c.streak, -1e5, 1e5, 0)), place: p };
+}
+function rkMeClean(d) {
+  const s = d && d.season || {}, t = v => { const n = Date.parse(v); return Number.isFinite(n) ? n : 0; };
+  const now = t(d && d.now);
+  return { season: { id: Math.floor(rkNum(s.id, 1, 1e6, 1)), starts: t(s.starts), ends: t(s.ends) || Date.now() + RK_LEN, modes: Array.isArray(s.modes) && s.modes.length ? s.modes.filter(k => MODES[k]) : ['classic'], pace: PACES[s.pace] ? s.pace : 'normal' },
+    card: rkCardClean(d && d.card), queued: !!(d && d.queued), skew: now ? now - Date.now() : 0 };
+}
+function rkMatchClean(d) {
+  const t = v => { const n = Date.parse(v); return Number.isFinite(n) ? n : 0; };
+  return { id: String(d.id || ''), season: Math.floor(rkNum(d.season, 1, 1e6, 1)), mode: MODES[d.mode] ? d.mode : 'classic', pace: PACES[d.pace] ? d.pace : 'normal',
+    seed: Number(d.seed) >>> 0, host: !!d.host, created: t(d.created) || Date.now(), deadline: t(d.deadline) || Date.now() + 9 * 60000, rating: rkNum(d.rating, 0, 5000, 1500),
+    bot: d.bot && typeof d.bot === 'object' ? { n: cleanNick(d.bot.n) || 'Bot', r: rkNum(d.bot.r, 0, 5000, 1500) } : null,
+    opp: d.opp && typeof d.opp === 'object' ? { id: String(d.opp.id || ''), name: cleanNick(d.opp.name) || 'Player', icon: ICON_BY[d.opp.icon] ? d.opp.icon : 'tile', rating: rkNum(d.opp.rating, 0, 5000, 1500), rd: 350 } : null };
+}
+async function rkRpc(fn, args) {
+  if (!acct.sb) throw Object.assign(new Error('offline'), { code: 'offline' });
+  const { data, error } = await acct.sb.rpc(fn, args || {});
+  if (error) {
+    if (/PGRST202|42883|42P01/.test(`${error.code}`)) rk().missing = true;
+    throw Object.assign(new Error(error.message || 'error'), { code: error.code });
+  }
+  return data;
+}
+const rkWhy = e => e && e.code === 'P0001' && e.message ? e.message.replace(/\.?$/, '.') : "Ranked can't reach the server right now. Try again in a moment.";
+// What stops you playing Ranked here, if anything.
+function rkGate() {
+  const R = rk(), w = rkWhere();
+  if (!w) return { why: "This copy of the game can't play Ranked.", off: true };
+  if (!lb.ready || (w === 'web' && !acct.ready)) return { why: 'Connecting…', off: true };
+  if (w === 'web') {
+    if (!acct.sb) return { why: "Ranked can't reach the server from here.", off: true };
+    if (R.missing) return { why: "Ranked switches on once this site's database update has run.", off: true };
+    if (!acct.user) return { why: 'Sign in to play Ranked. Your rating is kept with your account.', act: 'sign', btn: 'Sign in to play' };
+    if (!acctName()) return { why: 'Pick a username to play Ranked, so your opponents know who they played.', act: 'sign', btn: 'Pick a username' };
+  } else {
+    if (!lb.db || !lb.uid) return { why: 'Ranked needs you signed in to claude.ai, with access to this page.', off: true };
+    if (lb.canWrite === false) return { why: "Your access can't save a rating on this page. Ask the owner for Contributor access.", off: true };
+    if (!net.nick) return { why: 'Pick a username so your opponents know who they played.', act: 'sign', btn: 'Pick a username' };
+  }
+  if (!net.ready) return { why: 'Connecting…', off: true };
+  if (!net.lobby) return { why: "Ranked needs live rooms, and they aren't available here.", off: true };
+  return { ok: true };
+}
+async function rkLoad(force) {
+  const R = rk();
+  if (R.loading) return R.loading;
+  if (!force && R.me && Date.now() - R.meAt < 60000) return R.me;
+  const w = rkWhere();
+  if (!w || !lb.ready || (w === 'web' && (!acct.ready || !acct.sb)) || (w === 'ai' && !lb.db)) return R.me;
+  R.loading = (async () => {
+    try {
+      if (w === 'web') {
+        const d = await rkRpc('ranked_me');
+        R.me = rkMeClean(d); R.missing = false;
+        if (R.me.queued && !R.q) rkRpc('ranked_cancel').catch(() => {});
+        if (acct.user) rkRewards();
+      } else R.me = rkLocalMe();
+      R.meAt = Date.now(); R.err = '';
+      rkLifeNote(R.me.card, R.me.season.id);
+    } catch (e) { R.err = R.missing ? '' : rkWhy(e); }
+    finally { R.loading = null; }
+    rkDraw();
+    if (R.me) rkRows();
+    return R.me;
+  })();
+  return R.loading;
+}
+// The season's board: placed players by rating (the top 100).
+async function rkRows(force) {
+  const R = rk(), sid = R.me && R.me.season.id;
+  if (!sid) return null;
+  if (!force && R.rows && R.rows.s === sid && Date.now() - R.rows.at < 60000) return R.rows;
+  if (R.rowsP) return R.rowsP;
+  R.rowsP = (async () => {
+    try {
+      let list = [];
+      if (rkWhere() === 'web') {
+        const { data, error } = await acct.sb.from('ranked_board').select('id,name,icon,rating,games,wins,losses,draws,need,peak,streak')
+          .eq('season', sid).eq('placed', true).order('rating', { ascending: false }).limit(100);
+        if (error) throw error;
+        list = (data || []).map(x => ({ id: String(x.id), name: cleanNick(x.name) || 'Player', icon: ICON_BY[x.icon] ? x.icon : 'tile', ...rkCardClean(x) }));
+      } else {
+        for (const d of lb.docs) { const x = d.id === lb.uid && R.lrow ? R.lrow : rkLocalRaw(d); if (!x || x.s !== sid || x.g < x.n) continue;
+          list.push({ id: d.id, name: d.id === lb.uid ? net.nick || d.name : d.name || 'Player', icon: d.id === lb.uid ? myIcon : d.icon || 'tile', ...rkLocalCard(x, true) }); }
+        list.sort((a, b) => b.rating - a.rating); list = list.slice(0, 100);
+      }
+      R.rows = { s: sid, list, at: Date.now() };
+    } catch (e) { if (!R.rows || R.rows.s !== sid) R.rows = { s: sid, list: [], at: Date.now(), err: true }; }
+    finally { R.rowsP = null; }
+    rkHome(); rkLbRefresh();
+    return R.rows;
+  })();
+  return R.rowsP;
+}
+// Season rewards: your peak tier pays once a season ends (the server checks and keeps the claim).
+async function rkRewards() {
+  const R = rk(); if (R.rwAt && Date.now() - R.rwAt < 6 * 36e5) return; R.rwAt = Date.now();
+  try {
+    const { data, error } = await acct.sb.rpc('ranked_reward_pending');
+    if (error || !Array.isArray(data)) return;
+    for (const p of data) {
+      const s = Math.floor(+p.season); if (!(s > 0)) continue;
+      const g = await rkRpc('ranked_reward_claim', { p_season: s }).catch(() => 0);
+      if (+g > 0) rkPay(s, +g, +p.tier);
+    }
+  } catch (e) {}
+}
+function rkPay(season, gems, t) {
+  const P = prog(); if (P.earn['rk:' + season]) return;
+  P.earn['rk:' + season] = gems; saveProg();
+  const name = RK_TIERS[Math.max(0, Math.min(5, Math.floor(t) || 0))][1];
+  toast(`Season ${season} is over. You peaked in ${name}: +${gems} gems`, 'o');
+}
+// Lifetime ranked progress on this device, for the Mastery well: placement done, wins, best peak.
+function rkLife() { let o; try { o = JSON.parse(store.get('wordfall-rk-life') || '{}') || {}; } catch (e) { o = {}; } return { pl: +o.pl || 0, ws: o.ws && typeof o.ws === 'object' ? o.ws : {}, pk: +o.pk || 0 }; }
+function rkLifeNote(c, sid) {
+  if (!c || !sid) return;
+  const L = rkLife(); let ch = false;
+  const pl = rkPlaced(c) ? 5 : Math.min(5, c.games);
+  if (pl > L.pl) { L.pl = pl; ch = true; }
+  if ((+L.ws[sid] || 0) < c.wins) { L.ws[sid] = c.wins; ch = true; }
+  const pk = rkPlaced(c) ? Math.max(c.peak, c.rating) : 0;
+  if (pk > L.pk) { L.pk = pk; ch = true; }
+  if (ch) store.set('wordfall-rk-life', JSON.stringify(L));
+}
+const rkLifeWins = () => Object.values(rkLife().ws).reduce((a, b) => a + (+b || 0), 0);
+
+// ---------- claude.ai: seasons from a fixed day, ratings in your scores doc, rated by each game ----------
+function rkLocalSeason(now = Date.now()) {
+  const id = Math.max(1, Math.floor((now - RK_EPOCH) / RK_LEN) + 1);
+  return { id, starts: RK_EPOCH + (id - 1) * RK_LEN, ends: RK_EPOCH + id * RK_LEN, modes: ['classic'], pace: 'normal' };
+}
+function rkLocalRaw(d) {
+  const x = d && d.rk; if (!x || typeof x !== 'object') return null;
+  const i = (v, lo, hi, df) => Math.floor(rkNum(v, lo, hi, df));
+  return { s: i(x.s, 1, 1e6, 1), r: rkNum(x.r, 0, 5000, 1500), rd: rkNum(x.rd, 45, 350, 350), v: rkNum(x.v, 0.01, 0.2, 0.06), g: i(x.g, 0, 1e6, 0), w: i(x.w, 0, 1e6, 0),
+    l: i(x.l, 0, 1e6, 0), d: i(x.d, 0, 1e6, 0), bg: i(x.bg, 0, 1e6, 0), n: i(x.n, 0, 5, 5), pk: rkNum(x.pk, 0, 5000, 0), st: i(x.st, -1e5, 1e5, 0), at: i(x.at, 0, 1e13, 0) };
+}
+const rkLocalNew = s => ({ s, r: 1500, rd: 350, v: 0.06, g: 0, w: 0, l: 0, d: 0, bg: 0, n: 5, pk: 0, st: 0, at: 0 });
+// A new season: halfway back to 1500, unsure again, 3 placement matches. Last season's peak pays out.
+function rkLocalRoll(x, sid) {
+  if (x.g >= x.n && x.pk > 0) { const t = rkTier(x.pk).t; rkPay(x.s, RK_GEMS[t], t); }
+  return { ...rkLocalNew(sid), r: 1500 + (x.r - 1500) / 2, rd: Math.max(250, x.rd), v: x.v, n: 3 };
+}
+function rkLocalRow() {
+  const S = rkLocalSeason(), R = rk(), mine = lb.docs.find(d => d.id === lb.uid);
+  let x = R.lrow && R.lrow.at >= ((rkLocalRaw(mine) || {}).at || 0) ? R.lrow : rkLocalRaw(mine);
+  if (x && x.s < S.id) x = rkLocalRoll(x, S.id);
+  return x && x.s === S.id ? x : null;
+}
+function rkLocalCard(x, noPlace) {
+  const c = { rating: x.r, rd: x.rd, games: x.g, wins: x.w, losses: x.l, draws: x.d, need: x.n, peak: x.pk, streak: x.st, place: null };
+  if (!noPlace && x.g >= x.n) {
+    const others = lb.docs.filter(d => d.id !== lb.uid).map(rkLocalRaw).filter(o => o && o.s === x.s && o.g >= o.n);
+    c.place = { rank: 1 + others.filter(o => o.r > x.r).length, of: others.length + 1 };
+  }
+  return c;
+}
+function rkLocalMe() { const x = rkLocalRow(); return { season: rkLocalSeason(), card: x ? rkLocalCard(x) : null, queued: false, skew: 0 }; }
+// Glicko-2 for one game (as ranked_glicko in ranked.sql): idle days widen your RD first.
+function rkGlicko(r, rd, vol, or, ord, s, idle) {
+  const Q = 173.7178, TAU = 0.5, mu = (r - 1500) / Q, muj = (or - 1500) / Q, phij = Math.min(ord, 350) / Q;
+  let phi = Math.min(rd, 350) / Q;
+  if (idle > 0) phi = Math.min(350 / Q, Math.sqrt(phi * phi + vol * vol * Math.min(idle, 365)));
+  const g = 1 / Math.sqrt(1 + 3 * phij * phij / (Math.PI * Math.PI)), e = 1 / (1 + Math.exp(-g * (mu - muj)));
+  const v = 1 / (g * g * e * (1 - e)), sum = g * (s - e), dlt = v * sum, a = Math.log(vol * vol);
+  const f = x => Math.exp(x) * (dlt * dlt - phi * phi - v - Math.exp(x)) / (2 * (phi * phi + v + Math.exp(x)) ** 2) - (x - a) / (TAU * TAU);
+  let A = a, B, k = 1;
+  if (dlt * dlt > phi * phi + v) B = Math.log(dlt * dlt - phi * phi - v); else { while (f(a - k * TAU) < 0 && k < 60) k++; B = a - k * TAU; }
+  let fA = f(A), fB = f(B);
+  for (let i = 0; i < 100 && Math.abs(B - A) > 1e-6 && fB !== fA; i++) { const C = A + (A - B) * fA / (fB - fA), fC = f(C); if (fC * fB <= 0) { A = B; fA = fB; } else fA /= 2; B = C; fB = fC; }
+  const sig = Math.min(0.2, Math.exp(A / 2)), phis = Math.sqrt(phi * phi + sig * sig), phin = 1 / Math.sqrt(1 / (phis * phis) + 1 / v);
+  return { r: 1500 + Q * (mu + phin * phin * sum), rd: Math.max(45, Math.min(350, Q * phin)), vol: sig };
+}
+// Rates a finished claude.ai match into your scores doc. Same rules as the server's.
+function rkLocalRate(T, o) {
+  const S = rkLocalSeason(), x = rkLocalRow() || rkLocalNew(S.id);
+  const s = o.left ? 0 : o.mine > o.theirs ? 1 : o.mine < o.theirs ? 0 : 0.5;
+  const idle = x.at ? Math.max(0, (Date.now() - x.at) / 864e5) : 0;
+  let r = x.r, rd = x.rd, vol = x.v;
+  if (!T.bot) { const n = rkGlicko(x.r, x.rd, x.v, T.opp.rating, T.opp.rd || 350, s, idle); r = n.r; rd = n.rd; vol = n.vol; }
+  else if (x.r < 1600) {
+    const n = rkGlicko(x.r, x.rd, x.v, T.opp.rating, 80, s, idle);
+    r = x.r + (n.r - x.r) / 2; rd = x.rd + (n.rd - x.rd) / 2; vol = n.vol;
+    if (r > x.r) r = Math.min(r, 1599.9);
+  }
+  const y = { ...x, s: S.id, r, rd, v: vol, g: x.g + 1, w: x.w + (s === 1), l: x.l + (s === 0), d: x.d + (s === 0.5), bg: x.bg + (T.bot ? 1 : 0),
+    st: s === 1 ? Math.max(x.st, 0) + 1 : s === 0 ? Math.min(x.st, 0) - 1 : 0, pk: x.g + 1 >= x.n ? Math.max(x.pk, r) : x.pk, at: Date.now() };
+  const R = rk(); R.lrow = y;
+  lb.chain = lb.chain.then(async () => {
+    const ref = lb.db.doc('scores/' + lb.uid), snap = await ref.get(), cur = snap.exists ? snap.data() || {} : {};
+    await ref.set({ ...cur, name: net.nick, icon: myIcon, rk: y });
+  }).catch(() => {});
+  R.me = rkLocalMe(); R.meAt = Date.now();
+  return { state: 'rated', result: { won: s === 1 ? true : s === 0 ? false : null, draw: s === 0.5, delta: r - x.r, after: r, mine: o.mine, theirs: o.theirs }, card: R.me.card };
+}
+// The claude.ai queue: everyone searching sits in one room. Going through it oldest first, each player takes the
+// closest-rated other within their range (which widens the longer they wait); the older of a pair starts the match.
+function rkLocalPair(all) {
+  const now = Date.now(), qs = all.slice().sort((a, b) => ((+a.presence.rj || 0) - (+b.presence.rj || 0)) || (a.peer < b.peer ? -1 : 1)), used = new Set();
+  for (const a of qs) {
+    if (used.has(a.peer)) continue;
+    const rng = Math.min(400, 100 + 10 * Math.max(0, (now - (+a.presence.rj || now)) / 1000));
+    let best = null;
+    for (const b of qs) { if (b === a || used.has(b.peer) || b.presence.uid === a.presence.uid) continue;
+      const dd = Math.abs((+b.presence.rr || 1500) - (+a.presence.rr || 1500)); if (dd <= rng && (!best || dd < best.dd)) best = { b, dd }; }
+    if (!best) continue;
+    used.add(a.peer); used.add(best.b.peer);
+    if (a.sameTab) return best.b;
+    if (best.b.sameTab) return null;
+  }
+  return null;
+}
+async function rkLocalQueue() {
+  const R = rk(), q = R.q;
+  try { if (net.r) await leaveRoom(); if (R.q !== q) return; await joinRoom(net.nick, 'rankq'); }
+  catch (e) { if (R.q === q) { R.q = null; R.err = "Couldn't reach the ranked queue. Try again in a moment."; rkDraw(); toast(R.err, 'bad'); } return; }
+  if (R.q !== q) { rkLeaveRoom(); return; }
+  net.rk = 'q';
+  const c = R.me.card; q.rr = c ? c.rating : 1500; q.rd = c ? c.rd : 350;
+  net.r.presence({ st: 'rkq', rr: Math.round(q.rr), rd: Math.round(q.rd), rs: R.me.season.id, rj: q.t0 }).catch(() => {});
+  rkLocalTick();
+}
+function rkLocalTick() {
+  const R = rk(), q = R.q; if (!q || !net.r) return;
+  clearTimeout(q.t);
+  const waited = (Date.now() - q.t0) / 1000, sid = R.me.season.id;
+  const all = roomPeers().filter(p => p.presence && p.presence.st === 'rkq' && p.presence.rs === sid && p.presence.uid);
+  q.w = { waited, range: Math.min(400, Math.round(100 + 10 * waited)), searching: all.length, bot_in: Math.max(0, Math.round(20 - waited)) };
+  const opp = net.myPeer ? rkLocalPair(all) : null;
+  if (opp && Date.now() - (q.sent || 0) > 4000) {
+    q.sent = Date.now();
+    const id = 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    net.r.emit('start', { seed: (Math.random() * 2 ** 31) | 0, mid: rkMid(id), sw: '', ids: [net.myPeer, opp.peer], host: net.myPeer, bots: [], variant: 'classic', pz: pzSize, pace: 'normal', rk: id,
+      rq: { s: sid, a: [net.myPeer, Math.round(q.rr), Math.round(q.rd)], b: [opp.peer, Math.round(+opp.presence.rr || 1500), Math.round(+opp.presence.rd || 350)] } }).catch(() => {});
+  } else if (waited >= 20 && !opp) {
+    // Nobody near you: a ranked bot near your rating.
+    R.q = null;
+    net.r.presence({ st: 'lobby' }).catch(() => {});
+    const n = shuffled(BOT_NAMES)[0];
+    rkMatch({ id: 'c' + Date.now().toString(36), season: sid, mode: 'classic', pace: 'normal', seed: (Math.random() * 2 ** 31) | 0, rating: q.rr, bot: { n, r: Math.round(q.rr + Math.random() * 60 - 30) }, created: new Date().toISOString() });
+    return;
+  }
+  rkDraw();
+  q.t = setTimeout(rkLocalTick, 1000);
+}
+// A start from the queue room that pairs you: it becomes your match.
+function rkLocalAccept(d) {
+  const R = rk(), x = d.rq; if (!x || typeof x !== 'object' || !Array.isArray(x.a) || !Array.isArray(x.b)) return false;
+  const mine = x.a[0] === net.myPeer ? x.a : x.b[0] === net.myPeer ? x.b : null, theirs = mine === x.a ? x.b : x.a;
+  if (!mine || +x.s !== R.me.season.id) return false;
+  const p = net.peers.find(q => q.peer === theirs[0]), pr = (p && p.presence) || {};
+  clearTimeout(R.q.t); R.q = null;
+  R.m = { id: d.rk, season: +x.s, mode: 'classic', pace: 'normal', seed: d.seed >>> 0, host: d.host === net.myPeer, created: Date.now(), deadline: Date.now() + 9 * 60000, rating: rkNum(mine[1], 0, 5000, 1500),
+    bot: null, opp: { id: String(pr.uid || ''), name: peerNick(p), icon: ICON_BY[pr.ic] ? pr.ic : 'tile', rating: rkNum(theirs[1], 0, 5000, 1500), rd: rkNum(theirs[2], 45, 350, 350) }, local: true };
+  return true;
+}
+
+// ---------- searching ----------
+function rkPlay() {
+  const R = rk();
+  if (R.q) { rkCancel(); return; }
+  if (R.m) return;
+  const g = rkGate();
+  if (!g.ok) { if (g.act === 'sign') openPage('settings', { sec: 'profile' }); return; }
+  if (netUp() && net.r && !net.rk) { roomGuard(() => rkSearch()); return; }
+  rkSearch();
+}
+async function rkSearch() {
+  const R = rk();
+  if (R.q || R.m || !rkGate().ok) return;
+  if (game && !game.over && game.me && game.me.phase !== 'over' && titleEl.hidden) return;
+  const q = { t0: Date.now(), w: null, errs: 0, t: 0 };
+  R.q = q; R.err = '';
+  rkDraw();
+  if (!R.me || Date.now() - R.meAt > 120000) await rkLoad(true);
+  if (R.q !== q) return;
+  if (!R.me) { R.q = null; rkDraw(); toast(R.err || "Ranked can't reach the server right now.", 'bad'); return; }
+  q.t0 = Date.now();
+  if (rkWhere() === 'ai') rkLocalQueue(); else rkPoll();
+}
+async function rkPoll() {
+  const R = rk(), q = R.q; if (!q) return;
+  let d = null;
+  try { d = await rkRpc('ranked_find'); }
+  catch (e) {
+    if (R.q !== q) return;
+    if (e.code === 'P0001' || ++q.errs >= 3) { R.q = null; R.err = rkWhy(e); rkDraw(); toast(R.err, 'bad'); return; }
+    q.t = setTimeout(rkPoll, 3000); return;
+  }
+  if (R.q !== q) return;
+  q.errs = 0;
+  if (d && d.state === 'match') { R.q = null; rkMatch(d); return; }
+  q.w = d && typeof d === 'object' ? d : null;
+  rkDraw();
+  q.t = setTimeout(rkPoll, 2000);
+}
+function rkCancel() {
+  const R = rk(), q = R.q; if (!q) return;
+  clearTimeout(q.t); R.q = null; rkDraw();
+  if (rkWhere() === 'web') rkRpc('ranked_cancel').catch(() => {}); else rkLeaveRoom();
+}
+const rkMid = id => hashStr('wordfall-rk:' + id) >>> 0;
+async function rkLeaveRoom() { if (netUp() && net.r && net.rk) { net.rk = ''; await leaveRoom(); } }
+// Leaves this ranked room a little later, unless you've moved on to another room by then.
+function rkLeaveLater(ms) { const r = net.r; setTimeout(() => { if (net.r === r) rkLeaveRoom(); }, ms); }
+
+// ---------- the match ----------
+async function rkMatch(d) {
+  const R = rk(), m = d && d.local ? d : rkMatchClean(d);
+  R.m = m; R.join = null; rkDraw();
+  if (rkWhere() === 'web') acct.sb.auth.getSession().then(({ data }) => { R.tok = (data && data.session && data.session.access_token) || ''; }, () => {});
+  if (m.bot) { if (rkWhere() === 'ai') rkLeaveRoom(); rkBotGo(m); return; }
+  try { if (net.r) await leaveRoom(); await joinRoom(net.nick, 'rk' + m.id.replace(/[^a-z0-9]/gi, '').slice(0, 12).toLowerCase()); }
+  catch (e) { if (R.m === m) { R.m = null; rkDraw(); toast("Couldn't join that match, so it won't count. Try again.", 'bad'); rkRpc('ranked_cancel').catch(() => {}); } return; }
+  if (R.m !== m) { leaveRoom(); return; }
+  net.rk = m.id;
+  R.join = { t0: Date.now(), sent: 0, t: 0 };
+  rkJoinTick();
+}
+// Both players join the match's room; the host starts the match once the other player is in it.
+function rkJoinTick() {
+  const R = rk(), m = R.m, j = R.join;
+  if (!m || !j || m.bot) return;
+  clearTimeout(j.t);
+  if (game && game.rk && game.rk.id === m.id) return;
+  const opp = net.r && net.myPeer ? roomPeers().find(p => !p.sameTab && p.presence && p.presence.uid === m.opp.id) : null;
+  if (m.host && opp && Date.now() - j.sent > 3000) {
+    j.sent = Date.now();
+    net.r.emit('start', { seed: m.seed, mid: rkMid(m.id), sw: '', ids: [net.myPeer, opp.peer], host: net.myPeer, bots: [], variant: m.mode, pz: pzSize, pace: m.pace, rk: m.id }).catch(() => { j.sent = 0; });
+  }
+  if (Date.now() - j.t0 > 20000) { rkNoShow(); return; }
+  j.t = setTimeout(rkJoinTick, 400);
+}
+async function rkNoShow() {
+  const R = rk(), m = R.m; if (!m) return;
+  let d = null;
+  if (rkWhere() === 'web') { try { d = await rkRpc('ranked_noshow', { p_match: m.id }); } catch (e) {} }
+  if (R.m !== m || (game && game.rk && game.rk.id === m.id)) return;
+  if (d && d.state === 'match' && Date.now() - m.created < 40000) { R.join.t = setTimeout(rkNoShow, 3000); return; }
+  await rkLeaveRoom();
+  if (R.m !== m) return;
+  R.m = null; R.join = null; rkDraw();
+  toast("Your opponent didn't join, so that match doesn't count. Searching again.", '');
+  rkSearch();
+}
+// Ranked start messages: only the match you were given, with the server's mode, speed and seed. An ordinary room
+// start never lands in a ranked room.
+function rkNetOk(d) {
+  const R = RK_ST, m = R && R.m;
+  if (!d.rk) return !(m || (netUp() && net.rk));
+  if (typeof d.rk !== 'string') return false;
+  if (m && !m.bot) return d.rk === m.id && (d.seed >>> 0) === m.seed && d.variant === m.mode && d.pace === m.pace;
+  if (R && R.q && d.rq && rkWhere() === 'ai' && net.rk === 'q') return rkLocalAccept(d);
+  return false;
+}
+function rkTag(m) {
+  const R = rk();
+  return { id: m.id, bot: !!m.bot, season: m.season, mode: m.mode, pace: m.pace, deadline: m.deadline, rating: m.rating, local: rkWhere() === 'ai',
+    opp: m.bot ? { name: m.bot.n, rating: m.bot.r, bot: true } : { ...m.opp }, before: R.me && R.me.card ? { ...R.me.card } : null, t0: performance.now(), mid: 0 };
+}
+function rkOnStart(d) {
+  const R = rk(); if (!game || !R.m) return;
+  game.rk = rkTag(R.m); game.rk.mid = net.match ? net.match.mid : 0;
+  if (R.join) clearTimeout(R.join.t);
+  R.join = null; rkDraw();
+}
+// A ranked bot match: the server's seed, mode and speed, one bot whose skill follows its rating.
+function rkBotGo(m) {
+  const v = m.mode;
+  playTransition('Ranked', () => {
+    if (rk().m !== m) return;
+    bankLiveGame();
+    hideEnd();
+    game = { mode: 'bot', royale: false, variant: v, pzSize, me: null, bots: [], over: false, outAt: {}, finale: false, seedWords: '', rnd: false, seed: m.seed, pace: paceFor(v, m.pace), bans: v === 'puzzle' ? new Set() : null, rk: rkTag(m) };
+    game.wotd = runWotd(m.seed);
+    game.me = new Board({ seed: m.seed, ...modeOpts(v, true), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: m.seed }); runTicket(game);
+    const b = makeBot('bot-0', m.bot.n, 'hard', m.seed ^ 0x2545f491); b.lv = rkBotLv(m.bot.r); game.bots.push(b);
+    game.best = +(store.get('wordfall-best') || 0);
+    paused = false;
+    setLayout(); buildOpps(); updatePanels();
+    closeModal(); hideTitle();
+    startCount(game, countFrom());
+  }, { variant: v, vs: true });
+}
+// An online ranked match whose opponent never turned up: called off, back to searching.
+function rkGhost() {
+  const g = game, T = g.rk; if (T.done) return;
+  T.done = true; g.over = true;
+  if (rkWhere() === 'web') rkRpc('ranked_noshow', { p_match: T.id }).catch(() => {});
+  rkLeaveRoom();
+  const R = rk(); R.m = null; R.join = null;
+  showMenu(false);
+  toast("Your opponent didn't turn up, so the match doesn't count. Searching again.", '');
+  setTimeout(() => { setPlayTab('ranked'); rkSearch(); }, 700);
+}
+function rkTick() {
+  const R = RK_ST; if (!R || !RK_UP) return;
+  if (R.q) { rkPane(); rkPlayBtn(); }
+  const g = game;
+  if (g && g.rk && !g.rk.bot && g.mode === 'online' && !g.over && !g.counting && net.match && !net.match.roster.size && performance.now() - g.rk.t0 > 22000) rkGhost();
+  // Refresh now and then while the home page shows Ranked.
+  if (titleShown() && !R.q && !R.m && R.me && Date.now() - R.meAt > 120000 && (playTab === 'ranked' || lb.hbView === 'ranked')) rkLoad(true);
+}
+
+// ---------- leaving and the end ----------
+function rkBeacon(fn, args) {
+  try {
+    const tok = rk().tok; if (!tok || !WF_SUPABASE.url) return;
+    fetch(`${WF_SUPABASE.url}/rest/v1/rpc/${fn}`, { method: 'POST', keepalive: true, headers: { apikey: WF_SUPABASE.key, Authorization: 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify(args) }).catch(() => {});
+  } catch (e) {}
+}
+// Leaving a ranked match counts as a loss.
+function rkForfeit(beacon) {
+  const g = game, T = g && g.rk; if (!T || T.done || g.over) return;
+  T.done = true; T.left = true;
+  const R = rk(); R.m = null; R.join = null;
+  if (rkWhere() === 'web') {
+    const args = { p_match: T.id, p_score: Math.max(0, Math.floor(g.me.score) || 0), p_opp: null, p_opp_final: false, p_left: true, p_mode: g.variant, p_pace: g.pace };
+    if (beacon) rkBeacon('ranked_report', args);
+    else rkRpc('ranked_report', args).then(d => { R.pend = T; rkGot(T, d); }, () => {});
+  } else rkGot(T, rkLocalRate(T, { left: true, mine: g.me.score, theirs: 0 }));
+  rkDraw();
+}
+function rkConfirmQuit() {
+  const T = game.rk;
+  openModal(`<h2>Leave this ranked match?</h2>
+    <p>Leaving counts as a loss against ${esc(T.opp.name)}${T.opp.bot ? ', the ranked bot' : ''}, and your rating changes as if you'd lost.</p>
+    <div class="btnrow"><button class="btn" id="mKeep" type="button">Keep playing</button><button class="btn ghostb quitb" id="mQuit" type="button">Leave and lose</button></div>`);
+  $('#mKeep').onclick = resumeGame;
+  $('#mQuit').onclick = () => {
+    const online = game.mode === 'online' && net.r && net.match;
+    rkForfeit(false);
+    if (online) net.r.emit('bye', { m: net.match.mid }).catch(() => {});
+    bankLiveGame(); if (game) game.over = true;
+    rkLeaveLater(800);
+    showMenu(false);
+  };
+  $('#mKeep').focus();
+}
+function rkPageHide() { if (game && game.rk && !game.over) rkForfeit(true); }
+function rkWordStats(B) {
+  const l = (B.run && B.run.list) || []; let bw = null;
+  for (const e of l) if (e && (!bw || (+e[1] || 0) > bw[1])) bw = [String(e[0]), +e[1] || 0];
+  return { sc: Math.floor(B.score) || 0, w: B.words || 0, lo: B.longest || '', bw, v: (B.run && B.run.vert) || 0, ch: (B.run && B.run.chains) || 0, t: Math.round(B.elapsed || 0) };
+}
+// The other player's end-of-match summary (their final score and words), riding on the attack topic.
+function rkSumIn(msg) {
+  const d = msg.data || {}, R = rk();
+  if (msg.sameTab || !net.match || d.m !== net.match.mid || !net.match.ids.includes(msg.peer)) return;
+  const word = v => String(v || '').replace(/[^a-z]/gi, '').slice(0, 24).toLowerCase(), num = v => Math.max(0, Math.min(1e8, Math.floor(+v) || 0));
+  R.sum[d.m] = { sc: num(d.sc), w: num(d.w), lo: word(d.lo), bw: Array.isArray(d.bw) && word(d.bw[0]) ? [word(d.bw[0]), num(d.bw[1])] : null, v: num(d.v), ch: num(d.ch), t: num(d.t) };
+  if (endCtx && endCtx.rk && endCtx.rk.mid === d.m) renderEndBody();
+}
+// The match is over: tell the other game your summary, report to the server, then show the results.
+function rkEnd(ranked, place, reason, unl) {
+  const g = game, T = g.rk, me = ranked.find(p => p.kind === 'me'), op = ranked.find(p => p.kind !== 'me');
+  T.mine = Math.floor(me ? me.score : g.me.score) || 0; T.theirs = Math.floor(op ? op.score : 0) || 0;
+  T.draw = T.mine === T.theirs; T.won = T.mine > T.theirs; T.reason = reason;
+  T.stats = { me: rkWordStats(g.me), op: T.bot && g.bots[0] ? rkWordStats(g.bots[0].board) : null };
+  T.state = 'wait'; T.oppOut = !!op && !op.alive;
+  if (!T.bot && net.r && net.match) net.r.emit('attack', { kind: 'sum', m: net.match.mid, ...T.stats.me, sc: T.mine }).catch(() => {});
+  const R = rk(); R.m = null; R.join = null; rkDraw();
+  // A moment for their summary to arrive, so the server sees both final scores.
+  setTimeout(() => rkReport(T), T.bot ? 0 : 1500);
+  if (!T.bot) rkLeaveLater(6000);
+  endSequence(() => rkShowEnd(T, ranked, place, reason, unl));
+}
+async function rkReport(T) {
+  if (T.done) return; T.done = true;
+  const s = !T.bot && rk().sum[T.mid], opp = s ? s.sc : T.theirs, fin = T.bot || !!s;
+  if (s) { T.theirs = s.sc; T.draw = T.mine === T.theirs; T.won = T.mine > T.theirs; }
+  if (T.local) { rkGot(T, rkLocalRate(T, { mine: T.mine, theirs: opp })); return; }
+  let d = null;
+  for (let i = 0; i < 3 && !d; i++) {
+    try { d = await rkRpc('ranked_report', { p_match: T.id, p_score: T.mine, p_opp: opp, p_opp_final: fin, p_left: false, p_mode: T.mode, p_pace: T.pace }); }
+    catch (e) { if (e.code === 'P0001') { T.err = rkWhy(e); break; } await new Promise(r => setTimeout(r, 1500)); }
+  }
+  if (!d && !T.err) T.err = "Your result didn't reach the server. If the other report arrives, the match is still rated.";
+  rkGot(T, d);
+}
+function rkGot(T, d) {
+  const R = rk();
+  if (d && d.card && R.me) { R.me.card = rkCardClean(d.card); rkLifeNote(R.me.card, R.me.season.id); }
+  const st = d && d.state;
+  if (st === 'rated' && d.result) {
+    const x = d.result;
+    T.res = { won: x.won === true, draw: !!x.draw, delta: +x.delta || 0, after: +x.after || 0 };
+    T.state = 'rated';
+    if (x.mine != null) T.mine = Math.floor(+x.mine) || T.mine;
+    if (x.theirs != null) T.theirs = Math.floor(+x.theirs) || T.theirs;
+    rkPatchRun(T);
+    if (T.left && !(endCtx && endCtx.rk === T)) toast(`Ranked: ${rkSign(T.res.delta)} for leaving`, 'bad');
+    rkRows(true);
+  } else if (['void', 'disputed', 'cancelled'].includes(st)) T.state = st;
+  else if (T.err && !d) T.state = 'error';
+  else if (!T.local) {
+    T.state = 'wait';
+    clearTimeout(T.pt);
+    if (Date.now() < T.deadline + 3 * 60000) T.pt = setTimeout(async () => { let x = null; try { x = await rkRpc('ranked_result', { p_match: T.id }); } catch (e) {} rkGot(T, x); }, 3000);
+    else T.state = 'late';
+  }
+  if (endCtx && endCtx.rk === T) renderEndBody();
+  rkDraw();
+}
+// The run in History gets its rating change once the server has it.
+function rkPatchRun(T) {
+  const runs = getRuns(), r = runs.find(x => x.ranked && x.rk && x.rk.id === T.id); if (!r || !T.res) return;
+  r.rk.d = Math.round(T.res.delta * 10) / 10; r.rk.a = Math.round(T.res.after * 10) / 10; r.rk.w = T.res.draw ? 0.5 : T.res.won ? 1 : 0;
+  store.set(RUNS_KEY, JSON.stringify(runs));
+}
+function rkShowEnd(T, ranked, place, reason, unl) {
+  const me = game.me;
+  showEnd({ kind: 'battle', rk: T, mode: game.mode, online: game.mode === 'online', v: game.variant, rec: game.recorded, score: T.mine, words: me.words, time: me.elapsed, best: game.best,
+    newBest: false, unlocked: unl, quests: questNews(), head: T.draw ? 'Draw' : T.won ? 'Victory' : 'Defeat', place, n: ranked.length, win: T.won,
+    stand: ranked.map(r => ({ name: r.name, score: r.score, alive: r.alive, me: r.kind === 'me', bot: r.kind === 'bot' })),
+    share: `Wordfall Ranked · ${T.draw ? 'Draw' : T.won ? 'Victory' : 'Defeat'} · ${n0(T.mine)} to ${n0(T.theirs)} against ${T.opp.name}` });
+}
+// The results screen's main view: Victory or Defeat, both players, your rank (live: it fills in when the server rates
+// the match), the score-over-time chart and the two players' words side by side.
+function rkEndHTML(c) {
+  const T = c.rk, s = !T.bot ? rk().sum[T.mid] : null, a = T.stats.me, o = T.bot ? T.stats.op : s;
+  const theirs = s ? s.sc : T.theirs, won = T.mine > theirs, draw = T.mine === theirs, gap = Math.abs(T.mine - theirs), on = esc(T.opp.name);
+  const why = T.left ? 'You left the match, so it counts as a loss.'
+    : (T.reason === 'time' ? "Time's up. " : T.reason === 'last' ? (won ? `${on} was out and you passed their score. ` : '') : T.reason === 'out' ? 'Both of you topped out. ' : '')
+      + (draw ? 'Exactly the same score.' : won ? `You outscored ${on} by ${n0(gap)}.` : `${on} outscored you by ${n0(gap)}.`);
+  const T0 = rkTier(T.rating), To = rkTier(T.opp.rating), placed0 = rkPlaced(T.before);
+  const who = (nm, ic, sub, sc, w, r) => `<div class="rke-p${r ? ' r' : ''}${w ? ' won' : ''}">${iconHTML(ic, 'lg')}<div class="rke-who"><b>${nm}</b><span>${sub}</span></div><b class="rke-sc">${n0(sc)}</b></div>`;
+  const mine = placed0 ? `${rkBadge(T0, 18)}${esc(T0.full)} · ${n0(Math.round(T.rating))}` : `Placement · ${n0(Math.round(T.rating))}`;
+  const them = T.opp.bot ? `${rkBadge(To, 18)}Ranked bot · ${n0(Math.round(T.opp.rating))}` : `${rkBadge(To, 18)}${esc(To.full)} · ${n0(Math.round(T.opp.rating))}`;
+  const row = (lab, x, y, nx, ny) => `<tr><td class="${nx > ny ? 'up' : ''}">${x}</td><th>${lab}</th><td class="${ny > nx ? 'up' : ''}">${y}</td></tr>`;
+  const num = (lab, k) => row(lab, a ? n0(a[k]) : '–', o ? n0(o[k]) : '–', a ? a[k] : 0, o ? o[k] : 0);
+  const ppm = x => x ? Math.round(x.sc / Math.max(0.5, x.t / 60000)) : 0;
+  const wd = (w, sub) => w ? `${UP(w)}<small>${sub}</small>` : '–';
+  const words = `<table class="rke-cmp"><thead><tr><td>You</td><th></th><td>${on}</td></tr></thead><tbody>
+    ${num('Words', 'w')}${row('Points a minute', a ? n0(ppm(a)) : '–', o ? n0(ppm(o)) : '–', ppm(a), ppm(o))}
+    ${row('Longest', wd(a && a.lo, a && a.lo ? `${a.lo.length} letters` : ''), wd(o && o.lo, o && o.lo ? `${o.lo.length} letters` : ''), a ? a.lo.length : 0, o ? o.lo.length : 0)}
+    ${row('Best word', wd(a && a.bw && a.bw[0], a && a.bw ? '+' + n0(a.bw[1]) : ''), wd(o && o.bw && o.bw[0], o && o.bw ? '+' + n0(o.bw[1]) : ''), a && a.bw ? a.bw[1] : 0, o && o.bw ? o.bw[1] : 0)}
+    ${num('Words down', 'v')}${num('Chains', 'ch')}</tbody></table>${!o ? `<p class="set-note">${on}'s words didn't arrive${T.oppOut ? ': they left before the end' : ''}.</p>` : ''}`;
+  const chart = c.rec && c.rec.tl ? tlHTML(c.rec) : '<p class="set-note">No score-over-time chart for this match.</p>';
+  return `<div class="rke">
+    <div class="rke-hero ${T.left ? 'loss' : draw ? 'draw' : won ? 'win' : 'loss'}"><h2>${T.left ? 'Defeat' : draw ? 'Draw' : won ? 'Victory' : 'Defeat'}</h2><p>${why}</p></div>
+    <div class="rke-vs">${who(esc(net.nick || 'You'), myIcon, mine, T.mine, won && !T.left)}<span class="rke-x">vs</span>${who(on, T.opp.icon || 'tile', them, theirs, !won && !draw || T.left, true)}</div>
+    <div class="rke-rank" id="rkeRank">${rkRankBox(T)}</div>
+    <div class="rke-grid"><div class="pg-card">${chart}</div><div class="pg-card"><h3 class="rs-h">Words</h3>${words}</div></div></div>`;
+}
+function rkRankBox(T) {
+  const R = rk(), c = R.me && R.me.card, sid = T.season, b0 = T.before;
+  if (T.state === 'rated' && T.res && c) {
+    const r1 = T.res.after, r0 = r1 - T.res.delta, d = T.res.delta, placed = rkPlaced(c), T1 = rkTier(r1);
+    const capped = T.bot && r0 >= 1600 ? 'Ranked bots don\'t change your rating from Platinum up.' : T.bot ? 'A ranked bot match counts half, and can\'t lift you past Gold.' : '';
+    const p0 = b0 && b0.place ? b0.place.rank : 0, p1 = c.place ? c.place.rank : 0;
+    const move = p1 && p0 ? (p1 < p0 ? `up ${p1 === 1 ? 'to the top' : p0 - p1}` : p1 > p0 ? `down ${p1 - p0}` : 'no change') : p1 ? 'new on the board' : '';
+    const head = placed ? `${rkBadge(T1, 62)}<div><span class="tc-k">Your rank · Season ${sid}</span><h4>${esc(T1.full)}</h4>${rkBar(T1)}<span class="rk-k">${n0(Math.round(r0))} → <b>${n0(Math.round(r1))}</b> · ${rkToNext(T1, r1)}</span>${capped ? `<small class="rke-cap">${capped}</small>` : ''}</div>`
+      : `${rkSlots(c, 30)}<div><span class="tc-k">Placement · Season ${sid}</span><h4>${Math.min(c.games, c.need)} of ${c.need} played</h4><span class="rk-k">Your tier shows after ${c.need - c.games} more match${c.need - c.games === 1 ? '' : 'es'}.</span>${capped ? `<small class="rke-cap">${capped}</small>` : ''}</div>`;
+    return `${head}<b class="rke-d ${d > 0.05 ? 'up' : d < -0.05 ? 'dn' : ''}">${rkSign(d)}</b>
+      <div class="rke-pl"><span class="tc-k">Placement</span><b>${p1 ? '#' + p1 : '–'}</b><small>${p1 ? `of ${n0(c.place.of)} this season${move ? ' · ' + move : ''}` : placed ? '' : 'after placement'}</small></div>`;
+  }
+  const msg = T.state === 'void' || T.state === 'disputed' ? ['Not rated', "Your two games didn't agree on the result, so this match doesn't count."]
+    : T.state === 'cancelled' ? ['Called off', "This match was called off, so it doesn't count."]
+    : T.state === 'error' ? ['Not reported', T.err || "Your result didn't reach the server."]
+    : T.state === 'late' ? ['Not rated yet', 'The server hasn\'t rated this match yet. Your rank updates once it has.']
+    : ['Rating the match…', T.bot || T.local ? 'Working out your new rating.' : `Waiting for ${esc(T.opp.name)}'s result. If it doesn't come, the match is rated at ${new Date(T.deadline + 2 * 60000).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}.`];
+  const Tb = rkTier(T.rating);
+  return `${rkBadge(Tb, 62, T.state === 'wait' ? 'rk-pulse' : 'dim')}<div><span class="tc-k">Your rank · Season ${sid}</span><h4>${msg[0]}</h4><span class="rk-k">${msg[1]}</span></div><b class="rke-d">${T.state === 'wait' ? '…' : '±0'}</b><div class="rke-pl"><span class="tc-k">Placement</span><b>${b0 && b0.place ? '#' + b0.place.rank : '–'}</b><small>${b0 && b0.place ? `of ${n0(b0.place.of)}` : ''}</small></div>`;
+}
+
+// ---------- drawing: the play card, the home board, the leaderboard page, profiles, History ----------
+function rkDraw() {
+  if (!RK_UP) return;
+  rkPane(); rkPlayBtn(); rkHome();
+  try { renderModesTile(); } catch (e) {}
+}
+function rkStat(k, v, sub = '') { return `<div><span class="tc-k">${k}</span><b>${v}</b>${sub ? `<small>${sub}</small>` : ''}</div>`; }
+function rkPane() {
+  if (!RK_UP) return;
+  const P = document.querySelector('.pc-pane[data-p="ranked"]'); if (!P) return;
+  const R = rk(), g = rkGate();
+  if (playTab === 'ranked' && g.ok && !R.me && !R.loading && !R.err) rkLoad();
+  if (rkWhere() === 'ai' && R.me && !R.q && !R.m && lb.loaded) R.me = rkLocalMe();   // claude.ai: your rating is in the board's docs
+  const S = R.me && R.me.season, c = R.me && R.me.card, q = R.q, m = R.m;
+  const modeN = S ? S.modes.map(k => MODES[k].name).join(', ') : 'Classic', paceN = S ? PACES[S.pace].name : 'Normal';
+  let k = S ? `Ranked · Season ${S.id}` : 'Ranked', name = 'Ranked', desc, art, stats;
+  const T = c && rkPlaced(c) ? rkTier(c.rating) : null, rate = c ? c.rating : 1500;
+  if (q) {
+    const w = q.w || {}, rng = Math.round(+w.range || 100), botIn = Math.max(0, Math.round(w.bot_in != null ? +w.bot_in : 20 - (Date.now() - q.t0) / 1000));
+    k = 'Ranked · searching'; name = fmtUp(Date.now() - q.t0);
+    desc = `Looking for a player near ${n0(Math.round(rate))}, within ±${rng}. If nobody turns up, a ranked bot at your level takes the match.`;
+    art = T ? rkTrio(T, 96, true) : `<div class="rk-badges"><span class="rk-ring">${rkSlots(c, 40)}</span></div>`;
+    stats = rkStat('Searching', w.searching != null ? `${n0(w.searching)} now` : '–') + rkStat('Range', `±${rng}`) + rkStat('Bot in', fmtUp(botIn * 1000));
+  } else if (m) {
+    k = 'Ranked · match found'; name = m.bot ? m.bot.n : m.opp.name;
+    desc = m.bot ? `Nobody near your rating turned up, so ${esc(m.bot.n)}, a ranked bot rated ${n0(Math.round(m.bot.r))}, takes the match. It counts half.` : `Rated ${n0(Math.round(m.opp.rating))}. Joining the match…`;
+    const To = rkTier(m.bot ? m.bot.r : m.opp.rating);
+    art = `<div class="rk-badges">${T ? rkBadge(T, 70) : rkSlots(c, 30)}<span class="rk-vs">vs</span>${rkBadge(To, 70)}</div>`;
+    stats = rkStat('Mode', esc(MODES[m.mode].name)) + rkStat('Speed', esc(PACES[m.pace].name)) + rkStat('Opponent', n0(Math.round(m.bot ? m.bot.r : m.opp.rating)));
+  } else if (!g.ok || !R.me) {
+    desc = !g.ok ? esc(g.why) : R.err ? esc(R.err) : 'Loading your season…';
+    art = `<div class="rk-badges">${rkTierAt(1, 54, 'dim')}${rkBadge({ k: 'gd', div: 'II' }, 96)}${rkTierAt(3, 54, 'dim')}</div>`;
+    stats = rkStat('Rating', '–') + rkStat('Season', '–') + rkStat('Rank', '–');
+  } else if (!T) {
+    name = 'Placement';
+    desc = `Win or lose, your first ${c ? c.need : 5} matches set where you start. One-on-one duels in ${esc(modeN)} at ${esc(paceN)} speed. Season ${S.id} ends in ${rkLeft(S.ends)}.`;
+    art = `<div class="rk-art">${rkSlots(c)}<div class="rk-prog"><span class="rk-k">Match <b>${Math.min((c ? c.games : 0) + 1, c ? c.need : 5)}</b> of ${c ? c.need : 5} next</span></div></div>`;
+    stats = rkStat('Played', `${c ? c.games : 0} of ${c ? c.need : 5}`) + rkStat('Won', n0(c ? c.wins : 0)) + rkStat('Lost', n0(c ? c.losses : 0));
+  } else {
+    name = T.full;
+    desc = `One-on-one duels in ${esc(modeN)} at ${esc(paceN)} speed, against players near your rating. Season ${S.id} ends in ${rkLeft(S.ends)}.`;
+    art = `<div class="rk-art">${rkTrio(T, 96)}<div class="rk-prog">${rkBar(T)}<span class="rk-k">${rkToNext(T, c.rating)}</span></div></div>`;
+    stats = rkStat('Rating', n0(Math.round(c.rating))) + rkStat('Season', `${c.wins}–${c.losses}`) + rkStat('Rank', c.place ? '#' + n0(c.place.rank) : '–');
+  }
+  if (q || m) art = `<div class="rk-art">${art}</div>`;
+  setText(P.querySelector('#rkK'), k);
+  const nm = P.querySelector('#rkName'); setText(nm, name); nm.style.setProperty('--len', name.length);
+  const sig = desc + '|' + art + '|' + stats;
+  if (P.dataset.sig !== sig) { P.dataset.sig = sig; P.querySelector('#rkDesc').innerHTML = desc; P.querySelector('#rkArt').innerHTML = art; P.querySelector('#rkStats').innerHTML = stats; requestAnimationFrame(fitArt); }
+}
+// Play on the Ranked card: Find match, Cancel search, or what you need first.
+function rkPlayLabel() {
+  const R = rk(), g = rkGate();
+  return R.q ? 'Cancel search' : R.m ? 'Joining match…' : !g.ok ? g.btn || 'Ranked' : 'Find match';
+}
+function rkPlayBtn() {
+  const play = $('#tPlay'); if (!play || playTab !== 'ranked' || tutCard() || playLock()) return;
+  const R = rk(), g = rkGate();
+  setText(play, rkPlayLabel());
+  play.disabled = !!R.m || (!g.ok && !g.act);
+  play.classList.toggle('rk-cancel', !!R.q);
+  if (!g.ok) play.title = g.why; else play.removeAttribute('title');
+  const gp = $('#gmPlay'); if (gp && playTab === 'ranked') gp.textContent = play.textContent;
+}
+// The home card's Ranked tab: the top three this season, and you.
+function rkHome() {
+  const el = $('#hbRkV'); if (!el || !RK_UP) return;
+  const R = rk(), S = R.me && R.me.season, rows = S && R.rows && R.rows.s === S.id ? R.rows.list : null, c = R.me && R.me.card;
+  if (!rows) {
+    const g = rkGate();
+    el.innerHTML = `<div class="lbr-soon">${RK_STAR}<b>Ranked</b><span>${esc(R.err || (rkWhere() ? (g.ok || g.act ? 'Loading this season’s board…' : g.why) : "This copy of the game can't play Ranked."))}</span></div>`;
+    return;
+  }
+  const mi = lb.uid ? rows.findIndex(r => r.id === lb.uid) : -1;
+  const row = (r, i, me) => { const T = rkTier(r.rating);
+    return `<li class="lbr-row r${i + 1}${me ? ' me' : ''}" data-id="${esc(r.id)}" tabindex="0" title="See ${me ? 'your' : 'their'} profile"><span class="lbr-rk">${i + 1}</span>${iconHTML(me ? myIcon : r.icon || 'tile', 'sm')}`
+      + `<span class="lbr-who"><span class="lbr-nm">${me ? 'You' : esc(r.name)}</span><span class="lbr-sc rk-row-sc" title="${esc(T.full)}">${rkBadge(T, 18)}${n0(Math.round(r.rating))}</span></span></li>`; };
+  let h = rows.slice(0, 3).map((r, i) => row(r, i, r.id === lb.uid)).join('');
+  if (mi >= 3) h += `<li class="lbr-gap" aria-hidden="true"></li>${row(rows[mi], mi, true)}`;
+  else if (mi < 0 && c && c.place && lb.uid) h += `<li class="lbr-gap" aria-hidden="true"></li>${row({ id: lb.uid, name: net.nick, icon: myIcon, rating: c.rating }, c.place.rank - 1, true)}`;
+  else if (mi < 0 && c && lb.uid) h += `<li class="lbr-gap" aria-hidden="true"></li><li class="lbr-row me none"><span class="lbr-rk">–</span>${iconHTML(myIcon, 'sm')}<span class="lbr-who"><span class="lbr-nm">You</span><span class="lbr-sc lbr-x">${rkPlaced(c) ? `${esc(rkTier(c.rating).full)} · ${n0(Math.round(c.rating))}` : `Placement ${Math.min(c.games, c.need)} of ${c.need}`}</span></span></li>`;
+  const of = c && c.place ? c.place.of : rows.length;
+  el.innerHTML = `<ol class="lbr-list">${h}</ol><p class="lbr-note">${rows.length ? `Season ${S.id} · ${n0(of)} placed · ends in ${rkLeft(S.ends)}` : `No one has placed in Season ${S.id} yet. Play 5 ranked matches to be first on the board.`}</p>`;
+}
+const rkSub = () => { const S = RK_ST && RK_ST.me && RK_ST.me.season; return S ? `Ranked · Season ${S.id} · ends in ${rkLeft(S.ends)}` : 'Ranked · one-on-one duels, rated on the server'; };
+function rkLbRefresh() { if (RK_UP && typeof curPage !== 'undefined' && curPage === 'lb' && lb.view === 'ranked') rkBoardPage(); }
+// The Leaderboard page's Ranked view: the season's top 100 by rating, with tier, record and win rate.
+async function rkBoardPage() {
+  const list = $('#tbList'), pod = $('#tbPod'), note = $('#tbNote'); if (!list) return;
+  pod.innerHTML = ''; pod.classList.add('none');
+  setText($('#tbSub'), rkSub());
+  const R = rk();
+  if (!R.me) {
+    list.innerHTML = `<li class="lb-soon">${RK_STAR}<b>Ranked</b><span>${esc(R.err || rkGate().why || 'Loading this season…')}</span></li>`; note.textContent = ''; rkLbMe();
+    if (!R.loading && rkGate().ok !== undefined) rkLoad();
+    return;
+  }
+  const S = R.me.season, rows = R.rows && R.rows.s === S.id ? R.rows.list : null;
+  if (!rows) { list.innerHTML = '<li class="tb-ghost"></li>'.repeat(5); rkRows(); rkLbMe(); return; }
+  const mi = lb.uid ? rows.findIndex(r => r.id === lb.uid) : -1, c = R.me.card;
+  const pct = r => r.wins + r.losses ? Math.round(100 * r.wins / (r.wins + r.losses)) + '%' : '–';
+  const tr = (r, i, me) => { const T = rkTier(r.rating);
+    return `<li class="rk-tr${me ? ' me' : ''}${i < 3 ? ' rk-top' : ''}" data-id="${esc(r.id)}" data-n="${esc(r.name)}" data-ic="${esc(r.icon || 'tile')}"><span class="tb-rk">${i + 1}</span>${iconHTML(me ? myIcon : r.icon || 'tile', 'sm')}<span class="tb-nm">${esc(me ? net.nick || r.name : r.name)}${me ? '<span class="tb-you"> (you)</span>' : ''}</span>`
+      + `<span class="rk-tier">${rkBadge(T, 22)}<span>${esc(T.full)}</span></span><b class="tb-sc">${n0(Math.round(r.rating))}</b><span class="tb-sc rk-wl">${r.wins}–${r.losses}</span><span class="tb-sc rk-wl">${pct(r)}</span></li>`; };
+  let h = '<li class="rk-th" aria-hidden="true"><span>#</span><span></span><span>Player</span><span>Tier</span><span>Rating</span><span>W–L</span><span>Win</span></li>';
+  h += rows.map((r, i) => tr(r, i, r.id === lb.uid)).join('');
+  if (mi < 0 && c && rkPlaced(c) && c.place) h += `<li class="rk-gap" aria-hidden="true">···</li>${tr({ id: lb.uid || '', name: net.nick || 'You', icon: myIcon, ...c }, c.place.rank - 1, true)}`;
+  list.innerHTML = rows.length ? h : `<li class="lb-soon">${RK_STAR}<b>No one has placed yet</b><span>Season ${S.id} started ${new Date(S.starts || Date.now()).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}. Play 5 ranked matches to be first on the board.</span></li>`;
+  list.querySelectorAll('.rk-tr[data-id]').forEach(li => { if (li.dataset.id) pfLink(li, { id: li.dataset.id, name: li.dataset.n, icon: li.dataset.ic }); });
+  note.textContent = rows.length ? `${n0(c && c.place ? c.place.of : rows.length)} placed this season.${R.rows.err ? ' The board may be out of date.' : ''}` : '';
+  rkLbMe();
+}
+function rkLbMe() {
+  const box = $('#tbMe'); if (!box) return;
+  const R = rk(), c = R.me && R.me.card, S = R.me && R.me.season, g = rkGate(), T = c && rkPlaced(c) ? rkTier(c.rating) : null;
+  const top = T ? `<div class="rk-me-top">${rkBadge(T, 58)}<div><span class="tc-k">Season ${S.id}</span><b>${esc(T.full)}</b></div></div><div class="rk-prog rk-prog-l">${rkBar(T)}<span class="rk-k">${rkToNext(T, c.rating)}</span></div>`
+    : `<div class="rk-me-top">${rkSlots(c, 30)}</div><p class="set-note">${c ? `Placement: ${Math.min(c.games, c.need)} of ${c.need} played. Your tier shows once they're done.` : 'Play 5 ranked matches to get your first tier.'}</p>`;
+  box.innerHTML = `<div class="lbm-head">${iconHTML(myIcon, 'lg')}<div><span class="tc-k">You</span><b>${net.nick ? esc(net.nick) : 'No name yet'}</b></div></div>${S ? top : ''}
+    <div class="lbm-stats"><div><span class="tc-k">Rank</span><b>${c && c.place ? '#' + n0(c.place.rank) : '–'}</b><small>${c && c.place ? 'of ' + n0(c.place.of) : ''}</small></div>
+      <div><span class="tc-k">Rating</span><b>${c ? n0(Math.round(c.rating)) : '–'}</b></div>
+      <div><span class="tc-k">Season</span><b>${c ? `${c.wins}–${c.losses}` : '–'}</b><small>${c && c.wins + c.losses ? Math.round(100 * c.wins / (c.wins + c.losses)) + '% won' : ''}</small></div>
+      <div><span class="tc-k">Peak</span><b>${c && c.peak ? n0(Math.round(c.peak)) : '–'}</b><small>${c && c.peak ? esc(rkTier(c.peak).full) : ''}</small></div></div>
+    ${g.ok ? '' : `<p class="set-note">${esc(g.why)}</p>`}
+    <button class="btn sm" id="lbRk" type="button"${!g.ok && !g.act || !has('ranked') && g.ok ? '' : ''}>${!has('ranked') ? 'Unlock in Mastery' : g.ok ? 'Find match' : g.btn || 'Play Ranked'}</button>`;
+  $('#lbRk').onclick = () => rkGoPlay();
+}
+// From a page: to the play card's Ranked tab (or the Mastery well that opens it), and start searching.
+function rkGoPlay(noSearch) {
+  if (!has('ranked')) { openPage('quests', { q: LOCK_Q.ranked }); return; }
+  const g = rkGate();
+  if (!g.ok) { if (g.act === 'sign') openPage('settings', { sec: 'profile' }); else toast(g.why, 'bad'); return; }
+  closeOv(true); showMenu(false);
+  if (!rkBusy()) setPlayTab('ranked');
+  if (!noSearch && !rkBusy()) rkPlay();
+}
+// A player's profile: their rank this season and the peak tier of seasons before.
+async function rkProfile(id) {
+  const el = pq('#pfRk'); if (!el) return;
+  await rkLoad();
+  const R = rk(), S = R.me && R.me.season; if (!S || pq('#pfRk') !== el) return;
+  let c = null, past = [];
+  try {
+    if (pfMine(id) && R.me.card) c = R.me.card;
+    else if (rkWhere() === 'web') {
+      const { data } = await acct.sb.from('ranked_board').select('rating,games,wins,losses,draws,need,peak,streak').eq('season', S.id).eq('id', id).maybeSingle();
+      if (data) c = rkCardClean(data);
+    } else { const x = rkLocalRaw(lb.docs.find(d => d.id === id)); if (x && x.s === S.id) c = rkLocalCard(x, true); }
+    if (rkWhere() === 'web') {
+      const { data } = await acct.sb.from('ranked_players').select('season,peak,games,need').eq('user_id', id).lt('season', S.id).order('season', { ascending: false }).limit(8);
+      past = (data || []).filter(p => +p.games >= +p.need && +p.peak > 0);
+    }
+  } catch (e) {}
+  if (pq('#pfRk') !== el) return;
+  if (!c && !past.length) { el.hidden = true; return; }
+  const rows = R.rows && R.rows.s === S.id ? R.rows.list : [], ri = rows.findIndex(r => r.id === id);
+  const rank = pfMine(id) && c && c.place ? c.place : ri >= 0 ? { rank: ri + 1, of: (R.me.card && R.me.card.place && R.me.card.place.of) || rows.length } : null;
+  const T = c && rkPlaced(c) ? rkTier(c.rating) : null;
+  const st = c ? (c.streak > 1 ? `W${c.streak}` : c.streak < -1 ? `L${-c.streak}` : '–') : '–';
+  el.hidden = false; el.className = 'pg-card rk-pf';
+  el.innerHTML = `${T ? rkBadge(T, 76) : rkSlots(c, 26)}
+    <div><span class="tc-k">Ranked · Season ${S.id}</span><h4>${T ? esc(T.full) : c ? 'Placement' : 'Not played'}</h4><span class="rk-k">${c ? `<b>${n0(Math.round(c.rating))}</b>${rank ? ` · #${n0(rank.rank)} of ${n0(rank.of)}` : ''}` : 'No ranked matches this season'}</span></div>
+    <div class="lbm-stats"><div><span class="tc-k">Season</span><b>${c ? `${c.wins}–${c.losses}` : '–'}</b><small>${c && c.wins + c.losses ? Math.round(100 * c.wins / (c.wins + c.losses)) + '% won' : ''}</small></div>
+      <div><span class="tc-k">Peak</span><b>${c && c.peak ? n0(Math.round(c.peak)) : '–'}</b><small>${c && c.peak ? esc(rkTier(c.peak).full) : ''}</small></div>
+      <div><span class="tc-k">Streak</span><b>${st}</b><small>${c && c.streak > 1 ? `last ${c.streak} won` : c && c.streak < -1 ? `last ${-c.streak} lost` : ''}</small></div></div>
+    ${past.length ? `<div class="rk-past"><span class="tc-k">Past seasons</span><div class="rk-past-row">${past.map(p => { const Tp = rkTier(+p.peak); return `<span class="rk-pst" title="Season ${+p.season}: peaked in ${esc(Tp.full)}">${rkBadge(Tp, 30)}<small>S${+p.season}</small></span>`; }).join('')}</div></div>` : ''}`;
+}
+// History's Ranked chart: your rating after each ranked match on this device.
+function rkHistChart(list) {
+  const R = rk(), c = R.me && R.me.card, S = R.me && R.me.season;
+  const pts = list.filter(r => r.ranked && r.rk && Number.isFinite(+r.rk.a) && +r.rk.a > 0).slice(0, 30).reverse();
+  let svg = '<p class="set-note">Play a couple of ranked matches to see your rating over time.</p>';
+  if (pts.length >= 2) {
+    const W = 600, H = 110, vs = pts.map(r => +r.rk.a), lo = Math.min(...vs) - 20, hi = Math.max(...vs) + 20;
+    const xy = vs.map((v, i) => [Math.round(8 + i * (W - 16) / (vs.length - 1)), Math.round(H - 10 - (v - lo) / (hi - lo) * (H - 24))]);
+    svg = `<svg class="hp-trend" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Your rating after each of your last ${pts.length} ranked matches, oldest first" style="--tc:#b8a7ff">
+      <path class="ar" d="M${xy[0][0]} ${H}L${xy.map(p => p.join(' ')).join('L')}L${xy[xy.length - 1][0]} ${H}z"/><polyline points="${xy.map(p => p.join(',')).join(' ')}"/>
+      ${xy.map((p, i) => dotPath(p[0], p[1], pts[i].rk.w === 1 ? 'best' : '')).join('')}</svg>
+      <div class="hp-tl"><span>${fmtWhen(pts[0].at)}</span><span>${n0(Math.round(vs[0]))} → ${n0(Math.round(vs[vs.length - 1]))}</span><span>${fmtWhen(pts[pts.length - 1].at)}</span></div>`;
+  }
+  const T = c && rkPlaced(c) ? rkTier(c.rating) : null;
+  return `<div class="pg-card hp-chart" style="--rc:#b8a7ff"><div class="hx-h"><h3 class="rs-h">Rating</h3><span class="hx-st">${S ? `Season ${S.id} · ends in ${rkLeft(S.ends)}` : 'Ranked'}</span></div>${svg}
+    <div class="hx-tiles">${rsTile('Tier', T ? esc(T.full) : c ? 'Placement' : '–', c ? `${n0(Math.round(c.rating))} rating` : '')}${rsTile('Season', c ? `${c.wins}–${c.losses}` : '–', c && c.draws ? `${c.draws} drawn` : c ? `${c.games} played` : '')}${rsTile('Peak', c && c.peak ? n0(Math.round(c.peak)) : '–', c && c.peak ? esc(rkTier(c.peak).full) : '')}${rsTile('Rank', c && c.place ? '#' + n0(c.place.rank) : '–', c && c.place ? `of ${n0(c.place.of)} this season` : '')}</div></div>`;
+}
+// What the Change mode page says under the Ranked card.
+function rkShort() {
+  const c = RK_ST && RK_ST.me && RK_ST.me.card;
+  return !c ? 'Not played yet' : rkPlaced(c) ? `${rkTier(c.rating).full} · ${n0(Math.round(c.rating))}` : `Placement ${Math.min(c.games, c.need)} of ${c.need}`;
+}
+// The Online page's Ranked card.
+function rkOnlineCard() {
+  const R = rk(), c = R.me && R.me.card, T = c && rkPlaced(c) ? rkTier(c.rating) : null;
+  return `<div class="pg-card on-ranked">${T ? rkBadge(T, 48) : rkTierAt(2, 48)}<div><h3>Ranked${T ? ' · ' + esc(T.full) : ''}</h3><p>One-on-one duels against players near your rating, rated on the server. Climb the tiers each season.</p></div><button class="btn sm" type="button" data-rk-go>${has('ranked') ? 'Play Ranked' : 'Unlock in Mastery'}</button></div>`;
+}
+// Signing in or out (or picking a username): a different player's season, or the same one redrawn.
+function rkAuth() {
+  if (!RK_UP) return;
+  const R = rk(), uid = (acct.user && acct.user.id) || '';
+  if (R.uid !== uid) { R.uid = uid; if (R.q) rkCancel(); R.me = null; R.meAt = 0; R.rows = null; R.err = ''; R.lrow = null; }
+  rkDraw();
+  if (!R.me) rkLoad(true);
+}
+// Starts Ranked once the page is up: data loads when the account and boards are ready, the clock ticks.
+RK_UP = true;
+setInterval(rkTick, 1000);
+{
+  const boot = setInterval(() => { if (!lb.ready || (rkWhere() === 'web' && !acct.ready)) return; clearInterval(boot); if (rkWhere()) rkLoad(true); }, 500);
+  const hb = $('#hbRkV');
+  if (hb) {
+    hb.addEventListener('click', e => { const li = e.target.closest('[data-id]'); if (li) pfOpen(li.dataset.id); });
+    hb.addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const li = e.target.closest('[data-id]'); if (li) { e.preventDefault(); pfOpen(li.dataset.id); } });
+  }
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-rk-go]'); if (b) rkGoPlay(true); });
 }
 
 startSolo('daily', true);
