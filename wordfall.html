@@ -5466,8 +5466,8 @@ class Board {
       }
     }
   }
-  // Battles: clears fire the next attacks in turn. A word down through gold words fires 1 attack for 1 gold word, 2 for
-  // 2 or 3, and 3 for 4 or more. A full row fires 2, two at once 6, three or more at once 12. Each clear in a chain
+  // Battles: clears fire the next attacks in turn. A word down through gold words fires 1 attack for 1 or 2 gold words,
+  // 2 for 3, and 3 for 4 or more. A full row fires 2, two at once 6, three or more at once 12. Each clear in a chain
   // counts again.
   fireAttacks(k, pts, x, y) {
     if (!this.attacks) return;
@@ -5578,7 +5578,7 @@ class Board {
       for (let i = 0; i < v.len; i++) add([v.x, v.y0 + i]);
       v.crossed.forEach(h => h.cells.forEach(add));
       this.grant(cells, pts);
-      this.fireAttacks(stack >= 4 ? 3 : stack >= 2 ? 2 : 1, pts, v.x, v.y0);
+      this.fireAttacks(stack >= 4 ? 3 : stack >= 3 ? 2 : 1, pts, v.x, v.y0);
       this.block(stonesFor(pts));
       if (this.attacks && longStones(v.len)) this.h('longword', longStones(v.len));
       if (stack >= 3) this.h('bigplay', Math.min(4, stack - 1 + (chainMult > 1 ? 1 : 0)));
@@ -7592,7 +7592,7 @@ const TUTS = {
       { t: 'Take the lead', b: 'Drop <b>CA</b> and <b>TS</b> along the bottom to bank <b>CATS</b>, or score any word.', tgt: cells(11, [0, 1, 2, 3]), done: (B, s0) => B.score > s0.score || B.banked.length > s0.banked },
       { t: 'Powers attack', b: 'In versus, every glowing power letter you score also fires an attack at your target, taking turns: <span class="orbkey o-stretch">⇲</span> a stretched piece, <span class="orbkey o-stones">▦</span> stones, <span class="orbkey o-speed">⚡</span> fast drops.', done: (B, s0) => (game.tut.sent || 0) > s0.sent },
       { t: 'Incoming!', b: 'Your rival just sent you <b>stones</b>. They wait in the red meter beside your board for 3 seconds: score any word to block them.', enter: () => { const b = game.bots[0]; if (b) deliver({ kind: 'me' }, 'stones', 2, { id: b.id, name: b.name, kind: 'bot' }); }, done: (B, s0, ms) => ms > 4000 && !B.incoming.length },
-      { t: 'Big plays fight back', b: 'Long words hit hardest: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two. A full row, or a word down through 3 or more gold words, sends stones too. Clears fire attacks too: a word down through 1 gold word fires 1, through 2 or 3 fires 2, through 4 or more fires 3, and a full row fires 2 (two at once fire 6). Each clear in a chain counts again. A row of stone rises under everyone at 4:00, and two more at 7:00.' },
+      { t: 'Big plays fight back', b: 'Long words hit hardest: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two. A full row, or a word down through 3 or more gold words, sends stones too. Clears fire attacks too: a word down through 1 or 2 gold words fires 1, through 3 fires 2, through 4 or more fires 3, and a full row fires 2 (two at once fire 6). Each clear in a chain counts again. A row of stone rises under everyone at 4:00, and two more at 7:00.' },
       { t: 'Finish the duel', b: 'Play out the match or leave whenever you like. Nothing in a tutorial counts toward your stats.', end: true },
     ],
   },
@@ -9719,7 +9719,7 @@ const HOWTO_HTML = `
       <li><b>Pick a speed on the play card with − and +.</b> All three climb to the same top speed. <b>Slow</b> starts at half speed and eases in, <b>Normal</b> is the classic game, and <b>Fast</b> starts at double speed. Points get a bonus for the speed you pick: Slow ×0.8, Normal ×1, Fast ×1.25.</li>
       <li><b>Every 10 blocks you place, the game gets 1.25× faster</b> (Slow’s first three speed-ups take 20), up to about ×9.3. Once you’re past Normal’s starting speed, <b>word points go up</b> with each speed-up, up to 3 times as much at the top. The Speed and Points chips under your score show where you are.</li>
       <li><b>Incoming attacks queue in the meter</b> beside your board: the first lands after 3 seconds, the rest one by one after it. Score any word to block them: bigger words block more.</li>
-      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target. In versus, <b>clears fire attacks</b> in turn too: a word down through 1 gold word fires 1 attack, through 2 or 3 fires 2, and through 4 or more fires 3. A full row fires 2, two full rows at once fire 6, and three or more fire 12. Each clear in a chain counts again, so a chain of two words down through 2 gold words each fires 4. In battles, <b>long words hit hardest</b>: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two.</li>
+      <li><b>Big plays fight back:</b> a full row, or a word down through 3 or more words, sends stones to your target. In versus, <b>clears fire attacks</b> in turn too: a word down through 1 or 2 gold words fires 1 attack, through 3 fires 2, and through 4 or more fires 3. A full row fires 2, two full rows at once fire 6, and three or more fire 12. Each clear in a chain counts again, so a chain of two words down through 3 gold words each fires 4. In battles, <b>long words hit hardest</b>: 5 letters score ×1.5 and send a stone, 6 or more (down) score ×2 and send two.</li>
       <li><b>Battles</b> pit you against 1 to 16 bots, or friends online. <b>Highest score wins.</b> Topping out ends your run, so staying alive gives you more time to score. Battles run 5 minutes on a countdown, and the speed climbs every 30 seconds for everyone, up to ×9.8. For the first minute attacks land at half strength and give you 8 seconds to block them; from 1:00 (mid game) they’re full strength with 5 seconds, and stretched pieces carry a power letter. From 3:00 (end game) layers of bedrock form under everyone (no word breaks it, Clear can’t lift it): at 3:00, 3:40 and 4:20, and a fourth as <b>overtime</b> starts at 5:00, when the speed jumps to ×12 until the match is decided. There are no hazards of their own: every attack comes from another player. Your board flashes red when the stack nears the top. Knocked out? Click any board to watch it.</li>
       <li><b>⭐ Word of the day:</b> every game shows a six-letter bonus word above the board (Today's drop shares one word for everyone; practice and battles roll a random one). Spell it across (it fills the whole row, so it clears too) or down and your <b>final score doubles</b>.</li>
       <li><b>History</b> on the menu keeps your last 50 games with their stats (Runs) and every word you've ever scored (Wordstistics).</li>
