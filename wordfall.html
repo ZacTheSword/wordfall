@@ -2091,10 +2091,27 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-go.ms-alt{background:var(--well);border:1.5px solid var(--mc);color:var(--fg);box-shadow:none;font:800 13px var(--f-ui)}
 .ms-go:hover{filter:brightness(1.08)}
 
-/* The wells: one per mode, side by side, read top to bottom */
-.ms-wells{--g:14px;--pd:3px;--bw2:1.5px;--F:218px;--t:max(56px,min(calc((100cqw - 7 * var(--g) - 8 * (2 * var(--pd) + 2 * var(--bw2)) - 12px) / 8),calc((100cqh - var(--F)) / 5),112px));position:relative;display:grid;grid-template-columns:repeat(var(--n),calc(var(--t) + 2 * var(--pd) + 2 * var(--bw2)));gap:var(--g);justify-content:start;justify-content:safe center;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:thin}
-/* the crown row: a gold link from each well's crown to the next */
-.ms-wl:not(:last-child)::after{content:'';position:absolute;left:100%;width:var(--g);bottom:calc(var(--bw2) + var(--pd) + 6px + var(--t) / 2 - 1px);height:2px;background:#f1cf7480;box-shadow:0 0 8px #f1cf7466;pointer-events:none}
+/* The wells: pages of up to four side by side, turned with the wheel under them (or a swipe). A step is --t square;
+   the column is wider than the step, so the steps wind left and right down it, with the trail drawn underneath.
+   --t fits the stage both ways (container units), so the wells never scroll down. */
+.ms-wells{--g:14px;--px:0px;--pd:4px;--bw2:1.5px;--F:174px;--cw:calc((100cqw - 2 * var(--px) - (var(--k) - 1) * var(--g)) / var(--k));
+  --t:max(44px,min(calc(var(--cw) / 2),calc((100cqh - var(--F)) / 6.36),104px));
+  flex:none;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.ms-wells::-webkit-scrollbar{display:none}
+.ms-pg{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:repeat(var(--n),var(--cw));gap:var(--g);justify-content:center;align-items:start;padding:4px var(--px) 8px}
+/* the wheel: arrows either side of the pages, each page a group of its modes' emblems */
+.ms-wheel{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;height:36px}
+.ms-arr{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line2);background:color-mix(in srgb,var(--panel) 80%,transparent);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.ms-arr .ms-ic{width:18px;height:18px}
+.ms-arr.ms-next .ms-ic{transform:scaleX(-1)}
+.ms-arr:hover{border-color:var(--bank);color:var(--bank)}
+.ms-sgs{display:flex;gap:6px;min-width:0}
+.ms-sg{display:flex;gap:3px;padding:5px 7px;border-radius:999px;border:1.5px solid var(--line2);background:color-mix(in srgb,var(--well) 80%,transparent);cursor:pointer;opacity:.5;transition:opacity .2s,border-color .2s}
+.ms-sg .mi{width:20px;height:20px;font-size:11px;border-radius:5px}
+.ms-sg.ms-on{opacity:1;border-color:var(--bank);box-shadow:0 0 14px -6px var(--bank)}
+.ms-sg:hover{opacity:1}
+/* the crown row: a gold link from each well's crown to the next on its page */
+.ms-wl:not(:last-child)::after{content:'';position:absolute;left:100%;width:var(--g);bottom:calc(var(--bw2) + 14px + var(--t) / 2 - 1px);height:2px;background:#f1cf7480;box-shadow:0 0 8px #f1cf7466;pointer-events:none}
 .ms-wl{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
 .ms-wl-hd{height:64px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;text-align:center;border-radius:8px}
 .ms-wl-em{position:relative;display:block;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--mc) 35%,transparent))}
@@ -2105,8 +2122,32 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-wl-hd:hover b{text-decoration:underline}
 .ms-wl.ms-lk .ms-wl-hd .mi{filter:grayscale(1) brightness(.75)}
 .ms-wl.ms-lk .ms-wl-hd b{color:#8a85b8}
-.ms-wl-bd{position:relative;display:flex;flex-direction:column;padding:var(--pd) var(--pd) calc(var(--pd) + 6px);border-radius:calc(var(--t) * .22 + 5px);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 5%,var(--well)) 30%,color-mix(in srgb,var(--mc) 18%,var(--well)));border:var(--bw2) solid color-mix(in srgb,var(--mc) 32%,var(--line));box-shadow:0 18px 40px -22px #000c}
-.ms-wl.ms-lk .ms-wl-bd{background:var(--well);border-color:var(--line)}
+.ms-wl-bd{position:relative;display:grid;grid-template-rows:repeat(4,calc(var(--t) * 1.34)) var(--t);padding:12px var(--pd) 14px;border-radius:calc(var(--t) * .3 + 6px);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 5%,var(--well)) 30%,color-mix(in srgb,var(--mc) 18%,var(--well)));border:var(--bw2) solid color-mix(in srgb,var(--mc) 32%,var(--line));box-shadow:0 18px 40px -22px #000c}
+.ms-wl.ms-lk .ms-wl-bd{background:var(--well);border:var(--bw2) dashed var(--line2)}
+/* each step sits in its row, moved across by --s (-1 left, 1 right); the trail joins their centres underneath */
+.ms-cell{justify-self:center;position:relative;left:calc(var(--s) * 22%);width:var(--t)}
+.ms-cell>.ms-tl{width:100%}
+.ms-path{position:absolute;left:var(--pd);top:12px;width:calc(100% - 2 * var(--pd));height:calc(var(--t) * 6.36);overflow:visible;pointer-events:none}
+.ms-ln{stroke-width:5;stroke-linecap:round;fill:none}
+.ms-ln-gold{stroke:var(--bank);filter:drop-shadow(0 0 3px #f1cf74aa)}
+.ms-ln-lead{stroke:var(--mc);stroke-dasharray:1 8;animation:msDash .55s linear infinite}
+@keyframes msDash{to{stroke-dashoffset:-9}}
+.ms-ln-off{stroke:var(--line2);stroke-width:4;stroke-dasharray:1 8}
+.ms-ln-stone{stroke:#ffffff14;stroke-width:3;stroke-dasharray:1 8}
+/* a locked well: ghost stones along its path, under a sealed plate saying what opens it */
+.ms-tl.ms-ghost{background:none;box-shadow:none;border:2px dashed #ffffff1a;border-radius:calc(var(--t) * .22)}
+.ms-seal{position:absolute;left:8px;right:8px;top:50%;z-index:2;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 10px 14px;border-radius:16px;
+  border:1.5px solid var(--line2);background:color-mix(in srgb,var(--panel) 86%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 16px 30px -14px #000;color:var(--fg);text-align:center;cursor:pointer}
+.ms-seal:hover{border-color:color-mix(in srgb,var(--mc) 60%,var(--line2))}
+.ms-seal-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--well);border:1.5px solid var(--line2);color:var(--muted)}
+.ms-seal-ic .ms-ic{width:22px;height:22px}
+.ms-seal b{font:400 13px/1.1 var(--f-display);letter-spacing:.04em;text-transform:uppercase}
+.ms-seal small{font:600 11.5px/1.3 var(--f-ui);color:var(--muted);text-wrap:balance}
+.ms-seal em{font-style:normal;display:inline-flex;align-items:center;gap:5px;margin-top:2px;padding:6px 12px;border-radius:999px;background:var(--bank);color:#3a2a00;font:800 12px var(--f-ui);box-shadow:inset 0 -2px 0 var(--bankedge)}
+.ms-seal em .ms-ic{width:15px;height:15px}
+.ms-seal.ms-can{border-color:var(--bank);animation:msCan 2s ease-in-out infinite}
+.ms-seal.ms-can .ms-seal-ic{color:var(--bank);border-color:var(--bank);background:#3a321480}
+.ms-seal.ms-soon .ms-seal-ic{color:#b8a7ff}
 .ms-wl.ms-done .ms-wl-bd{border-color:var(--bankedge);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 5%,var(--well)) 30%,color-mix(in srgb,var(--bank) 22%,var(--well)));box-shadow:0 0 0 1px #f1cf7433,0 0 26px -10px var(--bank)}
 .ms-wl.ms-wsel .ms-wl-bd{outline:2px solid var(--fg);outline-offset:3px}
 /* the trail between two steps */
@@ -2117,19 +2158,9 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 @keyframes msFlow{to{background-position:0 5px}}
 .ms-tr-off{background:repeating-linear-gradient(180deg,var(--line2) 0 3px,transparent 3px 6px)}
 .ms-tr-stone{background:#2a2740;width:4px}
-/* in a well the trail starts under the tile's base */
-.ms-wl-bd .ms-tl{width:100%}
-.ms-wl-bd .ms-tr{height:14px;margin:8px auto 0}
-.ms-wl-bd .ms-tr-lead{height:6px;margin:7px auto 9px}
-.ms-wl-bd .ms-tr-lead::after{top:4px;border-width:4px 4px 0;border-top-width:5px}
 .ms-tr.ms-drop{animation:msTrIn .3s ease backwards;animation-delay:var(--d,0ms)}
 @keyframes msTrIn{from{opacity:0}}
-.ms-unl{width:100%;height:34px;padding:0 3px;border-radius:10px;border:1.5px solid var(--line2);background:var(--well);color:var(--muted);font:800 11px var(--f-ui);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;cursor:pointer}
-.ms-unl .ms-ic{width:15px;height:15px}
-.ms-unl.ms-can{border-color:var(--bank);color:var(--bank);background:#3a321440;animation:msCan 2s ease-in-out infinite}
 @keyframes msCan{50%{box-shadow:0 0 16px -2px #f1cf74aa}}
-/* a stone well wears its lock (or Unlock) over its middle stone */
-.ms-wl-bd>.ms-unl{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:auto;min-width:calc(100% - 8px);max-width:calc(100% + 12px);height:auto;min-height:32px;padding:5px 9px;border-radius:999px;white-space:normal;line-height:1.1;text-align:center;box-shadow:0 8px 18px -6px #000d}
 
 /* Steps: a dark tile with the step's icon, in a chamfered bevel that fills from the bottom with progress (--msp)
    and stands on a base (--th thick). Every icon is in the mode's colour; only the step you're on (or can claim)
@@ -2153,8 +2184,6 @@ button.ms-tl:hover{transform:translateY(-2px)}
 .ms-tl:is(.ms-st-open,.ms-st-ready,.ms-sel) .ms-fc,.ms-hero .ms-tl .ms-fc{--ic:color-mix(in srgb,var(--mc) 70%,#fff);background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--mc) 40%,transparent),transparent 68%),linear-gradient(#1b1842,#0e0c24)}
 .ms-tl:is(.ms-st-open,.ms-st-ready,.ms-sel) .ms-fc .ms-ic,.ms-hero .ms-tl .ms-fc .ms-ic{filter:drop-shadow(0 0 5px var(--mc))}
 .ms-tl.ms-stone{--be:#3f3b58}
-.ms-fc.ms-bstone{background:var(--stone);background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--stone2) 5px 7px);--ic:#8a85a8;box-shadow:0 0 0 1px #0000005c,inset 0 -3px 0 #00000033,inset 0 1px 0 #ffffff1a}
-.ms-bstone .ms-ic{width:28%;height:28%}
 /* rings: the selected step gets a white ring, a step that's ready to claim a glowing one in its colour */
 .ms-tl::before{position:absolute;inset:-4px -4px calc(-5.5px - var(--th));border-radius:17px;pointer-events:none;box-sizing:border-box}
 .ms-tl.ms-sel::before,.ms-tl.ms-st-ready::before{content:''}
@@ -2266,15 +2295,13 @@ button.ms-tl:hover{transform:translateY(-2px)}
 .ms-toast{position:absolute;left:50%;bottom:18px;z-index:9;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:min(460px,calc(100% - 32px));padding:10px 16px;border-radius:12px;background:var(--well);border:1.5px solid var(--bank);color:var(--fg);font:700 13px/1.35 var(--f-ui);text-align:center;box-shadow:0 12px 30px -10px #000;transition:opacity .2s,transform .2s}
 .ms-toast.ms-on{opacity:1;transform:translate(-50%,0)}
 
-/* Narrower windows: a slimmer side bar, then the wells keep their size and the row scrolls sideways (open wells
-   are on the left) */
+/* Narrower windows: a slimmer side bar (the pages hold fewer wells as the stage narrows) */
 @container ms (max-width:1240px){.ms-body{grid-template-columns:80px minmax(0,1fr) 284px;gap:0 14px}}
 @container ms (max-width:1080px){
   .ms-body{grid-template-columns:76px minmax(0,1fr) 264px;gap:0 12px}
-  .ms-wells{--g:12px;scroll-snap-type:x proximity;scroll-padding-inline:6px}
-  .ms-wl{scroll-snap-align:start}
+  .ms-wells{--g:12px}
 }
-/* Phone: the rail becomes a switch above the map, the wells scroll sideways, and the side bar covers the page */
+/* Phone: the rail becomes a switch above the map, the Next up bar shows, and the side bar covers the page */
 @container ms (max-width:760px){
   .ms-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 0;position:static}
   .ms-rail{flex-direction:row;gap:4px}
@@ -2285,8 +2312,7 @@ button.ms-tl:hover{transform:translateY(-2px)}
   .ms-nx{height:116px;margin:0 12px;padding:10px;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 36px;gap:8px 10px;align-items:center}
   .ms-nx-t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}
   .ms-go{grid-column:1/-1;height:36px;justify-content:center}
-  .ms-wells{--g:10px;--t:max(52px,min(86px,calc((100cqh - var(--F) - 128px) / 5)));padding:6px 12px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:12px}
-  .ms-wl{scroll-snap-align:start}
+  .ms-wells{--g:10px;--px:12px;--F:306px}
   .ms-tkp,.ms-qcols{margin:0 12px}
   .ms-qcols{grid-template-columns:minmax(0,1fr)}
   .ms-side{position:absolute;inset:0;z-index:6;border-left:0;transform:translateX(104%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
@@ -2294,10 +2320,10 @@ button.ms-tl:hover{transform:translateY(-2px)}
   .ms-back{display:inline-flex}
 }
 @media (max-width:760px){.ms-root{--msH:clamp(520px,calc(100dvh - 150px),760px);border-radius:14px}.pg-act .ms-mast{display:none}}
-.calm .ms-root :is(.ms-tr-lead,.ms-unl.ms-can,.ms-tl,.ms-tr),.calm .ms-root .ms-tl::before,.calm .ms-root .ms-tl::after{animation:none!important}
+.calm .ms-root :is(.ms-tr-lead,.ms-seal.ms-can,.ms-ln,.ms-tl,.ms-tr),.calm .ms-root .ms-tl::before,.calm .ms-root .ms-tl::after{animation:none!important}
 .calm .ms-root :is(.ms-side,.ms-toast,button.ms-tl){transition:none}
 @media (prefers-reduced-motion:reduce){
-  .ms-root :is(.ms-tr-lead,.ms-unl.ms-can,.ms-tl,.ms-tr),.ms-root .ms-tl::before,.ms-root .ms-tl::after{animation:none!important}
+  .ms-root :is(.ms-tr-lead,.ms-seal.ms-can,.ms-ln,.ms-tl,.ms-tr),.ms-root .ms-tl::before,.ms-root .ms-tl::after{animation:none!important}
   .ms-root :is(.ms-side,.ms-toast,button.ms-tl){transition:none}
 }
 .pg-tabs button i .ms-ic{width:1.05em;height:1.05em}
@@ -10671,7 +10697,7 @@ const MS_TABS = {
   quests: { name: 'Quests', icon: 'quests' },
 };
 const MS_ST_NAME = { locked: 'Coming up', open: 'Next up', ready: 'Ready to claim', claimed: 'Claimed' };
-const msUI = { view: 'modes', sel: '', qsel: 'track', drawn: '', fresh: null };
+const msUI = { view: 'modes', sel: '', qsel: 'track', drawn: '', fresh: null, k: 4, pg: 0 };
 const msq = s => pgBody.querySelector(s);
 const msPhone = () => { const r = msq('#msRoot'); return !!r && r.clientWidth <= 760; };
 const msAnim = (el, ks, o) => { if (el && !fxCalm()) el.animate(ks, o); };
@@ -10709,17 +10735,26 @@ function msStepFx(el, nxt, axis) {
 }
 // The trail between two steps: gold once the lower one is claimed, a moving arrow into the step you're on, dashes after that.
 const msTrail = (a, b) => msS().c[b.id] ? 'gold' : msS().c[a.id] ? 'lead' : 'off';
-function msWellHtml(w, tk) {
-  const open = msOpenW(w), m = msMastered(w), done = w.nodes.filter(n => msS().c[n.id]).length, fresh = msUI.fresh === w.k;
-  const body = open
-    ? w.nodes.map((n, i) => (i ? `<i class="ms-tr ms-tr-${msTrail(w.nodes[i - 1], n)}${fresh ? ' ms-drop' : ''}" style="--mc:${w.col};--d:${520 + i * 70}ms"></i>` : '') + msTileHtml(n, { drop: fresh ? 480 + i * 70 : undefined })).join('')
-    : w.nodes.map((n, i) => (i ? '<i class="ms-tr ms-tr-stone"></i>' : '') + `<span class="ms-tl ms-stone ms-${n.kind}"><span class="ms-fc ms-bstone"></span></span>`).join('');
-  const lbl = w.tab === 'prestige' ? 'Master it' : 'Win a Duel';
-  const gate = open ? '' : w.tab === 'modes' ? `<button class="ms-unl${tk ? ' ms-can' : ''}" type="button" data-gate="${w.k}">${msSvg(tk ? 'token' : 'lock')}${tk ? 'Unlock' : 'Locked'}</button>`
-    : `<button class="ms-unl" type="button" data-gate="${w.k}">${msSvg(w.soon ? 'clock' : 'lock')}${w.soon ? 'Soon' : lbl}</button>`;
+// Where each step sits across its column (-1 left, 1 right): the path winds one way in a well and the other way in
+// the next. The rows are 1.34 steps tall and the crown's row 1, so the path is 6.36 steps tall in all.
+const MS_WIND = [[0, 1, -1, 1, 0], [0, -1, 1, -1, 0]], MS_ROWH = 1.34, MS_PATHH = (MS_STEPS - 1) * MS_ROWH + 1;
+function msWellHtml(w, tk, j) {
+  const open = msOpenW(w), m = msMastered(w), done = w.nodes.filter(n => msS().c[n.id]).length, fresh = msUI.fresh === w.k, S = MS_WIND[j % 2];
+  const pt = i => [50 + S[i] * 22, +((i * MS_ROWH + .5) / MS_PATHH * 100).toFixed(2)];
+  const path = w.nodes.slice(1).map((n, i) => { const [x1, y1] = pt(i), [x2, y2] = pt(i + 1);
+    return `<line class="ms-ln ms-ln-${open ? msTrail(w.nodes[i], n) : 'stone'}" x1="${x1}%" y1="${y1}%" x2="${x2}%" y2="${y2}%"/>`; }).join('');
+  const cells = w.nodes.map((n, i) => `<span class="ms-cell" style="--s:${S[i]}">${open ? msTileHtml(n, { drop: fresh ? 480 + i * 70 : undefined }) : `<span class="ms-tl ms-stone ms-ghost"></span>`}</span>`).join('');
+  let seal = '';
+  if (!open) {
+    const gn = w.gate && MS_NODE[w.gate], gw = gn && msWOf(gn);
+    const [ic, head, why, cls] = w.soon ? ['clock', 'Coming soon', 'Its well opens when it arrives.', ' ms-soon']
+      : w.tab === 'modes' ? (tk ? ['token', 'Locked', 'Spend a mastery token to open it.', ' ms-can'] : ['lock', 'Locked', 'Master any mode to earn a token.', ''])
+      : ['lock', 'Locked', w.tab === 'prestige' ? `Master ${esc(gw.name)} to open it.` : `Claim ${esc(gn.name)} in ${esc(msWellName(gw))}.`, ''];
+    seal = `<button class="ms-seal${cls}" type="button" data-gate="${w.k}"><span class="ms-seal-ic">${msSvg(ic)}</span><b>${head}</b><small>${why}</small>${cls === ' ms-can' ? `<em>${msSvg('token')}Unlock</em>` : ''}</button>`;
+  }
   return `<section class="ms-wl${open ? '' : ' ms-lk'}${m ? ' ms-done' : ''}${msUI.sel === 'gate:' + w.k ? ' ms-wsel' : ''}" data-well="${w.k}" style="--mc:${w.col}">`
     + `<button class="ms-wl-hd" type="button" data-gate="${w.k}" aria-label="${esc(w.name)}: ${m ? 'complete' : open ? `${done} of ${MS_STEPS} claimed` : w.soon ? 'coming soon' : 'locked'}"><span class="ms-wl-em">${w.em}${m ? `<i class="ms-wl-cr">${msSvg('crown')}</i>` : ''}</span><b>${esc(w.name)}</b></button>`
-    + `<div class="ms-wl-bd">${body}${gate}</div></section>`;
+    + `<div class="ms-wl-bd"><svg class="ms-path" aria-hidden="true">${path}</svg>${cells}${seal}</div></section>`;
 }
 // The one thing to do now in this tab: a step ready to claim, then a token to spend, then the open step you're closest to.
 function msNextUp(tab) {
@@ -10754,9 +10789,16 @@ function msNextHtml() {
   return `<div class="ms-nx" style="--mc:${w.col}"><span class="ms-nx-ic">${msTileHtml(n, { mini: 1 })}</span><span class="ms-nx-t"><small>Next up · ${esc(w.name)}</small><b>${esc(n.desc)}${pr}</b></span>${msGoBtn(n)}</div>`;
 }
 function msRenderMap() {
-  const map = msq('#msMap'), old = map.querySelector('.ms-wells'), sl = old && msUI.drawn === msUI.view ? old.scrollLeft : 0, tk = msCanUnlock() ? msTokens() : 0, ws = msSorted(msUI.view);
-  map.innerHTML = msNextHtml() + `<div class="ms-wells" style="--n:${ws.length}">${ws.map(w => msWellHtml(w, tk)).join('')}</div>`;
-  map.querySelector('.ms-wells').scrollLeft = sl; msUI.drawn = msUI.view;
+  const map = msq('#msMap'), tk = msCanUnlock() ? msTokens() : 0, ws = msSorted(msUI.view), k = msUI.k = msPerPage();
+  const pg = msUI.drawn === msUI.view ? msUI.pg : 0, pages = [];
+  for (let i = 0; i < ws.length; i += k) pages.push(ws.slice(i, i + k));
+  const wheel = pages.length < 2 ? '' : `<div class="ms-wheel"><button class="ms-arr" type="button" data-pgnav="-1" aria-label="Previous page">${msSvg('back')}</button>`
+    + `<div class="ms-sgs">${pages.map((p, i) => `<button class="ms-sg" type="button" data-pgto="${i}" aria-label="Page ${i + 1}: ${p.map(w => esc(w.name)).join(', ')}">${p.map(w => w.em).join('')}</button>`).join('')}</div>`
+    + `<button class="ms-arr ms-next" type="button" data-pgnav="1" aria-label="Next page">${msSvg('back')}</button></div>`;
+  map.innerHTML = msNextHtml() + `<div class="ms-wells" style="--k:${k}">${pages.map((p, i) => `<div class="ms-pg" data-pg="${i}" style="--n:${p.length}">${p.map((w, j) => msWellHtml(w, tk, i * k + j)).join('')}</div>`).join('')}</div>` + wheel;
+  const W = map.querySelector('.ms-wells');
+  msUI.pg = Math.min(pg, pages.length - 1); W.scrollLeft = msUI.pg * W.clientWidth; msUI.drawn = msUI.view; msWheel();
+  W.addEventListener('scroll', () => { if (msWheel.r) return; msWheel.r = requestAnimationFrame(() => { msWheel.r = 0; msUI.pg = Math.round(W.scrollLeft / Math.max(1, W.clientWidth)); msWheel(); }); }, { passive: true });
 }
 // Bring the selected well into view when the row scrolls (phone, narrow windows).
 function msFocusSel(smooth = true) {
@@ -10764,10 +10806,24 @@ function msFocusSel(smooth = true) {
   const W = msq('.ms-wells'); if (!W) return;
   const k = msUI.sel === 'hub' ? null : msUI.sel.startsWith('gate:') ? msUI.sel.slice(5) : MS_NODE[msUI.sel] ? msWOf(MS_NODE[msUI.sel]).k : null;
   const el = k ? W.querySelector(`[data-well="${k}"]`) : W.querySelector('.ms-wl.ms-lk');
-  if (!el) return;
-  const l = el.offsetLeft - 12, r = el.offsetLeft + el.offsetWidth + 12;
-  if (l < W.scrollLeft || r > W.scrollLeft + W.clientWidth) W.scrollTo({ left: Math.max(0, l), behavior: smooth && !fxCalm() ? 'smooth' : 'auto' });
+  if (el) msTurnTo(+el.closest('.ms-pg').dataset.pg, smooth);
 }
+// The Mastery area takes the height left under the page header, so the wells fit the window. On a phone the page
+// scrolls instead, and the area fills the screen once the header has scrolled away.
+function msFit() {
+  const r = msq('#msRoot'); if (!r) return;
+  if (innerWidth <= 760) { r.style.removeProperty('--msH'); return; }
+  let top = 0; for (let e = r; e && e !== pgEl; e = e.offsetParent) top += e.offsetTop;   // offsets ignore the page's opening slide
+  r.style.setProperty('--msH', Math.round(Math.min(820, Math.max(460, innerHeight - top - 32))) + 'px');
+}
+// Pages of wells: up to four a page, fewer as the stage narrows (two on a phone).
+function msPerPage() { const st = msq('.ms-stage'); return Math.max(2, Math.min(4, Math.floor((st ? st.clientWidth : 1000) / 150))); }
+function msTurnTo(p, smooth = true) {
+  const W = msq('.ms-wells'); if (!W) return;
+  const n = W.children.length; msUI.pg = (p + n) % n; msWheel();
+  W.scrollTo({ left: msUI.pg * W.clientWidth, behavior: smooth && !fxCalm() ? 'smooth' : 'auto' });
+}
+function msWheel() { pgBody.querySelectorAll('.ms-sg').forEach((b, i) => { b.classList.toggle('ms-on', i === msUI.pg); b.setAttribute('aria-current', String(i === msUI.pg)); }); }
 function msRewards(n) {
   const w = msWOf(n), out = [];
   if (n.kind === 'crown' && w.tab === 'modes') out.push(`<span class="ms-chip">${msSvg('token')}1 mastery token</span>`);
@@ -10987,7 +11043,7 @@ function msUnlock(k) {
     msToast(`${w.name} unlocked: the mode and its well are open.`);
     msRenderAll(); renderQuestTile(); msFocusSel(false);
     if (typeof syncVariant === 'function') syncVariant();
-    if (!fxCalm()) map.querySelectorAll('.ms-wl').forEach(el => { const dx = (was[el.dataset.well] ?? 0) - el.getBoundingClientRect().left; if (Math.abs(dx) > 1) el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,.9,.3,1)' }); });
+    if (!fxCalm()) map.querySelectorAll('.ms-wl').forEach(el => { const dx = (was[el.dataset.well] ?? 0) - el.getBoundingClientRect().left; if (Math.abs(dx) > 1 && Math.abs(dx) < 400) el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,.9,.3,1)' }); });
     setTimeout(() => { msUI.fresh = null; }, 1300);
   };
   msq('#msRoot').classList.remove('ms-sheet');
@@ -11028,7 +11084,9 @@ function renderQuestsPage() {
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     const d = b.dataset;
-    if (d.view) msShowTab(d.view);
+    if (d.pgnav) msTurnTo(msUI.pg + +d.pgnav);
+    else if (d.pgto) msTurnTo(+d.pgto);
+    else if (d.view) msShowTab(d.view);
     else if (d.claimtiers) msClaimTiers();
     else if (d.tier || d.quest || d.track) msSelectQ(d.tier ? 'tier:' + d.tier : d.quest ? 'q:' + d.quest : 'track');
     else if (d.claim || d.doclaim) msClaim(d.claim || d.doclaim);
@@ -11044,8 +11102,11 @@ function renderQuestsPage() {
     else if (d.id || d.show) msSelect(d.id || d.show);
   });
   $('#pgAct').onclick = e => { if (curPage !== 'quests' || !e.target.closest('[data-mshub]')) return; if (msUI.view !== 'modes') msShowTab('modes', 'hub'); else msSelect('hub'); };
-  msRenderAll();
+  msRenderAll(); msFit();
+  if (!msFit.on) { msFit.on = 1; addEventListener('resize', () => { if (curPage === 'quests') msFit(); }); }
   requestAnimationFrame(() => msFocusSel(false));
+  // The page is drawn before it shows, so the fit and the page size are checked again once it has a size.
+  if (window.ResizeObserver) new ResizeObserver(() => { if (curPage !== 'quests') return; msFit(); if (msUI.view !== 'quests' && msPerPage() !== msUI.k) { msRenderMap(); msFocusSel(false); } }).observe(msq('.ms-stage'));
 }
 // Home tile and top bar: the one thing to do next in Mastery, and the modes mastered.
 function renderQuestTile() {
