@@ -2124,12 +2124,7 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-wl-bd .ms-tr-lead::after{top:4px;border-width:4px 4px 0;border-top-width:5px}
 .ms-tr.ms-drop{animation:msTrIn .3s ease backwards;animation-delay:var(--d,0ms)}
 @keyframes msTrIn{from{opacity:0}}
-.ms-unl{width:100%;height:34px;padding:0 3px;border-radius:10px;border:1.5px solid var(--line2);background:var(--well);color:var(--muted);font:800 11px var(--f-ui);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;cursor:pointer}
-.ms-unl .ms-ic{width:15px;height:15px}
-.ms-unl.ms-can{border-color:var(--bank);color:var(--bank);background:#3a321440;animation:msCan 2s ease-in-out infinite}
 @keyframes msCan{50%{box-shadow:0 0 16px -2px #f1cf74aa}}
-/* a stone well wears its lock (or Unlock) over its middle stone */
-.ms-wl-bd>.ms-unl{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:auto;min-width:calc(100% - 8px);max-width:calc(100% + 12px);height:auto;min-height:32px;padding:5px 9px;border-radius:999px;white-space:normal;line-height:1.1;text-align:center;box-shadow:0 8px 18px -6px #000d}
 
 /* Steps: a dark tile with the step's icon, in a chamfered bevel that fills from the bottom with progress (--msp)
    and stands on a base (--th thick). Every icon is in the mode's colour; only the step you're on (or can claim)
@@ -2152,9 +2147,6 @@ button.ms-tl:hover{transform:translateY(-2px)}
 .ms-tl.ms-st-locked .ms-fc{--ic:color-mix(in srgb,var(--mc) 38%,#3a3660)}
 .ms-tl:is(.ms-st-open,.ms-st-ready,.ms-sel) .ms-fc,.ms-hero .ms-tl .ms-fc{--ic:color-mix(in srgb,var(--mc) 70%,#fff);background:radial-gradient(circle at 50% 44%,color-mix(in srgb,var(--mc) 40%,transparent),transparent 68%),linear-gradient(#1b1842,#0e0c24)}
 .ms-tl:is(.ms-st-open,.ms-st-ready,.ms-sel) .ms-fc .ms-ic,.ms-hero .ms-tl .ms-fc .ms-ic{filter:drop-shadow(0 0 5px var(--mc))}
-.ms-tl.ms-stone{--be:#3f3b58}
-.ms-fc.ms-bstone{background:var(--stone);background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--stone2) 5px 7px);--ic:#8a85a8;box-shadow:0 0 0 1px #0000005c,inset 0 -3px 0 #00000033,inset 0 1px 0 #ffffff1a}
-.ms-bstone .ms-ic{width:28%;height:28%}
 /* rings: the selected step gets a white ring, a step that's ready to claim a glowing one in its colour */
 .ms-tl::before{position:absolute;inset:-4px -4px calc(-5.5px - var(--th));border-radius:17px;pointer-events:none;box-sizing:border-box}
 .ms-tl.ms-sel::before,.ms-tl.ms-st-ready::before{content:''}
@@ -2167,8 +2159,34 @@ button.ms-tl:hover{transform:translateY(-2px)}
 @keyframes msSheen{0%{background-position:130% 0}60%,100%{background-position:-60% 0}}
 .ms-tl.ms-mini::before{inset:-3px -3px calc(-4.5px - var(--th));border-radius:12px}
 .ms-tl.ms-mini.ms-st-ready::before{animation:none;box-shadow:0 0 10px 1px var(--mc)}
-.ms-tl.ms-drop{animation:msDrop .5s cubic-bezier(.3,1.35,.5,1) backwards;animation-delay:var(--d,0ms)}
-@keyframes msDrop{0%{transform:translateY(-70px);opacity:0}50%{opacity:1}}
+/* a step that has just come free: its face fades in */
+.ms-tl.ms-drop .ms-fc{animation:msFace .7s ease-out backwards;animation-delay:var(--d,0ms)}
+.ms-tl.ms-drop .ms-fc .ms-ic{animation:msReveal .6s ease-out backwards;animation-delay:var(--d,0ms)}
+@keyframes msFace{from{filter:brightness(1.9)}}
+@keyframes msReveal{from{opacity:0;scale:.55;filter:blur(3px)}}
+/* A locked or coming-soon well: its real steps, dark, each with two chains crossed over it and a padlock (a clock
+   for coming soon) on the middle one, gold when a token can open it. Breaking free (.ms-breaking on the locked
+   well, .ms-freeing on a well that has just opened): each step strains, then its chains snap and fall away. */
+.ms-tl.ms-chained{--be:#46425f;cursor:pointer}
+.ms-tl.ms-chained .ms-fc .ms-ic{opacity:0}
+.ms-chains{position:absolute;inset:0;z-index:2;pointer-events:none;--ch:max(9px,calc(var(--t,60px) * .2))}
+.ms-ch{position:absolute;left:50%;top:50%;width:72%;height:var(--ch);margin-top:calc(var(--ch) / -2);transform-origin:0 50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Crect x='2' y='2' width='15' height='10' rx='5' fill='none' stroke='%2314122a' stroke-width='4.4'/%3E%3Crect x='2' y='2' width='15' height='10' rx='5' fill='none' stroke='%23b4b1d2' stroke-width='2.6'/%3E%3Cpath d='M5 3.4h8' stroke='%23ffffff' stroke-opacity='.6' stroke-width='1.1' stroke-linecap='round'/%3E%3Crect x='14.5' y='5.2' width='13.5' height='3.6' rx='1.8' fill='%237f7b9f' stroke='%2314122a' stroke-width='1.3'/%3E%3C/svg%3E") 0 50%/auto 100% repeat-x;filter:drop-shadow(0 2px 2px #000b)}
+.ms-ch-a1{rotate:225deg}.ms-ch-a2{rotate:45deg}.ms-ch-b1{rotate:-45deg}.ms-ch-b2{rotate:135deg}
+.ms-padlock{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:30%;display:grid;place-items:center;background:linear-gradient(160deg,#77739c,#34304f);color:#ecebff;box-shadow:0 0 0 2px #14122a,inset 0 1px 0 #ffffff4d,0 4px 8px #000b}
+.ms-padlock .ms-ic{width:58%;height:58%}
+.ms-padlock.ms-can{background:linear-gradient(160deg,#fff1b8,var(--bank) 55%,var(--bankedge));color:#5a3d00;animation:msCan 2s ease-in-out infinite}
+.ms-tl.ms-chained:hover .ms-ch{filter:drop-shadow(0 2px 2px #000b) brightness(1.25)}
+.ms-wl:is(.ms-breaking,.ms-freeing) .ms-tl{animation:msRattle .42s ease-in-out calc(var(--i,0) * 50ms)}
+.ms-wl:is(.ms-breaking,.ms-freeing) :is(.ms-ch,.ms-padlock){animation:.7s cubic-bezier(.45,0,.85,.55) calc(var(--i,0) * 50ms + .38s) forwards}
+.ms-wl:is(.ms-breaking,.ms-freeing) .ms-ch-a1{animation-name:msFallA1}.ms-wl:is(.ms-breaking,.ms-freeing) .ms-ch-a2{animation-name:msFallA2}
+.ms-wl:is(.ms-breaking,.ms-freeing) .ms-ch-b1{animation-name:msFallB1}.ms-wl:is(.ms-breaking,.ms-freeing) .ms-ch-b2{animation-name:msFallB2}
+.ms-wl:is(.ms-breaking,.ms-freeing) .ms-padlock{animation-name:msFallLk}
+@keyframes msRattle{0%,100%{translate:0 0;rotate:0deg}12%{translate:-3px 0;rotate:-3deg}26%{translate:3px 0;rotate:3deg}40%{translate:-3px 0;rotate:-2deg}54%{translate:2px 0;rotate:2deg}68%{translate:-1px 0;rotate:-1deg}82%{translate:1px 0;rotate:0deg}}
+@keyframes msFallA1{to{translate:-16px 90px;rotate:255deg;opacity:0}}
+@keyframes msFallA2{to{translate:10px 100px;rotate:80deg;opacity:0}}
+@keyframes msFallB1{to{translate:16px 90px;rotate:-80deg;opacity:0}}
+@keyframes msFallB2{to{translate:-10px 100px;rotate:165deg;opacity:0}}
+@keyframes msFallLk{to{translate:0 110px;rotate:35deg;opacity:0}}
 
 /* Quests: this week's track over the daily and weekly lists */
 .ms-tkp{flex:none;display:flex;flex-direction:column;gap:10px;padding:12px 14px;border-radius:14px;background:var(--well);border:2px solid var(--line)}
@@ -2294,10 +2312,12 @@ button.ms-tl:hover{transform:translateY(-2px)}
   .ms-back{display:inline-flex}
 }
 @media (max-width:760px){.ms-root{--msH:clamp(520px,calc(100dvh - 150px),760px);border-radius:14px}.pg-act .ms-mast{display:none}}
-.calm .ms-root :is(.ms-tr-lead,.ms-unl.ms-can,.ms-tl,.ms-tr),.calm .ms-root .ms-tl::before,.calm .ms-root .ms-tl::after{animation:none!important}
+.calm .ms-root .ms-freeing .ms-chains{display:none}
+.calm .ms-root :is(.ms-tr-lead,.ms-padlock,.ms-ch,.ms-fc,.ms-fc .ms-ic,.ms-tl,.ms-tr),.calm .ms-root .ms-tl::before,.calm .ms-root .ms-tl::after{animation:none!important}
 .calm .ms-root :is(.ms-side,.ms-toast,button.ms-tl){transition:none}
 @media (prefers-reduced-motion:reduce){
-  .ms-root :is(.ms-tr-lead,.ms-unl.ms-can,.ms-tl,.ms-tr),.ms-root .ms-tl::before,.ms-root .ms-tl::after{animation:none!important}
+  .ms-root .ms-freeing .ms-chains{display:none}
+  .ms-root :is(.ms-tr-lead,.ms-padlock,.ms-ch,.ms-fc,.ms-fc .ms-ic,.ms-tl,.ms-tr),.ms-root .ms-tl::before,.ms-root .ms-tl::after{animation:none!important}
   .ms-root :is(.ms-side,.ms-toast,button.ms-tl){transition:none}
 }
 .pg-tabs button i .ms-ic{width:1.05em;height:1.05em}
@@ -10671,7 +10691,7 @@ const MS_TABS = {
   quests: { name: 'Quests', icon: 'quests' },
 };
 const MS_ST_NAME = { locked: 'Coming up', open: 'Next up', ready: 'Ready to claim', claimed: 'Claimed' };
-const msUI = { view: 'modes', sel: '', qsel: 'track', drawn: '', fresh: null };
+const msUI = { view: 'modes', sel: '', qsel: 'track', drawn: '', fresh: null, freeing: new Set() };
 const msq = s => pgBody.querySelector(s);
 const msPhone = () => { const r = msq('#msRoot'); return !!r && r.clientWidth <= 760; };
 const msAnim = (el, ks, o) => { if (el && !fxCalm()) el.animate(ks, o); };
@@ -10684,7 +10704,7 @@ const msCanUnlock = () => !msPro() && MS_TREES.some(t => !msOpenW(t));
 function msTile(o) {
   const p = o.st === 'claimed' || o.st === 'ready' ? 100 : o.st === 'open' ? Math.round(Math.min(1, o.f || 0) * 100) : 0;
   const cls = `ms-tl ms-${o.kind} ms-st-${o.st}${o.sel ? ' ms-sel' : ''}${o.mini ? ' ms-mini' : ''}${o.drop != null ? ' ms-drop' : ''}`;
-  const sty = `--mc:${o.col};--msp:${p}%${o.drop != null ? `;--d:${o.drop}ms` : ''}`;
+  const sty = `--mc:${o.col};--msp:${p}%${o.drop != null ? `;--d:${o.drop}ms;--i:${o.i || 0}` : ''}`;
   const inner = `<span class="ms-fc">${msSvg(o.ic)}</span>`;
   const attr = o.data || (o.id ? `data-id="${o.id}"` : '');
   return attr ? `<button class="${cls}" type="button" ${attr} style="${sty}" title="${esc(o.title || '')}" aria-label="${esc(o.label)}">${inner}</button>`
@@ -10692,7 +10712,7 @@ function msTile(o) {
 }
 function msTileHtml(n, opts = {}) {
   const w = msWOf(n), st = msStatus(n);
-  return msTile({ st, kind: n.kind, ic: n.ic, f: msFrac(n), col: w.col, id: opts.mini ? null : n.id, sel: !opts.mini && msUI.sel === n.id, mini: opts.mini, drop: opts.drop,
+  return msTile({ st, kind: n.kind, ic: n.ic, f: msFrac(n), col: w.col, id: opts.mini ? null : n.id, sel: !opts.mini && msUI.sel === n.id, mini: opts.mini, drop: opts.drop, i: n.i,
     title: n.name, label: `${w.name}, step ${n.i + 1} of ${MS_STEPS}: ${n.name}. ${MS_ST_NAME[st]}` });
 }
 // After a claim: the trail into the claimed step draws in, the step flashes, the trail on to the next step draws
@@ -10709,17 +10729,19 @@ function msStepFx(el, nxt, axis) {
 }
 // The trail between two steps: gold once the lower one is claimed, a moving arrow into the step you're on, dashes after that.
 const msTrail = (a, b) => msS().c[b.id] ? 'gold' : msS().c[a.id] ? 'lead' : 'off';
+const msChains = (ic, can) => `<span class="ms-chains" aria-hidden="true"><i class="ms-ch ms-ch-a1"></i><i class="ms-ch ms-ch-a2"></i><i class="ms-ch ms-ch-b1"></i><i class="ms-ch ms-ch-b2"></i>${ic ? `<i class="ms-padlock${can ? ' ms-can' : ''}">${msSvg(ic)}</i>` : ''}</span>`;
 function msWellHtml(w, tk) {
-  const open = msOpenW(w), m = msMastered(w), done = w.nodes.filter(n => msS().c[n.id]).length, fresh = msUI.fresh === w.k;
+  const open = msOpenW(w), m = msMastered(w), done = w.nodes.filter(n => msS().c[n.id]).length, fresh = msUI.fresh === w.k, freeing = open && msUI.freeing.has(w.k);
+  // A well that has just come free is drawn open with its chains still on, and they fall (.ms-freeing) as the faces fade in.
+  const d0 = freeing ? 560 : 0, anim = fresh || freeing, can = w.tab === 'modes' && tk > 0;
   const body = open
-    ? w.nodes.map((n, i) => (i ? `<i class="ms-tr ms-tr-${msTrail(w.nodes[i - 1], n)}${fresh ? ' ms-drop' : ''}" style="--mc:${w.col};--d:${520 + i * 70}ms"></i>` : '') + msTileHtml(n, { drop: fresh ? 480 + i * 70 : undefined })).join('')
-    : w.nodes.map((n, i) => (i ? '<i class="ms-tr ms-tr-stone"></i>' : '') + `<span class="ms-tl ms-stone ms-${n.kind}"><span class="ms-fc ms-bstone"></span></span>`).join('');
-  const lbl = w.tab === 'prestige' ? 'Master it' : 'Win a Duel';
-  const gate = open ? '' : w.tab === 'modes' ? `<button class="ms-unl${tk ? ' ms-can' : ''}" type="button" data-gate="${w.k}">${msSvg(tk ? 'token' : 'lock')}${tk ? 'Unlock' : 'Locked'}</button>`
-    : `<button class="ms-unl" type="button" data-gate="${w.k}">${msSvg(w.soon ? 'clock' : 'lock')}${w.soon ? 'Soon' : lbl}</button>`;
-  return `<section class="ms-wl${open ? '' : ' ms-lk'}${m ? ' ms-done' : ''}${msUI.sel === 'gate:' + w.k ? ' ms-wsel' : ''}" data-well="${w.k}" style="--mc:${w.col}">`
+    ? w.nodes.map((n, i) => (i ? `<i class="ms-tr ms-tr-${msTrail(w.nodes[i - 1], n)}${anim ? ' ms-drop' : ''}" style="--mc:${w.col};--d:${d0 + i * 60}ms"></i>` : '')
+      + (freeing ? msTileHtml(n, { drop: d0 + i * 60 }).replace(/<\/(button|span)>$/, `${msChains(i === 2 ? 'lock' : '')}</$1>`) : msTileHtml(n, { drop: fresh ? i * 60 : undefined }))).join('')
+    : w.nodes.map((n, i) => (i ? '<i class="ms-tr ms-tr-stone"></i>' : '')
+      + `<button class="ms-tl ms-${n.kind} ms-st-locked ms-chained" type="button" data-chain="${w.k}" data-i="${i}" style="--mc:${w.col};--msp:0%;--i:${i}" title="${w.soon ? 'Coming soon' : can ? 'Unlock it with a mastery token' : 'Locked: see what opens it'}" aria-label="${esc(w.name)}, step ${i + 1}: ${w.soon ? 'coming soon' : can ? 'locked. Unlock it with a mastery token' : 'locked'}"><span class="ms-fc">${msSvg(n.ic)}</span>${msChains(i === 2 ? (w.soon ? 'clock' : 'lock') : '', can)}</button>`).join('');
+  return `<section class="ms-wl${open ? '' : ' ms-lk'}${m ? ' ms-done' : ''}${freeing ? ' ms-freeing' : ''}${msUI.sel === 'gate:' + w.k ? ' ms-wsel' : ''}" data-well="${w.k}" style="--mc:${w.col}">`
     + `<button class="ms-wl-hd" type="button" data-gate="${w.k}" aria-label="${esc(w.name)}: ${m ? 'complete' : open ? `${done} of ${MS_STEPS} claimed` : w.soon ? 'coming soon' : 'locked'}"><span class="ms-wl-em">${w.em}${m ? `<i class="ms-wl-cr">${msSvg('crown')}</i>` : ''}</span><b>${esc(w.name)}</b></button>`
-    + `<div class="ms-wl-bd">${body}${gate}</div></section>`;
+    + `<div class="ms-wl-bd">${body}</div></section>`;
 }
 // The one thing to do now in this tab: a step ready to claim, then a token to spend, then the open step you're closest to.
 function msNextUp(tab) {
@@ -10757,6 +10779,7 @@ function msRenderMap() {
   const map = msq('#msMap'), old = map.querySelector('.ms-wells'), sl = old && msUI.drawn === msUI.view ? old.scrollLeft : 0, tk = msCanUnlock() ? msTokens() : 0, ws = msSorted(msUI.view);
   map.innerHTML = msNextHtml() + `<div class="ms-wells" style="--n:${ws.length}">${ws.map(w => msWellHtml(w, tk)).join('')}</div>`;
   map.querySelector('.ms-wells').scrollLeft = sl; msUI.drawn = msUI.view;
+  map.querySelectorAll('.ms-freeing').forEach(el => msUI.freeing.delete(el.dataset.well));
 }
 // Bring the selected well into view when the row scrolls (phone, narrow windows).
 function msFocusSel(smooth = true) {
@@ -10956,6 +10979,7 @@ function msClaim(id) {
   const n = MS_NODE[id]; if (!n || msStatus(n) !== 'ready') return;
   const S = msS(), w = msWOf(n), also = msOpensBy(n);
   S.c[id] = Date.now();
+  for (const x of also) msUI.freeing.add(x.k);
   if (n.gems) { const P = prog(); P.earn['ms:' + id] = n.gems; saveProg(); }
   const qn = []; msQBump(MS_QUEST.w4, 1, qn);
   msSave();
@@ -10977,7 +11001,17 @@ function msClaim(id) {
     msFocusSel();
   }
 }
-// Spend a token on a locked mode: its stones crack and fall, the well slides over to join the open ones, and its steps drop in.
+// Spend a token on a locked mode: its steps strain, the chains snap and fall, the well slides over to join the open
+// ones, and its steps' faces fade in.
+// A chained step: with a mastery token (Gamemodes) clicking it unlocks the mode; otherwise it rattles its chains
+// and the side card says what opens it.
+const MS_RATTLE = [{ translate: '0 0', rotate: '0deg' }, { translate: '-3px 0', rotate: '-3deg' }, { translate: '3px 0', rotate: '3deg' }, { translate: '-3px 0', rotate: '-2deg' }, { translate: '2px 0', rotate: '2deg' }, { translate: '0 0', rotate: '0deg' }];
+function msChainClick(k, i) {
+  const w = MS_WELL[k]; if (!w || msOpenW(w)) return;
+  if (w.tab === 'modes' && msCanUnlock() && msTokens() > 0) return msUnlock(k);
+  msSelect('gate:' + k);
+  msAnim(msq(`[data-well="${k}"] .ms-chained[data-i="${i}"]`), MS_RATTLE, { duration: 420, easing: 'ease-in-out' });
+}
 function msUnlock(k) {
   const w = MS_WELL[k]; if (!w || w.tab !== 'modes' || msOpenW(w) || msTokens() < 1) return;
   const map = msq('#msMap');
@@ -10991,11 +11025,10 @@ function msUnlock(k) {
     setTimeout(() => { msUI.fresh = null; }, 1300);
   };
   msq('#msRoot').classList.remove('ms-sheet');
-  const st = [...map.querySelectorAll(`[data-well="${k}"] .ms-tl.ms-stone, [data-well="${k}"] .ms-tr`)];
-  if (fxCalm() || !st.length) return go();
-  st.forEach((s, i) => s.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${i % 2 ? 10 : -10}px,${30 + i * 4}px) rotate(${i % 2 ? 14 : -12}deg)`, opacity: 0 }],
-    { duration: 380, delay: i * 30, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }));
-  setTimeout(go, 380 + st.length * 30);
+  const sec = map.querySelector(`[data-well="${k}"]`);
+  if (fxCalm() || !sec) return go();
+  sec.classList.add('ms-breaking');
+  setTimeout(go, 380 + (MS_STEPS - 1) * 50 + 520);
 }
 function msClaimTiers() {
   const r = msReadyTiers(); if (!r.length) return;
@@ -11028,7 +11061,8 @@ function renderQuestsPage() {
   root.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || b.disabled) return;
     const d = b.dataset;
-    if (d.view) msShowTab(d.view);
+    if (d.chain) msChainClick(d.chain, d.i);
+    else if (d.view) msShowTab(d.view);
     else if (d.claimtiers) msClaimTiers();
     else if (d.tier || d.quest || d.track) msSelectQ(d.tier ? 'tier:' + d.tier : d.quest ? 'q:' + d.quest : 'track');
     else if (d.claim || d.doclaim) msClaim(d.claim || d.doclaim);
