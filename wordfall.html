@@ -740,7 +740,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .ht-cap small{font:600 11px var(--f-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ht-cap b{font:400 18px/1.1 var(--f-display);color:var(--fg);text-transform:uppercase;letter-spacing:.02em}
 .m-hist{--mc:var(--o-speed)}.m-shop{--mc:var(--o-scramble)}
-.play-card[data-m="daily"]{--mc:var(--bank)}.play-card[data-m="practice"]{--mc:var(--o-clear)}.play-card[data-m="bot"]{--mc:var(--o-clear)}.play-card[data-m="online"]{--mc:var(--o-clear)}.play-card[data-m="ranked"]{--mc:#9d8bff}
+.play-card[data-m="daily"],.play-card[data-v="classic"]:is([data-m="practice"],[data-m="bot"],[data-m="online"]){--mc:var(--bank)}.play-card[data-m="practice"]{--mc:var(--o-clear)}.play-card[data-m="bot"]{--mc:var(--o-clear)}.play-card[data-m="online"]{--mc:var(--o-clear)}.play-card[data-m="ranked"]{--mc:#9d8bff}
 .m-lb{--mc:var(--bank)}.m-ranked{--mc:#ff7a7a}
 /* Play box: every mode's pane shares one grid cell so the box never changes size */
 .pc-stack{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:14px}
@@ -2087,7 +2087,7 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-go:hover{filter:brightness(1.08)}
 
 /* The wells: one per mode, side by side, read top to bottom */
-.ms-wells{position:relative;display:grid;grid-template-columns:repeat(var(--n),max(64px,min(calc((100% - 70px) / 8),calc((var(--msH) - 272px) / 5))));gap:10px;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:thin}
+.ms-wells{--wg:16px;position:relative;display:grid;grid-template-columns:repeat(var(--n),max(68px,min(calc((100% - 7 * var(--wg)) / 8),max(calc((var(--msH) - 300px) / 5),88px),116px)));gap:var(--wg);justify-content:start;justify-content:safe center;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:thin}
 .ms-wl{display:flex;flex-direction:column;gap:8px;min-width:0}
 .ms-wl-hd{height:56px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;text-align:center;border-radius:8px}
 .ms-wl-hd .mi{width:28px;height:28px;border-radius:7px;font-size:15px}
@@ -2095,11 +2095,11 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-wl-hd:hover b{text-decoration:underline}
 .ms-wl.ms-lk .ms-wl-hd .mi{filter:grayscale(1) brightness(.75)}
 .ms-wl.ms-lk .ms-wl-hd b{color:#8a85b8}
-.ms-wl-bd{display:flex;flex-direction:column;padding:5px;border-radius:12px;background:var(--well);border:2px solid var(--line);box-shadow:0 18px 40px -22px #000c}
+.ms-wl-bd{display:flex;flex-direction:column;padding:4px;border-radius:12px;background:var(--well);border:2px solid var(--line);box-shadow:0 18px 40px -22px #000c}
 .ms-wl.ms-lk .ms-wl-bd{cursor:pointer}
 .ms-wl.ms-done .ms-wl-bd{border-color:var(--bankedge);box-shadow:0 0 0 1px #f1cf7433,0 0 26px -10px var(--bank)}
 .ms-wl.ms-wsel .ms-wl-bd{outline:2px solid var(--fg);outline-offset:3px}
-.ms-wl-ft{height:36px;display:grid;place-items:center}
+.ms-wl-ft{height:36px;display:grid;place-items:center;text-align:center}
 /* the trail between two steps */
 .ms-tr{position:relative;flex:none;display:block;width:5px;height:14px;margin:0 auto;border-radius:3px}
 .ms-tr-gold{background:var(--bank);box-shadow:0 0 6px #f1cf7488}
@@ -2108,14 +2108,14 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 @keyframes msFlow{to{background-position:0 5px}}
 .ms-tr-off{background:repeating-linear-gradient(180deg,var(--line2) 0 3px,transparent 3px 6px)}
 .ms-tr-stone{background:#2a2740;width:4px}
-/* in a well the trail starts under the tile's base, and the tiles give up 4px so the wells stay the same height */
-.ms-wl-bd .ms-tl{width:calc(100% - 4px);margin-inline:auto}
-.ms-wl-bd .ms-tr{height:11px;margin:7px auto 0}
-.ms-wl-bd .ms-tr-lead{height:4px;margin:6px auto 8px}
+/* in a well the trail starts under the tile's base */
+.ms-wl-bd .ms-tl{width:100%}
+.ms-wl-bd .ms-tr{height:14px;margin:8px auto 0}
+.ms-wl-bd .ms-tr-lead{height:6px;margin:7px auto 9px}
 .ms-wl-bd .ms-tr-lead::after{top:4px;border-width:4px 4px 0;border-top-width:5px}
 .ms-tr.ms-drop{animation:msTrIn .3s ease backwards;animation-delay:var(--d,0ms)}
 @keyframes msTrIn{from{opacity:0}}
-.ms-wl-st{display:flex;align-items:center;gap:5px;font:700 11.5px var(--f-ui);color:var(--muted);white-space:nowrap}
+.ms-wl-st{display:flex;align-items:center;justify-content:center;gap:5px;font:700 11.5px/1.15 var(--f-ui);color:var(--muted);max-width:100%}
 .ms-wl-st .ms-ic{width:13px;height:13px}
 .ms-wl.ms-done .ms-wl-st{color:var(--bank)}
 .ms-unl{width:100%;height:34px;padding:0 3px;border-radius:10px;border:1.5px solid var(--line2);background:var(--well);color:var(--muted);font:800 11px var(--f-ui);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;cursor:pointer}
@@ -2261,11 +2261,13 @@ button.ms-tl:hover{transform:translateY(-2px)}
 .ms-toast{position:absolute;left:50%;bottom:18px;z-index:9;transform:translate(-50%,16px);opacity:0;pointer-events:none;max-width:min(460px,calc(100% - 32px));padding:10px 16px;border-radius:12px;background:var(--well);border:1.5px solid var(--bank);color:var(--fg);font:700 13px/1.35 var(--f-ui);text-align:center;box-shadow:0 12px 30px -10px #000;transition:opacity .2s,transform .2s}
 .ms-toast.ms-on{opacity:1;transform:translate(-50%,0)}
 
-/* Narrower windows: the wells keep their size and the row scrolls sideways (open wells are on the left) */
+/* Narrower windows: a slimmer side bar, then the wells keep their size and the row scrolls sideways (open wells
+   are on the left) */
+@container ms (max-width:1240px){.ms-body{grid-template-columns:84px minmax(0,1fr) 288px}}
 @container ms (max-width:1080px){
   .ms-body{grid-template-columns:80px minmax(0,1fr) 272px}
   .ms-map{padding:14px 12px}
-  .ms-wells{grid-template-columns:repeat(var(--n),max(64px,min(88px,calc((var(--msH) - 272px) / 5))));gap:8px;scroll-snap-type:x proximity;scroll-padding-inline:6px}
+  .ms-wells{--wg:12px;grid-template-columns:repeat(var(--n),max(72px,min(calc((100% - 7 * var(--wg)) / 8),96px)));scroll-snap-type:x proximity;scroll-padding-inline:6px}
   .ms-wl{scroll-snap-align:start}
   .ms-how div{font-size:11.5px;gap:8px}
 }
@@ -2965,7 +2967,7 @@ button.vr-big.main{background:color-mix(in srgb,var(--mc) 20%,var(--well));borde
 /* Change mode tile: Today's drop picks its own seed and is always solo, so those go; the tile wears the picked mode. */
 /* Today's drop hides the seed and Solo / VS in place, so the icons don't move when you switch to it. */
 #hbModes.daily .pc-seed,#hbModes.daily .qs-way{visibility:hidden}
-.m-modes[data-m="daily"]{--mc:var(--bank)}.m-modes[data-m="practice"]{--mc:var(--o-clear)}.m-modes[data-m="bot"]{--mc:var(--o-clear)}.m-modes[data-m="online"]{--mc:var(--o-clear)}.m-modes[data-m="ranked"]{--mc:#9d8bff}.m-modes[data-m="tut"]{--mc:var(--full)}
+.m-modes[data-m="daily"],.m-modes[data-v="classic"]:is([data-m="practice"],[data-m="bot"],[data-m="online"]){--mc:var(--bank)}.m-modes[data-m="practice"]{--mc:var(--o-clear)}.m-modes[data-m="bot"]{--mc:var(--o-clear)}.m-modes[data-m="online"]{--mc:var(--o-clear)}.m-modes[data-m="ranked"]{--mc:#9d8bff}.m-modes[data-m="tut"]{--mc:var(--full)}
 .m-modes[data-v="puzzle"]{--mc:#6fe3c4}.m-modes[data-v="chaos"]{--mc:#ff4f9a}.m-modes[data-v="amnesia"]{--mc:#b8a7ff}.m-modes[data-v="bounty"]{--mc:#ffc94a}.m-modes[data-v="rot"]{--mc:#9fdcff}
 .m-modes[data-v="puzzle"] .ht-art{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 60%),linear-gradient(#6fe3c40e 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#6fe3c40e 1px,transparent 1px) 0 0/22px 22px,linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,var(--well)),var(--well))}
 .m-modes[data-v="chaos"] .ht-art{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 60%),repeating-linear-gradient(135deg,#ff4f9a0e 0 14px,transparent 14px 28px),linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,var(--well)),var(--well))}
