@@ -2711,6 +2711,50 @@ body.has-mp{--cell:clamp(22px, min(calc((100dvh - 334px) / 12.62), 8vw), 46px)}
 .c.tile.lit.litx{box-shadow:inset 0 -4px 0 #23977a,0 0 0 2px #6fe3c4,0 0 14px -2px #6fe3c4;z-index:1}
 .c.mem{color:#4b34b8;box-shadow:inset 0 -4px 0 var(--pc,#bbb),0 0 0 2px #b8a7ff,0 0 12px -2px #b8a7ff}
 .c.tile.bank.mem{box-shadow:inset 0 -4px 0 var(--bankedge),0 0 0 2px #b8a7ff,0 0 12px -2px #b8a7ff}
+/* Amnesia: the Jelly hovers over the board where the bonus word and the mode bar would be (both keep their room, unseen,
+   so the board stays the size it is in every other mode). Its tentacles hang over the top rows, behind the tiles. */
+#wotdPanel.amn-ph,.mode-panel.mp-amnesia{visibility:hidden}
+.mon-stage{position:absolute;left:0;top:0;pointer-events:none}
+.mon-stage[hidden]{display:none}
+.mon-host{position:absolute;left:0;top:0;z-index:6;pointer-events:none}
+.mon-cv{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}
+.mon-in{position:absolute;inset:0}
+.mon-in .c,.mon-stage .mon-fly{position:absolute;left:0;top:0;width:var(--cell);height:var(--cell);transform-origin:50% 50%;opacity:0;will-change:transform}
+.mon-stage .mon-fly{z-index:10;opacity:1}
+body[data-v="amnesia"] .wellbox .well .c:is(.tile,.ghost,.stone){z-index:7}
+body[data-v="amnesia"] .wellbox .toast{z-index:8}
+body[data-v="amnesia"] .wellbox .announce{z-index:11}
+.mon-hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;z-index:9}
+.mon-hud[hidden]{display:none}
+.mon-hl,.mon-hr{display:flex;flex-direction:column;gap:3px;padding:5px 7px;border-radius:8px;background:#0d0b1fcc;box-shadow:inset 0 0 0 1px #b8a7ff22}
+.mon-hr{align-items:flex-end;text-align:right}
+.mon-hl.new{animation:monnew .9s ease-out}
+@keyframes monnew{0%{box-shadow:inset 0 0 0 1px #b8a7ff22,0 0 0 0 #b8a7ffaa}30%{box-shadow:inset 0 0 0 1.5px #b8a7ff,0 0 18px 2px #b8a7ff88}100%{box-shadow:inset 0 0 0 1px #b8a7ff22,0 0 0 0 #b8a7ff00}}
+.mon-ab{font:400 15px/1 var(--f-display,var(--f-ui));letter-spacing:.04em;color:#e2dbff;text-transform:uppercase;text-shadow:0 2px 0 #0008}
+.mon-sub{font:600 10.5px var(--f-mono);color:var(--muted);white-space:nowrap}
+.mon-sub b{color:#e2dbff}
+.mon-sub:empty{display:none}
+.mon-bel{width:74px;height:7px;border-radius:4px;background:#ffffff14;box-shadow:inset 0 0 0 1px #b8a7ff55;position:relative;overflow:hidden}
+.mon-bel[hidden]{display:none}
+.mon-bel em{position:absolute;left:0;top:0;bottom:0;width:calc(var(--f,0) * 100%);background:linear-gradient(90deg,#8f7be8,#ff6fae);transition:width .3s}
+@media (max-width:700px){.mon-hl,.mon-hr{padding:3px 5px;gap:2px}.mon-ab{font-size:11px}.mon-sub{font-size:8.5px}.mon-bel{width:46px;height:5px}}
+/* An eaten tile: hollow, its letter faint, bitten at the corner. One it's about to eat glows pink. */
+.c.tile.eaten{background:#b8a7ff0f;color:#b8a7ff4d;box-shadow:none;outline:2px dashed #b8a7ff88;outline-offset:-3px;text-shadow:none}
+.c.tile.eaten::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(circle at 100% 0,var(--well) 0 22%,transparent 23%),radial-gradient(circle at 72% 0,var(--well) 0 14%,transparent 15%),radial-gradient(circle at 100% 28%,var(--well) 0 14%,transparent 15%)}
+.c.tile.doom{box-shadow:inset 0 -4px 0 var(--pc,#bbb),0 0 0 2.5px #ff6fae,0 0 16px -2px #ff6fae}
+.c.tile.bank.doom{box-shadow:inset 0 -4px 0 var(--bankedge),0 0 0 2.5px #ff6fae,0 0 16px -2px #ff6fae}
+@media (prefers-reduced-motion:no-preference){html:not(.calm) .c.tile.doom{animation:monDoom .7s ease-in-out infinite alternate}}
+@keyframes monDoom{to{box-shadow:inset 0 -4px 0 var(--pc,#bbb),0 0 0 2.5px #ff6fae,0 0 22px 0 #ff6fae}}
+/* Fog: a letter gone blank (it still spells what it did) */
+.c.tile.blank{background:linear-gradient(#efeaff,#ddd4ff);box-shadow:inset 0 -4px 0 #9a88e6,0 0 0 2px #b8a7ff,0 0 12px -3px #b8a7ff}
+.c.tile.blank::after{content:'';position:absolute;inset:22%;border-radius:4px;border:2px dashed #9a88e699}
+/* Spit: a dead letter, and the stone it lands as */
+.c.dead,.c.stone.spit{background:#2b2740;background-image:repeating-linear-gradient(135deg,transparent 0 5px,#ffffff0a 5px 7px);color:#77709a;box-shadow:inset 0 -4px 0 #0008,inset 0 0 0 1.5px #b8a7ff40;text-shadow:none}
+.c.dead::after,.c.stone.spit::after{content:'';position:absolute;left:18%;right:18%;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:#b8a7ffaa;transform:rotate(-20deg)}
+.c.cur.dead{box-shadow:inset 0 -4px 0 #0008,0 0 0 2px #b8a7ff66}
+.mini i.dead{background:#2b2740;color:#77709a;box-shadow:inset 0 -2px 0 #0008,inset 0 0 0 1px #b8a7ff55}
+.bolts .shard.amn{background:#d4cbff;box-shadow:0 0 6px #b8a7ff}
+.toast div.amn{background:#b8a7ff;color:#1a1238}
 .c.tile.wild,.mini i.wild{background:linear-gradient(135deg,#ff4f9a,#ffc94a 50%,#6fe3c4);color:#fff;text-shadow:0 1px 2px #0009}
 .c.wildfx{animation:wildfx .9s ease-out;z-index:2}
 @keyframes wildfx{0%{filter:brightness(2.4) saturate(1.8);transform:scale(1.18)}100%{filter:none;transform:none}}
@@ -2776,6 +2820,16 @@ body[data-v="puzzle"] .holds>.mini:empty{min-width:44px;border:1px dashed var(--
 .rg-art i.next{background:#b8a7ff22;color:#e2dbff;box-shadow:inset 0 0 0 1.5px #b8a7ff;animation:rgnext 1s ease-in-out infinite alternate}
 @keyframes rgnext{to{background:#b8a7ff;color:#1b1340;box-shadow:0 0 12px #b8a7ff}}
 .rg-art i.mem{color:#4b34b8;box-shadow:inset 0 -3px 0 #bbb,0 0 0 2px #b8a7ff,0 0 10px #b8a7ff}
+.rg-art i.eat{background:#b8a7ff12;color:#b8a7ff66;box-shadow:none;outline:1.5px dashed #b8a7ffaa;outline-offset:-2px}
+.rg-art i.doom{box-shadow:inset 0 -3px 0 #bbb,0 0 0 2px #ff6fae,0 0 10px #ff6fae}
+.rg-art i.bank.doom{box-shadow:inset 0 -3px 0 var(--bankedge),0 0 0 2px #ff6fae,0 0 10px #ff6fae}
+.rg-art i.blank{background:linear-gradient(#efeaff,#ddd4ff);color:transparent;box-shadow:inset 0 -3px 0 #9a88e6,0 0 0 1.5px #b8a7ff}
+.rg-art i.dead{background:#2b2740;color:transparent;box-shadow:inset 0 -3px 0 #0008,inset 0 0 0 1.5px #b8a7ff40}
+.rg-art i.dead::after{content:'';position:absolute;left:18%;right:18%;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#b8a7ffaa;transform:rotate(-20deg)}
+.rg-amn{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.rg-amn span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 9px;border-radius:8px;font:700 12px var(--f-ui);color:#e2dbff;background:#16122e;box-shadow:inset 0 0 0 1.5px #b8a7ff66}
+.rg-amn span small{font:600 9.5px var(--f-mono);color:var(--muted)}
+.rg-amn span.h{color:#ffd6e8;box-shadow:inset 0 0 0 1.5px #ff6fae}
 .rg-art i.mem.bank{box-shadow:inset 0 -3px 0 var(--bankedge),0 0 0 2px #b8a7ff,0 0 10px #b8a7ff}
 .rg-art i.tg{background:#ffc94a1a;color:#ffc94a;box-shadow:inset 0 0 0 1.5px #ffc94a,0 0 8px #ffc94a55}
 .rg-art i.lit{background:linear-gradient(160deg,#e6fff8,#a6f2dd 60%,#6fe3c4);color:#063d31;box-shadow:inset 0 -3px 0 #23977a,0 0 8px #6fe3c4aa}
@@ -4437,13 +4491,13 @@ const wotdList = () => { const l = WOTD_POOL.filter(w => w.length === 6 && DICT.
 const pickWotd = h => { const l = wotdList(); return l[(h >>> 0) % l.length]; };
 const newRun = () => ({ len: { 3: 0, 4: 0, 5: 0, 6: 0 }, list: [], chains: 0, maxChain: 0, vert: 0, full: 0, iceWords: 0, fireWords: 0,
   iceThawed: 0, iceShattered: 0, iceMelted: 0, rotted: 0, rottedWords: 0, burned: 0, powers: {},
-  forgot: 0, memWords: 0, bounties: 0, bountyMax: 1, bountyMissed: 0, litWords: 0, crossings: 0, rockWords: 0, gemWords: 0, mossGrown: 0, events: 0, blasted: 0, wilds: 0, tilts: 0,
+  forgot: 0, eaten: 0, saved: 0, blankWords: 0, bounties: 0, bountyMax: 1, bountyMissed: 0, litWords: 0, crossings: 0, rockWords: 0, gemWords: 0, mossGrown: 0, events: 0, blasted: 0, wilds: 0, tilts: 0,
   combos: 0, maxCombo: 0, bonusWords: 0, bannedHits: 0 });
 const BURN_MS = 900;              // burning rot: flames, then it crumbles away
 const BURN_MIN = 0.05;            // how rotten a letter must be before it can burn
 const MELT_MS = 10000;            // and take 10s of summer to melt
 // Game modes a board can run. (Ranked isn't a mode: it's a way to play, still to come.)
-const VARIANTS = { classic: { name: 'Classic' }, rot: { name: 'Rot & Thaw', icon: '❄' }, amnesia: { name: 'Amnesia', icon: '🧠' },
+const VARIANTS = { classic: { name: 'Classic' }, rot: { name: 'Rot & Thaw', icon: '❄' }, amnesia: { name: 'Amnesia' },
   bounty: { name: 'Bounty', icon: '🎯' }, puzzle: { name: 'Puzzle Box', icon: '🧩' }, chaos: { name: 'Chaos Carnage', icon: '🌀' },
   dig: { name: 'Gold Rush' }, blitz: { name: 'Blitz' } };
 // Every mode on the picker. A mode marked soon: true shows its card, but Play stays locked. One marked wip: true is playable
@@ -4451,7 +4505,7 @@ const VARIANTS = { classic: { name: 'Classic' }, rot: { name: 'Rot & Thaw', icon
 const MODES = {
   classic: { name: 'Classic', diff: 'easy' }, puzzle: { name: 'Puzzle Box', icon: '🧩', diff: 'easy' },
   bounty: { name: 'Bounty', icon: '🎯', diff: 'easy', wip: true }, rot: { name: 'Rot & Thaw', icon: '❄', diff: 'mid' },
-  chaos: { name: 'Chaos Carnage', icon: '🌀', diff: 'mid', wip: true }, amnesia: { name: 'Amnesia', icon: '🧠', diff: 'hard', wip: true },
+  chaos: { name: 'Chaos Carnage', icon: '🌀', diff: 'mid', wip: true }, amnesia: { name: 'Amnesia', diff: 'hard', wip: true },
   dig: { name: 'Gold Rush', diff: 'mid', wip: true }, blitz: { name: 'Blitz', diff: 'mid' },
 };
 const isWip = k => !!MODES[k]?.wip;
@@ -4492,12 +4546,23 @@ const dailyVariant = day => {
 };
 // How common each letter is, for single letters (wildcards, fillers when a mode bans letters).
 const LETTER_W = { e: 12, t: 9, a: 8, o: 8, i: 7, n: 7, s: 6, h: 6, r: 6, d: 4, l: 4, u: 3, c: 3, m: 2.5, w: 2, f: 2, g: 2, y: 2, p: 2, b: 1.5, v: 1, k: 1, j: .2, x: .2, q: .1, z: .1 };
-/* ----- Amnesia: letters are forgotten one at a time ----- */
-const AMN_EVERY = 30000;                 // another letter is forgotten every 30s
-const AMN_START = ['j', 'q', 'x', 'z'];  // already forgotten when the game starts
-const MEM_MULT = 1.5;                    // a word using a forgotten letter that's still on the board
-// The order letters go in: uncommon first, then common ones. A and E are never forgotten.
-const AMN_TIERS = ['vkwyfbgpmcu', 'dhloi', 'nrst'];
+/* ----- Amnesia: the Jelly eats letters ----- */
+// A jellyfish hovers over the board, and every minute it does something new. Hunger: it eats a letter (that letter's
+// tiles go hollow and spell nothing, and it stops falling); fill its belly with points in time and the letter comes
+// back, or it's gone for good. Fog: letters go blank soon after they land, and a word using a blank scores x2.
+// Spit: every third piece carries a dead letter that lands as a stone. Nap: a breather, and filling its belly wins
+// back the oldest lost letter. Speed tops out at half the usual; no hazards and no bonus word.
+const AMN_INTRO = 20000;                 // it naps for the first 20s
+const AMN_PHASE = 60000;                 // then a new phase every minute: Hunger every other minute, Fog, Spit or Nap between
+const AMN_MEAL = 25000;                  // the time to fill its belly once it has eaten
+const AMN_WARN = 5000;                   // the letter it's about to eat glows for 5s first
+const AMN_BELLY = 250, AMN_BELLY_UP = 50, AMN_BELLY_MAX = 500;   // points to fill it (times the points multiplier): 250, then 50 more each meal, up to 500
+const AMN_FOG_MS = 3000;                 // Fog: a letter goes blank 3s after it lands
+const AMN_FOG_X = 2;                     // a word using a blank letter
+const AMN_SPIT_EVERY = 3;                // Spit: every third piece carries a dead letter
+const AMN_LOST_MAX = 6;                  // at most 6 letters lost for good, and only one of them a vowel
+const AMN_SPEED = 0.5;                   // speed tops out at half the usual
+const AMN_ABL = { nap: 'Nap', hunger: 'Hunger', fog: 'Fog', spit: 'Spit' };
 /* ----- Bounty: target words that build a multiplier ----- */
 const BOUNTY_MAX = 3;                    // bounties up at once
 const BOUNTY_STEP = 10000;               // at the start, a new one every 10s until there are 3
@@ -4782,7 +4847,7 @@ function setDims(v, size) {
   if (typeof rebuildWell === 'function') rebuildWell();
 }
 const emptyGrid = () => Array.from({ length: ROWS }, () => Array(COLS).fill(null));
-const solid = c => c && !c.stone;   // ice letters spell words like any letter (as cracked tiles do)
+const solid = c => c && !c.stone && !c.eat;   // ice letters spell words like any letter (as cracked tiles do); a tile Amnesia's Jelly has eaten spells nothing
 function normalize(b) {
   const mx = Math.min(...b.map(o => o.x)), my = Math.min(...b.map(o => o.y));
   return b.map(o => ({ ...o, x: o.x - mx, y: o.y - my }));
@@ -5039,7 +5104,7 @@ class Board {
       // Bots play at any speed without feeling it, so they get no speed multiplier. orbEvery: pieces between power letters.
       isBot: !!bot, orbEvery: +orbEvery > 0 ? +orbEvery : ORB_EVERY, soft: { stones: 0.5 }, softTold: false, stretchN: 0, rushSoft: 0,
       variant: VARIANTS[variant] ? variant : 'classic', season: 'summer', keepCur: false,
-      wotd: typeof wotd === 'string' ? wotd : null, wotdX: 1, wotdHit: false, lastPowerAt: -1e9, run: newRun(),
+      wotd: typeof wotd === 'string' && variant !== 'amnesia' ? wotd : null, wotdX: 1, wotdHit: false, lastPowerAt: -1e9, run: newRun(),
       // Tutorials: slower drops, shorter seasons, and a fixed opening set of letter pairs.
       slow: +slow > 0 ? +slow : 1, sumMs: seasonMs ? seasonMs[0] : ROT_SUMMER_MS, winMs: seasonMs ? seasonMs[1] : ROT_WINTER_MS, script: Array.isArray(script) ? script.slice() : null,
       // Game speed (see PACES). ramp:false holds the speed steady (the first tutorial); rampAt is the block
@@ -5096,7 +5161,7 @@ class Board {
     return Array.from({ length: n }, () => this.pickW(tbl));
   }
   letterOk(ch) {
-    if (this.variant === 'amnesia' && this.banned.includes(ch)) return false;
+    if (this.variant === 'amnesia' && (this.lost.includes(ch) || (this.meal && this.meal.eaten && this.meal.ch === ch))) return false;
     if (this.variant === 'chaos' && this.chaosOn('drought') && isV(ch)) return false;
     return true;
   }
@@ -5130,6 +5195,7 @@ class Board {
     }
     p.n = this.pieceCount;
     if (this.variant === 'chaos') { if (this.chaosOn('giants')) p = this.makeGiant(p); this.decorate(p); }
+    if (this.variant === 'amnesia') this.amnDecorate(p);
     if (this.variant === 'rot' && this.season === 'winter' && this.rng() < ICE_CHANCE) {
       const plain = p.b.filter(o => !o.orb);
       if (plain.length) plain[Math.floor(this.rng() * plain.length)].ice = true;
@@ -5150,6 +5216,7 @@ class Board {
     const orbAt = ord.findIndex(o => o.orb), orb = orbAt >= 0 ? ord[orbAt].orb : null;
     const s = this.makePiece(p.type === 'L' ? 'L4' : 'I3', chs.concat(this.attacks ? this.stretchLetter(chs) : this.hardLetters(1)));
     if (orb) readOrder(s.b)[orbAt].orb = orb;
+    ord.forEach((o, i) => { if (o.dead) { const d = readOrder(s.b)[i]; d.dead = true; d.ch = ''; } });
     if (crack) { const ex = readOrder(s.b)[ord.length]; if (ex) ex.crk = true; s.cracked = true; }
     if (this.attacks && !orb && this.elapsed >= VS_MID_MS && this.orbKinds && this.orbKinds.length) { const k = this.orbKind(); s.b[Math.floor(this.rng() * s.b.length)].orb = k; }
     s.stretched = true;
@@ -5187,19 +5254,19 @@ class Board {
   relabel(p) {
     const ord = readOrder(p.b), n = ord.length;
     const L = n <= 3 ? this.genLetters(n) : [...this.genLetters(3), ...this.someLetters(n - 3)];
-    ord.forEach((o, i) => { if (!o.wild) o.ch = L[i]; });
+    ord.forEach((o, i) => { if (!o.wild && !o.dead) o.ch = L[i]; });
   }
   // When a rule changes, the two pieces waiting in Next follow it straight away.
   refreshQueue() {
     this.queue = this.queue.map(p => {
       if (this.chaosOn('giants') && !p.stretched) p = this.makeGiant(p);
-      if (p.b.some(o => !o.wild && !this.letterOk(o.ch))) this.relabel(p);
-      this.decorate(p);
+      if (p.b.some(o => !o.wild && !o.dead && !this.letterOk(o.ch))) this.relabel(p);
+      this.decorate(p); this.amnDecorate(p);
       return p;
     });
   }
   fits(b, px, py) { return fitsOn(this.grid, b, px, py); }
-  cellsOf(p, py = p.py) { return p.b.map(o => ({ x: p.px + o.x, y: py + o.y, ch: o.ch, orb: o.orb, ice: o.ice, wild: o.wild, bomb: o.bomb, tm: o.tm, crk: o.crk })); }
+  cellsOf(p, py = p.py) { return p.b.map(o => ({ x: p.px + o.x, y: py + o.y, ch: o.ch, orb: o.orb, ice: o.ice, wild: o.wild, bomb: o.bomb, tm: o.tm, crk: o.crk, dead: o.dead })); }
   grounded() { return !this.fits(this.cur.b, this.cur.px, this.cur.py + 1); }
   ensureIce(p) {
     if (!p || this.variant !== 'rot' || this.season !== 'winter' || p.b.some(o => o.ice)) return;
@@ -5237,9 +5304,9 @@ class Board {
     }
   }
   swapLetters() {
-    const ord = readOrder(this.cur.b), items = ord.map(o => ({ ch: o.ch, orb: o.orb, wild: o.wild, bomb: o.bomb, tm: o.tm }));
+    const ord = readOrder(this.cur.b), items = ord.map(o => ({ ch: o.ch, orb: o.orb, wild: o.wild, bomb: o.bomb, tm: o.tm, dead: o.dead }));
     items.unshift(items.pop());
-    ord.forEach((o, i) => { o.ch = items[i].ch; o.orb = items[i].orb; o.wild = items[i].wild; o.bomb = items[i].bomb; o.tm = items[i].tm; });
+    ord.forEach((o, i) => { o.ch = items[i].ch; o.orb = items[i].orb; o.wild = items[i].wild; o.bomb = items[i].bomb; o.tm = items[i].tm; o.dead = items[i].dead; });
   }
   hardDrop() { while (this.move(0, 1)) this.dropPts(2 * this.wotdX); this.lock(); }
   softDrop() { if (this.move(0, 1)) { this.dropPts(this.wotdX); this.dropAcc = 0; } }
@@ -5267,8 +5334,10 @@ class Board {
     let over = false;
     for (const c of this.cellsOf(p)) {
       if (c.y < 0) { over = true; continue; }
+      if (c.dead) { this.grid[c.y][c.x] = { stone: true, ch: '', id: this.uid++, spit: true }; continue; }
       this.grid[c.y][c.x] = { ch: c.ch, k: p.type, id: this.uid++, orb: c.orb || null, ice: !!c.ice, ember: !!p.fire, fresh: this.variant === 'rot' && this.season === 'winter',
         ...(c.wild ? { wild: true } : {}), ...(c.bomb ? { bomb: true } : {}), ...(c.tm ? { tm: true } : {}), ...(c.crk ? { crk: true, crkN: 0 } : {}) };
+      if (this.variant === 'amnesia' && this.amnPhase() === 'fog') this.grid[c.y][c.x].fogT = this.elapsed + AMN_FOG_MS;
     }
     this.cur = null; this.canHold = true;
     if (over) { this.end(); return; }
@@ -5311,7 +5380,11 @@ class Board {
     if (this.attacks) return Math.max(PACES[this.pace].start, Math.min(TOP_RUNG, Math.round(Math.log(this.vsX()) / Math.log(SPEED_STEP))));
     return this.overtime ? TOP_RUNG : PACES[this.pace].start + this.steps();
   }
-  speed() { return this.attacks ? this.vsX() : SPEED_STEP ** this.rung(); }
+  speed() {
+    const v = this.attacks ? this.vsX() : SPEED_STEP ** this.rung();
+    // Amnesia: the speed tops out at half the usual (the points multiplier still climbs).
+    return this.variant === 'amnesia' ? Math.min(v, AMN_SPEED * (this.attacks ? (this.overtime ? OT_X : VS_TOP_X) : SPEED_STEP ** TOP_RUNG)) : v;
+  }
   // A battle's speed: from the game speed's start it climbs every VS_STEP_MS to VS_TOP_X, then OT_X in overtime.
   // vsT: the match clock (set each frame, so speed-ups land with the phases); the board's own play time otherwise.
   vsTime() { return this.vsT ?? this.elapsed; }
@@ -5545,26 +5618,22 @@ class Board {
   hasBonus(cells) { return cells.some(([x, y]) => this.grid[y] && this.grid[y][x] && this.grid[y][x].bonus); }
   // Rot & Thaw word bonuses: thawed ice x1.5, a word using an ignited letter x3. They stack.
   ignitedIn(cells) { return this.variant === 'rot' && cells.some(([x, y]) => { const c = this.grid[y] && this.grid[y][x]; return c && c.ember && !c.stone; }); }
-  // Word bonuses, all stacking. Rot & Thaw: thawed ice ×1.5, an ignited letter ×3. Amnesia: a forgotten
-  // letter ×1.5. Bounty: a word containing a bounty claims it (×2 to ×4, and the run's multiplier goes up).
+  // Word bonuses, all stacking. Rot & Thaw: thawed ice ×1.5, an ignited letter ×3. Amnesia: a blank letter
+  // (Fog) ×2. Bounty: a word containing a bounty claims it (×2 to ×4, and the run's multiplier goes up).
   boost(cells, words = []) {
     const ice = this.hasBonus(cells), fire = this.ignitedIn(cells);
-    const mem = this.variant === 'amnesia' && cells.some(([x, y]) => { const c = this.grid[y] && this.grid[y][x]; return c && !c.stone && this.banned.includes(c.ch); });
+    const blank = this.variant === 'amnesia' && cells.some(([x, y]) => { const c = this.grid[y] && this.grid[y][x]; return c && c.blank; });
     const bty = this.variant === 'bounty' ? this.bountyHit(words) : 0;
-    if (mem) this.run.memWords++;
-    return { ice, fire, x: (ice ? ICE_MULT : 1) * (fire ? FIRE_MULT : 1) * (mem ? MEM_MULT : 1) * (bty || 1),
-      tag: (ice ? `  ❄×${ICE_MULT}` : '') + (fire ? `  🔥×${FIRE_MULT}` : '') + (mem ? `  🧠×${MEM_MULT}` : '') + (bty ? `  🎯×${bty}` : '') };
+    if (blank) this.run.blankWords++;
+    return { ice, fire, x: (ice ? ICE_MULT : 1) * (fire ? FIRE_MULT : 1) * (blank ? AMN_FOG_X : 1) * (bty || 1),
+      tag: (ice ? `  ❄×${ICE_MULT}` : '') + (fire ? `  🔥×${FIRE_MULT}` : '') + (blank ? `  BLANK ×${AMN_FOG_X}` : '') + (bty ? `  🎯×${bty}` : '') };
   }
   /* ----- The newer modes ----- */
   modeInit(ms) {
     this.mrng = mulberry32((ms >>> 0) ^ 0x6d0de5);
     const mix = a => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(this.mrng() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
     this.mix = mix;
-    if (this.variant === 'amnesia') {
-      const [A, B, C] = AMN_TIERS.map(t => mix([...t]));
-      this.banOrder = [...A.slice(0, 6), ...B.slice(0, 3), C[0], ...A.slice(6), ...B.slice(3), C[1]];
-      this.banned = [...AMN_START]; this.banIdx = 0; this.banAt = AMN_EVERY;
-    }
+    if (this.variant === 'amnesia') this.amnInit(ms);
     if (this.variant === 'bounty') { this.bounties = []; this.bountyX = 1; this.bountyAt = 0; this.bountyN = 0; this.bountyBag = []; }
     if (this.variant === 'puzzle') { this.litKeys = new Set(); this.own = new Set(); this.pzw = []; this.bonusN = 0; this.bonusBag = {};
       // The first bonus word comes from the bag, unless the game was handed a 4-letter one (Today's drop), which goes first
@@ -5584,14 +5653,149 @@ class Board {
     else if (this.variant === 'dig') this.digTick();
     else if (this.variant === 'blitz') this.blitzTick(dt);
   }
-  /* Amnesia: every 30s another letter stops falling. */
-  amnesiaNext() { return this.banIdx < this.banOrder.length ? { ch: this.banOrder[this.banIdx], left: Math.max(0, this.banAt - this.elapsed) } : null; }
+  /* Amnesia: the Jelly. Its phases come from the match's seed (Hunger every other minute, Fog, Spit and Nap shuffled
+     in between), so everyone in a battle gets the same ones at the same times. */
+  amnInit(ms) {
+    const plan = ['nap'];
+    let bag = [];
+    for (let i = 0; i < 80; i++) { if (i % 2 === 0) plan.push('hunger'); else { if (!bag.length) bag = this.mix(['fog', 'spit', 'nap']); plan.push(bag.shift()); } }
+    Object.assign(this, { amnPlan: plan, amnI: 0, lost: [], meal: null, mealAt: [], mealN: 0, nap: null, mealRng: mulberry32((ms >>> 0) ^ 0x3e11ab) });
+  }
+  amnPhase() { return this.amnPlan ? this.amnPlan[Math.min(this.amnI, this.amnPlan.length - 1)] : null; }
+  amnStart(i = this.amnI) { return i === 0 ? 0 : AMN_INTRO + (i - 1) * AMN_PHASE; }
+  amnEnd(i = this.amnI) { return AMN_INTRO + i * AMN_PHASE; }
+  amnNext() { return this.amnPlan[Math.min(this.amnI + 1, this.amnPlan.length - 1)]; }
+  amnLeft() { return Math.max(0, this.amnEnd() - this.elapsed); }
+  // Points to fill its belly: more each meal.
+  amnNeed() { return Math.round(Math.min(AMN_BELLY_MAX, AMN_BELLY + AMN_BELLY_UP * this.mealN) * this.multX()); }
+  // The belly: how full it is (0 to 1) and what filling it wins back, or null when there's nothing to win.
+  amnBelly() {
+    const b = this.meal && this.meal.eaten ? this.meal : this.nap;
+    return b ? { f: Math.min(1, Math.max(0, (this.score - b.from) / b.need)), ch: b.ch, left: b.until ? Math.max(0, b.until - this.elapsed) : this.amnLeft(), need: b.need, got: Math.max(0, this.score - b.from) } : null;
+  }
   amnesiaTick() {
-    if (this.banIdx >= this.banOrder.length || this.elapsed < this.banAt || this.phase !== 'play') return;
-    const ch = this.banOrder[this.banIdx++];
-    this.banned.push(ch); this.banAt += AMN_EVERY; this.run.forgot++;
+    if (this.phase === 'over') return;
+    const t = this.elapsed, play = this.phase === 'play';
+    // A meal: the warning, then it eats, then its belly is full in time (the letter comes back) or not (it's lost).
+    const m = this.meal;
+    if (m && !m.eaten && t >= m.at && play) this.amnEat();
+    else if (m && m.eaten && play) {
+      if (this.score - m.from >= m.need) this.amnFed();
+      else if (t >= m.until) this.amnStarve();
+    }
+    if (this.nap && play && this.score - this.nap.from >= this.nap.need) this.amnRecall();
+    // Fog: letters go blank a few seconds after they land.
+    if (this.amnPhase() === 'fog') this.amnFog(t);
+    // The next phase.
+    if (t >= this.amnEnd() && (play || t >= this.amnEnd() + 3000)) {
+      const was = this.amnPhase();
+      this.amnI++;
+      this.amnLeave(was);
+      this.amnEnter(this.amnPhase());
+    }
+    if (this.amnPhase() === 'hunger' && !this.meal && this.mealAt.length && t >= this.mealAt[0] && play) { this.mealAt.shift(); this.amnWarn(); }
+  }
+  amnEnter(ph) {
+    const S = this.amnStart();
+    if (ph === 'hunger') this.mealAt = [S, S + AMN_PHASE / 2];
+    if (ph === 'spit') this.refreshQueue();
+    // Nap: filling its belly wins back the oldest letter it took for good.
+    if (ph === 'nap' && this.lost.length) this.nap = { ch: this.lost[0], from: this.score, need: this.amnNeed() };
+    this.h('amnPhase', ph);
+    this.h('changed');
+  }
+  amnLeave(ph) {
+    if (ph === 'hunger') { this.mealAt = []; if (this.meal && !this.meal.eaten) this.meal = null; }   // a meal still to come is called off (one it has eaten runs its course)
+    if (ph === 'nap') this.nap = null;
+    if (ph === 'fog') { for (const r of this.grid) for (const c of r) if (c) { c.blank = false; delete c.fogT; } this.h('amnClear'); }
+    if (ph === 'spit') this.queue.forEach(p => this.amnDecorate(p, true));
+  }
+  amnFog(t) {
+    let n = 0;
+    for (const r of this.grid) for (const c of r) if (c && c.fogT != null && t >= c.fogT) { if (!c.eat && !c.stone) { c.blank = true; n++; } delete c.fogT; }
+    if (n) this.h('changed');
+  }
+  // Spit: every third piece carries a dead letter (a stone once it lands). off: take them out again.
+  amnDecorate(p, off) {
+    if (!p || this.variant !== 'amnesia') return;
+    if (off || this.amnPhase() !== 'spit') { for (const o of p.b) if (o.dead) { o.dead = false; o.ch = this.someLetters(1)[0]; } return; }
+    if (p.n % AMN_SPIT_EVERY !== 0 || p.b.some(o => o.dead)) return;
+    const plain = p.b.filter(o => !o.orb && !o.wild && !o.bomb);
+    if (plain.length) { const o = plain[Math.floor(this.rng() * plain.length)]; o.dead = true; o.ch = ''; }
+  }
+  // The letter it's about to eat: one on your board (the more tiles of it, the likelier), and once a vowel is lost
+  // for good, never another vowel. With nothing worth eating on the board, any common letter.
+  amnPick() {
+    const lostV = this.lost.some(isV), ok = ch => ch && !this.lost.includes(ch) && !'jqxz'.includes(ch) && !(lostV && isV(ch));
+    const n = {};
+    for (const r of this.grid) for (const c of r) if (c && !c.stone && !c.eat && ok(c.ch)) n[c.ch] = (n[c.ch] || 0) + 1;
+    const tbl = {};
+    for (const ch in n) tbl[ch] = n[ch] * (LETTER_W[ch] || 1);
+    if (!Object.keys(tbl).length) for (const ch in LETTER_W) if (ok(ch) && LETTER_W[ch] >= 2) tbl[ch] = LETTER_W[ch];
+    let tot = 0; for (const k in tbl) tot += tbl[k];
+    let r = this.mealRng() * tot;
+    for (const k in tbl) { r -= tbl[k]; if (r <= 0) return k; }
+    return Object.keys(tbl)[0] || null;
+  }
+  amnWarn() {
+    const ch = this.amnPick();
+    if (!ch) return;
+    this.meal = { ch, at: this.elapsed + AMN_WARN, eaten: false };
+    this.h('amnWarn', ch);
+    this.h('changed');
+  }
+  amnEat() {
+    const m = this.meal, cells = [], ids = new Set();
+    for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+      const c = this.grid[y][x];
+      if (c && !c.stone && !c.eat && c.ch === m.ch) { c.eat = true; c.blank = false; delete c.fogT; cells.push([x, y]); ids.add(c.id); }
+    }
+    // Words those tiles were in stop counting. If the letter comes back they count again, without paying twice.
+    m.bank = this.banked.filter(h => h.cells.some(([x, y]) => this.grid[y][x] && ids.has(this.grid[y][x].id)));
+    this.banked = this.banked.filter(h => !m.bank.includes(h));
+    Object.assign(m, { eaten: true, from: this.score, need: this.amnNeed(), until: this.elapsed + AMN_MEAL });
+    this.mealN++; this.run.eaten++;
+    // The letter stops falling: the pieces waiting (and the one falling) get new letters.
     this.refreshQueue();
-    this.h('forgot', ch);
+    for (const p of [this.cur, this.hold]) if (p && p.b.some(o => !o.wild && !o.dead && o.ch === m.ch)) this.relabel(p);
+    this.h('amnEat', m.ch, cells);
+    this.h('changed');
+  }
+  // Tiles it has eaten: where they are now.
+  amnEatenCells() { const out = []; for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) if (this.grid[y][x] && this.grid[y][x].eat) out.push([x, y]); return out; }
+  // The letter comes back: its tiles spell again (words they were in count again, unpaid; new ones score).
+  amnGiveBack(m) {
+    const cells = this.amnEatenCells();
+    for (const [x, y] of cells) this.grid[y][x].eat = false;
+    this.meal = null;
+    this.banked.push(...(m.bank || []));
+    if (this.phase === 'play' && this.cur) { this.chain = 0; this.keepCur = true; this.settle(); }
+    return cells;
+  }
+  amnFed() {
+    const m = this.meal;
+    this.run.saved++;
+    this.h('amnBack', m.ch, this.amnEatenCells(), true);
+    this.amnGiveBack(m);
+    this.h('changed');
+  }
+  amnStarve() {
+    const m = this.meal, ch = m.ch;
+    // It's full: past the limit (or a second vowel) it spits the letter back out.
+    if (this.lost.length >= AMN_LOST_MAX || (isV(ch) && this.lost.some(isV))) { this.h('amnBack', ch, this.amnEatenCells(), false); this.amnGiveBack(m); this.h('changed'); return; }
+    const cells = this.amnEatenCells();
+    this.h('amnLost', ch, cells);
+    for (const [x, y] of cells) this.grid[y][x] = null;
+    for (let x = 0; x < COLS; x++) { let w = ROWS - 1; for (let y = ROWS - 1; y >= 0; y--) if (this.grid[y][x]) { const c = this.grid[y][x]; this.grid[y][x] = null; this.grid[w][x] = c; w--; } }
+    this.meal = null; this.lost.push(ch); this.run.forgot++;
+    if (this.phase === 'play' && this.cur) { this.chain = 0; this.keepCur = true; this.settle(); }
+    this.h('changed');
+  }
+  // Nap: a full belly brings back the oldest lost letter.
+  amnRecall() {
+    const ch = this.nap.ch;
+    this.nap = null; this.lost = this.lost.filter(c => c !== ch); this.run.saved++;
+    this.h('amnBack', ch, [], true);
     this.h('changed');
   }
   /* Bounty: up to three target words at a time. */
@@ -6244,7 +6448,7 @@ class Board {
   useScramble() {
     if (this.power !== 'scramble' || this.phase !== 'play' || this.powerCool() > 0) return false;
     const area = this.scrambleArea() || [];
-    const spots = area.map(([x, y]) => this.grid[y][x]).filter(c => c && !c.stone && !c.lit);
+    const spots = area.map(([x, y]) => this.grid[y][x]).filter(c => c && !c.stone && !c.lit && !c.eat);
     if (spots.length < 2) { this.h('toast', 'Not enough letters there yet. Move over some tiles first', ''); return false; }
     this.spendPower('scramble');
     const letters = spots.map(c => c.ch), orig = letters.join('');
@@ -6522,7 +6726,13 @@ function myHooks() {
     stoned: zapStones,
     bedrock: (y, was) => { was.forEach(([x]) => shatter(x, y, 'rock')); zapStones(Array.from({ length: COLS }, (_, x) => [x, y])); sfx('rumble'); },
     hazard: () => { if (!versusMode()) tlHit(); },
-    forgot: ch => { const C = ch.toUpperCase(); announce('FORGOTTEN', `No more ${C}s will fall · ${C}s on your board score ×${MEM_MULT}`, 'amn', C); sfx('forget'); },
+    amnPhase: ph => monPhase(ph),
+    amnWarn: () => sfx('hazard'),
+    amnEat: (ch, cells) => { monEat(ch, cells); monSay(`Ate your ${ch.toUpperCase()}s · fill its belly`, 'bad'); sfx('forget'); },
+    amnBack: (ch, cells, fed) => { monBack(ch, cells); const C = ch.toUpperCase();
+      monSay(!cells.length ? `Remembered · ${C} falls again` : fed ? `Belly full · your ${C}s are back` : `Spat out · your ${C}s are back`, 'amn'); sfx('thaw'); },
+    amnLost: (ch, cells) => { monLost(ch, cells); monSay(`Forgotten · ${ch.toUpperCase()} is gone for good`, 'bad'); sfx('crumble'); },
+    amnClear: () => sfx('melt'),
     bounty: (ws, x) => { announce('BOUNTY CLAIMED', `${ws.map(w => w.toUpperCase()).join(' + ')} · multiplier ${fmtX(x)}`, 'bty'); sfx('bounty'); },
     bountyNew: () => sfx('blip'),
     chaos: (k, dir) => { const c = CHAOS[k]; announce(`${c.icon} ${c.name.toUpperCase()}${k === 'tilt' ? (dir < 0 ? ' ←' : ' →') : ''}`, c.what, 'chaos'); sfx('chaos'); },
@@ -6835,9 +7045,9 @@ function vsKey(k) {
 function modeOpts(v, vs) {
   const puzzle = v === 'puzzle';
   return {
-    // Gold Rush and Blitz have no hazards: the rising rock and the clock are the danger. Battles have none of
-    // their own either: every attack comes from another player.
-    hazards: !(puzzle || v === 'dig' || v === 'blitz' || vs),
+    // Gold Rush, Blitz and Amnesia have no hazards: the rising rock, the clock and the Jelly are the danger.
+    // Battles have none of their own either: every attack comes from another player.
+    hazards: !(puzzle || v === 'dig' || v === 'blitz' || v === 'amnesia' || vs),
     orbKinds: puzzle ? [] : ['clear', 'scramble'], attacks: vs && !puzzle, orbEvery: vs ? 4 : ORB_EVERY,   // battles: a power letter every 4 pieces, not 5 (25% more)
     ...(puzzle ? { ramp: false, timeLimit: vs ? 0 : PUZZLE_MS, pace: 'slow', size: game && game.pzSize, ...(vs && game && game.bans ? { bans: game.bans } : {}) } : {}),
   };
@@ -7010,14 +7220,14 @@ function botBlitzValue(B, pl) {
   return urg * ms / 100;
 }
 // What a smarter bot sees in a placement on top of its points: the bonus word (it doubles the whole score), Amnesia's
-// forgotten letters (x1.5), power letters it would pick up, and attacks waiting in its meter that a word would block.
+// blank letters (x2), power letters it would pick up, and attacks waiting in its meter that a word would block.
 const ORB_V = { stones: 70, stretch: 55, speed: 55, clear: 45, scramble: 30, ignite: 40 };
 const botScore = B => (grid, banked, cells, rev) => {
   const g = grid.map(r => r.slice());
-  for (const c of cells) { if (c.y < 0) return null; g[c.y][c.x] = { ch: c.ch, id: simId--, ice: !!c.ice, orb: c.orb || null, tm: !!c.tm }; }
-  const old = new Map(banked.map(b => [b.key, b])), mem = B.variant === 'amnesia' && B.banned ? B.banned : null;
+  for (const c of cells) { if (c.y < 0) return null; g[c.y][c.x] = c.dead ? { stone: true, ch: '', id: simId-- } : { ch: c.ch, id: simId--, ice: !!c.ice, orb: c.orb || null, tm: !!c.tm }; }
+  const old = new Map(banked.map(b => [b.key, b])), mem = B.variant === 'amnesia';
   const wo = B.wotd && !B.wotdHit && B.variant !== 'puzzle' ? B.wotd : null, used = [];
-  const memX = hc => mem && hc.some(([x, y]) => g[y][x] && mem.includes(g[y][x].ch)) ? MEM_MULT : 1;
+  const memX = hc => mem && hc.some(([x, y]) => g[y][x] && g[y][x].blank) ? AMN_FOG_X : 1;
   let pts = 0, word = '', bonus = 0, wot = false;
   const nb = [];
   for (const h of wordsAcross(g, rev)) {
@@ -7662,6 +7872,344 @@ function drawWellStr(str) {
   }
 }
 const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+/* ----- Amnesia's Jelly: pixel art drawn on a small canvas every frame and scaled up ----- */
+// It hovers over the board where the bonus word and the mode bar would be, its tentacles over the top rows (behind the
+// tiles). It takes one of three forms by the phase it's in and melts from one to the next: Starlit (Nap), Mirage
+// (Hunger, Spit), Dream (Fog). Geometry is in low-res pixels: 118 x 67, scaled 3x over a wide board, 2x on a phone.
+const JELLY = (() => {
+  const B4 = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+  const dith = (x, y, f) => (B4[y & 3][x & 3] + 0.5) / 16 < f;
+  const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const mix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+  const hash = (ix, iy, s) => { let n = (ix * 374761393 + iy * 668265263 + s * 1274126177) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) & 0xffff) / 65535; };
+  const noise = (x, y, s) => { const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    const a = hash(ix, iy, s), b = hash(ix + 1, iy, s), c = hash(ix, iy + 1, s), d = hash(ix + 1, iy + 1, s);
+    return (a + (b - a) * sx) * (1 - sy) + (c + (d - c) * sx) * sy; };
+  const fbm = (x, y, s) => 0.6 * noise(x, y, s) + 0.3 * noise(x * 2.1, y * 2.1, s + 7) + 0.1 * noise(x * 4.3, y * 4.3, s + 13);
+  const C = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Array.isArray(v) ? v.map(hex) : typeof v === 'string' && v[0] === '#' ? hex(v) : v]));
+  const FORMS = {
+    mirage: C({ g: ['#140f30', '#1f1846', '#2c2360', '#3b3080', '#5546a8'], fold: '#4a3d94', rim: '#8a78d6', eye: '#ff5c95', lid: '#3a1430', ten: ['#6f5fc0', '#b0579a', '#8a78d6'], arm: '#c9bdff', out: '#04030c', glow: '#b8a7ff' }),
+    dream: C({ a: '#b8a7ff', b: '#ff9ad9', c: '#8fe3ff', dark: '#1c1640', fold: '#e8dcff', rim: '#f0e8ff', eye: '#ffffff', ring: '#ff7ac8', lid: '#7a4f8f', ten: ['#b8a7ff', '#ff9ad9', '#8fe3ff'], arm: '#f0e8ff', out: '#3b2f6b', glow: '#e0c4ff' }),
+    starlit: C({ n0: '#0e0a2a', n1: '#2a1b5e', n2: '#7a3f8f', n3: '#2f6f8f', rim: '#b8a7ff', eye: '#fff6d8', lid: '#3a2f6b', ten: ['#fff6d8', '#c9f1ff', '#ffd3ee'], arm: '#fff6d8', out: '#0a0620', glow: '#8f7be8' }),
+  };
+  const DIM = hex('#4f4396'), WHITE = [255, 255, 255];
+  const STARS = Array.from({ length: 60 }, (_, i) => [hash(i, 1, 9), hash(i, 2, 9), hash(i, 3, 9)]);
+  class Layer {
+    constructor(W, H) { this.W = W; this.H = H; this.c = document.createElement('canvas'); this.c.width = W; this.c.height = H; this.x = this.c.getContext('2d');
+      this.img = this.x.createImageData(W, H); this.d = new Uint32Array(this.img.data.buffer); this.m = new Uint8Array(W * H); }
+    clear() { this.d.fill(0); this.m.fill(0); }
+    px(x, y, c, body) { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= this.W || y >= this.H) return; const i = y * this.W + x;
+      this.d[i] = 0xff000000 | ((c[2] | 0) << 16) | ((c[1] | 0) << 8) | (c[0] | 0); if (body) this.m[i] = 1; }
+    has(x, y) { return x >= 0 && y >= 0 && x < this.W && y < this.H && this.d[y * this.W + x] !== 0; }
+    outline(c, skipBody) {
+      const W = this.W, H = this.H, add = [];
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const i = y * W + x; if (this.d[i] || (skipBody && this.m[i])) continue;
+        if (this.has(x + 1, y) || this.has(x - 1, y) || this.has(x, y + 1) || this.has(x, y - 1)) add.push(i);
+      }
+      const v = 0xff000000 | (c[2] << 16) | (c[1] << 8) | c[0]; for (const i of add) this.d[i] = v;
+    }
+    flush() { this.x.putImageData(this.img, 0, 0); }
+  }
+  function drawForm(L, f, W, H, t, st) {
+    const F = FORMS[f], pulse = Math.max(0, Math.sin(t * Math.PI * 2 / 2.2)) ** 1.5, nap = st.phase === 'nap', lively = nap ? 0.35 : 1;
+    const cx = W / 2, cy = 18.5 + 1.2 * pulse, rx = 33 - 2.2 * pulse, ry = 17.5 - 1 * pulse, rimY = Math.round(cy + 8.5);
+    J.bell = { cx, cy, rx, ry, rimY };
+    // tentacles: they sway in slow travelling waves, longer and livelier when it's awake
+    for (let i = 0; i < 11; i++) {
+      const x0 = cx - 28 + i * 5.6, amp = nap ? 0.5 : 1.4 + (i % 3) * 0.55, len = (nap ? 22 : 28) + (i * 5 % 9);
+      for (let k = 0; k < len; k++) {
+        const y = rimY + 1 + k, x = x0 + amp * (1 + k / 18) * Math.sin(k * 0.3 - t * 2.6 * lively + i * 1.3) + (nap ? 0 : (x0 - cx) * k / 95);
+        if (k > len - 7 && !dith(x | 0, y | 0, (len - k) / 7)) continue;
+        if (f === 'starlit') { if (k % 3 === 0) L.px(x, y, F.ten[(i + k) % 3]); else if (k % 3 === 1 && dith(x | 0, y | 0, .5)) L.px(x, y, DIM); }
+        else if (f === 'dream') { if (k < len * .5 || dith(x | 0, y | 0, 1 - k / len + .3)) L.px(x, y, F.ten[i % 3]); if (!nap && k % 9 === 4) L.px(x, y, WHITE); }
+        else L.px(x, y, F.ten[i % 3]);
+      }
+    }
+    for (const side of [-1, 1]) for (let k = 0; k < (nap ? 20 : 30); k++) {
+      const y = rimY + 1 + k, x = cx + side * (2.2 + 2.4 * Math.sin(k * 0.45 - t * 2.2 * lively)) * (nap ? .5 : 1);
+      if (k > 22 && !dith(x | 0, y | 0, (30 - k) / 8)) continue;
+      L.px(x, y, F.arm); L.px(x + side, y, f === 'starlit' ? DIM : F.ten[0]); if (k % 3 === 0) L.px(x + 2 * side, y, F.ten[1]);
+    }
+    // the bell
+    for (let y = 0; y <= rimY; y++) for (let x = 0; x < W; x++) {
+      const nx = (x + .5 - cx) / rx, ny = (y + .5 - cy) / ry; if (nx * nx + ny * ny > 1) continue;
+      const r = Math.hypot(nx, ny);
+      let c;
+      if (f === 'mirage') { const v = Math.min(.999, 0.22 + 0.75 * r ** 3 + 0.2 * Math.max(0, -nx - ny)) * 4, i = Math.floor(v); c = F.g[Math.min(4, i + (dith(x, y, v - i) ? 1 : 0))]; }
+      else if (f === 'dream') {
+        const band = 0.5 + 0.5 * Math.sin(nx * 3.2 + ny * 2.2 + t * 0.8);
+        const base = nx < 0.2 ? mix(F.a, F.b, band) : mix(F.b, F.c, Math.min(1, (nx - 0.2) * 1.6 + band * 0.3)), rim = r ** 4;
+        if (!dith(x, y, 0.55 + 0.45 * rim)) { L.m[y * W + x] = 1; continue; }
+        c = rim > 0.55 ? mix(base, WHITE, 0.35 * rim) : mix(base, F.dark, 0.45 - 0.3 * rim);
+      } else {
+        const n = fbm(x / 7 + t * 0.05, y / 5, 5);
+        c = n < 0.55 ? mix(F.n0, F.n1, n / 0.55) : mix(F.n1, x < cx ? F.n2 : F.n3, Math.min(1, (n - 0.55) * 2.4));
+        c = mix(c, [143, 123, 232], r ** 6 * 0.8);
+      }
+      if (nap) c = mix(c, [10, 6, 32], 0.35);
+      L.px(x, y, c, 1);
+    }
+    // brain-like folds (Mirage, Dream); stars inside (Starlit)
+    if (f !== 'starlit') for (let j = 0; j < 4; j++) {
+      const y0 = cy - ry * 0.75 + j * ry * 0.22;
+      for (let x = 0; x < W; x++) {
+        const y = y0 + 1.4 * Math.sin(x * 0.55 + j + t * 0.6 * lively), nx = (x - cx) / rx, ny = (y - cy) / ry;
+        if (nx * nx + ny * ny < 0.78 && y < rimY - 1 && (f === 'mirage' || x % 2 === 0)) L.px(x, y, f === 'mirage' && x % 5 === 0 ? FORMS.mirage.ten[0] : F.fold, 1);
+      }
+    } else for (const [sx, sy, sp] of STARS) {
+      const x = cx + (sx * 2 - 1) * rx * 0.9, y = cy - ry + sy * (rimY - (cy - ry)) * 0.95, nx = (x - cx) / rx, ny = (y - cy) / ry;
+      if (nx * nx + ny * ny > 0.85 || y > rimY - 1) continue;
+      const tw = 0.5 + 0.5 * Math.sin(t * (2 + sp * 3) + sp * 20);
+      if (tw > 0.35) L.px(x, y, tw > 0.8 ? WHITE : [201, 241, 255], 1);
+    }
+    // the rim's frill and its ring of eyes (they blink one by one and glance towards the falling piece)
+    for (let x = Math.ceil(cx - rx); x < cx + rx; x++) { const y = rimY + ((x & 3) === 1 || (x & 3) === 2 ? 1 : 0); if (f !== 'dream' || x % 2 === 0) L.px(x, y, F.rim, 1); }
+    const look = Math.max(-1, Math.min(1, ((st.lookX ?? 0.5) - 0.5) * 3));
+    for (let i = 0; i < 7; i++) {
+      const ex = Math.round(cx - rx * 0.78 + i * rx * 0.26), ey = Math.round(rimY - 2);
+      const shut = nap || ((t * 0.9 + i * 0.77) % 4.3) < 0.13;
+      if (shut) { L.px(ex, ey + 1, F.lid, 1); L.px(ex + 1, ey + 1, F.lid, 1); continue; }
+      if (f === 'dream') for (const [dx, dy] of [[-1, 0], [2, 0], [0, -1], [1, -1], [0, 2], [1, 2]]) L.px(ex + dx, ey + dy, F.ring, 1);
+      L.px(ex, ey, F.eye, 1); L.px(ex + 1, ey, F.eye, 1); L.px(ex, ey + 1, F.eye, 1); L.px(ex + 1, ey + 1, F.eye, 1);
+      L.px(ex + (look > 0.3 ? 1 : 0), ey + 1, f === 'starlit' ? F.lid : f === 'dream' ? F.ring : [90, 31, 64], 1);
+    }
+    // sparkles round it (Dream, Starlit)
+    if ((f === 'dream' || f === 'starlit') && !nap) for (let i = 0; i < 9; i++) {
+      const sx = hash(i, 5, 3) * W, sy = hash(i, 6, 3) * (rimY + 24), tw = Math.sin(t * 2.2 + i * 1.9);
+      const nx = (sx - cx) / rx, ny = (sy - cy) / ry; if (nx * nx + ny * ny < 1.15 || tw < 0) continue;
+      const c = f === 'dream' ? (i % 2 ? [255, 211, 238] : WHITE) : [255, 246, 216];
+      L.px(sx, sy, c); if (tw > 0.6) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) L.px(sx + dx, sy + dy, mix(c, [26, 20, 64], .45));
+    }
+    // Fog: mist pours out under it
+    if (st.phase === 'fog') for (let y = Math.floor(rimY); y < H; y++) for (let x = 0; x < W; x++) {
+      const d = (1 - (y - rimY) / (H - rimY)) * (1 - Math.abs(x - cx) / (W * 0.55)) * (0.25 + fbm(x / 9 + t * 0.3, y / 6 - t * 0.5, 11) * 0.95) - 0.35;
+      if (d > 0 && dith(x, y, d * 1.6)) L.px(x, y, d > 0.3 ? [255, 236, 250] : [214, 196, 255]);
+    }
+    L.outline(F.out, f === 'dream');
+    L.flush();
+  }
+  const J = {
+    bell: { cx: 59, cy: 18.5, rx: 33, ry: 17.5, rimY: 27 }, S: null,
+    // host: a positioned box; geo in CSS px. The low-res size is geo / s.
+    mount(host, geo) {
+      const s = geo.s, W = Math.round(geo.w / s), H = Math.round(geo.h / s);
+      let cv = host.querySelector('canvas.mon-cv');
+      if (!cv) { cv = document.createElement('canvas'); cv.className = 'mon-cv'; host.prepend(cv); }
+      cv.width = W * s; cv.height = H * s; cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
+      J.S = { cv, ctx: cv.getContext('2d'), s, W, H, A: new Layer(W, H), B: new Layer(W, H), T: new Layer(W, H) };
+    },
+    // st: { form, from, morph (0 to 1, from 'from' to 'form'), phase, lookX }
+    draw(t, st) {
+      const S = J.S; if (!S) return;
+      const { ctx, s, W, H, A, B } = S;
+      A.clear(); drawForm(A, st.form, W, H, t, st);
+      const m = st.from && st.from !== st.form ? Math.min(1, Math.max(0, st.morph)) : 1;
+      if (m < 1) { const keep = J.bell; B.clear(); drawForm(B, st.from, W, H, t, st); J.bell = keep; }
+      ctx.imageSmoothingEnabled = false; ctx.clearRect(0, 0, W * s, H * s);
+      // Mirage ripples each row sideways; a morph ripples too, as one form melts into the next
+      const wob = (st.form === 'mirage' ? m : 0) + (st.from === 'mirage' ? 1 - m : 0) + (m < 1 ? Math.sin(m * Math.PI) * 1.6 : 0);
+      const blit = (L, a) => {
+        ctx.globalAlpha = a;
+        if (wob < 0.05) { ctx.drawImage(L.c, 0, 0, W, H, 0, 0, W * s, H * s); return; }
+        for (let y = 0; y < H; y++) { const dx = Math.round(wob * 1.6 * Math.sin(y * 0.22 + t * 3.2)); ctx.drawImage(L.c, 0, y, W, 1, dx * s, y * s, W * s, s); }
+      };
+      if (m < 1) blit(B, 1 - m);
+      blit(A, m < 1 ? m : 1);
+      // Mirage's after-images: a pink and a cyan copy drifting either side
+      const ech = (st.form === 'mirage' ? m : 0) + (st.from === 'mirage' && m < 1 ? 1 - m : 0);
+      if (ech > 0.05) {
+        const L = st.form === 'mirage' ? A : B, T = S.T.x;
+        for (const [col, sgn] of [['#ff5cc8', 1], ['#5ce1ff', -1]]) {
+          T.globalCompositeOperation = 'copy'; T.drawImage(L.c, 0, 0); T.globalCompositeOperation = 'source-in'; T.fillStyle = col; T.fillRect(0, 0, W, H);
+          ctx.globalCompositeOperation = 'screen'; ctx.globalAlpha = 0.22 * ech;
+          ctx.drawImage(S.T.c, 0, 0, W, H, Math.round(sgn * (1.6 + Math.sin(t * 2.4) * 0.8)) * s, Math.round(Math.sin(t * 1.7 + sgn)) * s, W * s, H * s);
+          ctx.globalCompositeOperation = 'source-over';
+        }
+      }
+      ctx.globalAlpha = 1;
+      const gl = mix(FORMS[st.form].glow, st.from ? FORMS[st.from].glow : FORMS[st.form].glow, 1 - m).map(v => v | 0);
+      const flt = `drop-shadow(0 0 10px rgba(${gl},.5))` + (st.form === 'dream' ? ` hue-rotate(${(12 * Math.sin(t * 0.9)).toFixed(1)}deg)` : '');
+      if (S.cv._f !== flt) { S.cv._f = flt; S.cv.style.filter = flt; }
+    },
+  };
+  return J;
+})();
+// The Jelly's stage: its canvas, the letters in its belly, the tiles flying in and out, and the two chips in the corners.
+const MON_FORM = { nap: 'starlit', hunger: 'mirage', spit: 'mirage', fog: 'dream' };
+const MON_K = 0.62;   // tiles in its belly, as a share of a board tile
+const mon = { el: null, B: null, key: '', placedAt: 0, sc: 3, hx: 0, tw: 40, form: null, from: null, morphAt: 0, drawAt: 0, last: 0, clock: 0, sig: '', tiles: [], hold: null, ab: '' };
+function monBuild() {
+  const el = document.createElement('div');
+  el.className = 'mon-stage'; el.hidden = true;
+  el.innerHTML = '<div class="mon-host" aria-hidden="true"><div class="mon-in"></div></div><div class="mon-hud"><div class="mon-hl"><span class="mon-ab"></span><span class="mon-sub mon-s1"></span>'
+    + '<span class="mon-bel" title="Its belly: fill it with points"><em></em></span></div><div class="mon-hr"><span class="mon-sub">next</span><span class="mon-sub mon-nx"></span><span class="mon-sub mon-lost"></span></div></div>';
+  wellBox.appendChild(el);
+  const q = s => el.querySelector(s);
+  Object.assign(mon, { el, host: q('.mon-host'), inn: q('.mon-in'), hud: q('.mon-hud'), hl: q('.mon-hl'), abEl: q('.mon-ab'), s1: q('.mon-s1'), bel: q('.mon-bel'), belF: q('.mon-bel em'), nx: q('.mon-nx'), lostEl: q('.mon-lost') });
+}
+// Over the room the bonus word and mode bar keep; centred on the board when the board is right below it.
+function monPlace() {
+  const a = $('#wotdPanel').getBoundingClientRect(), b = mpEl.getBoundingClientRect(), wb = wellBox.getBoundingClientRect(), wr = well.getBoundingClientRect();
+  if (!a.width || !b.width) return;
+  const L = Math.min(a.left, b.left), T = Math.min(a.top, b.top), R = Math.max(a.right, b.right), Bt = Math.max(a.bottom, b.bottom);
+  const stacked = wr.top >= Bt - 4 && wr.top - Bt < 40 && wr.left < R && wr.right > L;
+  const sc = stacked ? (wr.width < 280 ? 2 : 3) : 1, hw = 118 * sc, hh = 67 * sc;
+  const hx = stacked ? wr.left + wr.width / 2 - L - hw / 2 : (R - L - hw) / 2;
+  const tw = cellEls[0] ? cellEls[0].getBoundingClientRect().width : 40;
+  const key = [L - wb.left, T - wb.top, R - L, Bt - T, sc, hx, tw].map(v => Math.round(v)).join(',');
+  if (key === mon.key) return;
+  Object.assign(mon, { key, sc, hx, tw });
+  Object.assign(mon.el.style, { left: Math.round(L - wb.left) + 'px', top: Math.round(T - wb.top) + 'px', width: Math.round(R - L) + 'px', height: Math.round(Bt - T) + 'px' });
+  Object.assign(mon.host.style, { left: Math.round(hx) + 'px', width: hw + 'px', height: hh + 'px' });
+  JELLY.mount(mon.host, { w: hw, h: hh, s: sc });
+  mon.drawAt = 0;
+}
+// Where the i-th of n letters in its belly sits, from the host's corner (they bob and tilt as it pulses).
+function monSlot(i, n, t, still) {
+  const bl = JELLY.bell, sc = mon.sc, tw = mon.tw, k = monK();
+  return { x: bl.cx * sc + (i - (n - 1) / 2) * (tw * k + 5) - tw / 2, y: (bl.cy - bl.ry * 0.28) * sc - tw / 2 + (still ? 0 : Math.sin(t * 1.6 + i * 2) * 2), r: still ? 0 : Math.sin(t * 1.1 + i * 1.7) * 6 };
+}
+const monK = () => Math.min(MON_K, (JELLY.bell.ry * 1.1 * mon.sc) / Math.max(1, mon.tw));
+const monMax = () => Math.max(1, Math.min(4, Math.floor(JELLY.bell.rx * 1.7 * mon.sc / (mon.tw * monK() + 5))));
+function monTile(cls, ch, on, faint) {
+  const el = document.createElement('div');
+  el.className = cls; el.textContent = ch;
+  mon.inn.appendChild(el);
+  return { el, ch, cls, on, faint: !!faint, leaving: false };
+}
+const monTileCls = (ch, k) => `c tile k-${k || 'D'}${skinCls(ch)}`;
+// A tile flying between the board and its belly, along an arc (a, b: { x, y, s, r, o } from the stage's corner).
+function monFly(cls, ch, a, b, delay, done) {
+  const el = document.createElement('div');
+  el.className = cls + ' mon-fly'; el.textContent = ch;
+  mon.el.appendChild(el);
+  const arc = Math.max(30, Math.abs(a.y - b.y) * 0.35), kf = [];
+  for (let i = 0; i <= 10; i++) {
+    const q = i / 10, e = q < .5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2;
+    kf.push({ transform: `translate(${(a.x + (b.x - a.x) * e).toFixed(1)}px,${(a.y + (b.y - a.y) * e - Math.sin(q * Math.PI) * arc).toFixed(1)}px) scale(${(a.s + (b.s - a.s) * e).toFixed(3)}) rotate(${((a.r || 0) + ((b.r || 0) - (a.r || 0)) * e).toFixed(1)}deg)`,
+      opacity: q < 0.8 ? 1 : 1 + ((b.o ?? 1) - 1) * (q - 0.8) / 0.2 });
+  }
+  const an = el.animate(kf, { duration: 780, delay, easing: 'linear', fill: 'both' });
+  an.onfinish = () => { el.remove(); if (done) done(); };
+}
+const monRel = (el, S) => { const r = el.getBoundingClientRect(); return { x: r.left - S.left, y: r.top - S.top }; };
+// It eats: the letter's tiles fly up into it (up to four stay in its belly; the rest vanish into it).
+function monEat(ch, cells) {
+  if (!mon.el) return;
+  const B = game.me, src = cells.filter(([x, y]) => cellEls[y * COLS + x]);
+  mon.tiles.forEach(t => t.el.remove());
+  const k0 = src.length && B.grid[src[0][1]][src[0][0]] ? B.grid[src[0][1]][src[0][0]].k : 'D', cls = monTileCls(ch, k0), n = Math.max(1, Math.min(monMax(), src.length));
+  const quick = fxCalm() || mon.el.hidden || !src.length;
+  mon.tiles = Array.from({ length: n }, () => monTile(cls, ch, quick));
+  if (quick) return;
+  const S = mon.el.getBoundingClientRect(), t = mon.clock / 1000, k = monK();
+  src.forEach(([x, y], i) => {
+    const j = Math.min(i, n - 1), d = monSlot(j, n, t), a = monRel(cellEls[y * COLS + x], S);
+    monFly(cls, ch, { x: a.x, y: a.y, s: 1, r: 0 }, { x: d.x + mon.hx, y: d.y, s: k, r: d.r, o: i < n ? 1 : 0 }, i * 110, () => { if (i < n && mon.tiles[i]) mon.tiles[i].on = true; });
+  });
+}
+// It gives a letter back: the tiles fly from its belly back down to their places (which stay hollow until they land).
+function monBack(ch, cells) {
+  if (!mon.el) return;
+  const B = game.me, tiles = mon.tiles.splice(0);
+  if (!cells.length) { tiles.forEach(t => monFade(t, true)); return; }   // Nap: a lost letter comes back to the pieces
+  const cls = (tiles[0] && tiles[0].cls) || monTileCls(ch), n = Math.max(1, tiles.length);
+  tiles.forEach(t => t.el.remove());
+  if (fxCalm() || mon.el.hidden) return;
+  mon.hold = { ids: new Set(cells.map(([x, y]) => B.grid[y][x] && B.grid[y][x].id).filter(Boolean)), until: performance.now() + 780 + cells.length * 110 };
+  const S = mon.el.getBoundingClientRect(), t = mon.clock / 1000, k = monK();
+  cells.forEach(([x, y], i) => {
+    const d = monSlot(Math.min(i, n - 1), n, t), b = monRel(cellEls[y * COLS + x], S);
+    monFly(cls, ch, { x: d.x + mon.hx, y: d.y, s: k, r: d.r }, { x: b.x, y: b.y, s: 1, r: 0 }, i * 110);
+  });
+}
+// It digests a letter (gone for good): the letters in it fade out and its tiles on the board crumble.
+function monLost(ch, cells) {
+  cells.forEach(([x, y]) => shatter(x, y, 'amn'));
+  mon.tiles.splice(0).forEach(t => monFade(t, false));
+}
+function monFade(t, up) {
+  t.leaving = true;
+  if (fxCalm()) { t.el.remove(); return; }
+  const o = +getComputedStyle(t.el).opacity || 0.9;
+  const an = t.el.animate(up ? [{ opacity: o, filter: 'none' }, { opacity: 1, filter: 'brightness(1.7) drop-shadow(0 0 10px #fff6d8)', offset: 0.35 }, { opacity: 0, filter: 'brightness(2) drop-shadow(0 0 14px #fff6d8)' }]
+    : [{ opacity: o, filter: 'none' }, { opacity: 0, filter: 'blur(3px) brightness(.4)' }], { duration: up ? 900 : 1100, easing: 'ease-out', fill: 'forwards' });
+  an.onfinish = () => t.el.remove();
+}
+// What its belly should hold: the letter it ate, or (napping) the oldest lost letter, faint.
+function monTiles(B) {
+  if (mon.B !== B) { mon.B = B; mon.tiles.forEach(t => t.el.remove()); mon.tiles = []; mon.hold = null; mon.form = mon.from = null; mon.clock = 0; }
+  const eaten = !!(B.meal && B.meal.eaten), want = !eaten && B.nap ? B.nap.ch : null;
+  for (const t of mon.tiles.slice()) if (!t.leaving && (t.faint ? t.ch !== want : !eaten)) { t.el.remove(); mon.tiles.splice(mon.tiles.indexOf(t), 1); }
+  if (want && !mon.tiles.some(t => t.faint && !t.leaving)) mon.tiles.push(monTile(monTileCls(want), want, true, true));
+}
+function monPlaceTiles(t, still) {
+  const live = mon.tiles.filter(x => !x.leaving), k = monK(), form = mon.form;
+  const flt = form === 'starlit' ? 'drop-shadow(0 0 6px #fff6d8aa) brightness(.85)' : form === 'dream' ? 'drop-shadow(0 0 7px #ff9ad9aa) hue-rotate(-10deg)' : 'drop-shadow(0 0 6px #b8a7ffcc)';
+  live.forEach((x, i) => {
+    const d = monSlot(i, live.length, t, still), s = x.el.style;
+    s.transform = `translate(${d.x.toFixed(1)}px,${d.y.toFixed(1)}px) scale(${k.toFixed(3)}) rotate(${d.r.toFixed(1)}deg)`;
+    s.opacity = x.on ? (x.faint ? 0.45 : 0.94) : 0;
+    if (x._f !== flt) { x._f = flt; s.filter = flt; }
+  });
+}
+// The chips: what it's doing now (and its belly), and what it does next (and the letters it took for good).
+function monHud(B, ph, over) {
+  mon.hud.hidden = over;
+  if (over) return;
+  const m = B.meal, bel = B.amnBelly(), L = ch => `<b>${ch.toUpperCase()}</b>`;
+  let ab = AMN_ABL[ph], s1;
+  if (m && m.eaten) { ab = 'Hunger'; s1 = `ate ${L(m.ch)} · <b>${fmtTime(bel.left)}</b>`; }
+  else if (m) s1 = `hungry for ${L(m.ch)}…`;
+  else if (ph === 'hunger') s1 = B.mealAt.length ? 'hungry…' : 'full';
+  else if (ph === 'fog') s1 = `blanks score <b>×${AMN_FOG_X}</b>`;
+  else if (ph === 'spit') s1 = 'spits dead letters';
+  else s1 = B.nap ? `win back ${L(B.nap.ch)}` : B.amnI === 0 ? 'waking up…' : 'resting';
+  if (mon.ab !== ab) { if (mon.ab && !fxCalm()) { mon.hl.classList.remove('new'); void mon.hl.offsetWidth; mon.hl.classList.add('new'); } mon.ab = ab; }
+  setText(mon.abEl, ab);
+  if (mon.s1._h !== s1) { mon.s1._h = s1; mon.s1.innerHTML = s1; }
+  if (mon.bel.hidden === !!bel) mon.bel.hidden = !bel;
+  if (bel) { const f = bel.f.toFixed(3); if (mon.belF._f !== f) { mon.belF._f = f; mon.belF.style.setProperty('--f', f); } }
+  const nx = `<b>${AMN_ABL[B.amnNext()]}</b> ${fmtTime(B.amnLeft())}`, lost = B.lost.length ? 'lost ' + B.lost.map(L).join(' ') : '';
+  if (mon.nx._h !== nx) { mon.nx._h = nx; mon.nx.innerHTML = nx; }
+  if (mon.lostEl._h !== lost) { mon.lostEl._h = lost; mon.lostEl.innerHTML = lost; }
+}
+// Each frame: show it (Amnesia only, not while watching someone else), place it, and draw it (30 frames a second).
+function monSync(B, now, spec) {
+  const on = game.variant === 'amnesia' && !game.tut && !spec && !!B.amnPlan;
+  if (!mon.el) { if (!on) return; monBuild(); }
+  if (mon.el.hidden === on) { mon.el.hidden = !on; if (on) mon.key = ''; }
+  if (!on) return;
+  if (now - mon.placedAt > 400 || !mon.key) { mon.placedAt = now; monPlace(); }
+  const dt = Math.min(100, Math.max(0, now - (mon.last || now))); mon.last = now;
+  if (!paused) mon.clock += dt;
+  const over = B.phase === 'over' || game.over, ph = over ? 'nap' : B.amnPhase(), form = MON_FORM[ph] || 'starlit', calm = fxCalm();
+  if (form !== mon.form) { mon.from = mon.form; mon.form = form; mon.morphAt = mon.clock; }
+  const morph = mon.from && !calm ? Math.min(1, (mon.clock - mon.morphAt) / 1000) : 1;
+  monTiles(B);
+  const t = calm ? 0.7 : mon.clock / 1000, sig = form + ph + mon.key + mon.tiles.length;
+  if (calm ? sig !== mon.sig || !mon.drawAt : now - mon.drawAt >= 33) {
+    mon.drawAt = now; mon.sig = sig;
+    JELLY.draw(t, { form, from: mon.from, morph, phase: ph, lookX: B.cur ? (B.cur.px + 1) / COLS : 0.5 });
+    monPlaceTiles(t, calm);
+  }
+  monHud(B, ph, over);
+}
+// A new phase: the chip says what it does.
+function monPhase(ph) {
+  const B = game.me, T = { hunger: 'HUNGER · it wants a letter', fog: `FOG · blank letters score ×${AMN_FOG_X}`,
+    spit: 'SPIT · dead letters coming', nap: B && B.nap ? `NAP · win back ${B.nap.ch.toUpperCase()}` : 'NAP · a breather' };
+  monSay(T[ph], 'amn');
+  sfx('blip');
+}
+// The Jelly's news goes in the board's toasts (not a banner, which would cover it), and the frame flashes its colour.
+function monSay(msg, kind) {
+  toast(msg, kind);
+  well.style.setProperty('--annc', '#b8a7ff');
+  well.classList.remove('annfx'); void well.offsetWidth; well.classList.add('annfx');
+  clearTimeout(well._annT); well._annT = setTimeout(() => well.classList.remove('annfx'), 900);
+}
 function render(now) {
   if (!game || !game.me) return;
   const B = game.me;
@@ -7674,7 +8222,8 @@ function render(now) {
     const ghost = new Map(), cur = new Map();
     // Letters that will rot fast beside a power letter (not ones kept warm by an ignited block).
     const glow = game.variant === 'rot' ? (() => { const g = B.orbCells(); for (const k of B.warmCells()) g.delete(k); return g; })() : null;
-    const mem = B.variant === 'amnesia' ? new Set(B.banned) : null;   // Amnesia: forgotten letters still on the board
+    // Amnesia: the letter the Jelly is about to eat, and eaten tiles still on their way back (hollow until they land)
+    const amn = B.variant === 'amnesia' && B.amnPlan ? { doom: B.meal && !B.meal.eaten ? B.meal.ch : null, hold: mon.hold && now < mon.hold.until ? mon.hold.ids : null } : null;
     const gemM = B.gems && B.gems.size ? B.gems : null;                 // Puzzle Box's gem squares
     const mossT = B.mossSrc && B.mossSrc.length ? new Map(B.mossSrc.map(m => [m.x + ',' + m.y, m.room !== false && m.ms - m.t <= 6000 ? (m.ms - m.t <= 2000 ? 2 : 1) : 0])) : null;
     const zone = B.power === 'scramble' && B.cur && B.phase === 'play' ? new Set((B.scrambleArea() || []).map(([x, y]) => x + ',' + y)) : null;
@@ -7694,6 +8243,7 @@ function render(now) {
       if (cur.has(k)) {
         const cc = cur.get(k); txt = cc.wild ? '★' : cc.ch;
         cls = `c tile cur k-${B.cur.type}` + (cc.bomb ? ' orb o-bomb' : cc.wild ? ' wild' : cc.orb ? ` orb o-${cc.orb}` : cc.ice ? ' ice' : skinCls(cc.ch)) + (cc.tm ? ' tmt' : '') + (cc.crk ? ' crt cr0' : '');
+        if (cc.dead) { cls = `c tile cur dead k-${B.cur.type}`; txt = ''; }
         if (cc.bomb) o = '💣'; else if (cc.orb) o = ORB[cc.orb].icon;
       } else if (c) {
         txt = c.ch;
@@ -7713,7 +8263,9 @@ function render(now) {
           cls = z && now < z ? 'c' : z && now < z + ZAP_MS ? 'c stone zap' : 'c stone';
           if (c.bed && cls !== 'c') cls += ' bed';
           if (c.rubble && cls !== 'c') cls += ' rubble';
+          if (c.spit && cls !== 'c') cls += ' spit';
         }
+        else if (amn && (c.eat || (amn.hold && amn.hold.has(c.id)))) cls = 'c tile eaten';
         else if (B.fx && B.fx.keys.has(k)) cls = `c tile ${B.fx.cls}`;
         else if (bankedKeys.has(k)) cls = 'c tile bank' + (B.pulse && B.pulse.keys.has(k) ? ' new' : '') + (c.crk ? ` crt cr${c.crkN || 0}` : '') + (c.ice ? ' ice' + (c.cracked ? ' cracked' : '') : '');
         else if (c.lit) cls = 'c tile lit' + (c.litOk ? '' : ' ban') + (c.litH && c.litV ? ' litx' : '') + (B.pulse && B.pulse.keys.has(k) ? ' new' : '');
@@ -7742,13 +8294,17 @@ function render(now) {
       if (c && c.ember && !c.stone && !c.burning && !cur.has(k)) cls += ' ember';
       if (glow && B.season !== 'winter' && glow.has(k) && c && !c.stone && !c.orb && !c.burning && !cur.has(k)) cls += ' scorch';
       if (cur.has(k) && B.cur.fire) cls += ' fire';
-      if (mem && c && !c.stone && !cur.has(k) && mem.has(c.ch)) cls += ' mem';
+      if (amn && c && !c.stone && !c.eat && !cur.has(k)) {
+        if (c.blank && !(B.fx && B.fx.keys.has(k))) { cls += ' blank'; txt = ''; }
+        if (amn.doom && c.ch === amn.doom) cls += ' doom';
+      }
       if (c && c.wildFx && now < c.wildFx && !cur.has(k)) cls += ' wildfx';
       if (el.className !== cls) el.className = cls;
       if (el.textContent !== txt) el.textContent = txt;
       if ((el.dataset.o || '') !== o) el.dataset.o = o;
     }
   }
+  monSync(B, now, spec);
   // Danger: the stack is nearly at the top.
   // (Puzzle Box's box is meant to fill up, so only its very top row counts.)
   const pz = game.variant === 'puzzle';
@@ -7816,7 +8372,7 @@ function render(now) {
   const bw = pz ? (pzL === Infinity ? '100%' : (pzL / PUZZLE_MS * 100).toFixed(1) + '%') : vsS ? (vsIn ? ((1 - vsIn / VS_STEP_MS) * 100).toFixed(1) + '%' : '100%') : sIn > 0 ? ((se - sIn) / se * 100) + '%' : sIn ? '0%' : '100%', bar = $('#spdBar i');
   if (bar.style.width !== bw) bar.style.width = bw;
   setText($('#spdNote'), pz ? (pzL === Infinity ? 'Speed stays Slow' : `${fmtTime(pzL)} left`) : vsS ? (B.overtime ? 'Overtime speed' : vsIn ? `Faster in ${Math.ceil(vsIn / 1000)}s` : 'Top speed until overtime')
-    : sIn > 0 ? `Faster in ${sIn} block${sIn === 1 ? '' : 's'}` : sIn ? 'Speed stays steady' : 'Top speed');
+    : sIn > 0 ? `${B.variant === 'amnesia' && B.speed() < SPEED_STEP ** B.rung() - 1e-9 ? 'Points up' : 'Faster'} in ${sIn} block${sIn === 1 ? '' : 's'}` : sIn ? 'Speed stays steady' : 'Top speed');
   if (versus) renderOpps(spec ? spec.id : null);
 }
 
@@ -7832,10 +8388,15 @@ function puzzleClock(B) {
   if (late) { const f = (1 - left / PUZZLE_WARN_MS).toFixed(2); if (wellBox._pzl !== f) { wellBox._pzl = f; wellBox.style.setProperty('--pzl', f); } }
   if (late && left > 0 && !game.minWarned) { game.minWarned = true; announce('1 MINUTE LEFT', 'The box closes at 0:00. Make every word count.', 'pzw'); sfx('hazard'); }
 }
-// The warning chip on the board's frame: the next forgotten letter, the next chaos rule, Puzzle Box's last 10s.
+// The warning chip on the board's frame: the letter the Jelly's about to eat, the next chaos rule, Puzzle Box's last 10s.
 function modeChip(B) {
   const s = ms => Math.max(1, Math.ceil(ms / 1000));
-  if (B.variant === 'amnesia') { const n = B.amnesiaNext(); if (n && n.left <= 5000) return [`🧠 Forgetting ${n.ch.toUpperCase()} in ${s(n.left)}`, 'amn']; }
+  if (B.variant === 'amnesia' && B.amnPlan) {
+    const m = B.meal;
+    if (m && !m.eaten) return [`Eats ${m.ch.toUpperCase()} in ${s(m.at - B.elapsed)}`, 'amn'];
+    if (m && m.until - B.elapsed <= 8000) return [`${m.ch.toUpperCase()} lost in ${s(m.until - B.elapsed)}`, 'amn'];
+    if (B.amnLeft() <= 5000) return [`${AMN_ABL[B.amnNext()]} in ${s(B.amnLeft())}`, 'amn'];
+  }
   if (B.variant === 'chaos' && !B.chaos) { const left = B.chaosAt - B.elapsed, k = CHAOS[B.chaosNext]; if (k && left <= CHAOS_WARN) return [`🌀 ${k.icon} ${k.name} in ${s(left)}`, 'chaos']; }
   if (B.variant === 'puzzle') { const left = puzzleLeft(B); if (left <= PUZZLE_WARN_MS) return [left <= 10000 ? `${s(left)}s left` : `${fmtTime(left)} left`, 'clock' + (left <= 10000 ? '' : ' late')]; }
   else if (B.timeLimit) { const left = B.timeLimit - B.elapsed; if (left <= 10000) return [`⏱ ${s(left)}`, 'clock']; }
@@ -7843,7 +8404,7 @@ function modeChip(B) {
   if (B.variant === 'blitz') { if (B.frozen > 0) return [`Clock frozen · ${s(B.frozen)}s`, 'frz']; if (B.clock <= BLITZ_WARN) return [`${s(B.clock)}s left`, 'clock']; }
   return null;
 }
-/* The mode's panel above the board: Amnesia's forgotten letters, Bounty's targets and multiplier,
+/* The mode's panel above the board (in Amnesia it only keeps the Jelly's room): Bounty's targets and multiplier,
    Puzzle Box's lit words, Chaos Carnage's rule (or the next one). Redrawn only when it changes. */
 const mpEl = $('#modePanel');
 function renderModePanel(B) {
@@ -7852,12 +8413,8 @@ function renderModePanel(B) {
   if (!on) return;
   const T = ch => `<i>${ch}</i>`, live = B.phase !== 'over' && !game.over;
   let html = '';
-  if (v === 'amnesia') {
-    const gone = B.banned, left = [...'abcdefghijklmnopqrstuvwxyz'].filter(c => !gone.includes(c)), nx = live ? B.amnesiaNext() : null;
-    const showLeft = left.length < gone.length;
-    html = `<span class="mp-k">${showLeft ? '🧠 Still falling' : '🧠 Forgotten'}</span><span class="mp-tiles${showLeft ? '' : ' gone'}">${(showLeft ? left : gone).map(T).join('')}</span>`
-      + (nx ? `<span class="mp-next${nx.left <= 5000 ? ' soon' : ''}">Next <i>${nx.ch}</i> ${fmtTime(nx.left)}</span>` : '');
-  } else if (v === 'bounty') {
+  if (v === 'amnesia') html = '';   // it keeps its room for the Jelly, unseen
+  else if (v === 'bounty') {
     html = `<span class="mp-x" title="Bounty multiplier: up with every bounty you claim, down with every one that gets away">🎯 ${fmtX(B.bountyX)}</span><span class="bties">${B.bounties.map(b => {
       const f = Math.max(0, (b.until - B.elapsed) / b.life);
       return `<span class="bty${f < 0.25 ? ' late' : ''}"><span class="bty-w">${b.word.split('').map(T).join('')}</span><b>×${b.val}</b><em style="--f:${f.toFixed(2)}"></em></span>`;
@@ -7899,7 +8456,7 @@ function setMini(el, p, used) {
   if (!p) { el.innerHTML = ''; el.style.gridTemplateColumns = ''; return; }
   const w = Math.max(...p.b.map(o => o.x)) + 1;
   el.style.gridTemplateColumns = `repeat(${w}, max-content)`;
-  el.innerHTML = p.b.map(o => `<i class="k-${p.type}${o.bomb ? ' orb o-bomb' : o.wild ? ' wild' : o.orb ? ` orb o-${o.orb}` : o.ice ? ' ice' : skinCls(o.ch)}${o.tm ? ' tmt' : ''}${o.crk ? ' crt cr0' : ''}" style="grid-column:${o.x + 1};grid-row:${o.y + 1}">${o.wild ? '★' : o.ch}</i>`).join('');
+  el.innerHTML = p.b.map(o => `<i class="k-${p.type}${o.bomb ? ' orb o-bomb' : o.wild ? ' wild' : o.orb ? ` orb o-${o.orb}` : o.ice ? ' ice' : skinCls(o.ch)}${o.tm ? ' tmt' : ''}${o.crk ? ' crt cr0' : ''}${o.dead ? ' dead' : ''}" style="grid-column:${o.x + 1};grid-row:${o.y + 1}">${o.wild ? '★' : o.dead ? '' : o.ch}</i>`).join('');
 }
 const ICON = { h: '—', v: '↓', f: '━' };
 function updatePanels() {
@@ -7917,8 +8474,10 @@ function updatePanels() {
   const pzB = B.variant === 'puzzle';
   setText(byId('sStackL'), pzB ? 'At the end' : 'Top stack');
   setText(byId('sStack'), pzB ? (B.bonusN ? `${B.total().toLocaleString()} (×${fmtBX(B.bonusX())})` : B.score.toLocaleString()) : B.topStack ? '×' + B.topStack : '–');
-  const wp = $('#wotdPanel');
-  wp.hidden = !B.wotd;
+  const wp = $('#wotdPanel'), amnPh = B.variant === 'amnesia' && !game.tut;
+  wp.hidden = !B.wotd && !amnPh;
+  wp.classList.toggle('amn-ph', amnPh);
+  if (amnPh) { const wt = $('#wotdTiles'); if (wt.dataset.w !== '·') { wt.innerHTML = '<i></i>'.repeat(6); wt.dataset.w = '·'; wt.style.setProperty('--wn', 6); } }
   if (B.wotd) {
     const pz = B.variant === 'puzzle';
     setText($('#wotdLbl'), pz ? `Bonus word ${B.bonusN + 1}` : '⭐ ' + wotdLabel());
@@ -7947,7 +8506,7 @@ function updatePanels() {
   const nextAtk = ATTACKS[B.attackIdx % ATTACKS.length];
   document.querySelectorAll('#atkCycle span').forEach(s => s.classList.toggle('on', s.dataset.k === nextAtk));
   $('#hzCycle').style.visibility = !B.hazards && !game.tut ? 'hidden' : '';
-  if (!B.hazards && !game.tut) { const hl = $('#hzLine'); setText(hl, game.variant === 'puzzle' ? 'None in Puzzle Box' : versusMode() ? 'Only from other players' : game.variant === 'dig' ? 'None: the rock rises instead' : game.variant === 'blitz' ? 'None: beat the clock instead' : 'Off'); hl.classList.remove('soon'); }
+  if (!B.hazards && !game.tut) { const hl = $('#hzLine'); setText(hl, game.variant === 'puzzle' ? 'None in Puzzle Box' : versusMode() ? 'Only from other players' : game.variant === 'dig' ? 'None: the rock rises instead' : game.variant === 'blitz' ? 'None: beat the clock instead' : game.variant === 'amnesia' ? 'None: the Jelly is the danger' : 'Off'); hl.classList.remove('soon'); }
   if (!B.hazards && game.tut) { const hl = $('#hzLine'); setText(hl, B.incoming.length ? 'Sent by the lesson' : 'Off in the tutorial'); hl.classList.remove('soon'); }
   if (B.hazards) {
     const left = B.hazardIn(), hl = $('#hzLine');
@@ -8514,7 +9073,7 @@ const XF_FILL = 950, XF_DARK = 240, XF_HOLD = 1400, XF_REVEAL = XF_FILL + 40 + X
 // The loading screen's tip: the mode's rule, or for Classic one of the basics.
 const LOAD_TIPS = {
   rot: 'Seasons swap every 40 seconds · Summer speeds up, Blizzards slow everything down',
-  amnesia: 'Every 30 seconds a letter is forgotten · words that use one score ×1.5',
+  amnesia: 'A jellyfish eats your letters · score fast to fill its belly and get them back',
   bounty: 'Spell the bounty words above your board · every claim raises your multiplier',
   chaos: 'A new rule takes over every 35 seconds · the panel above your board names it',
   dig: 'Score words against the rock to break it · gold, gems and TNT pay out · the rock rises, a little sooner each time',
@@ -9037,7 +9596,7 @@ const rgArt = rows => rows.map(r => r[0] === '>' ? `<div class="rg-cap">${r.slic
 }).join('')}</div>`).join('');
 // One line about each newer mode, shown as a battle in it starts.
 const MODE_TIP = {
-  amnesia: 'A letter is forgotten every 30s · forgotten letters on your board score ×1.5',
+  amnesia: 'The Jelly eats a letter · fill its belly in 25s to get it back · Fog blanks score ×2',
   bounty: 'Spell the bounty words · each one claimed raises your multiplier and stones your target',
   puzzle: 'Nothing clears · long words and combos score big · bonus words ×1.5 each at the end · 5:00',
   chaos: 'A new rule takes over every 35 seconds · watch the panel above your board',
@@ -9059,12 +9618,14 @@ const ROT_GUIDE = [
     p: `<p>Score a word with a <i class="rotchip"></i> <b>rot tile</b> (every fifth piece has one) to earn <b>Ignite</b>, the only power in this mode, then press <b>F</b>. Your falling block catches fire.</p><p>Where it lands it <b>burns away any rot it touches</b>, along with all the rot and rubble joined to it. It also melts nearby ice, keeps its neighbours free of snow and rot, and any word using its letters scores <b>×3</b>.</p>` },
 ];
 const AMNESIA_GUIDE = [
-  { t: 'Letters fade away', art: rgArt(['j:gone q:gone x:gone z:gone', '>gone from the start', 'v:gone k:gone y:next _', '>one more every 30s']),
-    p: `<p><b>J, Q, X and Z</b> are forgotten from the start. Then every <b>30 seconds</b> another letter is forgotten, and no more of it will fall.</p><p>Uncommon letters go first and common ones later. <b>A</b> and <b>E</b> are never forgotten. The panel above your board shows what's gone and counts down to the next one.</p>` },
-  { t: 'Hold on to them', art: rgArt(['_ _ w:mem _ _', '>forgotten letters glow', 'w:mem.bank o:bank r:bank d:bank _', '>a word using one scores ×1.5']),
-    p: `<p>Letters already on your board stay put. A forgotten letter <b>glows purple</b>, and any word that uses it scores <b>×1.5</b>.</p><p>So don't rush to use your last S or T. A word built around it later is worth more.</p>` },
-  { t: 'Fewer letters, same game', art: rgArt(['c:bank a:bank t:bank _ _', '_ r:dn _ _ _', 'f:bank e:bank w:bank _ _', '>cash-ins · powers · hazards']),
-    p: `<p>Everything else is Classic: bank words across, cash them in down, use your powers and dodge the hazards.</p><p>The longer you last, the fewer letters you get, so short words matter more as the game goes on.</p>` },
+  { t: 'The Jelly', art: `<div class="rg-amn"><span>Nap<small>first 20s</small></span><span class="h">Hunger<small>1 min</small></span><span>Fog, Spit or Nap<small>1 min</small></span><span class="h">Hunger<small>1 min</small></span></div>`,
+    p: `<p>A jellyfish hovers over your board. It naps for the first 20 seconds, then does something new every <b>minute</b>: <b>Hunger</b> every other minute, and <b>Fog</b>, <b>Spit</b> or <b>Nap</b> in between.</p><p>The chips over the board say what it's doing, what's next and when. Speed tops out at <b>half</b> the usual, and there are no hazards and no bonus word.</p>` },
+  { t: 'Hunger', art: rgArt(['l a k e:doom', '>the letter it wants glows', 'l a k e:eat', '>eaten: hollow, spells nothing']),
+    p: `<p>Twice each Hunger minute it picks a letter on your board. Its tiles glow pink for 5 seconds, then it <b>eats</b> them: they go hollow and spell nothing, and that letter stops falling.</p><p>Score points to fill its <b>belly</b> (the bar under its name) within <b>25 seconds</b> and the letter comes back. If not, it's <b>gone for good</b> and its tiles crumble. It never takes more than one vowel for good.</p>` },
+  { t: 'Fog and Spit', art: rgArt(['c:blank a:blank t s', '>Fog: letters go blank', 'h #:dead t', '>Spit: dead letters']),
+    p: `<p><b>Fog</b>: letters go blank 3 seconds after they land. They still spell what they did, so remember them: a word using a blank scores <b>×2</b>. They show again when the fog lifts.</p><p><b>Spit</b>: every third piece carries a <b>dead letter</b>. It lands as a stone, which crumbles when a word beside it clears.</p>` },
+  { t: 'Nap', art: rgArt(['>lost for good', 'r:eat', '>fill its belly to win it back']),
+    p: `<p>A nap is a breather. If it has taken a letter for good, fill its belly before it wakes and the oldest one falls again.</p><p>Everything else is Classic: bank words across and cash them in down.</p>` },
 ];
 const BOUNTY_GUIDE = [
   { t: 'Bounty words', art: rgArt(['s:tg t:tg a:tg r:tg', '>STAR ×3 · 45s left', 'c:tg a:tg t:tg _', '>CAT ×2']),
@@ -9163,7 +9724,7 @@ const HOWTO_HTML = `
       <li><b>⭐ Word of the day:</b> every game shows a six-letter bonus word above the board (Today's drop shares one word for everyone; practice and battles roll a random one). Spell it across (it fills the whole row, so it clears too) or down and your <b>final score doubles</b>.</li>
       <li><b>History</b> on the menu keeps your last 50 games with their stats (Runs) and every word you've ever scored (Wordstistics).</li>
       <li><b>Unlock themes</b> by winning battles, keeping a daily streak and setting big scores.</li>
-      <li><b>🧠 Amnesia:</b> J, Q, X and Z never fall, and every 30 seconds another letter is forgotten (uncommon ones first; A and E never). Forgotten letters already on your board glow purple, and words using them score <b>×1.5</b>.</li>
+      <li><b>Amnesia:</b> a jellyfish hovers over the board and does something new every minute. <b>Hunger</b> (every other minute): it eats a letter twice; the letter's tiles go hollow and it stops falling, and filling its belly with points within 25 seconds brings it back, or it's gone for good (one vowel at most). <b>Fog</b>: letters go blank 3 seconds after they land, and a word using a blank scores <b>×2</b>. <b>Spit</b>: every third piece carries a dead letter that lands as a stone. <b>Nap</b>: a breather, and filling its belly wins back the oldest lost letter. Speed tops out at half the usual; no hazards and no word of the day.</li>
       <li><b>🎯 Bounty:</b> up to three bounty words show above the board, each with a 45s timer. Spell one (it can sit inside a longer word) to claim it: that word scores ×2 to ×4, and your <b>bounty multiplier</b> on every point goes up by 0.5 (1 for five letters). A bounty that gets away takes 0.5 off. In battles, claiming one sends stones to the leader.</li>
       <li><b>🧩 Puzzle Box:</b> 5 minutes in a Small 8×8, Medium 10×10 or Large 12×12 box (points ×8, ×6 or ×4; Medium and Large start with stones, about 15% of the box, on the floor or hanging in the air, that never move, and a word built against one scores +50%; there are also gem squares, where a word scores ×2 or ×3 on a gold one, and moss blocks that grow new moss into an empty square around them every 30 seconds, and the new moss spreads too; Small gets fewer of each), always at Slow speed, with no hazards, no power letters and nothing clearing. Every new word across or down lights up, scores and stays: 30, 80, 180, 350, 600 and 1,000 points for 3 to 8 letters, +50% for each lit word it crosses, and +50% on every word for each extra word from the same drop. You start with 3, 4 or 5 wildcards by box size and can have up to 5 (your piece becomes a ★ tile that turns into the best letter), and can hold 2 pieces. Each bonus word you spell (on its own or inside a longer word) gives a wildcard back and multiplies your final score by 1.5 at the end; the first has 4 letters and each one after is a letter longer, up to 8. On Today's drop the date picks the box size, the same for everyone. A warning sounds at one minute left. Battles have no attacks: same tiles, and each word scores once, for whoever spells it first; after that it lights up red for everyone else.</li>
       <li><b>🌀 Chaos Carnage:</b> every 35 seconds a rule takes over for 25: Tilt, Bombs, Backwards, Wildcards, Giants, Vowel drought, Hyper, Jackpot or Rockslide. The panel above the board shows it, and a chip warns you 5 seconds ahead. Hazards build half as fast.</li>
@@ -9503,7 +10064,7 @@ function closeOv(silent) {
 })();
 /* ---------- Change mode page ---------- */
 const GM_TAG = { daily: 'One board for everyone', classic: 'Spell across, cash in down', rot: 'Winter and summer at war', puzzle: 'Five minutes, fill the box',
-  chaos: 'New rules every 35 seconds', amnesia: 'Your letters slip away', bounty: 'Hunt the wanted words', dig: 'Dig deep, strike gold', blitz: 'Race the clock', ranked: 'Climb the tiers', random: 'A surprise mode every game' };
+  chaos: 'New rules every 35 seconds', amnesia: 'A jelly eats your letters', bounty: 'Hunt the wanted words', dig: 'Dig deep, strike gold', blitz: 'Race the clock', ranked: 'Climb the tiers', random: 'A surprise mode every game' };
 const gmCol = k => k === 'daily' ? DAILY_COL : k === 'ranked' ? '#9d8bff' : k === 'random' ? '#ff7ad9' : modeCol(k);
 // Each card: an empty well with the mode's emblem in the middle. The picked card plays a short preview (gmpPlay).
 // Drawn emblems for five modes. svg() is the 64×64 drawing; f(svg, ms, on, loopMs) sets one frame: on is the picked card
@@ -9823,10 +10384,14 @@ const GMP_OPS = {
       S.w.animate([{ transform: 'translate(2px,-1px)' }, { transform: 'translate(-2px,1px)' }, { transform: 'none' }], { duration: 240 }); }
     gmpRemove(S, near);
   },
-  // Amnesia: a letter is forgotten; it stays on the board as a ghost.
+  // Amnesia: the Jelly eats a letter (its tiles go hollow), then gives it back.
   f(S, ch) {
     gmpTiles(S).filter(e => e.textContent === ch).forEach(e => e.classList.add('ban'));
-    GMP_OPS.b(S, ch.toUpperCase(), 'amn', 'Forgotten');
+    GMP_OPS.b(S, ch.toUpperCase(), 'amn', 'Eaten');
+  },
+  r(S, ch) {
+    gmpTiles(S).filter(e => e.textContent === ch).forEach(e => e.classList.remove('ban'));
+    GMP_OPS.b(S, ch.toUpperCase(), 'amn', 'Remembered');
   },
   g(S) { const sp = S.w.querySelector('.gmw-sp'); if (!sp || S.calm) return; sp.classList.remove('go'); void sp.offsetWidth; sp.classList.add('go'); },
   // Gold Rush: TNT goes off (the flash and the shake; the rock it breaks is cleared with w).
@@ -9878,9 +10443,9 @@ const GMP_SCRIPT = {
     [2300, 'g'], [2350, 'b', 'Bombs', 'chs', 'New rule'], [2600, 'd', 'e', 0, 'bo'], [2750, 'd', 'f', 2, 'mb'], [3000, 'd', 'x', 2, ' ', { cls: 'bomb' }],
     [3600, 'x', 'x0'], [4200, 'g'], [4250, 'b', 'Jackpot', 'chs', 'Every word ×3'], [4500, 'd', 'g', 2, 'win'], [5100, 'w', ['g0', 'g1', 'g2'], 'gd', 90, 'Jackpot ×3']],
   amnesia: () => [[0, 'd', 'a', 0, 'le'], [150, 'd', 'b', 2, 'mon'], [300, 'd', 'c', 5, 's'],
-    [950, 'w', ['a0', 'a1', 'b0', 'b1', 'b2', 'c0'], 'clear', 90, 'Lemons'], [1500, 'd', 'd', 0, 'me'], [1650, 'd', 'e', 2, 'lt'], [1800, 'd', 'f', 4, 'ed'],
-    [2300, 'g'], [2350, 'f', 'e'], [3000, 'w', ['d0', 'd1', 'e0', 'e1', 'f0', 'f1'], 'clear', 180, 'Memory ×1.5'],
-    [3700, 'd', 'g', 1, 'to'], [3850, 'd', 'h', 3, 'ast'], [4400, 'g'], [4450, 'f', 't']],
+    [950, 'w', ['a0', 'a1', 'b0', 'b1', 'b2', 'c0'], 'b', 120, 'Banked'], [1500, 'b', 'Hunger', 'amn', 'It wants a letter'], [2100, 'g'], [2150, 'f', 'e'],
+    [2800, 'd', 'd', 0, 'ma'], [2950, 'd', 'e', 2, 'ts'], [3600, 'w', ['d0', 'd1', 'e0', 'e1'], 'clear', 60, 'Belly full'],
+    [4200, 'g'], [4250, 'r', 'e']],
   // Gold Rush: two layers of rock with gold, a gem and TNT. CAT breaks the rock under it (gold +150), HEN cracks the hard
   // rock and sets off the TNT, then a new layer rises and GOLD is spelled on top.
   dig: () => [...[['dg hd', 'dg', 'dg gm', 'dg', 'dg', 'dg au'], ['dg', 'dg au', 'dg', 'dg hd', 'dg tn', 'dg']].flatMap((row, y) => row.map((c, x) => [0, 'p', 'qr'[y] + x, x, y, '', c])),
@@ -9967,9 +10532,9 @@ const GM_BLOCKS = {
     ['★:wild', 'Wildcard', 'During Wildcards, turns into the best letter.'],
     ['g:giant', 'Giant piece', 'During Giants, pieces come bigger.'],
     ['#:stone', 'Rockslide', 'During Rockslide, stones tumble onto your stack.']],
-  amnesia: [['j:gone', 'Forgotten letter', 'Never falls again. J, Q, X and Z are gone from the start.'],
-    ['y:next', 'Next to go', 'Another letter is forgotten every 30 seconds, uncommon ones first.'],
-    ['w:mem', 'Remembered letter', 'A forgotten letter still on your board glows. Words using it score ×1.5.']],
+  amnesia: [['e:eat', 'Eaten letter', "Hollow, and spells nothing. Fill the Jelly's belly in 25 seconds to get it back, or it's gone for good."],
+    ['c:blank', 'Blank letter', 'In Fog, letters go blank once they land. They still spell what they did, and a word using one scores ×2.'],
+    ['#:dead', 'Dead letter', 'In Spit, every third piece carries one. It lands as a stone.']],
   dig: [['#:dg', 'Soft rock', 'Breaks when a word touches it, and anything above falls in.'],
     ['#:dg.hd', 'Hard rock', 'Cracks on the first hit and breaks on the second.'],
     ['#:dg.au', 'Gold', 'Dig it out for 150 points.'],
@@ -10000,7 +10565,7 @@ function gmMixToggle(el) {
 function gmMore(k) {
   const dv = dailyVariant(todayStr()), m = k === 'daily' ? dv : k;
   const desc = k === 'ranked' ? 'Rated matches against other players and ranked bots, with tiers to climb each season.'
-    : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces and bonus word for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
+    : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces${dv === 'amnesia' ? '' : ' and bonus word'} for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
   if (k === 'random') { const pool = randPool();
     return `<span class="gm-mh">Random</span><span class="gm-mt">${esc(GM_TAG.random)}</span><span class="gm-md">${esc(RANDOM_DESC)}</span>
     <span class="gm-bl"><span class="gm-bh">In the mix · <b class="gm-mixn">${gmMixN(pool.length)}</b><small>Click a mode to leave it out</small></span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${gmMixChips()}</span></span>`; }
@@ -10273,7 +10838,7 @@ const VDESC = {
   classic: 'Spell across to bank points, then spell down through them to cash in for a multiplier. Hazards hit every few blocks, faster the longer you last.',
   puzzle: 'Score as many words as you can in a limited space. Use gems and powerups to boost your score to new levels!',
   chaos: 'Another mode-shifting event. Game-changing mechanics take over mid-run to challenge you, so adapt to each new rule or get buried.',
-  amnesia: 'Ban specific letters from falling. Every 30 seconds another letter is banned, so the longer the game goes, the fewer letters you have to spell with.',
+  amnesia: 'A jellyfish hovers over your board and does something new every minute. It eats a letter: score fast enough to fill its belly and get it back, or lose it for good. It also fogs your letters blank and spits dead ones. Speed tops out at half the usual.',
   bounty: 'Word targets appear as you play. Score as many of them as you can to rack up massive multipliers.',
   rot: 'Winter and summer battle over your board. Blizzards bury your words in snow and ice, summer melts it all and sets them rotting, and only fire burns the rot away.',
   dig: 'Dig through layers of rock for gold, gems and TNT. Every word cracks the rock it touches, and new layers keep pushing up from below, sooner each time, so keep digging or get buried.',
@@ -10617,8 +11182,8 @@ const MS_TREES = [
     nodes: msArm('rt', 'rot', 'Rot & Thaw', ['ROT', 'THAW'], 5000, ['Fire starter', 'Use Ignite 3 times in one Rot & Thaw run.', 'flame', 'Ignites in one run', 3, r => (r.powers && +r.powers.ignite) || 0], 12000) },
   { k: 'chaos', name: 'Chaos Carnage', col: '#ff4f9a', blurb: 'Every 35 seconds a new rule takes over the board for 25.',
     nodes: msArm('ch', 'chaos', 'Chaos Carnage', ['RIOT', 'MESS'], 5000, ['Ride it out', 'Last through 3 rule changes in one Chaos Carnage run.', 'warn', 'Rules survived', 3, r => +r.events || 0], 12000) },
-  { k: 'amnesia', name: 'Amnesia', col: '#b8a7ff', blurb: 'Letters are forgotten as you play, and words that use them score ×1.5.',
-    nodes: msArm('am', 'amnesia', 'Amnesia', ['LOST', 'MIND'], 6000, ['Total recall', 'Score 5 words with forgotten letters in one Amnesia run.', 'eye', 'Glowing-letter words', 5, r => +r.memWords || 0], 14000) },
+  { k: 'amnesia', name: 'Amnesia', col: '#b8a7ff', blurb: 'A jellyfish eats your letters. Score fast to fill its belly and get them back.',
+    nodes: msArm('am', 'amnesia', 'Amnesia', ['LOST', 'MIND'], 6000, ['Total recall', 'Win back 3 letters from the Jelly in one Amnesia run.', 'eye', 'Letters won back', 3, r => +r.saved || 0], 14000) },
   { k: 'dig', name: 'Gold Rush', col: '#ff9a4d', blurb: 'Dig through layers of rock with your words to mine gold and gems.',
     nodes: msArm('gr', 'dig', 'Gold Rush', ['GOLD', 'MINE'], 5000, ['Strike gold', 'Mine 5 gold in one Gold Rush run.', 'pick', 'Gold mined', 5, r => +r.oreGold || 0], 12000) },
   { k: 'blitz', name: 'Blitz', col: '#c8f560', blurb: 'A clock that only words refill, running faster every 30 seconds.',
@@ -13038,7 +13603,7 @@ function myBestRuns() {
 // A run's stats for its mode (saved with the run, shown in History).
 function modeStats(B, v) {
   const r = B.run;
-  if (v === 'amnesia') return { forgot: r.forgot, memWords: r.memWords };
+  if (v === 'amnesia') return { forgot: r.forgot, eaten: r.eaten, saved: r.saved, blankWords: r.blankWords };
   if (v === 'bounty') return { bounties: r.bounties, bountyMax: r.bountyMax, bountyMissed: r.bountyMissed };
   if (v === 'puzzle') return { litWords: r.litWords, crossings: r.crossings, litTiles: B.litCount(), timeUp: !!B.timeUp,
     maxCombo: r.maxCombo || 0, bonusWords: r.bonusWords || 0, wildsUsed: (r.powers && r.powers.wild) || 0, taken: r.bannedHits || 0, box8: 1, rockWords: r.rockWords || 0, gemWords: r.gemWords || 0, mossGrown: r.mossGrown || 0,
@@ -13473,7 +14038,7 @@ function runBody(r, opt = {}) {
       ${rsTile('Ice thawed', +r.iceThawed || 0)}${rsTile('Ice melted', +r.iceMelted || 0, 'by 🔥')}${rsTile('Ice shattered', +r.iceShattered || 0)}
       ${rsTile('Rotted', +r.rotted || 0, `tiles · ${+r.rottedWords || 0} word${+r.rottedWords === 1 ? '' : 's'}`)}${rsTile('Rot burned', +r.burned || 0, 'tiles')}</div>` : ''}
     ${r.variant === 'amnesia' ? `<h3 class="rs-h rs-mh" style="${rcStyle('amnesia')}"><i class="mi" data-i="amnesia" aria-hidden="true"></i>Amnesia</h3><div class="rs-grid">
-      ${rsTile('Letters forgotten', 4 + (+r.forgot || 0), 'J Q X Z, then one every 30s')}${rsTile('Memory words', +r.memWords || 0, `×${MEM_MULT} each`)}</div>` : ''}
+      ${rsTile('Letters eaten', +r.eaten || 0)}${rsTile('Won back', +r.saved || 0)}${rsTile('Lost for good', +r.forgot || 0)}${rsTile('Blank words', +r.blankWords || 0, `×${AMN_FOG_X} each`)}</div>` : ''}
     ${r.variant === 'bounty' ? `<h3 class="rs-h rs-mh" style="${rcStyle('bounty')}"><i class="mi" data-i="bounty" aria-hidden="true"></i>Bounty</h3><div class="rs-grid">
       ${rsTile('Bounties claimed', +r.bounties || 0)}${rsTile('Top multiplier', fmtX(+r.bountyMax || 1))}${rsTile('Got away', +r.bountyMissed || 0)}</div>` : ''}
     ${r.variant === 'puzzle' ? `<h3 class="rs-h rs-mh" style="${rcStyle('puzzle')}"><i class="mi" data-i="puzzle" aria-hidden="true"></i>Puzzle Box</h3><div class="rs-grid">
@@ -15929,7 +16494,7 @@ function pfClean(r) {
     chains: num(r.chains), maxChain: num(r.maxChain), vert: num(r.vert), full: num(r.full), len: nums(r.len, [3, 4, 5, 6]), powers: nums(r.powers, POWERS),
     list: (Array.isArray(r.list) ? r.list : []).slice(0, 400).filter(e => Array.isArray(e) && word(e[0])).map(e => [word(e[0]).toLowerCase(), num(e[1]), e[2] === 'v' || e[2] === 'f' ? e[2] : 'h']),
     place: num(r.place), players: num(r.players), timeUp: !!r.timeUp };
-  for (const k of ['iceWords', 'fireWords', 'iceThawed', 'iceMelted', 'iceShattered', 'rotted', 'rottedWords', 'burned', 'forgot', 'memWords', 'bounties', 'bountyMax',
+  for (const k of ['iceWords', 'fireWords', 'iceThawed', 'iceMelted', 'iceShattered', 'rotted', 'rottedWords', 'burned', 'forgot', 'memWords', 'eaten', 'saved', 'blankWords', 'bounties', 'bountyMax',
     'bountyMissed', 'litWords', 'crossings', 'litTiles', 'rockWords', 'gemWords', 'mossGrown', 'events', 'blasted', 'wilds', 'tilts', 'box8', 'maxCombo', 'bonusWords', 'wildsUsed', 'taken', 'raw',
     'rockBroken', 'oreGold', 'oreGems', 'oreTnt', 'orePts', 'digRises', 'timeAdded', 'timeTiles', 'maxBlitz', 'freezes']) if (r[k] != null) o[k] = num(r[k]);
   if (r.buried) o.buried = true;
@@ -18599,10 +19164,11 @@ function musicTick() {
     music.rule = rule; music.warnLeft = rule ? 99 : (B.chaosAt - B.elapsed) / 1000;
     music.warn = music.warnLeft < CHAOS_WARN / 1000; music.mi = rule ? 1 : 0.4;
   } else if (music.mode === 'amnesia') {
-    const n = B.banned.length - AMN_START.length;
-    if (n > (music.amnN ?? n)) { music.forget = 1; music.swelled = false; }
-    const nx = B.phase === 'play' ? B.amnesiaNext() : null;
-    music.amnN = n; music.mi = Math.min(1, n / 18); music.swellLeft = nx ? nx.left / 1000 : 99;
+    // Each letter the Jelly holds (eaten now, or lost) drops notes from the tune; it swells before it eats.
+    const n = (B.lost ? B.lost.length : 0) + (B.meal && B.meal.eaten ? 1 : 0);
+    if (n > (music.amnL ?? n)) { music.forget = 1; music.swelled = false; }
+    const nx = B.phase === 'play' && B.meal && !B.meal.eaten ? (B.meal.at - B.elapsed) / 1000 : 99;
+    music.amnL = n; music.amnN = n * 3; music.mi = Math.min(1, n / 5); music.swellLeft = nx;
   } else if (music.mode === 'dig') {
     music.mi = Math.min(1, B.digDepth / 10);
     music.digWarn = B.phase === 'play' && B.digNext() <= DIG_WARN;
@@ -18613,7 +19179,7 @@ function musicTick() {
     music.mi = Math.min(1, Math.max(0, 1 - B.clock / BLITZ_START));
     music.bzFrozen = B.frozen > 0; music.bzLate = !music.bzFrozen && B.clock <= BLITZ_WARN;
   }
-  if (!music.mode) { music.bN = 0; music.rule = ''; music.amnN = undefined; music.warned = music.swelled = false; }
+  if (!music.mode) { music.bN = 0; music.rule = ''; music.amnN = music.amnL = undefined; music.warned = music.swelled = false; }
   if (music.mode !== 'dig') { music.digD = undefined; music.digWarn = false; music.digGot = 0; music.digRose = 0; }
   if (music.mode !== 'blitz') music.bzFrozen = music.bzLate = false;
   if (music.mode !== 'puzzle') { music.pzLoop = 0; music.pzLit = music.pzMossN = music.pzGemN = undefined; music.pzChime = music.pzRustle = music.pzGlint = 0; }
