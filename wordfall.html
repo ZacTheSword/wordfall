@@ -1496,6 +1496,7 @@ html:not(.ingame) #app{content-visibility:hidden}
 .t-page{place-items:start center;padding:16px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,#0a0820e6,#07061af5 40%);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .t-page{grid-template-columns:minmax(0,1fr);overflow-x:hidden}
 .pg-in{min-width:0;justify-self:center;width:100%;max-width:1160px;display:flex;flex-direction:column;gap:16px;animation:sheetin .3s cubic-bezier(.2,.8,.2,1) both}
+.pg-in:has(#msRoot){max-width:1400px}
 .pg-top{display:flex;align-items:center;gap:12px;min-width:0}
 .pg-back{flex:none;padding:9px 16px 9px 12px;border-radius:999px;border:2px solid var(--line2);background:var(--well);color:var(--fg);font:400 14px/1 var(--f-display);text-transform:uppercase;letter-spacing:.04em;cursor:pointer}
 .pg-back:hover,.pg-back:focus-visible{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);outline:none}
@@ -2047,7 +2048,8 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .mi.ms-mx .ms-ic{width:72%;height:72%}
 .mi .ms-pb{position:absolute;right:-6px;bottom:-6px;width:15px;height:15px;display:block;color:var(--bank);filter:drop-shadow(0 1px 0 #000a)}
 .mi .ms-pb .ms-ic{width:15px;height:15px}
-.ms-root{--msH:clamp(560px,calc(100dvh - 205px),820px);container:ms / inline-size;position:relative;height:var(--msH);display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:0 30px 80px -30px #000c}
+/* No frame: the rail, the wells and the side card stand on the page itself, and the wells size to fit it (never scroll down). */
+.ms-root{--msH:clamp(560px,calc(100dvh - 205px),820px);container:ms / inline-size;position:relative;height:var(--msH);display:flex;flex-direction:column}
 :where(.ms-root) button{font:inherit;color:inherit}
 .ms-tok{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 6px;border-radius:999px;border:1.5px solid var(--line2);background:var(--well);font:700 13px var(--f-ui);color:var(--muted);cursor:pointer}
 .ms-tok .ms-ic{width:22px;height:22px}
@@ -2061,16 +2063,19 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-gmi{color:#6fe8ff}
 .ms-goldic{color:var(--bank)}
 
-.ms-body{flex:1;min-height:0;display:grid;grid-template-columns:88px minmax(0,1fr) 320px;position:relative}
-.ms-rail{display:flex;flex-direction:column;gap:6px;padding:10px 6px;border-right:1px solid var(--line);background:var(--bg)}
+.ms-body{flex:1;min-height:0;display:grid;grid-template-columns:84px minmax(0,1fr) 300px;gap:0 18px;position:relative}
+.ms-rail{display:flex;flex-direction:column;gap:6px}
 .ms-rt{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;border-radius:12px;border:1.5px solid transparent;background:none;color:var(--muted);font:700 10.5px/1.2 var(--f-ui);text-align:center;cursor:pointer}
 .ms-rt .ms-ic{width:24px;height:24px}
-.ms-rt[aria-pressed="true"]{background:var(--well);border-color:var(--line2);color:var(--fg)}
+.ms-rt[aria-pressed="true"]{background:color-mix(in srgb,var(--panel) 80%,transparent);border-color:var(--bank);color:var(--fg);box-shadow:0 0 18px -8px var(--bank)}
+.ms-rt[aria-pressed="true"] .ms-ic{color:var(--bank)}
 .ms-rt:hover:not([aria-pressed="true"]){color:var(--fg)}
-.ms-stage{position:relative;min-width:0;min-height:0;overflow:auto;background:radial-gradient(ellipse 80% 55% at 50% 0%,color-mix(in srgb,var(--glow) 70%,var(--bg)) 0%,var(--bg) 72%)}
+.ms-stage{position:relative;min-width:0;min-height:0;overflow:hidden auto;container:msst / size;scrollbar-width:thin}
 
 /* Next up: the one thing to do now */
-.ms-map{display:flex;flex-direction:column;gap:12px;padding:14px 18px;min-height:100%}
+.ms-map{display:flex;flex-direction:column;gap:12px;padding:6px 0 4px;min-height:100%}
+/* On a computer the side card already shows the step to do next; the Next up bar is for phones, where it's hidden. */
+.ms-map>.ms-nx{display:none}
 .ms-nx{flex:none;height:60px;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:14px;border:1.5px solid var(--line2);background:color-mix(in srgb,var(--panel) 80%,var(--well))}
 .ms-nx.ms-gold{border-color:var(--bank);box-shadow:0 0 24px -12px var(--bank)}
 .ms-nx-ic{flex:none;width:42px;height:42px;display:grid;place-items:center}
@@ -2087,19 +2092,23 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-go:hover{filter:brightness(1.08)}
 
 /* The wells: one per mode, side by side, read top to bottom */
-.ms-wells{--wg:16px;position:relative;display:grid;grid-template-columns:repeat(var(--n),max(68px,min(calc((100% - 7 * var(--wg)) / 8),max(calc((var(--msH) - 300px) / 5),88px),116px)));gap:var(--wg);justify-content:start;justify-content:safe center;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:thin}
-.ms-wl{display:flex;flex-direction:column;gap:8px;min-width:0}
-.ms-wl-hd{height:56px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;text-align:center;border-radius:8px}
-.ms-wl-hd .mi{width:28px;height:28px;border-radius:7px;font-size:15px}
+.ms-wells{--g:14px;--pd:3px;--bw2:1.5px;--F:218px;--t:max(56px,min(calc((100cqw - 7 * var(--g) - 8 * (2 * var(--pd) + 2 * var(--bw2)) - 12px) / 8),calc((100cqh - var(--F)) / 5),112px));position:relative;display:grid;grid-template-columns:repeat(var(--n),calc(var(--t) + 2 * var(--pd) + 2 * var(--bw2)));gap:var(--g);justify-content:start;justify-content:safe center;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:thin}
+/* the crown row: a gold link from each well's crown to the next */
+.ms-wl:not(:last-child)::after{content:'';position:absolute;left:100%;width:var(--g);bottom:calc(var(--bw2) + var(--pd) + 6px + var(--t) / 2 - 1px);height:2px;background:#f1cf7480;box-shadow:0 0 8px #f1cf7466;pointer-events:none}
+.ms-wl{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0}
+.ms-wl-hd{height:64px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;background:none;cursor:pointer;text-align:center;border-radius:8px}
+.ms-wl-em{position:relative;display:block;filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--mc) 35%,transparent))}
+.ms-wl-hd .mi{width:32px;height:32px;border-radius:8px;font-size:17px}
+.ms-wl-cr{position:absolute;top:-9px;right:-11px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--bank);color:#5a3d00;box-shadow:0 0 0 2px #06050f,0 0 10px #f1cf7499}
+.ms-wl-cr .ms-ic{width:13px;height:13px}
 .ms-wl-hd b{font:400 11px/1.15 var(--f-display);color:var(--mc);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 .ms-wl-hd:hover b{text-decoration:underline}
 .ms-wl.ms-lk .ms-wl-hd .mi{filter:grayscale(1) brightness(.75)}
 .ms-wl.ms-lk .ms-wl-hd b{color:#8a85b8}
-.ms-wl-bd{display:flex;flex-direction:column;padding:4px;border-radius:12px;background:var(--well);border:2px solid var(--line);box-shadow:0 18px 40px -22px #000c}
-.ms-wl.ms-lk .ms-wl-bd{cursor:pointer}
-.ms-wl.ms-done .ms-wl-bd{border-color:var(--bankedge);box-shadow:0 0 0 1px #f1cf7433,0 0 26px -10px var(--bank)}
+.ms-wl-bd{position:relative;display:flex;flex-direction:column;padding:var(--pd) var(--pd) calc(var(--pd) + 6px);border-radius:calc(var(--t) * .22 + 5px);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 5%,var(--well)) 30%,color-mix(in srgb,var(--mc) 18%,var(--well)));border:var(--bw2) solid color-mix(in srgb,var(--mc) 32%,var(--line));box-shadow:0 18px 40px -22px #000c}
+.ms-wl.ms-lk .ms-wl-bd{background:var(--well);border-color:var(--line)}
+.ms-wl.ms-done .ms-wl-bd{border-color:var(--bankedge);background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 5%,var(--well)) 30%,color-mix(in srgb,var(--bank) 22%,var(--well)));box-shadow:0 0 0 1px #f1cf7433,0 0 26px -10px var(--bank)}
 .ms-wl.ms-wsel .ms-wl-bd{outline:2px solid var(--fg);outline-offset:3px}
-.ms-wl-ft{height:36px;display:grid;place-items:center;text-align:center}
 /* the trail between two steps */
 .ms-tr{position:relative;flex:none;display:block;width:5px;height:14px;margin:0 auto;border-radius:3px}
 .ms-tr-gold{background:var(--bank);box-shadow:0 0 6px #f1cf7488}
@@ -2115,13 +2124,12 @@ button.h2-chip{cursor:pointer}button.h2-chip:hover,button.h2-chip:focus-visible{
 .ms-wl-bd .ms-tr-lead::after{top:4px;border-width:4px 4px 0;border-top-width:5px}
 .ms-tr.ms-drop{animation:msTrIn .3s ease backwards;animation-delay:var(--d,0ms)}
 @keyframes msTrIn{from{opacity:0}}
-.ms-wl-st{display:flex;align-items:center;justify-content:center;gap:5px;font:700 11.5px/1.15 var(--f-ui);color:var(--muted);max-width:100%}
-.ms-wl-st .ms-ic{width:13px;height:13px}
-.ms-wl.ms-done .ms-wl-st{color:var(--bank)}
 .ms-unl{width:100%;height:34px;padding:0 3px;border-radius:10px;border:1.5px solid var(--line2);background:var(--well);color:var(--muted);font:800 11px var(--f-ui);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;overflow:hidden;cursor:pointer}
 .ms-unl .ms-ic{width:15px;height:15px}
 .ms-unl.ms-can{border-color:var(--bank);color:var(--bank);background:#3a321440;animation:msCan 2s ease-in-out infinite}
 @keyframes msCan{50%{box-shadow:0 0 16px -2px #f1cf74aa}}
+/* a stone well wears its lock (or Unlock) over its middle stone */
+.ms-wl-bd>.ms-unl{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:auto;min-width:calc(100% - 8px);max-width:calc(100% + 12px);height:auto;min-height:32px;padding:5px 9px;border-radius:999px;white-space:normal;line-height:1.1;text-align:center;box-shadow:0 8px 18px -6px #000d}
 
 /* Steps: a dark tile with the step's icon, in a chamfered bevel that fills from the bottom with progress (--msp)
    and stands on a base (--th thick). Every icon is in the mode's colour; only the step you're on (or can claim)
@@ -2201,12 +2209,9 @@ button.ms-tl:hover{transform:translateY(-2px)}
 .ms-qc-r em .ms-ic{width:11px;height:11px}
 .ms-qc-r em.ms-gm{color:#6fe8ff}
 
-.ms-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:auto;padding-top:4px}
-.ms-how div{display:flex;align-items:center;gap:10px;font:600 12.5px/1.35 var(--f-ui);color:var(--muted)}
-.ms-how i{flex:none;width:24px;height:25px;border-radius:5px;background:var(--tile);color:var(--ink);display:grid;place-items:center;font:900 12px/1 var(--f-ui);font-style:normal;box-shadow:inset 0 -3px 0 #c4ae7f}
 
 /* Side bar */
-.ms-side{border-left:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 72%,var(--well));display:flex;flex-direction:column;min-height:0;min-width:0}
+.ms-side{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:radial-gradient(ellipse 120% 38% at 50% 0%,color-mix(in srgb,var(--mc) 20%,transparent),transparent 72%),color-mix(in srgb,var(--panel) 88%,transparent);box-shadow:0 30px 60px -30px #000c;display:flex;flex-direction:column;min-height:0;min-width:0}
 .ms-sd-body{flex:1;min-height:0;overflow:auto;padding:18px 18px 10px;display:flex;flex-direction:column;gap:16px}
 .ms-sd-foot{padding:14px 18px 18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
 .ms-sd-foot:empty{display:none}
@@ -2263,28 +2268,26 @@ button.ms-tl:hover{transform:translateY(-2px)}
 
 /* Narrower windows: a slimmer side bar, then the wells keep their size and the row scrolls sideways (open wells
    are on the left) */
-@container ms (max-width:1240px){.ms-body{grid-template-columns:84px minmax(0,1fr) 288px}}
+@container ms (max-width:1240px){.ms-body{grid-template-columns:80px minmax(0,1fr) 284px;gap:0 14px}}
 @container ms (max-width:1080px){
-  .ms-body{grid-template-columns:80px minmax(0,1fr) 272px}
-  .ms-map{padding:14px 12px}
-  .ms-wells{--wg:12px;grid-template-columns:repeat(var(--n),max(72px,min(calc((100% - 7 * var(--wg)) / 8),96px)));scroll-snap-type:x proximity;scroll-padding-inline:6px}
+  .ms-body{grid-template-columns:76px minmax(0,1fr) 264px;gap:0 12px}
+  .ms-wells{--g:12px;scroll-snap-type:x proximity;scroll-padding-inline:6px}
   .ms-wl{scroll-snap-align:start}
-  .ms-how div{font-size:11.5px;gap:8px}
 }
 /* Phone: the rail becomes a switch above the map, the wells scroll sideways, and the side bar covers the page */
 @container ms (max-width:760px){
-  .ms-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);position:static}
-  .ms-rail{flex-direction:row;border-right:0;border-bottom:1px solid var(--line);padding:6px 8px;gap:4px}
+  .ms-body{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px 0;position:static}
+  .ms-rail{flex-direction:row;gap:4px}
   .ms-rt{flex:1;min-width:0;gap:3px;padding:6px 2px}
   .ms-rt .ms-ic{width:20px;height:20px}
-  .ms-map{padding:12px 0 16px;gap:12px}
+  .ms-map{padding:4px 0 12px;gap:12px}
+  .ms-map>.ms-nx{display:grid}
   .ms-nx{height:116px;margin:0 12px;padding:10px;display:grid;grid-template-columns:42px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 36px;gap:8px 10px;align-items:center}
   .ms-nx-t b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}
   .ms-go{grid-column:1/-1;height:36px;justify-content:center}
-  .ms-wells{grid-template-columns:repeat(var(--n),104px);gap:10px;padding:6px 12px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:12px}
+  .ms-wells{--g:10px;--t:max(52px,min(86px,calc((100cqh - var(--F) - 128px) / 5)));padding:6px 12px 10px;scroll-snap-type:x mandatory;scroll-padding-inline:12px}
   .ms-wl{scroll-snap-align:start}
-  .ms-how,.ms-tkp,.ms-qcols{margin:0 12px}
-  .ms-how{grid-template-columns:minmax(0,1fr);gap:8px}
+  .ms-tkp,.ms-qcols{margin:0 12px}
   .ms-qcols{grid-template-columns:minmax(0,1fr)}
   .ms-side{position:absolute;inset:0;z-index:6;border-left:0;transform:translateX(104%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
   .ms-root.ms-sheet .ms-side{transform:none;visibility:visible;transition:transform .25s ease}
@@ -10662,12 +10665,10 @@ function msAfterRun(r) {
 // Mastery page: a rail (Gamemodes, Multiplayer, Prestige, Quests), a Next up bar over a row of wells (open wells on
 // the left) or the quest track, and a side bar with the selected step. On a phone the side bar opens over the page.
 const MS_TABS = {
-  modes: { name: 'Gamemodes', icon: 'wells', how: ['Work down a well one step at a time. Each step’s bevel fills up as you go.', 'Claim the crown at the bottom to earn a mastery token.', 'Spend the token on any stone well to unlock that mode.'],
-    howPro: ['Work down a well one step at a time. Each step’s bevel fills up as you go.', 'Every mode’s well is open from its first step.', 'Claim a mode’s crown to open its prestige well.'] },
-  multi: { name: 'Multiplayer', icon: 'players', how: ['Duels and Battles are open from the start.', 'Win a Duel against a Normal or Hard bot to open Online.', 'Crowns here pay gems. Tokens come from Gamemodes.'],
-    howPro: ['Duels, Battles and Online are open from the start.', 'Every step pays gems once it’s claimed.', 'Ranked gets its well when it arrives.'] },
-  prestige: { name: 'Prestige', icon: 'medal', how: ['Clear a mode’s well to the end to open its prestige well.', 'Its steps are tougher goals in that mode.', 'Its crown earns the mode’s prestige star.'] },
-  quests: { name: 'Quests', icon: 'quests', how: ['Every quest pays gems the moment it’s done, on top of what the run earns.', 'Quests add points to this week’s track too, and every tier pays more gems.', 'Reach the last tier for this week’s accolade.'] },
+  modes: { name: 'Gamemodes', icon: 'wells' },
+  multi: { name: 'Multiplayer', icon: 'players' },
+  prestige: { name: 'Prestige', icon: 'medal' },
+  quests: { name: 'Quests', icon: 'quests' },
 };
 const MS_ST_NAME = { locked: 'Coming up', open: 'Next up', ready: 'Ready to claim', claimed: 'Claimed' };
 const msUI = { view: 'modes', sel: '', qsel: 'track', drawn: '', fresh: null };
@@ -10712,14 +10713,13 @@ function msWellHtml(w, tk) {
   const open = msOpenW(w), m = msMastered(w), done = w.nodes.filter(n => msS().c[n.id]).length, fresh = msUI.fresh === w.k;
   const body = open
     ? w.nodes.map((n, i) => (i ? `<i class="ms-tr ms-tr-${msTrail(w.nodes[i - 1], n)}${fresh ? ' ms-drop' : ''}" style="--mc:${w.col};--d:${520 + i * 70}ms"></i>` : '') + msTileHtml(n, { drop: fresh ? 480 + i * 70 : undefined })).join('')
-    : w.nodes.map((n, i) => (i ? '<i class="ms-tr ms-tr-stone"></i>' : '') + `<span class="ms-tl ms-stone ms-${n.kind}"><span class="ms-fc ms-bstone">${i === 2 ? msSvg(w.soon ? 'clock' : 'lock') : ''}</span></span>`).join('');
+    : w.nodes.map((n, i) => (i ? '<i class="ms-tr ms-tr-stone"></i>' : '') + `<span class="ms-tl ms-stone ms-${n.kind}"><span class="ms-fc ms-bstone"></span></span>`).join('');
   const lbl = w.tab === 'prestige' ? 'Master it' : 'Win a Duel';
-  const ft = open ? `<span class="ms-wl-st">${m ? msSvg('check') + (w.tab === 'modes' ? 'Mastered' : 'Complete') : `${done} of ${MS_STEPS} claimed`}</span>`
-    : w.tab === 'modes' ? `<button class="ms-unl${tk ? ' ms-can' : ''}" type="button" data-gate="${w.k}">${msSvg(tk ? 'token' : 'lock')}${tk ? 'Unlock' : 'Locked'}</button>`
+  const gate = open ? '' : w.tab === 'modes' ? `<button class="ms-unl${tk ? ' ms-can' : ''}" type="button" data-gate="${w.k}">${msSvg(tk ? 'token' : 'lock')}${tk ? 'Unlock' : 'Locked'}</button>`
     : `<button class="ms-unl" type="button" data-gate="${w.k}">${msSvg(w.soon ? 'clock' : 'lock')}${w.soon ? 'Soon' : lbl}</button>`;
   return `<section class="ms-wl${open ? '' : ' ms-lk'}${m ? ' ms-done' : ''}${msUI.sel === 'gate:' + w.k ? ' ms-wsel' : ''}" data-well="${w.k}" style="--mc:${w.col}">`
-    + `<button class="ms-wl-hd" type="button" data-gate="${w.k}" aria-label="${esc(w.name)}: ${m ? 'complete' : open ? `${done} of ${MS_STEPS} claimed` : w.soon ? 'coming soon' : 'locked'}">${w.em}<b>${esc(w.name)}</b></button>`
-    + `<div class="ms-wl-bd"${open ? '' : ` data-gate="${w.k}"`}>${body}</div><div class="ms-wl-ft">${ft}</div></section>`;
+    + `<button class="ms-wl-hd" type="button" data-gate="${w.k}" aria-label="${esc(w.name)}: ${m ? 'complete' : open ? `${done} of ${MS_STEPS} claimed` : w.soon ? 'coming soon' : 'locked'}"><span class="ms-wl-em">${w.em}${m ? `<i class="ms-wl-cr">${msSvg('crown')}</i>` : ''}</span><b>${esc(w.name)}</b></button>`
+    + `<div class="ms-wl-bd">${body}${gate}</div></section>`;
 }
 // The one thing to do now in this tab: a step ready to claim, then a token to spend, then the open step you're closest to.
 function msNextUp(tab) {
@@ -10753,10 +10753,9 @@ function msNextHtml() {
   const g = n.reqs[0][1], pr = n.reqs.length === 1 && g > 1 ? ` <em>${msFmt(Math.min(msVal(n, 0), g))} / ${msFmt(g)}</em>` : '';
   return `<div class="ms-nx" style="--mc:${w.col}"><span class="ms-nx-ic">${msTileHtml(n, { mini: 1 })}</span><span class="ms-nx-t"><small>Next up · ${esc(w.name)}</small><b>${esc(n.desc)}${pr}</b></span>${msGoBtn(n)}</div>`;
 }
-const msHowHtml = tab => `<div class="ms-how">${(msPro() && MS_TABS[tab].howPro || MS_TABS[tab].how).map((t, i) => `<div><i>${i + 1}</i><span>${t}</span></div>`).join('')}</div>`;
 function msRenderMap() {
   const map = msq('#msMap'), old = map.querySelector('.ms-wells'), sl = old && msUI.drawn === msUI.view ? old.scrollLeft : 0, tk = msCanUnlock() ? msTokens() : 0, ws = msSorted(msUI.view);
-  map.innerHTML = msNextHtml() + `<div class="ms-wells" style="--n:${ws.length}">${ws.map(w => msWellHtml(w, tk)).join('')}</div>` + msHowHtml(msUI.view);
+  map.innerHTML = msNextHtml() + `<div class="ms-wells" style="--n:${ws.length}">${ws.map(w => msWellHtml(w, tk)).join('')}</div>`;
   map.querySelector('.ms-wells').scrollLeft = sl; msUI.drawn = msUI.view;
 }
 // Bring the selected well into view when the row scrolls (phone, narrow windows).
@@ -10880,7 +10879,7 @@ function msRenderQuests() {
   map.innerHTML = msQNextHtml()
     + `<section class="ms-tkp"><div class="ms-tk-hd"><button type="button" data-track="1">This week’s track</button><span><b>${pts}</b> / ${MS_TRACK_MAX} points</span><span class="ms-tk-rs">${msSvg('clock')}Day ${msWeekDay()} of ${MS_DAYS} · resets in ${msWeekLeft()}</span></div>`
     + `<div class="ms-trk-wrap"><div class="ms-trk" style="--mc:${MS_QCOL.t}">${trk}</div></div></section>`
-    + `<div class="ms-qcols">${msQList('d')}${msQList('w')}</div>` + msHowHtml('quests');
+    + `<div class="ms-qcols">${msQList('d')}${msQList('w')}</div>`;
   map.querySelector('.ms-trk-wrap').scrollLeft = sl; msUI.drawn = 'quests';
 }
 // Narrow screens: bring the next tier on the track into view.
