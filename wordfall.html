@@ -21328,7 +21328,7 @@ function dsPxMount() {
 // About nine frames a second while a pixel room is on screen; calm mode and reduced motion keep the first frame.
 function dsPxTick(now) {
   const cvs = [...pqa('.ds-room.px canvas')];
-  if (curPage !== 'shop' || !cvs.length) { dsPx.raf = 0; return; }
+  if ((curPage !== 'shop' && curPage !== 'settings') || !cvs.length) { dsPx.raf = 0; return; }
   if (!document.hidden && !fxCalm() && now - dsPx.last >= 110) { dsPx.last = now; cvs.forEach(cv => dsPxDraw(cv, now - dsPx.t0)); }
   dsPx.raf = requestAnimationFrame(dsPxTick);
 }
@@ -21570,7 +21570,7 @@ setInterval(() => {
   pqa('.ds-left').forEach(el => setText(el, nextDropIn()));
 }, 20000);
 const shopPick = { tiles: 'paper', icons: 'spark', themes: null, daily: '', looks: '' };
-// The Shop's look sections (Letter tiles, Board themes and Your letters), also tabs in Settings: the main column and
+// The Shop's look sections (Shop looks, Letter tiles, Board themes and Your letters), also tabs in Settings: the main column and
 // the side card for one of them.
 function lookCatHTML(cat) {
   const gems = prog().gems, x = fullStats();
@@ -21599,6 +21599,21 @@ function lookCatHTML(cat) {
       <b class="sh-pn">${t.name}</b><p class="set-note">${ok ? `${esc(t.blurb)}` : `Unlock it: ${esc(t.need)}${t.prog(x) ? ` (${esc(t.prog(x))})` : ''}.`}</p>
       ${t.id === cur ? '<p class="set-note ok">✓ In use</p>' : ok ? '<button class="btn" id="shTheme" type="button">Use this theme</button>'
         : t.price ? `<button class="btn" id="shBuyTheme" type="button"${gems < t.price ? ' disabled' : ''}>Get · 💎 ${n0(t.price)}</button><p class="set-note">You have 💎 ${n0(gems)}.${gems < t.price ? ' Earn more in Quests.' : ''}</p>` : ''}</div>`;
+  } else if (cat === 'looks') {
+    // Shop looks: the picked look's room, then every look as a card. Locked ones say which prestige step pays them,
+    // and can be tried in the Daily shop.
+    const cur = dsLookSaved().id;
+    if (!SHOP_LOOK[shopPick.looks]) shopPick.looks = cur;
+    const l = SHOP_LOOK[shopPick.looks], own = shopLookOwn(l), pw = l.mode && MS_WELL['pr-' + l.mode];
+    main = `<div class="ds sl-hero" data-look="${l.id}">${dsRoomHTML(l, dsSay(l))}</div>
+      <div class="sl-grid">${SHOP_LOOKS.map(x => { const ok = shopLookOwn(x);
+        return `<button type="button" class="sl-it${x.id === l.id ? ' on' : ''}${ok ? '' : ' locked'}" data-id="${x.id}" aria-pressed="${x.id === l.id}">
+        ${x.id === 'market' ? `<span class="sl-th sl-mk" aria-hidden="true">${dsRoomHTML(x, '', false)}</span>` : `<canvas class="sl-th" data-look="${x.id}" aria-hidden="true"></canvas>`}
+        <b>${esc(x.name)}</b><span class="sk-st">${x.id === cur ? 'In use' : ok ? 'Unlocked' : `${msSvg('lock')}${esc(MS_WELL['pr-' + x.mode].name)} prestige`}</span></button>`; }).join('')}</div>`;
+    side = `<div class="sh-prev"><span class="tc-k">Shop look</span><b class="sh-pn">${esc(l.name)}</b><p class="set-note">${esc(l.blurb)}</p>
+      ${l.id === cur ? '<p class="set-note ok">In use in the Daily shop</p>' : own ? '<button class="btn" id="slUse" type="button">Use this look</button>'
+        : `<p class="set-note">It comes with the last step of the ${esc(pw.name)} prestige well in Mastery: ${esc(msCrown(pw).desc)}</p>
+          <button class="btn" id="slTry" type="button">Try it in the Daily shop</button><button class="btn ghostb" id="slGo" type="button">Show it in Mastery</button>`}</div>`;
   } else main = invBody();
   return { main, side };
 }
@@ -21618,11 +21633,19 @@ function wireLookCat(cat, re, go) {
     if (pq('#shTheme')) pq('#shTheme').onclick = () => { applySkin(shopPick.themes); re(); };
     if (pq('#shBuyTheme')) pq('#shBuyTheme').onclick = () => { const t = THEMES.find(q => q.id === shopPick.themes), S = prog(); if (!t || !t.price || S.gems < t.price) return;
       S.buy['theme:' + t.id] = t.price; S.own['theme:' + t.id] = 1; saveProg(); applySkin(t.id); re(); };
+  } else if (cat === 'looks') {
+    pick('looks', '.sl-it');
+    const l = SHOP_LOOK[shopPick.looks];
+    if (pq('#slUse')) pq('#slUse').onclick = () => { store.set('wordfall-shop-look', l.id); dsTry = ''; toast(`${l.name} is your Daily shop now`, 'o'); re(); };
+    // Trying a look shows it in the Daily shop: the next tab in the Shop, or the Shop page from Settings.
+    if (pq('#slTry')) pq('#slTry').onclick = () => { if (curPage === 'shop') { dsTry = l.id; go('daily'); } else openPage('shop', { cat: 'daily', tryLook: l.id }); };
+    if (pq('#slGo')) pq('#slGo').onclick = () => openPage('quests', { node: 'pr-' + l.mode + '-crown' });
   } else wireInv(re);
 }
 function renderShopPage() {
   const fresh = checkIconUnlocks();
   if (pageOpt.cat) { shopCat = pageOpt.cat; pageOpt.cat = null; }
+  if (pageOpt.tryLook) { dsTry = pageOpt.tryLook; pageOpt.tryLook = null; }
   const gems = prog().gems;
   setPgHead('Shop', shopCat === 'daily' ? 'New stock every day. Spend gems on the shelves, accolades in the glass case. Runs, quests and Mastery steps earn gems.' : 'Most things are free. Spend gems on the 💎 items.',
     `<span class="gem-bal" title="Your gems">${GEM_SVG}<b>${n0(gems)}</b></span>` + (shopCat === 'daily' ? `<span class="gem-bal acc-bal" title="Your accolades to spend">${accIcon()}<b>${n0(accBal())}</b></span>` : ''));
@@ -21631,22 +21654,6 @@ function renderShopPage() {
   const rail = `<nav class="pg-nav" aria-label="Shop sections">${cats.map(([id, n, c]) => `<button type="button" data-c="${id}" aria-current="${id === shopCat ? 'true' : 'false'}"><span>${n}</span>${c ? `<small>${c}</small>` : ''}</button>`).join('')}</nav>`;
   let main = '', side = '';
   if (shopCat === 'daily') { main = dsBody(); side = dsSide(); }
-  else if (shopCat === 'looks') {
-    // Shop looks: the picked look's room, then every look as a card. Locked ones say which prestige step pays them,
-    // and can be tried in the Daily shop.
-    const cur = dsLookSaved().id;
-    if (!SHOP_LOOK[shopPick.looks]) shopPick.looks = cur;
-    const l = SHOP_LOOK[shopPick.looks], own = shopLookOwn(l), pw = l.mode && MS_WELL['pr-' + l.mode];
-    main = `<div class="ds sl-hero" data-look="${l.id}">${dsRoomHTML(l, dsSay(l))}</div>
-      <div class="sl-grid">${SHOP_LOOKS.map(x => { const ok = shopLookOwn(x);
-        return `<button type="button" class="sl-it${x.id === l.id ? ' on' : ''}${ok ? '' : ' locked'}" data-id="${x.id}" aria-pressed="${x.id === l.id}">
-        ${x.id === 'market' ? `<span class="sl-th sl-mk" aria-hidden="true">${dsRoomHTML(x, '', false)}</span>` : `<canvas class="sl-th" data-look="${x.id}" aria-hidden="true"></canvas>`}
-        <b>${esc(x.name)}</b><span class="sk-st">${x.id === cur ? 'In use' : ok ? 'Unlocked' : `${msSvg('lock')}${esc(MS_WELL['pr-' + x.mode].name)} prestige`}</span></button>`; }).join('')}</div>`;
-    side = `<div class="sh-prev"><span class="tc-k">Shop look</span><b class="sh-pn">${esc(l.name)}</b><p class="set-note">${esc(l.blurb)}</p>
-      ${l.id === cur ? '<p class="set-note ok">In use in the Daily shop</p>' : own ? '<button class="btn" id="slUse" type="button">Use this look</button>'
-        : `<p class="set-note">It comes with the last step of the ${esc(pw.name)} prestige well in Mastery: ${esc(msCrown(pw).desc)}</p>
-          <button class="btn" id="slTry" type="button">Try it in the Daily shop</button><button class="btn ghostb" id="slGo" type="button">Show it in Mastery</button>`}</div>`;
-  }
   else if (shopCat === 'icons') {
     if (!ICON_BY[shopPick.icons] || ICON_ALIAS[shopPick.icons]) shopPick.icons = 'spark';
     const S = achStats(), pr = i => !ownedIcons.has(i.id) && i.prog ? i.prog(S) : null;
@@ -21667,13 +21674,6 @@ function renderShopPage() {
   pqa('.pg-nav button').forEach(b => { b.onclick = () => { shopCat = b.dataset.c; renderShopPage(); }; });
   const pick = (cat, sel) => pqa(sel).forEach(b => { b.onclick = () => { shopPick[cat] = b.dataset.id; renderShopPage(); const nb = pq(`${sel}[data-id="${b.dataset.id}"]`); if (nb) nb.focus(); }; });
   if (shopCat === 'daily') wireDs();
-  else if (shopCat === 'looks') {
-    pick('looks', '.sl-it');
-    const l = SHOP_LOOK[shopPick.looks];
-    if (pq('#slUse')) pq('#slUse').onclick = () => { store.set('wordfall-shop-look', l.id); dsTry = ''; toast(`${l.name} is your Daily shop now`, 'o'); renderShopPage(); };
-    if (pq('#slTry')) pq('#slTry').onclick = () => { dsTry = l.id; shopCat = 'daily'; renderShopPage(); };
-    if (pq('#slGo')) pq('#slGo').onclick = () => openPage('quests', { node: 'pr-' + l.mode + '-crown' });
-  }
   else if (shopCat === 'icons') {
     pick('icons', '.sh-item');
     const id = shopPick.icons;
@@ -21800,8 +21800,8 @@ function showLobby() { openPage('online'); }
 
 /* ---------- Settings page ---------- */
 let setSec = 'profile';
-const SET_SECS = [['profile', 'Profile'], ['themes', 'Board themes'], ['tiles', 'Letter tiles'], ['letters', 'Your letters'], ['sound', 'Sound'], ['game', 'Gameplay'], ['controls', 'Controls']];
-const SET_LOOK = ['themes', 'tiles', 'letters'];   // the Shop's look sections, as Settings tabs
+const SET_SECS = [['profile', 'Profile'], ['themes', 'Board themes'], ['tiles', 'Letter tiles'], ['letters', 'Your letters'], ['looks', 'Shop looks'], ['sound', 'Sound'], ['game', 'Gameplay'], ['controls', 'Controls']];
+const SET_LOOK = ['themes', 'tiles', 'letters', 'looks'];   // the Shop's look sections, as Settings tabs
 function acctHTML() {
   if (!lb.self) return '';
   if (!acct.ready) return `<div class="acct"><p class="set-note">Checking your account…</p></div>`;
@@ -21861,6 +21861,7 @@ function renderSettingsPage() {
     pgBody.innerHTML = `<div class="pg-side set-page set-look${L.side ? '' : ' wide'}">${nav}<div class="sh-main">${L.main}</div>${L.side ? `<aside class="pg-card sh-side">${L.side}</aside>` : ''}</div>`;
     wireNav();
     wireLookCat(setSec, renderSettingsPage, c => { setSec = c; renderSettingsPage(); });
+    dsPxMount();
     return;
   }
   let body = '';
