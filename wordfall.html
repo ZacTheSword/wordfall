@@ -1801,6 +1801,12 @@ html:not(.ingame) #app{content-visibility:hidden}
 .sv-shake{animation:svShake .42s}
 @keyframes svShake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
 .sv-door{position:fixed;left:0;top:0;z-index:1000;image-rendering:pixelated}
+.sv-load{position:fixed;left:50%;bottom:max(40px,14vh);z-index:1001;display:flex;gap:15px;transform:translateX(-50%);pointer-events:none;animation:svLoadIn .3s ease-out both}
+.sv-load i{width:13px;height:13px;background:#f2e4c2;box-shadow:0 0 0 3px #1a1208,0 5px 0 3px #0008;animation:svLoad .9s steps(3,end) infinite}
+.sv-load i:nth-child(2){animation-delay:.15s}.sv-load i:nth-child(3){animation-delay:.3s}
+@keyframes svLoad{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
+@keyframes svLoadIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sv-load i{animation:none}}
 @media (max-width:820px){.sv-body{grid-template-columns:minmax(0,1fr)}.sv-root .sh-side{position:static}}
 .calm .sv-stage .ds-say.hot,.calm .sv-shake{animation:none}
 @media (prefers-reduced-motion:reduce){.sv-stage .ds-say.hot,.sv-shake{animation:none}}
@@ -16300,7 +16306,7 @@ function wireInv(refresh = renderShopPage) {
   }; });
   pq('#invReset').onclick = () => { setLetterSkin(ABC, 'classic'); invSel.clear(); refresh(); };
 }
-function showShop(cat) { openPage('shop', cat ? { cat: cat === 'shop' ? 'tiles' : cat === 'inv' ? 'letters' : cat } : {}); }
+function showShop(cat) { openPage('shop', cat ? { cat: cat === 'shop' || cat === 'tiles' ? 'daily' : cat === 'inv' ? 'letters' : cat } : {}); }
 function showThemes() { showShop('themes'); }
 $('#tShop').onclick = () => openPage('shop');
 
@@ -24270,7 +24276,16 @@ function dsRoomHTML(look, say, sign = true) {
 // they come in, and the tabs, shelves, price tags, case, side panel and buttons are built from their kit of pixel pieces.
 // The door is a canvas over everything at 3 or 4 screen pixels a cell: it shuts (mid swaps what's behind it), holds a
 // moment and opens, and the trader's entrance starts as it opens. Calm mode and reduced motion skip it.
-const svDoor = { busy: false };
+const svDoor = { busy: false, quiet: false };
+// The music fades out as the door shuts, rests while it's shut (quiet stops the tune) and fades back in as it opens.
+function svHush(on, sec) {
+  if (!on) svDoor.quiet = false;
+  if (!music.ctx || !music.mus) return;
+  const t = music.ctx.currentTime, g = music.mus.gain, v = volGain(settings.music);
+  g.cancelScheduledValues(t);
+  if (on) { g.setValueAtTime(Math.max(0.0001, g.value), t); g.exponentialRampToValueAtTime(0.0001, t + sec); }
+  else { g.setValueAtTime(0.0001, t); g.linearRampToValueAtTime(v, t + sec); }
+}
 const svDoorSize = () => { const cell = Math.max(innerWidth >= 700 ? 4 : 3, Math.ceil(innerWidth / 480), Math.ceil(innerHeight / 300)); return [Math.max(90, Math.ceil(innerWidth / cell)), Math.max(90, Math.ceil(innerHeight / cell)), cell]; };
 function svDoorPlay(lookId, mid) {
   if (svDoor.busy) return;
@@ -24281,18 +24296,25 @@ function svDoorPlay(lookId, mid) {
   const [W, H, cell] = svDoorSize();
   cv.style.width = W * cell + 'px'; cv.style.height = H * cell + 'px';
   document.body.appendChild(cv);
-  const SHUT = 380, HOLD = 160, OPEN = 820, t0 = performance.now();
+  const SHUT = 520, HOLD = 950, OPEN = 900, t0 = performance.now();
+  let ld = null;
+  svHush(true, SHUT / 1000);
   let ph = 0, tOpen = 0;
-  const end = () => { cv.remove(); svDoor.busy = false; };
+  const end = () => { cv.remove(); if (ld) ld.remove(); if (svDoor.quiet) svHush(false, 0.4); svDoor.busy = false; };
   const frame = now => {
     try {
       let p = 0;
       if (ph === 0) {
         const e = (now - t0) / SHUT;
         if (e < 1) p = 1 - e * e;
-        else { ph = 1; pxPaint(cv, P.door(W, H, 0)); svThud(); mid(); dsPx.in0 = Infinity; tOpen = performance.now() + HOLD; requestAnimationFrame(frame); return; }
+        else {
+          // Shut: a beat of quiet with a loading mark while the other side is built, then it opens.
+          ph = 1; pxPaint(cv, P.door(W, H, 0)); svThud(); svDoor.quiet = true;
+          ld = document.createElement('div'); ld.className = 'sv-load'; ld.setAttribute('aria-hidden', 'true'); ld.innerHTML = '<i></i><i></i><i></i>'; document.body.appendChild(ld);
+          mid(); dsPx.in0 = Infinity; tOpen = performance.now() + HOLD; requestAnimationFrame(frame); return;
+        }
       }
-      if (ph === 1) { if (now < tOpen) { requestAnimationFrame(frame); return; } ph = 2; tOpen = now; dsPx.in0 = now; }
+      if (ph === 1) { if (now < tOpen) { requestAnimationFrame(frame); return; } ph = 2; tOpen = now; dsPx.in0 = now; if (ld) { ld.remove(); ld = null; } svHush(false, 1.6); }
       if (ph === 2) { const e = (now - tOpen) / OPEN; if (e >= 1) { end(); return; } p = 1 - Math.pow(1 - e, 3); }
       pxPaint(cv, P.door(W, H, p));
     } catch (err) { const was = ph; end(); if (was === 0) mid(); return; }
@@ -24560,7 +24582,9 @@ function renderShopPage() {
   if (pageOpt.tryLook) { dsTry = pageOpt.tryLook; pageOpt.tryLook = null; }
   setPgHead('Shop', '', '');
   const x = fullStats();
-  const cats = [['daily', 'Daily shop', nextDropIn()], ['looks', 'Shop looks', `${SHOP_LOOKS.filter(shopLookOwn).length}/${SHOP_LOOKS.length}`], ['tiles', 'Letter tiles', `${ownedSkins.size}/${SKINS.length}`], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['letters', 'Your letters', '']];
+  // Letter tiles are sold in the Daily shop; Your letters puts the ones you own on your letters.
+  const cats = [['daily', 'Daily shop', nextDropIn()], ['letters', 'Your letters', ''], ['icons', 'Profile icons', `${[...ownedIcons].filter(id => !ICON_ALIAS[id]).length}/${ICONS.length}`], ['themes', 'Board themes', `${THEMES.filter(t => t.ok(x)).length}/${THEMES.length}`], ['looks', 'Shop looks', `${SHOP_LOOKS.filter(shopLookOwn).length}/${SHOP_LOOKS.length}`]];
+  if (!cats.some(c => c[0] === shopCat)) shopCat = 'daily';
   let main = '', side = '';
   if (shopCat === 'daily') { main = dsBody(); side = dsSide(); }
   else if (shopCat === 'icons') {
@@ -26645,7 +26669,7 @@ function musicTick() {
     } else if (!shp) music.step = 0;
     music.shop = shp;
   }
-  const want = music.on && !!music.ctx && music.ctx.state === 'running' && !audioAway() && (titleShown() || live || res);
+  const want = music.on && !!music.ctx && music.ctx.state === 'running' && !audioAway() && !svDoor.quiet && (titleShown() || live || res);
   if (want && !music.playing) { music.playing = true; music.nextT = music.ctx.currentTime + 0.05; music.timer = setInterval(schedule, 40); }
   else if (!want && music.playing) { music.playing = false; clearInterval(music.timer); }
   const fin = !titleShown() && !!game && !!game.finale && !game.over;
