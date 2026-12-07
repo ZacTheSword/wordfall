@@ -3940,6 +3940,8 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 [data-skin="lantern"] .t-wrap.home .h2t .ht-art{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V58l40-22 34 18 46-34 50 36 34-16 52 26 44-20v54z' fill='%23000' fill-opacity='.26'/%3E%3Cpath d='M0 100V78l60-18 50 14 64-22 70 26 56-10v32z' fill='%23000' fill-opacity='.3'/%3E%3C/svg%3E") bottom/100% 52% no-repeat,radial-gradient(circle at 80% 20%,#f6ead02e 0 8%,transparent 9%),radial-gradient(ellipse at 28% 8%,color-mix(in srgb,var(--mc) 26%,transparent),transparent 60%),linear-gradient(#1a2245,#120e18)}
 [data-skin="lantern"] .t-wrap.home .h2t .h2-btn{letter-spacing:.12em}
 [data-skin="lantern"] .pm-name{text-shadow:0 0 14px color-mix(in srgb,var(--mc) 30%,transparent)}
+/* Lantern's display face runs wide: closer letters keep the season line on one line, at the usual size. */
+[data-skin="lantern"] .tt-season{letter-spacing:0}
 [data-skin="lantern"] .ha .pm-name{font-size:min(30px,calc(100cqi / var(--len,8) * 1.44))}
 [data-skin="lantern"] .t-logo span{border-radius:2px;background:#f3e6c4;color:#2a1c12;box-shadow:inset 0 -4px 0 #c9b28a,0 0 0 1px #6b2a1c}
 [data-skin="lantern"] .t-logo span:nth-child(-n+4){background:#e8d3a2}[data-skin="lantern"] .t-logo span:nth-child(6){background:#c0503a;color:#fff3dc}
@@ -10757,7 +10759,7 @@ function renderModesPage(full) {
     const k = b.dataset.q, on = k === cur, soon = isSoon(k), lock = !soon && !has(k), best = bests[k], rk = k === 'random';
     b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1;
     b.classList.toggle('qlock', lock); b.classList.toggle('soon', soon);
-    setText(b.querySelector('.gm-best'), rk ? `${gmMixN(randPool().length)} in the mix` : soon ? 'Coming soon' : lock ? 'Unlock it in Quests' : k === 'ranked' ? rkShort() : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
+    setText(b.querySelector('.gm-best'), rk ? `${gmMixN(randPool().length)} in the mix` : soon ? 'Coming soon' : lock ? 'Unlock it in Mastery' : k === 'ranked' ? rkShort() : k === 'daily' ? (/[1-9]/.test(tb) ? `Today's best ${tb}` : 'Not played today') : best ? `Best ${n0(best.s)}` : 'Not played yet');
     const lk = b.querySelector('.gm-lock'); lk.hidden = !soon && !lock; lk.classList.toggle('q', lock);
     if (lock) b.title = lockMsg(k); else b.removeAttribute('title');
   });
@@ -11109,14 +11111,14 @@ function syncVariant() {
   requestAnimationFrame(fitArt);
   rotDeco();
   // Coming-soon modes: the card shows, but Play is locked and there's no tutorial yet. A way to play or a
-  // mode still locked behind a quest says so, and Play opens that quest instead.
+  // mode still locked in Mastery says so, and Play opens its well instead.
   const play = $('#tPlay'), lk = tc ? '' : playLock(), mid = prog().level === 'mid';
   const rk = playTab === 'ranked' && !tc;
   play.disabled = soon && !tc;
   play.classList.toggle('locked', !!lk);
   play.classList.toggle('rk-cancel', rk && !!RK_ST && !!RK_ST.q);
   const WAY = { daily: 'Play Daily', practice: 'Practice', bot: 'Play Versus', online: 'Invite / Host', ranked: 'Ranked' };
-  play.textContent = tc === 'run' ? '▶ Play first run' : tc ? (mid ? '🎓 Start refresher' : '🎓 Start tutorial') : rk && !lk ? rkPlayLabel() : soon ? '🔒 Coming soon' : lk ? '🔒 Unlock in Quests' : WAY[playTab] || 'Play';
+  play.textContent = tc === 'run' ? '▶ Play first run' : tc ? (mid ? '🎓 Start refresher' : '🎓 Start tutorial') : rk && !lk ? rkPlayLabel() : soon ? '🔒 Coming soon' : lk ? '🔒 Unlock in Mastery' : WAY[playTab] || 'Play';
   if (rk && !lk) play.removeAttribute('title'); else if (soon && !tc) play.title = `${MODES[shown].name} is coming soon`; else if (lk) play.title = lockMsg(lk); else play.removeAttribute('title');
   setOff($('#tGuide'), soon || rk || !!tc);
   setOff($('#tPace'), rk || !!tc);
@@ -12112,7 +12114,7 @@ const TOUR_STEPS = {
   play: [{ sel: '#tPlay', t: 'Start here', b: () => 'Press <b>Play</b> to learn the basics in a short guided game at Slow speed. Once you’ve finished it, we’ll show you around the menu.', click: true, next: 'Later' }],
   rest: [
     { sel: '#playCard', t: 'Your first run', b: () => 'Nice work! Next up is your first real run at Slow speed: press <b>Play</b> when you’re ready. Practice and Normal speed unlock when it ends.' },
-    { sel: '#tSwitch|.h2t.m-modes', t: 'Ways to play', b: () => '<b>Change mode</b> lists every way to play. On your own: <b>Today’s drop</b> and <b>Practice</b>. Against others: <b>Vs bots</b> and <b>Online</b>. Quests open them as you go.' },
+    { sel: '#tSwitch|.h2t.m-modes', t: 'Ways to play', b: () => '<b>Change mode</b> lists every way to play. On your own: <b>Today’s drop</b> and <b>Practice</b>. Against others: <b>Vs bots</b> and <b>Online</b>. Mastery opens them as you go.' },
     ...TOUR_TAIL],
   pro: [
     { sel: '#playCard', t: 'The play card', b: () => 'Everything starts here. The card shows the mode you’re on, and <b>Play</b> starts it.' },
@@ -12220,7 +12222,7 @@ function drawTutCard(tc) {
   const mid = prog().level === 'mid';
   setText($('#tutK'), tc === 'run' ? 'Lessons done' : mid ? 'Before you start' : 'Start here');
   setText($('#tutName'), tc === 'run' ? 'Your first run' : mid ? 'Quick refresher' : 'Learn to play');
-  setText($('#tutDesc'), tc === 'run' ? 'Play your first run at Slow speed. When it ends, Practice and Normal speed unlock, and Quests unlock the rest.'
+  setText($('#tutDesc'), tc === 'run' ? 'Play your first run at Slow speed. When it ends, Practice and Normal speed unlock, and Mastery unlocks the rest.'
     : mid ? 'A short run through the basics at Normal speed, with fewer prompts. Your first run starts on the same board. Practice, Today’s drop and Online are already open, so skip it if you like.'
     : 'A guided game on an easy board at Slow speed that never speeds up. Glowing outlines show where each piece goes, and your first real run starts on the same board when you’re done.');
   $('#tutList').innerHTML = (tc === 'run' ? ['Slow speed', 'Random pieces', 'Hazards on', 'Unlocks Practice'] : TUT_TOPICS)
@@ -14258,12 +14260,13 @@ const THEMES = [
   { id: 'note', blurb: 'Doodles and sticky notes on night-blue graph paper.', name: 'Notebook', need: 'Play Today\'s drop 3 days in a row', ok: x => x.maxStreak >= 3, prog: x => `streak ${x.streak}` },
   { id: 'tower', blurb: 'Tricky Towers inspired theme', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
   { id: 'cosmos', blurb: 'Pixel stars, a ringed planet and a passing ship.', name: 'Pixel Cosmos', need: 'Score 3,000 in one run', ok: x => x.best >= 3000, prog: x => `best ${n0(x.best || 0)}` },
-  // Quest rewards, or bought with gems in the Shop. Old theme keys (frost, ember, royal) carry over to their replacements.
-  { id: 'dive', blurb: 'Krillion inspired theme, depth changes based off the time of your day!', name: 'Deep Dive', price: 600, need: 'Finish the ❄ Rot & Thaw quest, or get it for 💎 600', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
-  { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Finish the 🚀 Speed demon quest, or get it for 💎 600', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
-  { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Finish the 👑 Grandmaster quest, or get it for 💎 1,000', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
-  { id: 'blocks', blurb: 'Block game inspired theme, adventure the depths of blockland as you progress in your runs!', name: 'Blocklands', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('blocks'), prog: () => '' },
-  { id: 'maker', blurb: 'Mario Maker inspired theme', name: 'Course Builder', price: 800, need: 'Get it for 💎 800', ok: () => ownTheme('maker'), prog: () => '' },
+  // Bought with gems in the Shop; anyone who won one from the old quests keeps it. Old theme keys (frost, ember, royal)
+  // carry over to their replacements.
+  { id: 'dive', blurb: 'Krillion inspired theme, depth changes based off the time of your day!', name: 'Deep Dive', price: 600, need: 'Buy it for 600 gems', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
+  { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Buy it for 600 gems', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
+  { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Buy it for 1,000 gems', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
+  { id: 'blocks', blurb: 'Block game inspired theme, adventure the depths of blockland as you progress in your runs!', name: 'Blocklands', price: 800, need: 'Buy it for 800 gems', ok: () => ownTheme('blocks'), prog: () => '' },
+  { id: 'maker', blurb: 'Mario Maker inspired theme', name: 'Course Builder', price: 800, need: 'Buy it for 800 gems', ok: () => ownTheme('maker'), prog: () => '' },
 ];
 const THEMES_FREE = true;
 if (THEMES_FREE) THEMES.forEach(t => { t.ok = () => true; });
@@ -16276,7 +16279,7 @@ function themeScene(id, where) {
 applySkin(store.get('wordfall-skin') || 'classic');
 /* ================= Letter tiles: shop & your letters ================= */
 // Clean two-tone tiles: a soft colour, a darker letter in the same family, and a solid edge.
-// Most tiles are free; a few are quest rewards that can also be bought with gems (`price`).
+// Most tiles are free; a few cost gems (`price`). Anyone who won one from the old quests keeps it.
 const SKINS = [
   { id: 'classic', name: 'Cream',   price: 0, blurb: 'The original. Warm cream with a dark letter.' },
   { id: 'paper',   name: 'Paper',   price: 0, blurb: 'Crisp white card with a fine grey rim.' },
@@ -16294,9 +16297,9 @@ const SKINS = [
   { id: 'pebble',  name: 'Pebble',  price: 0, blurb: 'Soft rounded stone in light grey.' },
   { id: 'outline', name: 'Outline', price: 0, blurb: 'Just a line and a letter.' },
   // Quest rewards, or bought with gems.
-  { id: 'frost',   name: 'Frost',   price: 300, blurb: 'Icy blue glass. From the ❄ Rot & Thaw quest.' },
-  { id: 'quill',   name: 'Quill',   price: 250, blurb: 'Old parchment, ink-brown serif letter. From the 📏 Wordsmith quest.' },
-  { id: 'gilt',    name: 'Gilt',    price: 500, blurb: 'Polished gold, bronze letter. From the 👑 Grandmaster quest.' },
+  { id: 'frost',   name: 'Frost',   price: 300, blurb: 'Icy blue glass.' },
+  { id: 'quill',   name: 'Quill',   price: 250, blurb: 'Old parchment, ink-brown serif letter.' },
+  { id: 'gilt',    name: 'Gilt',    price: 500, blurb: 'Polished gold, bronze letter.' },
 ];
 const SKIN_BY_ID = Object.fromEntries(SKINS.map(k => [k.id, k]));
 const ABC = 'abcdefghijklmnopqrstuvwxyz'.split('');
@@ -35652,12 +35655,14 @@ function dsPxFit(room) {
   if (cv._k !== k) { cv._k = k; cv._W = W; cv.style.width = W * s + 'px'; cv.style.height = 120 * s + 'px'; room.style.height = 120 * s + 'px'; room.style.setProperty('--s', s); }
   return W;
 }
-// The move the Shop's trader is making, if any: coming in, then a sale ('buy') or a refusal ('no').
+// The move the Shop's trader is making, if any: coming in, then a sale ('buy') or a refusal ('no'). A sale or refusal
+// made while they're still coming in plays once they reach the counter.
+const dsPxActAt = (a, T) => Math.max(a.t0, dsPx.in0 + ((T && T.enter) || 0));
 function dsPxSt(P, look, now) {
   if (!P.times || look !== dsPx.look || fxCalm()) return undefined;
   const e = now - dsPx.in0, a = dsPx.act;
   if (e < P.times.enter) return { in: Math.max(0, e) };
-  if (a && now - a.t0 < (P.times[a.k] || 0)) return { act: a.k, at: now - a.t0 };
+  if (a) { const at = now - dsPxActAt(a, P.times); if (at >= 0 && at < (P.times[a.k] || 0)) return { act: a.k, at }; }
   return undefined;
 }
 function dsPxDraw(cv, now) {
@@ -35698,7 +35703,7 @@ function dsPxTick(now) {
   const cvs = [...pqa('.ds-room.px canvas')];
   if ((curPage !== 'shop' && curPage !== 'settings') || !cvs.length) { dsPx.raf = 0; return; }
   const T = (dsPx.look && (pxOf(dsPx.look) || {}).times) || {};
-  const moving = curPage === 'shop' && (now - dsPx.in0 < (T.enter || 2600) + 400 || (!!dsPx.act && now - dsPx.act.t0 < (T[dsPx.act.k] || 1600) + 400));
+  const moving = curPage === 'shop' && (now - dsPx.in0 < (T.enter || 2600) + 400 || (!!dsPx.act && now - dsPxActAt(dsPx.act, T) < (T[dsPx.act.k] || 1600) + 400));
   if (!document.hidden && !fxCalm() && now - dsPx.last >= (moving ? 50 : 110)) { dsPx.last = now; cvs.forEach(cv => dsPxDraw(cv, now)); }
   dsPx.raf = requestAnimationFrame(dsPxTick);
 }
@@ -35807,12 +35812,19 @@ function svReact(k, el) {
   if (k === 'no' && dsPx.act && dsPx.act.k === 'no' && now - dsPx.act.t0 < 700) return;
   dsPx.act = { k, t0: now };
   svChime(k);
-  const lines = look[k] || [], say = sv.querySelector('.sv-stage .ds-say');
-  if (say && lines.length) {
-    setText(say, lines[Math.floor(Math.random() * lines.length)]);
-    say.classList.remove('hot'); void say.offsetWidth; say.classList.add('hot');
+  // The bubble is hidden while the trader comes in, so their line waits for them to reach the counter, like their move.
+  const T = dsPx.look === look.id && !fxCalm() ? (pxOf(look.id) || {}).times : null;
+  const wait = T ? Math.max(0, (isFinite(dsPx.in0) ? dsPx.in0 : now) + T.enter - now) : 0;
+  const lines = look[k] || [];
+  if (lines.length) {
     clearTimeout(svReact.tm);
-    svReact.tm = setTimeout(() => { const q = pq('.sv-stage .ds-say'); if (q) { setText(q, dsSay(svLook())); q.classList.remove('hot'); } }, 3400);
+    const show = () => {
+      const say = pq('.sv-stage .ds-say'); if (!say || pq('.sv-root').dataset.look !== look.id) return;
+      setText(say, lines[Math.floor(Math.random() * lines.length)]);
+      say.classList.remove('hot'); void say.offsetWidth; say.classList.add('hot');
+      svReact.tm = setTimeout(() => { const q = pq('.sv-stage .ds-say'); if (q) { setText(q, dsSay(svLook())); q.classList.remove('hot'); } }, 3400);
+    };
+    if (wait) svReact.tm = setTimeout(show, wait); else show();
   }
   if (!dsPx.raf) dsPx.raf = requestAnimationFrame(dsPxTick);
 }
