@@ -45677,44 +45677,95 @@ col: { title: '#8af0d0', text: '#d4f2e8', dim: '#78b8a6', btn: '#03241c', tab: '
 };
 }
 function pm_bounty() {
-const W = PM.W, G = PM.G, C = 8, T = 24;
+const G = PM.G, C = 8, T = 40;
+const B = ['#0b0806', '#15100c', '#1f1812', '#2a2119', '#362b20', '#443628', '#544331', '#66523c', '#7a6449'];   // weathered board
+const P = ['#2a1a0e', '#5b4329', '#82663f', '#a4875a', '#bfa272', '#d4b987', '#e4cc9b', '#f1dfb4'];             // paper; P[0] is the ink
+const FE = ['#141210', '#38332e', '#69625a', '#a59c90'];                                                         // nail heads
+const PST = ['LLNNLL', 'LKKKKS', 'LFmmFS', 'LFmmFS', 'LFFFFS', 'LgggFS'];
+const TONE = { L: P[7], F: P[6], S: P[4], K: P[0], m: P[3] };
+function poster(x, y) {
+if (x < 0 || x > 5 || y < 0 || y > 5) return null;
+const ch = PST[y][x];
+if (ch === 'N') return x === 2 ? FE[3] : FE[2];
+if (ch === 'g') return x === 1 ? G[8] : G[7];
+return TONE[ch];
+}
+const PA = 17, NAILS = [6, 33];
+function rail(a, c, seed) {
+const p = poster(a - PA, c);
+if (p) return p;
+if (a - PA === 6 && c >= 1) return B[1];                          // the poster's shadow
+for (const n of NAILS) {
+const i = a - n, j = c - 2;
+if (i >= 0 && i <= 1 && j >= 0 && j <= 1) return i + j === 0 ? FE[3] : i + j === 1 ? FE[2] : FE[1];
+if ((i === 2 && j >= 0 && j <= 2) || (j === 2 && i >= 0 && i <= 2)) return B[3];   // its shadow on the wood
+}
+if (a === 0) return B[1];                                           // the butt joint between planks
+if (c === 0) return a === 1 ? B[8] : B[7];
+if (c === 5) return B[2];
+if (a === 1) return B[6];
+const g = pm_h(Math.floor((a + c * 11) / 9), c, seed);
+return g < 0.22 ? B[4] : B[5];
+}
+const STAR = ['...#...', '..###..', '#######', '.#####.', '..###..', '.##.##.', '.#...#.'];
+const onS = (x, y) => x >= 0 && y >= 0 && x <= 6 && y <= 6 && STAR[y][x] === '#';
+function star(x, y) {
+if (!onS(x, y)) return null;
+if (x === 3 && y === 3) return G[9];
+if (!onS(x, y - 1) || !onS(x - 1, y)) return G[8];
+if (!onS(x, y + 1) || !onS(x + 1, y)) return G[4];
+return G[6];
+}
 const kase = pm_frame(C, T, q => {
-const { u, v, d } = q;
+const { u, v, d, N } = q;
 if (u + v < 2) return null;
-if (d === 0 || u + v === 2) return W[0];
-if (q.cor) {
-if (u === 7 || v === 7) return d === 7 ? W[0] : d === 6 ? (q.lit ? G[4] : G[3]) : W[0];
-const b = pm_cbox(q, 1, 6);
-if (b.X >= 2 && b.X <= 3 && b.Y >= 2 && b.Y <= 3) return b.X === 2 && b.Y === 2 ? G[9] : b.X === 3 && b.Y === 3 ? G[2] : G[4];
-if (b.X === 1 && b.Y === 4 || b.X === 4 && b.Y === 1) return G[7];
-return { hi: G[8], lt: G[7], fc: G[6], dk: G[4], sh: G[3] }[b.r];
+if (d === 0 || u + v === 2) return B[0];
+if (q.cor) {   // the star sits in screen space, lit from the top left in every corner
+const lx = q.x < N / 2 ? q.x - 1 : q.x - (N - C), ly = q.y < N / 2 ? q.y - 1 : q.y - (N - C);
+const s = star(lx, ly);
+if (s) return s;
+if (onS(lx - 1, ly - 1)) return B[1];
+return u === 7 || v === 7 ? B[0] : B[4];
 }
-if (d === 7) return W[0];
-if (d === 6) return q.a % 12 === 5 ? (q.lit ? G[8] : G[7]) : q.a % 12 === 6 ? G[3] : q.lit ? G[6] : G[4];
-const top = q.s === 't' || q.s === 'l' ? d === 1 : d === 5, bot = q.s === 't' || q.s === 'l' ? d === 5 : d === 1;
-if (q.a % 12 === 11 && d >= 2 && d <= 4) return W[1];
-const kx = q.a - 17, ky = d - 3;
-if (Math.abs(kx) <= 1 && Math.abs(ky) <= 1) return kx === 0 && ky === 0 ? W[1] : Math.abs(kx) + Math.abs(ky) === 1 ? W[2] : W[3];
-if (top) return W[7];
-if (bot) return W[2];
-const g = pm_h(Math.floor((q.a + d * 5) / 4), d, 7);
-return g < 0.28 ? W[3] : g > 0.82 ? W[6] : W[5];
+if (d === 7) return B[0];
+const tb = q.s === 't' || q.s === 'b', c = tb ? (q.s === 't' ? d - 1 : 6 - d) : (q.s === 'l' ? d - 1 : 6 - d);
+return tb ? rail(q.a, c, 7) : rail(q.a, c, 8);
 });
-const specks = pm_kp(20, 20, (x, y) => { const h = pm_h(x, y, 31); return h < 0.025 ? '#2a190d' : h < 0.07 ? '#1e1209' : null; });
-const fx = pm_strip(4, 70, 70, (f, L, ox) => {
-for (let n = 0; n < 3; n++) {
-const x = 4 + Math.floor(pm_h(f, n, 21) * 62), y = 4 + Math.floor(pm_h(f, n, 22) * 62);
-if (n === 0) pm_glint(L, ox + x, y, G[9], G[6], true); else pm_glint(L, ox + x, y, G[7], G[4]);
+const PW = 72, PH = 96, GH = [[6, 10], [42, 56], [54, 14], [20, 70]];
+const board = pm_kp(PW, PH, (x, y) => {
+for (const [gx, gy] of GH) {
+const i = x - gx, j = y - gy;
+if (i >= 0 && i < 8 && j >= 0 && j < 9) {
+if ((i === 3 || i === 4) && j === 0) return '#060403';
+if (i >= 2 && i <= 5 && j === 1 && (i + gx) % 3) return '#1d1610';
+return '#150f0b';
+}
+}
+const px = x % 12;
+if (px === 0) return '#070504';
+if (px === 1) return '#16100c';
+if (pm_h(x, Math.floor(y / 7), 51) < 0.07) return '#0e0a07';
+if (px === 6 && y % 32 === 5) return '#060403';
+return null;
+});
+const post = pm_strip(4, PW, PH, (f, L, ox) => {
+const [gx, gy] = GH[f];
+for (let j = 0; j < 9; j++) for (let i = 0; i < 8; i++) {
+const c = j === 0 && (i === 3 || i === 4) ? '#3b3129' : j === 1 && i >= 1 && i <= 6 ? '#140e09' : j >= 3 && j <= 5 && i >= 3 && i <= 4 ? '#1c150e'
+: j === 7 && i >= 1 && i <= 3 ? '#3a2a10' : i === 0 || j === 0 ? '#2c2218' : i === 7 || j === 8 ? '#1e170f' : '#251c13';
+L.p(ox + gx + i, gy + j, c);
 }
 });
+const btn = pm_btn({ ink: P[0], lip: P[7], lt: P[7], rt: P[5], up: P[6], lo: P[6], foot: [P[4], P[3], P[2], P[1]], under: '#070504' });
+for (const nx of [3, 19]) { btn.L.p(nx, 3, FE[3]); btn.L.p(nx + 1, 3, FE[2]); btn.L.p(nx, 4, FE[2]); btn.L.p(nx + 1, 4, FE[1]); }
 return {
 case: kase, band: 8,
-screen: pm_well(5, 10, { out: W[0], rimL: G[6], rimD: G[3], mid: G[4], gr: W[0], wt: W[1], wb: W[4], f: '#120a05', f2: '#1b1008' }),
-slot: pm_well(4, 8, { out: W[0], wt: W[1], wb: W[5], f: '#1a1008', f2: '#22150b' }),
-btn: pm_btn({ ink: '#1e1204', lip: G[9], lt: G[8], rt: G[6], up: G[8], lo: G[7], foot: [G[5], G[4], G[3], G[2]], under: '#0d0704' }),
-bg: { base: '#130b05', wash: '#f2b941', layers: [{ L: specks, at: 'tile' }] },
-fx: { L: fx, kind: 'frames', n: 4, dur: 4.8, h: 1, o: 0.9 },
-col: { title: '#ffd567', text: '#f0dfc4', dim: '#b89b74', btn: '#2b1d00', tab: '#f0dfc4' },
+screen: pm_well(5, 10, { out: B[0], rimL: B[7], rimD: B[3], mid: B[5], gr: B[0], wt: '#060403', wb: B[3], f: '#0d0a07', f2: '#120e0a' }),
+slot: pm_well(4, 8, { out: B[0], wt: '#060403', wb: B[4], f: '#110d09', f2: '#16110c' }),
+btn,
+bg: { base: '#120d09', wash: '#e8b45a', anim: 12, layers: [{ L: post, at: 'tile', n: 4 }, { L: board, at: 'tile' }] },
+fx: null,
+col: { title: '#ffd567', text: '#efe2c6', dim: '#a8916f', btn: '#2a1a0e', tab: '#efe2c6' },
 };
 }
 function pm_chaos() {
@@ -45939,11 +45990,6 @@ col: { title: '#ff9e7a', text: '#ece8f4', dim: '#a99cc8', btn: '#2a1030', tab: '
 }
 const pm_ring = (q, cut) => q.cor ? Math.min(q.d, q.u + q.v - cut) : q.d;
 const pm_lobe = (a, c, w, h) => { const t = Math.abs(a - c) / w; return t < 1 ? h * (0.5 + 0.5 * Math.cos(Math.PI * t)) : 0; };
-function pm_snowDepth(x, N, C, T) {
-if (x >= C && x < N - C) { const a = x - C; return Math.round(3 + pm_lobe(a, 5, 4, 1.6) + pm_lobe(a, 13, 5, 2.4) + pm_lobe(a, 20, 3, 1.2)); }
-const e = x < C ? x : N - 1 - x;
-return Math.round(3 + pm_lobe(e, 4.5, 3.5, 2));
-}
 const PM_SNOW = ['#3c5874', '#ffffff', '#f3f9ff', '#e4effa', '#c9dcee', '#a9c3dc'];
 function pm_snow(y, D, edge) {
 if (y >= D) return null;
@@ -45954,11 +46000,6 @@ if (y === D - 2) return PM_SNOW[4];
 return y === 2 ? PM_SNOW[2] : PM_SNOW[3];
 }
 const PM_NETHER = ['#3a1210', '#5e211e', '#83342f', '#a8504a', '#c46a5e'];
-function pm_nether(b, n) {
-if (b.X === 1 && b.Y === 1) return '#ff9a4d';
-if (b.X >= n - 3 && b.X <= n - 2 && b.Y >= n - 3 && b.Y <= n - 2) return b.X === n - 2 && b.Y === n - 2 ? PM_NETHER[0] : PM_NETHER[1];
-return { hi: PM_NETHER[4], lt: PM_NETHER[3], fc: b.Y < 2 ? PM_NETHER[3] : PM_NETHER[2], dk: PM_NETHER[1], sh: PM_NETHER[0] }[b.r];
-}
 const pm_dark = (c, k) => mix(c, '#000000', k);
 function pm_rankedGold() {
 const N = ['#04060b', '#0a0f1c', '#0f1628', '#141d35', '#182340', '#1d2a4c', '#26355c', '#34466f', '#4a5d86', '#66789f'];
@@ -46026,50 +46067,205 @@ fx: { kind: 'dice', faces: [1, 2, 3, 4, 5, 6].map(pm_dieFace), seq, dur: seq.len
 col: { title: '#faf5ea', text: '#e6e1d8', dim: '#9a9285', btn: '#1d1a24', tab: '#e6e1d8' },
 };
 }
-const PM_RT_BG = { base: '#1a1530', wash: '#9fdcff', wash2: '#e0734a', layers: [],
-ramp: ['#141b3d', '#151a3a', '#161936', '#171833', '#18162f', '#1b152c', '#1f1528', '#231424', '#271420', '#2a1411'],
-swing: { cold: '#9fdcff', warm: '#ff8d3a', dur: 30 } };
 const PM_RT_COL = { title: '#dcf6ff', text: '#e6ebf2', dim: '#9aa8bd', btn: '#063a57', tab: '#e6ebf2' };
-const pm_rtScreen = () => pm_well(5, 10, { out: '#070a14', rimL: '#8fdaf8', rimD: '#6e5126', mid: '#2a3550', gr: '#070a14', wt: '#05070d', wb: '#2a2f45', f: '#0b0e1a', f2: '#101424' });
-const pm_rtSlot = () => pm_well(4, 8, { out: '#070a14', wt: '#05070d', wb: '#2f2a3a', f: '#0d1020', f2: '#12162a' });
 const pm_iceBtn = () => pm_btn({ ink: '#06263a', lip: '#ffffff', lt: '#f4fcff', rt: '#8fdaf8', up: '#dcf6ff', lo: '#b8ecff', foot: ['#5cc8f5', '#2f9fd6', '#1f7fb5', '#0a3550'], under: '#03060c' });
-const PM_RTR = ['#24170a', '#3b2a12', '#4a3418', '#5e4420', '#6e5126', '#7a5c2a', '#8a6a30', '#9b7a3a', '#a8853e', '#c29c4c'];
-function pm_rtRotCell(q, r, a, spots) {
-const R = PM_RTR;
-if (r >= 7) return R[0];
-if (a != null) for (const [sa, sd, n] of spots) {
-const i = a - sa, j = q.d - sd;
-if (i < 0 || j < 0 || i >= n || j >= n) continue;
-if (n === 4 && (i === 0 || i === 3) && (j === 0 || j === 3)) continue;
-return n === 4 && (i === 0 || i === 3 || j === 0 || j === 3) ? R[2] : R[1];
+const PM_RT = {
+rot: ['#120b06', '#1e140b', '#2a1e10', '#3b2d18', '#4a3a20', '#544224', '#6b552d', '#7d6436', '#8f7440', '#a3864c'],
+rub: ['#140e09', '#211810', '#2e2318', '#3e2f1e', '#4c3a27', '#5a4630', '#6b5236', '#7a6040', '#8c7150'],
+mould: ['#2c3312', '#414b1b', '#58642a', '#6f7d36', '#8a9a44'],
+};
+const PM_RT_LINE = [5, 5, 5, 4, 4, 4, 5, 6, 6, 6, 6, 5, 4, 3, 3, 3, 4, 4, 5, 5, 5, 6, 7, 7, 6, 5, 5, 4, 4, 4, 4, 5];
+const PM_RT_DRIP = { 8: 2, 23: 3, 30: 1 };
+function pm_rtTile(b, kind, w, h, seed) {
+const I = PM.I, R = PM_RT.rot, U = PM_RT.rub, M = PM_RT.mould, { r, X, Y } = b;
+if (kind === 'ice' || kind === 'ice1') {
+const S = kind === 'ice1' ? { hi: I[11], lt: I[10], fc: I[9], dk: I[7], sh: I[6] } : { hi: I[9], lt: I[8], fc: I[7], dk: I[5], sh: I[4] };
+if (kind === 'ice1' && X === 1 && Y === 1) return '#ffffff';
+if (seed % 3 === 1 && r === 'fc' && (X - Y === 1 || (X - Y === 2 && Y === 3))) return kind === 'ice1' ? I[7] : I[5];   // a crack: it holds one letter
+return S[r];
 }
-return r === 6 ? R[3] : r === 1 ? (q.lit ? R[9] : R[6]) : [null, null, R[8], R[7], R[6], R[5]][r];
+if (kind === 'rot' || kind === 'rot2') {
+const deep = kind === 'rot2', e = pm_h(seed, 7, 420);
+if (Y === 0 && (X === 0 && e < 0.5 || X === w - 1 && e > 0.6)) return null;   // rot eats the corners
+const S = deep ? { hi: '#5e4c2b', lt: '#544426', fc: '#483a21', dk: '#382d1a', sh: '#271f13' }
+: { hi: '#8a7444', lt: '#7a6638', fc: '#695630', dk: '#514226', sh: '#3a2e1b' };
+for (let n = 0; n < (deep ? 2 : 1); n++) {
+const bx = 1 + Math.floor(pm_h(seed, n, 421) * (w - 2)), by = 1 + Math.floor(pm_h(seed, n, 422) * (h - 2)), dd = Math.abs(X - bx) + Math.abs(Y - by);
+if (dd === 0) return '#1c140c';
+if (dd === 1 && pm_h(X, Y, seed + n) < 0.8) return '#2b1f13';
 }
-function pm_rotThawSlate() {
-const S = ['#070a14', '#0e1322', '#141a2d', '#1a2238', '#212a44', '#2b3552', '#3a4766', '#4f5f80'];
-const C = 8, T = 24;
-const rotUp = x => x >= C && x < C + T ? Math.round(4 + (pm_noise(x - C, 0, T, 1, 8, 1, 191) - 0.5) * 4) : 8;
-const kase = pm_frame(C, T, q => {
-const k = q.u + q.v;
-if (k < 3) return null;
-const D = pm_snowDepth(q.x, q.N, C, T), s = pm_snow(q.y, D, q.d === 0 || k === 3);
-if (s) return s;
-const yb = q.N - 1 - q.y, R = rotUp(q.x), bot = q.y > q.N / 2 && yb < R;
-if (q.d === 0 || k === 3) return bot ? PM_RTR[0] : S[0];
-if (q.cor && q.y > q.N / 2) { const b = pm_cbox(q, 2, 5); if (b) return pm_nether(b, 5); }
-const r = pm_ring(q, 3);
-if (bot && r < 7) return pm_rtRotCell(q, r, q.cor ? null : q.a, [[10, 2, 4]]);
-let c = r === 7 ? S[0] : r === 6 ? S[1] : r === 1 ? (q.lit ? S[7] : S[4]) : r === 5 ? S[2] : S[3];
-if ((q.s === 'b' || q.cor) && q.y > q.N / 2 && yb === R && r < 7) c = PM_RTR[3];
-return q.y === D ? pm_dark(c, 0.35) : c;
+if (Y === 0 && pm_h(seed, 3, 423) < 0.5 && X >= 1 && X <= 2 + (seed & 1)) return M[deep ? 2 : 3];   // mould along the top
+if ((r === 'fc' || r === 'dk') && pm_h(X, Y, seed + 400) < (deep ? 0.18 : 0.08)) return M[deep ? 1 : 2];
+return S[r];
+}
+if (kind === 'rubble') {
+const hh = pm_h(X, Y, seed + 500);
+if (Y === 0 && hh < 0.6) return null;
+if (Y === 1 && (X === 0 || X === w - 1) && hh < 0.6) return null;
+const lit = X + Y < 3 ? 1 : 0;
+return U[Math.max(1, Math.min(8, 3 + Math.floor(hh * 3) + lit - (Y >= h - 1 ? 2 : 0)))];
+}
+return null;
+}
+function pm_rtNether(X, Y, n) {
+const N = PM_NETHER;
+if (X === n - 2 && Y === 1) return '#ffd5b0';
+if ((X === n - 3 || X === n - 1) && Y === 1 || X === n - 2 && (Y === 0 || Y === 2)) return '#ff9a4d';
+const pit = (X === 2 && Y === 4) || (X === 3 && Y === 4) || (X === 3 && Y === 5) || (X === 6 && Y === 6) || (X === 5 && Y === 7) || (X === 6 && Y === 7);
+if (pit) return N[0];
+if (Y === 0) return N[4];
+if (Y === n - 1) return N[0];
+if (X === 0) return N[3];
+if (X === n - 1) return N[1];
+return (X + Y * 3) % 7 === 0 ? N[3] : N[2];
+}
+const PM_RT_FLAME = ['....r.....', '..r.Or..r.', '.rO.YO.rO.', 'rOYOYYOOYr'];
+function pm_rtEmber(X, Y) {
+const E = PM.O, G = PM.G;
+if (Y < 4) return { r: E[4], O: E[6], Y: G[7] }[PM_RT_FLAME[Y][X]] || null;
+const y = Y - 4;   // the block, 7 rows
+if (y === 0) return X === 0 || X === 9 ? E[7] : G[8];
+if (y === 6) return X === 0 || X === 9 ? null : E[2];
+if (X === 0) return E[7];
+if (X === 9) return E[4];
+if (y >= 1 && y <= 3 && X >= 3 && X <= 5) return y === 1 || X === 3 ? G[9] : G[8];   // white-hot
+if (y <= 4 && X >= 2 && X <= 6) return G[7];
+return y === 5 ? E[5] : E[6];
+}
+function pm_rtWinter(T) {
+const I = PM.I, C = 8, drift = pm_rtDrift(C);
+return pm_frame(C, T, q => {
+const { u, v, d } = q, k3 = u + v, top = q.y < q.N / 2;
+if (k3 < 3) return null;
+if (top) { const s = pm_snow(q.y, drift(q.x, q.N), d === 0 || k3 === 3); if (s) return s; }
+let c;
+if (d === 0 || k3 === 3) c = I[1];
+else if (q.cor) {
+const b = u <= 6 && v <= 6 ? pm_cbox(q, 1, 6) : null;
+c = b ? pm_rtTile(b, top ? 'ice1' : 'ice', 6, 6, q.x < q.N / 2 ? 1 : 2) : d === 7 ? I[4] : I[2];
+} else if (d === 6) c = I[2];
+else if (d === 7) c = I[4];
+else {
+const k = Math.floor(q.a / 7), i = q.a % 7, side = q.s === 'l' || q.s === 'r';
+c = i === 6 ? I[2] : pm_rtTile(pm_box(q, k * 7, 6, 1, 5), k % 4 === 1 ? 'ice1' : 'ice', side ? 5 : 6, side ? 6 : 5, k + (q.s === 'b' ? 5 : q.s === 'r' ? 9 : 0));
+}
+return top && q.y === drift(q.x, q.N) ? pm_dark(c, 0.45) : c;   // the drift's shadow
 });
-return {
-case: kase, band: 8,
-screen: pm_rtScreen(), slot: pm_rtSlot(), btn: pm_iceBtn(),
-bg: PM_RT_BG, fx: null, col: PM_RT_COL,
+}
+function pm_frame4(cut, T, fn) {
+const [ct, cr, cb, cl] = cut, W = cl + T + cr, H = ct + T + cb;
+const L = pm_kp(W, H, (x, y) => {
+const ex = Math.min(x, W - 1 - x), ey = Math.min(y, H - 1 - y), d = Math.min(ex, ey);
+const s = ey <= ex ? (y < H / 2 ? 't' : 'b') : (x < W / 2 ? 'l' : 'r');
+const cor = (x < cl || x >= W - cr) && (y < ct || y >= H - cb);
+return fn({ x, y, s, d, a: s === 't' || s === 'b' ? x - cl : y - ct, u: ex, v: ey, cor, lit: s === 't' || s === 'l', W, H, N: W });
+});
+return { L, cut: [ct, cr, cb, cl], rep: 'round', fill: false };
+}
+const PM_RT_TONGUE = [[2, 4, 3, 5, 2, 3], [0, 0, 0, 1, 2, 3]];
+function pm_rtBurn(X, Y, heat) {
+const E = PM.O, G = PM.G, hot = heat === 2 || X >= 3;
+if (Y < 0) {
+const f = PM_RT_TONGUE[heat === 2 ? 0 : 1][X];
+if (-Y > f) return null;
+return -Y === f ? E[4] : -Y === 1 ? G[7] : E[6];
+}
+if (!hot) return undefined;
+if (Y === 0) return E[7];
+if ((X === 1 && Y === 2) || (X === 2 && Y >= 2 && Y <= 3) || (X === 4 && Y >= 1 && Y <= 2)) return Y === 2 ? E[7] : E[5];   // glowing cracks
+return Y === 4 ? '#120805' : X === 0 ? '#4a2412' : X === 5 ? '#1a0c07' : '#2a140c';
+}
+function pm_rtSummerCorner(q, cs, ce) {
+const R = PM_RT.rot, left = q.x < q.W / 2;
+const cx = left ? q.x : q.W - 1 - q.x, cy = q.y - (q.H - ce);   // cx from the card's side, cy from the corner's top
+const ey = ce - 1 - cy;
+if (cx + ey < 3) return null;
+if (cx === 0 || ey === 0 || cx + ey === 3) return R[0];
+if (cx >= 1 && cx <= 10) {
+if (left && cy >= 1 && cy <= 10) return pm_rtNether(cx - 1, cy - 1, 10);
+if (!left && cy <= 10) { const c = pm_rtEmber(10 - cx, cy); if (c) return c; }
+}
+const band = ey <= 7 || cx <= 7;
+const ti = cx >= 12 && cx <= 17 ? 0 : cx >= 19 && cx <= 24 ? 1 : -1;
+if (ti >= 0) {
+const X = left ? cx - (ti ? 19 : 12) : (ti ? 24 : 17) - cx, Y = cy - (ce - 6);   // screen cells in the 6x5 tile
+if (!left) {
+const heat = ti ? 1 : 2;
+if (Y < 0) { const f = pm_rtBurn(X, Y, heat); if (f) return f; }
+else if (Y <= 4) { const c = pm_rtBurn(X, Y, heat); if (c !== undefined) return c; }
+}
+if (Y >= 0 && Y <= 4) return pm_rtTile({ r: pm_bev(X, Y, 6, 5), X, Y }, 'rot2', 6, 5, left ? 21 + ti : 31) || R[1];
+}
+if (!band) return null;
+return ey === 7 ? R[4] : R[1];
+}
+function pm_rtDrift(C) {
+return (x, N) => {
+if (x >= C && x < N - C) { const a = x - C; return Math.round(3 + pm_lobe(a, 4, 4, 1.6) + pm_lobe(a, 13, 6, 3) + pm_lobe(a, 23, 4, 1.4)); }
+const e = x < C ? x : N - 1 - x;
+return Math.round(3 + pm_lobe(e, 4.5, 3.5, 2.6));
 };
 }
-const PM_ALL = { classic: pm_classicDusk, puzzle: pm_puzzle, bounty: pm_bounty, chaos: pm_chaos, amnesia: pm_amnesia, rot: pm_rotThawSlate,
+function pm_rotThaw() {
+const I = PM.I, R = PM_RT.rot, U = PM_RT.rub, T = 28;
+const winter = pm_rtWinter(T);
+const CE = 12, CS = 25;
+const summer = pm_frame4([CE, CS, CE, CS], T, q => {
+const { u, v, d } = q;
+if (u + v < 3) return null;
+if (q.cor && q.y > q.H / 2) return pm_rtSummerCorner(q, CS, CE);
+if (d >= 8) return null;
+if (d === 0 || u + v === 3) return R[0];
+if (q.cor || d === 6) return R[1];
+if (d === 7) return R[4];
+const k = Math.floor((q.a + 6) / 7), i = (q.a + 6) % 7;
+if (i === 6) return R[1];
+const b = pm_box(q, k * 7 - 6, 6, 1, 5), side = q.s === 'l' || q.s === 'r';
+const kind = q.s === 'b' ? ['rot', 'rubble', 'rot2', 'rubble'][k % 4] : ['rot', 'rot2', 'rot', 'rubble'][k % 4];
+return pm_rtTile(b, kind, side ? 5 : 6, side ? 6 : 5, k + (q.s === 'b' ? 5 : q.s === 'r' ? 9 : 0)) || R[1];
+});
+const flakes = pm_kp(40, 40, (x, y) => {
+for (const [fx, fy, big] of [[5, 6, 1], [27, 3, 0], [18, 17, 0], [34, 24, 1], [9, 29, 0], [24, 35, 0]]) {
+if (x === fx && y === fy) return big ? '#3c5078' : '#28365c';
+if (big && Math.abs(x - fx) + Math.abs(y - fy) === 1) return '#212d4f';
+}
+return null;
+});
+const LW = PM_RT_LINE.length, LH = 10;
+const mask = pm_kp(LW, LH, (x, y) => y >= PM_RT_LINE[x] ? '#000000' : null);
+const edge = pm_kp(LW, LH, (x, y) => {
+const t = PM_RT_LINE[x], dr = PM_RT_DRIP[x] || 0;
+if (y === t) return x % 6 === 2 ? I[4] : I[3];   // kept dark: the line runs behind the Game modes card's text
+if (y > t && y <= t + dr) return y === t + dr ? I[2] : I[3];
+if (y === t + 1) return '#120c0a';
+return null;
+});
+const spores = pm_kp(32, 32, (x, y) => {
+const h = pm_h(x, y, 611);
+return h < 0.012 ? '#2e1d12' : h < 0.02 ? PM_RT.mould[0] : null;
+});
+const heap = pm_kp(48, 7, (x, y) => {
+const top = 2 + Math.round(2.4 * pm_noise(x, 0, 48, 1, 6, 1, 613) + 1.2 * pm_noise(x, 0, 48, 1, 3, 1, 614));
+if (y < top) return null;
+const h = pm_h(x, y, 615);
+if (h < 0.025 && y > top) return PM.O[5];
+return y === top ? U[3] : h < 0.3 ? U[2] : U[1];
+});
+return {
+case: winter, band: 8,
+screen: pm_well(5, 10, { out: '#070a14', rimL: '#8fdaf8', rimD: '#544224', mid: '#2a3550', gr: '#070a14', wt: '#05070d', wb: '#2a2f45', f: '#0b0e1a', f2: '#101424' }),
+slot: pm_well(4, 8, { out: R[0], wt: '#0a0604', wb: R[4], f: '#170e0a', f2: '#1e130c' }),
+btn: pm_iceBtn(),
+bg: { base: '#10152d', wash: '#9fdcff', layers: [{ L: flakes, at: 'tile' }],
+ramp: ['#161e42', '#151c3e', '#141b3a', '#131936', '#121833', '#111630', '#10152d', '#0f142a'] },
+fx: null,
+split: { case: summer, mask, edge, at: [0.42, 0.66], still: 0.62, dur: 40, steps: 60,
+bg: { wash: '#e0734a', layers: [{ L: spores, at: 'tile' }, { L: heap, at: 'bottom' }],
+ramp: ['#1b1110', '#1d1210', '#1f1310', '#22140f', '#25150f', '#28160e', '#2b170d', '#2e180c'] } },
+col: PM_RT_COL,
+};
+}
+const PM_ALL = { classic: pm_classicDusk, puzzle: pm_puzzle, bounty: pm_bounty, chaos: pm_chaos, amnesia: pm_amnesia, rot: pm_rotThaw,
 dig: pm_dig, blitz: pm_blitz, random: pm_randomDice, ranked: pm_rankedGold };
 function home_modes() {
 if (!home_modes.m) { home_modes.m = {}; for (const [k, f] of Object.entries(PM_ALL)) home_modes.m[k] = f(); }
@@ -47069,7 +47265,7 @@ function hxKit(kid) {
 // play card and the Game modes card of that mode, so a card wears the coming game's theme in every menu theme (Ranked
 // keys on the Ranked tab, Random on a random pick). The inside is the mode's light washing down in pixel steps over its
 // pattern, some of whose layers flick through frames; over that goes a slow moving layer, or, on a split card (Rot &
-// Thaw), the second frame, cut away along a ragged thaw line.
+// Thaw, m.split), a second frame and inside, cut away above a ragged thaw line that rides up and down with the seasons.
 function hxModes(force) {
   if (hx.modes && !force) return; hx.modes = true;
   const P = pxOf('modes'); if (!P || !P.modes) return;
@@ -47106,7 +47302,26 @@ function hxModes(force) {
     out.push(`${sel}::before{background:${bg.join(',')};image-rendering:pixelated;box-shadow:inset 0 2px 0 #0000008c${fr ? `;animation:pmbg-${k} ${g.anim}s steps(${fr}) infinite`
       : g.swing ? `;animation:pmbg-${k} ${g.swing.dur}s ease-in-out infinite alternate` : ''}}`);
     if (fr || g.swing) out.push(`@keyframes pmbg-${k}{from{background-position:${pos.join(',')}}to{background-position:${end.join(',')}}}`);
-    if (m.fx && m.fx.kind === 'dice') {   // a die in each corner of the frame, rolling to the faces in seq
+    if (m.split) {   // a split card (Rot & Thaw): a second frame and inside on ::after, cut away above a ragged line (split.mask)
+      // that rides between split.at (fractions of the card's height) and rests at split.still in calm mode. It takes ::after, so no fx.
+      const s = m.split, M = s.mask, hs = M.h * 2, up = { w: M.w * 2, h: hs, d: new Array(M.w * 2 * hs).fill(null) };
+      for (let y = 0; y < hs; y++) for (let x = 0; x < M.w * 2; x++) up.d[y * up.w + x] = M.d[(y >> 1) * M.w + (x >> 1)];
+      // the line's strip is centred on the line at t (a fraction of the card's height); the fill below starts at its foot
+      const ys = t => `0 calc(${(t * 100).toFixed(2)}% + ${(t * hs - hs / 2).toFixed(1)}px)`, yf = t => `0 calc(${(100 - t * 100).toFixed(2)}% + ${hs / 2 - 2}px)`;
+      const g2 = s.bg, bg2 = [], p2 = [], url = hxUrl(up);
+      if (s.edge) { bg2.push(`${hxUrl(s.edge)} 0 0/${s.edge.w * 2}px ${s.edge.h * 2}px repeat-x`); p2.push(ys); }
+      for (const l of g2.layers) { const y = l.at === 'bottom' ? '100%' : '0'; bg2.push(`${hxUrl(l.L)} 0 ${y}/${l.L.w * 2}px ${l.L.h * 2}px ${l.at === 'tile' ? 'repeat' : 'repeat-x'}`); p2.push(() => `0 ${y}`); }
+      if (g2.wash) { bg2.push(wash(g2.wash, true)); p2.push(() => '0 0'); }
+      const r2 = g2.ramp; bg2.push(r2 ? `linear-gradient(180deg,${r2.map((c, i) => `${c} ${(i * 100 / r2.length).toFixed(2)}% ${((i + 1) * 100 / r2.length).toFixed(2)}%`).join(',')})` : g2.base); p2.push(() => '0 0');
+      const bp = t => p2.map(f => f(t)).join(','), mp = t => `${ys(t)},${yf(t)}`;
+      const mask = t => `${url} ${ys(t)}/${M.w * 2}px ${hs}px repeat-x,linear-gradient(transparent 50%,#000 0) ${yf(t)}/100% 200% no-repeat`;
+      out.push(`${sel}::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;box-sizing:border-box;padding:${b};`
+        + `border-style:solid;border-color:transparent;border-width:0;border-image:${nine(s.case)};`
+        + `background:${bg2.join(',')};background-position:${bp(s.still)};background-origin:border-box;background-clip:content-box;image-rendering:pixelated;`
+        + `-webkit-mask:${mask(s.still)};mask:${mask(s.still)};animation:pmsp-${k} ${s.dur}s ${s.steps ? `steps(${s.steps})` : 'ease-in-out'} infinite alternate}`);
+      out.push(`@keyframes pmsp-${k}{from{background-position:${bp(s.at[0])};-webkit-mask-position:${mp(s.at[0])};mask-position:${mp(s.at[0])}}`
+        + `to{background-position:${bp(s.at[1])};-webkit-mask-position:${mp(s.at[1])};mask-position:${mp(s.at[1])}}}`);
+    } else if (m.fx && m.fx.kind === 'dice') {   // a die in each corner of the frame, rolling to the faces in seq
       const f = m.fx, n = f.seq.length, u = f.faces.map(hxUrl), o = f.at * 2 + 'px', z = f.faces[0].w * 2 + 'px';
       out.push(`${sel}::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:${z} ${z};`
         + `background-position:left ${o} top ${o},right ${o} top ${o},left ${o} bottom ${o},right ${o} bottom ${o};image-rendering:pixelated;`
