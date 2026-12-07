@@ -14256,17 +14256,17 @@ function getStats() {
 const putStats = x => store.set('wordfall-stats', JSON.stringify(x));
 const THEMES = [
   { id: 'classic', blurb: 'A synthwave sunset over a glowing grid.', name: 'Classic', need: 'Yours from the start', ok: () => true, prog: () => '' },
-  { id: 'arena', blurb: 'Tetris 99 inspired theme', name: 'Arena', need: 'Win a bot or online battle', ok: x => x.wins >= 1, prog: () => 'no wins yet' },
+  { id: 'arena', blurb: 'You against a crowd of boards, all firing at each other.', name: 'Arena', need: 'Win a bot or online battle', ok: x => x.wins >= 1, prog: () => 'no wins yet' },
   { id: 'note', blurb: 'Doodles and sticky notes on night-blue graph paper.', name: 'Notebook', need: 'Play Today\'s drop 3 days in a row', ok: x => x.maxStreak >= 3, prog: x => `streak ${x.streak}` },
-  { id: 'tower', blurb: 'Tricky Towers inspired theme', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
+  { id: 'tower', blurb: 'Wobbly towers on floating islands, built and toppled by wizards.', name: 'Spellstack', need: 'Win a battle with 6 or more players', ok: x => x.bigWins >= 1, prog: () => 'no big wins yet' },
   { id: 'cosmos', blurb: 'Pixel stars, a ringed planet and a passing ship.', name: 'Pixel Cosmos', need: 'Score 3,000 in one run', ok: x => x.best >= 3000, prog: x => `best ${n0(x.best || 0)}` },
   // Bought with gems in the Shop; anyone who won one from the old quests keeps it. Old theme keys (frost, ember, royal)
   // carry over to their replacements.
-  { id: 'dive', blurb: 'Krillion inspired theme, depth changes based off the time of your day!', name: 'Deep Dive', price: 600, need: 'Buy it for 600 gems', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
+  { id: 'dive', blurb: 'Dive from the surface to the seabed, deeper as the day goes on.', name: 'Deep Dive', price: 600, need: 'Buy it for 600 gems', ok: () => ownTheme('dive', 'frost'), prog: () => '' },
   { id: 'crt', blurb: 'An old arcade cabinet, scanlines and all.', name: 'Arcade CRT', price: 600, need: 'Buy it for 600 gems', ok: () => ownTheme('crt', 'ember'), prog: () => '' },
   { id: 'lantern', blurb: 'Paper lanterns and ink hills under the moon.', name: 'Lantern Garden', price: 1000, need: 'Buy it for 1,000 gems', ok: () => ownTheme('lantern', 'royal'), prog: () => '' },
-  { id: 'blocks', blurb: 'Block game inspired theme, adventure the depths of blockland as you progress in your runs!', name: 'Blocklands', price: 800, need: 'Buy it for 800 gems', ok: () => ownTheme('blocks'), prog: () => '' },
-  { id: 'maker', blurb: 'Mario Maker inspired theme', name: 'Course Builder', price: 800, need: 'Buy it for 800 gems', ok: () => ownTheme('maker'), prog: () => '' },
+  { id: 'blocks', blurb: 'A blocky world that digs a realm deeper as your run speeds up.', name: 'Blocklands', price: 800, need: 'Buy it for 800 gems', ok: () => ownTheme('blocks'), prog: () => '' },
+  { id: 'maker', blurb: 'Build a course block by block, then run it to the flag.', name: 'Course Builder', price: 800, need: 'Buy it for 800 gems', ok: () => ownTheme('maker'), prog: () => '' },
 ];
 const THEMES_FREE = true;
 if (THEMES_FREE) THEMES.forEach(t => { t.ok = () => true; });
