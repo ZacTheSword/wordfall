@@ -1159,9 +1159,9 @@ html:not(.ingame) #app{content-visibility:hidden}
 .pk-cal small{font:800 10px var(--f-ui);text-transform:uppercase;letter-spacing:.1em}
 .pk-tiers{display:flex;align-items:flex-end;gap:8px}
 .pk-tiers i{display:grid;place-items:center;width:40px;height:46px;font:400 16px/1 var(--f-display);font-style:normal;color:#1b1930;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.pk-tiers .t1{background:linear-gradient(#e7a36c,#9c5a2c)}
-.pk-tiers .t2{background:linear-gradient(#fff0b0,#e0b440)}
-.pk-tiers .t3{width:56px;height:64px;font-size:20px;background:linear-gradient(#ffffff,#a9b3c9)}
+.pk-tiers .t1{background:linear-gradient(#ffd9b8,#d26f37)}
+.pk-tiers .t2{background:linear-gradient(#c8f7e0,#38ad80)}
+.pk-tiers .t3{width:56px;height:64px;font-size:20px;background:linear-gradient(#d9ebfc,#4f90d4)}
 .pk-soon{position:absolute;top:22px;right:-38px;transform:rotate(35deg);background:var(--mc);color:#2a0a0a;font:800 10px var(--f-ui);letter-spacing:.1em;text-transform:uppercase;padding:4px 42px;z-index:2}
 .pk-card[aria-disabled="true"]{cursor:not-allowed;filter:saturate(.55) brightness(.85)}
 .pk-card[aria-disabled="true"]:hover,.pk-card[aria-disabled="true"]:focus-visible{transform:none;filter:saturate(.7) brightness(.95)}
@@ -1932,11 +1932,12 @@ html:not(.ingame) #app{content-visibility:hidden}
 .on-ranked h3{font:400 20px/1 var(--f-display);text-transform:uppercase}
 .on-ranked p{color:var(--muted);font-size:13.5px;margin-top:4px}
 .on-soon{flex:none;padding:6px 11px;border-radius:999px;background:var(--accent);color:var(--ink);font:800 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
-/* Ranked: tier badges (a hexagon per tier; Master wears a crown), the play card's art, boards, profile and results. */
+/* Ranked: grade badges (a hexagon in each grade's colour with its letter and step; the pixel menu themes draw their own
+   and show the play card's middle as .rk-px), the play card's art, boards, profile and results. */
 .rkb{display:inline-grid;place-items:center;width:var(--s,40px);height:calc(var(--s,40px) * 1.15);font:400 calc(var(--s,40px) * .38)/1 var(--f-display);font-style:normal;color:#1b1930;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex:none;position:relative;vertical-align:middle}
 .rkb::after{content:"";position:absolute;inset:calc(var(--s,40px) * .07);clip-path:inherit;background:linear-gradient(#ffffff38,transparent 55%);pointer-events:none}
-.rkb.bz{background:linear-gradient(#e7a36c,#9c5a2c)}.rkb.sv{background:linear-gradient(#ffffff,#a9b3c9)}.rkb.gd{background:linear-gradient(#fff0b0,#e0b440)}
-.rkb.pt{background:linear-gradient(#d6fff6,#4fbfa9)}.rkb.dm{background:linear-gradient(#dfe9ff,#6f8dff)}.rkb.ms{background:linear-gradient(#ffd6f5,#b46cff)}
+.rkb.bz{background:linear-gradient(#ecebf0,#9c97a6)}.rkb.sv{background:linear-gradient(#ffd9b8,#d26f37)}.rkb.gd{background:linear-gradient(#d9ebfc,#4f90d4)}
+.rkb.pt{background:linear-gradient(#c8f7e0,#38ad80)}.rkb.dm{background:linear-gradient(#fff1bf,#e0ab36)}.rkb.ms{background:linear-gradient(#ffe6fa,#df6fd6)}
 .rkb svg{width:50%;height:50%;fill:#1b1930}
 .rkb.dim{opacity:.55;filter:saturate(.6)}
 .rkb.rk-slot{background:#2a2650;color:#cfc8ff;font-size:calc(var(--s,40px) * .34)}
@@ -1945,14 +1946,21 @@ html:not(.ingame) #app{content-visibility:hidden}
 .rk-art{display:grid;justify-items:center;gap:14px;width:100%}
 .rk-badges{display:flex;align-items:center;justify-content:center;gap:12px}
 .rk-slots{gap:8px}
+.rk-px{display:none}
+:root[data-px] .rk-hex{display:none}
+:root[data-px] .pd-art:has(>.rk-px){position:relative}
+:root[data-px] .rk-px{display:block;position:absolute;inset:10px;zoom:1!important}
+:root[data-px] .rk-px .rk-scene{display:block;position:absolute;inset:0}
+:root[data-px] .rk-px .rk-prog{position:absolute;left:0;right:0;bottom:8px;margin:0 auto}
+:root[data-px] .rk-scene.rk-srch{animation:rkpulse 1.4s ease-in-out infinite}
 .rk-sp{width:54px}
 .rk-vs{font:400 20px var(--f-display);color:var(--muted);text-transform:uppercase}
 .rk-prog{display:grid;gap:6px;width:min(250px,90%);justify-items:center}
 .rk-prog-l{width:100%;justify-items:start;margin:2px 0 4px}
 .rk-bar{width:100%;height:10px;border-radius:6px;background:#0d0b1fcc;border:1px solid var(--line);overflow:hidden}
 .rk-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#9d8bff,#d2c8ff)}
-.rk-bar.bz i{background:linear-gradient(90deg,#9c5a2c,#e7a36c)}.rk-bar.sv i{background:linear-gradient(90deg,#a9b3c9,#fff)}.rk-bar.gd i{background:linear-gradient(90deg,#e0b440,#fff0b0)}
-.rk-bar.pt i{background:linear-gradient(90deg,#4fbfa9,#d6fff6)}.rk-bar.dm i{background:linear-gradient(90deg,#6f8dff,#dfe9ff)}.rk-bar.ms i{background:linear-gradient(90deg,#b46cff,#ffd6f5)}
+.rk-bar.bz i{background:linear-gradient(90deg,#9c97a6,#ecebf0)}.rk-bar.sv i{background:linear-gradient(90deg,#d26f37,#ffd9b8)}.rk-bar.gd i{background:linear-gradient(90deg,#4f90d4,#d9ebfc)}
+.rk-bar.pt i{background:linear-gradient(90deg,#38ad80,#c8f7e0)}.rk-bar.dm i{background:linear-gradient(90deg,#e0ab36,#fff1bf)}.rk-bar.ms i{background:linear-gradient(90deg,#df6fd6,#ffe6fa)}
 .rk-k{font:700 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .rk-k b{color:var(--fg)}
 .rk-ring{position:relative;display:grid;place-items:center}
@@ -1960,8 +1968,8 @@ html:not(.ingame) #app{content-visibility:hidden}
 @keyframes rkspin{to{transform:rotate(360deg)}}
 .rkb.rk-pulse{animation:rkpulse 1.4s ease-in-out infinite}
 @keyframes rkpulse{50%{opacity:.55}}
-.calm .rk-ring::before,.calm .rkb.rk-pulse{animation:none}
-@media (prefers-reduced-motion:reduce){.rk-ring::before,.rkb.rk-pulse{animation:none}}
+.calm .rk-ring::before,.calm .rkb.rk-pulse{animation:none}.calm .rk-scene.rk-srch{animation:none!important}
+@media (prefers-reduced-motion:reduce){.rk-ring::before,.rkb.rk-pulse{animation:none}.rk-scene.rk-srch{animation:none!important}}
 #tPlay.rk-cancel{filter:saturate(.25) brightness(.85)}
 .rk-row-sc .rkb{--s:18px;font-size:8px}
 .rk-th,.rk-tr{display:grid;grid-template-columns:28px 26px minmax(0,1fr) 150px 70px 64px 52px;gap:10px;align-items:center;padding:7px 10px;border-radius:9px}
@@ -4659,7 +4667,7 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
         <button class="pk-card m-practice" data-m="practice" type="button" style="--i:1"><span class="pk-name">Practice</span><span class="pk-art"><span class="ha-board" aria-hidden="true"><i class="e"></i><i class="e"></i><i class="f">t</i><i class="f">h</i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i>o</i><i class="e"></i><i class="e"></i><i>r</i><i class="e"></i><i class="b">c</i><i class="b">a</i><i class="b">t</i><i class="b">e</i><i class="b">n</i><i class="b">d</i></span></span><span class="pk-desc">Random pieces and no clock. Learn the board and try ideas at your own pace.</span><span class="pk-foot">Classic or Rot &amp; Thaw</span></button>
         <button class="pk-card m-bot" data-m="bot" type="button" style="--i:2"><span class="pk-name">Vs bots</span><span class="pk-art"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">W</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">O</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">R</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">D</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">S</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">E</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">A</text></g><g class="av-fall"><g class="av-t"><rect x="34" y="52" width="17" height="17" rx="4"/><text x="42.5" y="64.6">G</text></g><g class="av-t"><rect x="53" y="52" width="17" height="17" rx="4"/><text x="61.5" y="64.6">O</text></g></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">B</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">E</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">E</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="101" width="17" height="17" rx="4"/><text x="162.5" y="113.6">0</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">1</text></g><g class="av-b"><rect x="192" y="101" width="17" height="17" rx="4"/><text x="200.5" y="113.6">0</text></g><g class="av-b"><rect x="192" y="82" width="17" height="17" rx="4"/><text x="200.5" y="94.6">1</text></g><rect class="av-tag" x="28" y="14" width="44" height="18" rx="9"/><text class="av-tagt" x="50" y="27">YOU</text><line class="av-ant" x1="170" y1="4" x2="170" y2="12"/><circle class="av-antd" cx="170" cy="4" r="3"/><rect class="av-head" x="148" y="12" width="44" height="28" rx="8"/><rect class="av-eye" x="156" y="20" width="10" height="8" rx="2.5"/><rect class="av-eye" x="174" y="20" width="10" height="8" rx="2.5"/><rect class="av-mouth" x="162" y="32" width="16" height="3" rx="1.5"/><path class="av-spark" d="M96 62l-8-6M124 62l8-6M96 108l-8 6M124 108l8 6"/><circle class="av-vs" cx="110" cy="85" r="18"/><text class="av-vst" x="110" y="91">VS</text></svg></span><span class="pk-desc">Duel one bot or battle seven. Highest score wins, and topping out ends your run.</span><span class="pk-foot">Easy · normal · hard</span></button>
         <button class="pk-card m-online" data-m="online" type="button" style="--i:3"><span class="pk-name">Online</span><span class="pk-art"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">L</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">I</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">V</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">E</text></g><g class="av-t"><rect x="15" y="101" width="17" height="17" rx="4"/><text x="23.5" y="113.6">R</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">A</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">C</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">E</text></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">L</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">A</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">Y</text></g><g class="av-b"><rect x="135" y="101" width="17" height="17" rx="4"/><text x="143.5" y="113.6">O</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">N</text></g><g class="av-b"><rect x="173" y="82" width="17" height="17" rx="4"/><text x="181.5" y="94.6">E</text></g><rect class="av-p1" x="35" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="50" cy="14" r="5"/><path class="av-pp" d="M41 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><rect class="av-p2" x="155" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="170" cy="14" r="5"/><path class="av-pp" d="M161 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><path class="av-link" d="M66 17C82 17 88 44 110 44S138 17 154 17"/><circle class="av-globe" cx="110" cy="85" r="18"/><path class="av-mer" d="M92 85h36M110 67c-9 9-9 27 0 36M110 67c9 9 9 27 0 36M95 76h30M95 94h30"/><circle class="av-ping" cx="110" cy="85" r="18"/></svg></span><span class="pk-desc">Race friends who have this page open, with a room code you share.</span><span class="pk-foot">Live · casual</span></button>
-        <button class="pk-card m-ranked" data-m="ranked" type="button" style="--i:4"><span class="pk-name">Ranked</span><span class="pk-art"><span class="pk-tiers"><i class="t1"></i><i class="t3">II</i><i class="t2"></i></span></span><span class="pk-desc">Climb tiers each season in rated matches against players and ranked bots.</span><span class="pk-foot">Season 1</span></button>
+        <button class="pk-card m-ranked" data-m="ranked" type="button" style="--i:4"><span class="pk-name">Ranked</span><span class="pk-art"><span class="pk-tiers"><i class="t1">C</i><i class="t3">B</i><i class="t2">A</i></span></span><span class="pk-desc">Climb tiers each season in rated matches against players and ranked bots.</span><span class="pk-foot">Season 1</span></button>
       </div>
       <p class="ov-msg" id="pkMsg" aria-live="polite"></p>
       <section class="pk-mode" aria-labelledby="pkModeH">
@@ -10601,7 +10609,7 @@ const gmEmbFrame = (em, t, on, L) => { const e = GM_EMB[em.dataset.e], svg = em.
 function gmSprite(k) {
   const d = new Date();
   if (k === 'daily') return `<span class="pk-cal"><b>${String(d.getDate()).padStart(2, '0')}</b><small>${esc(d.toLocaleDateString(undefined, { month: 'short' }))}</small></span>`;
-  if (k === 'ranked') return '<span class="pk-tiers"><i class="t1"></i><i class="t3">II</i><i class="t2"></i></span>';
+  if (k === 'ranked') return '<span class="pk-tiers"><i class="t1">C</i><i class="t3">B</i><i class="t2">A</i></span>';
   if (k === 'classic') return `<span class="sp-cw">${[['d', 0, 2, 1], ['w', 1, 1], ['o', 1, 2, 1], ['r', 1, 3], ['d', 1, 4], ['n', 2, 2, 1], ['e', 3, 2, 1]].map(([ch, rr, q, g]) => `<i${g ? ' class="g"' : ''} style="--r:${rr};--q:${q}">${ch}</i>`).join('')}</span>`;
   if (GM_EMB[k]) return `<span class="sp-em" data-e="${k}"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">${GM_EMB[k].svg()}</svg></span>`;
   return '';
@@ -10743,7 +10751,7 @@ const GMP_SCRIPT = {
       [3900, 'd', 'i', 0, 'ha'], [4050, 'd', 'j', 2, 'te'], [4200, 'd', 'k', 5, 'd'], [4800, 'w', ['i0', 'i1', 'j0', 'j1', 'k0'], 'b', 60, 'Banked']]; },
   ranked: () => [[0, 'd', 'a', 0, 'cl'], [170, 'd', 'b', 2, 'imb'], [900, 'w', ['a0', 'a1', 'b0', 'b1', 'b2'], 'b', 150, 'Climb'],
     [1500, 'd', 'c', 1, 'to'], [1650, 'd', 'd', 4, 'p', { v: 1 }], [1800, 'd', 'e', 3, 'p'], [2400, 'w', ['c0', 'c1', 'e0'], 'b', 30, 'Top'],
-    [2900, 'g'], [2950, 'b', 'Tier up', 'rk', 'Silver II'], [3700, 'd', 'f', 0, 'wi'], [3850, 'd', 'g', 2, 'ns'], [4500, 'w', ['f0', 'f1', 'g0', 'g1'], 'b', 40, 'Wins']],
+    [2900, 'g'], [2950, 'b', 'Rank up', 'rk', 'Grade C'], [3700, 'd', 'f', 0, 'wi'], [3850, 'd', 'g', 2, 'ns'], [4500, 'w', ['f0', 'f1', 'g0', 'g1'], 'b', 40, 'Wins']],
   classic: () => [[0, 'd', 'a', 0, 'ca'], [170, 'd', 'b', 3, 'end'], [480, 'd', 'c', 2, 't'],
     [1050, 'w', ['a0', 'a1', 'c0'], 'b', 30, 'Banked'], [1300, 'w', ['b0', 'b1', 'b2'], 'b', 30, 'Banked'],
     [1650, 'd', 'e', 1, 'se', { v: 1 }], [1800, 'd', 'f', 4, 'or'], [2400, 'w', ['e0', 'e1', 'a1'], 'clear', 90, 'Cash in ×3'],
@@ -11543,8 +11551,8 @@ const MS_MULTI = [
     MSN('rk-1', 'First ranked', 'Play a ranked match.', 'play', [['Ranked matches', 1]], r => r.ranked ? [1] : null, 1, 0),
     { ...MSN('rk-2', 'Placed', 'Finish your placement matches to get your first tier.', 'flag', [['Placement matches', 5]], null, 0, 30), live: () => [rkLife().pl] },
     { ...MSN('rk-3', 'Climber', 'Win 10 ranked matches.', 'star', [['Ranked wins', 10]], null, 0, 40), live: () => [rkLifeWins()] },
-    { ...MSN('rk-4', 'Gold', 'Reach Gold in a season.', 'medal', [['Reach Gold', 1]], null, 0, 60), live: () => [rkLife().pk >= 1400 ? 1 : 0] },
-    { ...MSN('rk-crown', 'Ranked master', 'Reach Diamond in a season.', 'crown', [['Reach Diamond', 1]], null, 0, 150), live: () => [rkLife().pk >= 1800 ? 1 : 0] }] },
+    { ...MSN('rk-4', 'Grade B', 'Reach grade B in a season.', 'medal', [['Reach grade B', 1]], null, 0, 60), live: () => [rkLife().pk >= 1400 ? 1 : 0] },
+    { ...MSN('rk-crown', 'Ranked master', 'Reach grade S in a season.', 'crown', [['Reach grade S', 1]], null, 0, 150), live: () => [rkLife().pk >= 1800 ? 1 : 0] }] },
 ].map(w => ({ ...w, tab: 'multi' }));
 // Shop looks: how the Shop is dressed. Each is a pixel-art trader of our own with their door, shelves, tune and lines (say:
 // the day's line, buy: after a sale, no: when you can't afford it). The Book Pedlar is everyone's; the others are paid by
@@ -46033,36 +46041,6 @@ return y === 2 ? PM_SNOW[2] : PM_SNOW[3];
 }
 const PM_NETHER = ['#3a1210', '#5e211e', '#83342f', '#a8504a', '#c46a5e'];
 const pm_dark = (c, k) => mix(c, '#000000', k);
-function pm_rankedGold() {
-const N = ['#04060b', '#0a0f1c', '#0f1628', '#141d35', '#182340', '#1d2a4c', '#26355c', '#34466f', '#4a5d86', '#66789f'];
-const Au = ['#2e2106', '#5c420e', '#86621a', '#a77d22', '#c8962e', '#e0b24a', '#f0c75a', '#f6d77a', '#fbe8b0'];
-const C = 8, T = 24;
-const kase = pm_frame(C, T, q => {
-const k = q.u + q.v;
-if (k < 3) return null;
-if (q.d === 0 || k === 3) return N[0];
-if (q.cor && k === 6) return q.lit || q.s === 't' ? Au[7] : Au[5];
-if (q.cor && (k === 5 || k === 7) && q.d >= 1) return N[1];
-const r = pm_ring(q, 3);
-if (r === 1) return q.lit ? N[8] : N[5];
-if (r === 5) return q.lit ? Au[6] : Au[4];
-if (r === 6) return N[1];
-if (r === 7) return N[0];
-return r === 2 ? N[5] : N[4];
-});
-const stripes = pm_kp(8, 8, (x, y) => (x + y) % 8 === 0 ? '#111a32' : null);
-const sweep = pm_kp(220, 60, (x, y) => { const k = x - 20 + y * 0.7; return k >= 0 && k < 4 ? '#18234a' : k >= 6 && k < 7 ? '#141d3c' : null; });
-return {
-case: kase, band: 8,
-screen: pm_well(5, 10, { out: N[0], rimL: N[8], rimD: N[3], mid: N[5], gr: N[0], wt: '#05080f', wb: N[4], f: '#080c17', f2: '#0c1222' }),
-slot: pm_well(4, 8, { out: N[0], wt: '#05080f', wb: N[4], f: '#0b1020', f2: '#10172a' }),
-btn: pm_btn({ ink: Au[0], lip: Au[8], lt: Au[7], rt: Au[4], up: Au[6], lo: Au[5], foot: [Au[3], Au[2], Au[1], Au[0]], under: '#03050a' }),
-bg: { base: '#0c1224', wash: '#9fb4ea', layers: [{ L: stripes, at: 'tile' }],
-ramp: ['#111a33', '#10182f', '#0f162b', '#0e1427', '#0d1324', '#0c1221', '#0b111f', '#0b101d'] },
-fx: { L: sweep, kind: 'drift', dx: -220, dy: 0, dur: 11, h: 1, o: 1 },
-col: { title: '#f4f6fb', text: '#d5dcea', dim: '#8592ad', btn: '#1f1606', tab: '#d5dcea' },
-};
-}
 function pm_dieFace(n) {
 const on = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 3, 6, 2, 5, 8] }[n];
 return pm_kp(7, 7, (x, y) => {
@@ -46297,13 +46275,244 @@ ramp: ['#1b1110', '#1d1210', '#1f1310', '#22140f', '#25150f', '#28160e', '#2b170
 col: PM_RT_COL,
 };
 }
+const PRK_INK = '#04050a';
+const PRK_G = ['#05070b', '#0b0f16', '#121822', '#1b2330', '#263042', '#334057', '#46546f', '#5f6f8c', '#8696b2', '#b4c0d6'];
+const PRK_AU = ['#2b1c03', '#4f3507', '#78520d', '#a06f16', '#c48d22', '#e0ab36', '#f2c656', '#fbde8a', '#fff3c9'];
+const PRK_BTN = ['#2e2106', '#5c420e', '#86621a', '#a77d22', '#c8962e', '#e0b24a', '#f0c75a', '#f6d77a', '#fbe8b0'];
+const PRK_TIERS = ['bz', 'sv', 'gd', 'pt', 'dm', 'ms'];
+const PRK_GRADE = { bz: 'D', sv: 'C', gd: 'B', pt: 'A', dm: 'S', ms: 'SS' };
+const PRK_HUE = {
+bz: ['#141219', '#24212b', '#38343f', '#4e4a57', '#67626f', '#827d8b', '#a7a2ae', '#d4d0da'],
+sv: ['#230f07', '#41190b', '#652812', '#8c3b1a', '#b35325', '#d26f37', '#ea955c', '#f9c59b'],
+gd: ['#0a1628', '#122545', '#1b3a68', '#26538e', '#356fb4', '#4f90d4', '#7cb4ec', '#c2defa'],
+pt: ['#051f17', '#0a3426', '#104e38', '#196c4e', '#258c66', '#38ad80', '#64cfa1', '#adf2d1'],
+dm: ['#2e1d02', '#5a3a06', '#86590c', '#ae7816', '#d29a24', '#eebb3e', '#f9d671', '#fff1bf'],
+ms: ['#26072a', '#47104c', '#701a73', '#9a289b', '#c143bd', '#df6fd6', '#f3a5ea', '#ffdcf8'],
+};
+const PRK_Z = { L: { P: 62, c: 7, rim: 4 }, M: { P: 30, c: 3, rim: 2 }, S: { P: 18, c: 2, rim: 1 }, X: { P: 10, c: 1, rim: 1 } };
+const PRK_W = 128, PRK_H = 106;   // the play card's middle, in cells
+const PRK_COL = { title: '#f4f6fb', text: '#d5dcea', dim: '#8592ad', btn: '#1f1606', tab: '#d5dcea' };
+function prk_put(L, S, ox, oy) { for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) { const c = S.g(x, y); if (c) L.p(ox + x, oy + y, c); } }
+const prk_oct = (x, y, x0, y0, x1, y1, a) => x >= x0 && x < x1 && y >= y0 && y < y1
+&& (x - x0) + (y - y0) >= a[0] && (x1 - 1 - x) + (y - y0) >= a[1] && (x1 - 1 - x) + (y1 - 1 - y) >= a[2] && (x - x0) + (y1 - 1 - y) >= a[3];
+const PRK_BITS = {
+D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'], C: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'],
+B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'], A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
+S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+};
+function prk_glyph(ch, w, h, t) {
+const M = new Uint8Array(w * h);
+if (t <= 1) { const B = PRK_BITS[ch]; for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) M[y * w + x] = B[y][x] === '#' ? 1 : 0; return M; }
+const c = Math.max(1, Math.round(t * 1.1)), ci = Math.max(0, c - Math.ceil(t * 0.6)), m = Math.floor(h / 2), mt = m - Math.floor(t / 2), mb = mt + t;
+const O = prk_oct;
+let f;
+if (ch === 'D') f = (x, y) => O(x, y, 0, 0, w, h, [0, c * 1.4, c * 1.4, 0]) && !O(x, y, t, t, w - t, h - t, [0, ci, ci, 0]);
+if (ch === 'C') f = (x, y) => O(x, y, 0, 0, w, h, [c, c * 0.6, c * 0.6, c]) && !O(x, y, t, t, w - t, h - t, [ci, 0, 0, ci]) && !(x >= w - t && y >= t && y < h - t);
+if (ch === 'B') {
+const nd = Math.ceil(t * 0.7);
+f = (x, y) => O(x, y, 0, 0, w, h, [0, c, c, 0]) && !O(x, y, t, t, w - t, mt, [0, ci, ci, 0]) && !O(x, y, t, mb, w - t, h - t, [0, ci, ci, 0])
+&& !(x >= w - nd && Math.abs(y + 0.5 - m) < x - (w - nd) + 1) && !(y < m && x >= w - Math.max(1, Math.floor(t / 3)));
+}
+if (ch === 'A') {
+const ca = w * 0.4, ca2 = Math.max(0, ca - t * 0.45), cb = Math.round(h * 0.52);
+f = (x, y) => O(x, y, 0, 0, w, h, [ca, ca, 0, 0]) && !O(x, y, t, t, w - t, cb, [ca2, ca2, 0, 0]) && !(x >= t && x < w - t && y >= cb + t);
+}
+if (ch === 'S') {
+const cs = Math.ceil(c * 0.8), ce = Math.round(t * 0.7);
+f = (x, y) => {
+const on = y < t || y >= h - t || (y >= mt && y < mb) || (x < t && y < mb) || (x >= w - t && y >= mt);
+if (!on) return false;
+if (x + y < c || (w - 1 - x) + (h - 1 - y) < c) return false;                       // its outer corners
+if (y < mb && y >= mt && x + (mb - 1 - y) < cs) return false;                        // the spine's turn on the left
+if (y >= mt && y < mb && (w - 1 - x) + (y - mt) < cs) return false;                   // and on the right
+if (y < t && (w - 1 - x) + (t - 1 - y) < ce) return false;                            // the top stroke's end
+if (y >= h - t && x + (y - (h - t)) < ce) return false;                               // the bottom stroke's end
+return true;
+};
+}
+for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) M[y * w + x] = f(x, y) ? 1 : 0;
+return M;
+}
+function prk_raise(L, m, w, h, ox, oy, E, d) {
+const at = (x, y) => x >= 0 && y >= 0 && x < w && y < h && m[y * w + x] === 1;
+const drop = (x, y) => { for (let k = 1; k <= d; k++) if (at(x - k, y - k)) return k; return 0; };
+const any = (x, y) => at(x, y) || drop(x, y);
+for (let y = -1; y <= h + d; y++) for (let x = -1; x <= w + d; x++) {
+if (any(x, y)) continue;
+let n = false; for (let j = -1; j <= 1 && !n; j++) for (let i = -1; i <= 1; i++) if (any(x + i, y + j)) { n = true; break; }
+if (n) L.p(ox + x, oy + y, PRK_INK);
+}
+for (let y = 0; y < h + d; y++) for (let x = 0; x < w + d; x++) if (!at(x, y)) { const k = drop(x, y); if (k) L.p(ox + x, oy + y, k === d ? E[0] : E[1]); }
+for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+if (!at(x, y)) continue;
+const fy = y / h, gl = Math.abs(x + y * 0.8 - w * 0.42) < Math.max(0.6, w * 0.05) && fy < 0.5;
+L.p(ox + x, oy + y, !at(x, y - 1) ? E[7] : !at(x - 1, y) ? E[6] : !at(x, y + 1) ? E[3] : !at(x + 1, y) ? E[4] : gl ? E[7] : fy < 0.45 ? E[6] : fy < 0.8 ? E[5] : E[4]);
+}
+}
+function prk_plate(L, ox, oy, z, R, g) {
+const { P, c, rim } = PRK_Z[z], f0 = rim + (z === 'X' || z === 'S' ? 1 : 2), G = PRK_G;
+for (let y = 0; y < P; y++) for (let x = 0; x < P; x++) {
+if (!prk_oct(x, y, 0, 0, P, P, [c, c, c, c])) continue;
+const e = [x, y, P - 1 - x, P - 1 - y, x + y - c, (P - 1 - x) + y - c, (P - 1 - x) + (P - 1 - y) - c, x + (P - 1 - y) - c];
+const d = Math.min(...e), s = e.indexOf(d), lit = s === 0 || s === 1 || s === 4, mid = s === 5 || s === 7;
+let col;
+if (d === 0) col = PRK_INK;
+else if (d <= rim) col = d === 1 && lit ? R[8] : lit ? (d === rim && rim > 2 ? R[6] : R[7]) : mid ? R[5] : (d === 1 ? R[2] : R[3]);
+else if (d < f0) col = PRK_INK;
+else {
+const fx = x - f0, fy = y - f0, up = fy < (P - 2 * f0) * 0.35, grid = g && (fx % g === g - 1 || fy % g === g - 1);
+col = grid ? (up ? G[3] : G[2]) : up ? G[2] : G[1];
+}
+L.p(ox + x, oy + y, col);
+}
+return f0;
+}
+function prk_wing(t, R) {
+const lens = t === 3 ? [16, 12, 8] : t === 4 ? [21, 16, 11, 6] : [26, 21, 16, 11], hb = 6, th = 5, rise = Math.floor((lens[0] - 1) / 4);
+const w = lens[0] + 1, h = rise + lens.length * hb + 1, id = new Int8Array(w * h).fill(-1), L = Layer(w, h);
+lens.forEach((n, r) => { for (let j = 0; j < n; j++) {
+const top = rise + r * hb - Math.floor(j / 4), tj = th - Math.max(0, j - (n - 4));
+for (let q = 0; q < tj; q++) { id[(top + q) * w + j] = r; L.p(j, top + q, q === 0 ? R[8] : q === tj - 1 ? R[3] : j > n * 0.6 ? R[5] : R[6]); }
+} });
+for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {   // ink round and between the feathers
+if (id[y * w + x] >= 0) continue;
+let n = false; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + i, Y = y + j; if (X >= 0 && Y >= 0 && X < w && Y < h && id[Y * w + X] >= 0) n = true; }
+if (n) L.p(x, y, PRK_INK);
+}
+return { L, w, h, rise };
+}
+function prk_crown(t) {
+const two = t === 5, w = two ? 45 : 35, h = two ? 21 : 18, band = 6, E = PRK_HUE.dm;
+const pts = two ? [[2, 8], [w * 0.26, 4], [w / 2, 1], [w * 0.74, 4], [w - 3, 8]] : [[3, 5], [w / 2, 1], [w - 4, 5]];
+const m = new Uint8Array(w * h);
+for (let y = 0; y < h; y++) for (let x = 0; x < w; x++)
+m[y * w + x] = y >= h - band - 1 || pts.some(([cx, ay]) => y >= ay + 2 && Math.abs(x + 0.5 - cx) <= (y - ay - 2) * (two ? 0.62 : 0.5) + 1) ? 1 : 0;
+const L = Layer(w + 2, h + 2);
+prk_raise(L, m, w, h, 1, 1, E, 1);
+for (const [cx, ay] of pts) {
+const x = Math.round(cx), y = ay + 1;
+for (const [i, j] of [[0, 0], [-1, 1], [0, 1], [1, 1], [0, 2]]) L.p(1 + x + i, y + j, PRK_INK);
+L.p(1 + x, 1 + y, cx === w / 2 && two ? '#ffd6f6' : '#ffffff'); L.p(1 + x, y, PRK_INK);
+}
+if (two) { const gx = Math.round(w / 2) - 2, gy = h - band; for (let j = 0; j < 4; j++) for (let i = 0; i < 5; i++) L.p(1 + gx + i, 1 + gy + j, j === 0 || i === 0 ? '#ffc4f1' : j === 3 || i === 4 ? '#7d1a7a' : '#dd52d0'); L.p(2 + gx, 2 + gy, '#ffffff'); }
+else { const gx = Math.round(w / 2) - 1, gy = h - band + 1; for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) L.p(1 + gx + i, 1 + gy + j, j === 0 || i === 0 ? '#ff9a9a' : '#c4263a'); L.p(1 + gx, 1 + gy, '#ffffff'); }
+return L;
+}
+function prk_badge(k, div, z) {
+const t = PRK_TIERS.indexOf(k), { P, c } = PRK_Z[z], big = z === 'L', R = t >= 4 ? PRK_AU : PRK_G;
+const bw = big && t >= 2 ? 4 : 0, wing = big && t >= 3 ? prk_wing(t, R) : null, ww = wing ? wing.w : 0;
+const crown = big && t >= 4 ? prk_crown(t) : null, ch = crown ? crown.h - 3 : 0;
+const W = P + 2 * (bw + ww), H = P + ch, px = bw + ww, py = ch;
+const L = Layer(W, H);
+if (wing) {   // the wings, their top feather level with the block's top corner
+const wy = py + c + 3 - wing.rise;
+for (let y = 0; y < wing.h; y++) for (let x = 0; x < wing.w; x++) { const v = wing.L.g(x, y); if (v) { L.p(px - bw - 1 - x, wy + y, v); L.p(px + P + bw + x, wy + y, v); } }
+}
+if (bw) for (const side of [-1, 1]) {   // the brackets
+const x0 = side < 0 ? px - bw : px + P, y0 = py + Math.round(P * 0.28), h = Math.round(P * 0.44);
+for (let y = 0; y < h; y++) for (let x = 0; x < bw; x++)
+L.p(x0 + x, y0 + y, x === 0 || y === 0 || x === bw - 1 || y === h - 1 ? PRK_INK : y === 1 ? R[8] : y === h - 2 ? R[3] : x === (side < 0 ? 1 : bw - 2) ? R[6] : R[5]);
+}
+const f0 = prk_plate(L, px, py, z, R, big ? 9 : 0);
+if (t >= 1 && (big || z === 'M')) {   // the studs
+const s = big ? 2 : 1, o = f0 + (big ? 2 : 1);
+for (const [sx, sy] of [[o, o], [P - o - s, o], [o, P - o - s], [P - o - s, P - o - s]]) for (let j = 0; j < s; j++) for (let i = 0; i < s; i++) L.p(px + sx + i, py + sy + j, i + j === 0 ? R[8] : R[5]);
+}
+if (crown) prk_put(L, crown, px + Math.round((P - crown.w) / 2), 0);
+const inner = P - 2 * f0, E = PRK_HUE[k], g0 = PRK_GRADE[k], two = g0 === 'SS', sign = div === 'III' ? '-' : div === 'I' ? '+' : '';
+const [lw, lh, lt, d] = { L: [28, 34, 8, 3], M: [13, 16, 4, 1], S: [8, 10, 2, 1], X: [5, 7, 1, 0] }[z];
+if (z === 'X') {
+const B = PRK_BITS[two ? 'S' : g0];
+for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (B[y][x] === '#') L.p(px + 2 + x, py + 1 + y, y === 0 ? E[7] : E[6]);
+} else {
+const gw = two ? Math.round(lw * 0.68) : lw, gap = big ? 2 : 1, M = prk_glyph(two ? 'S' : g0, gw, lh, two ? Math.max(1, lt - (big ? 2 : 1)) : lt);
+const shift = sign && (big || z === 'M') ? -Math.round(inner * 0.08) : 0, tw = two ? gw * 2 + gap : lw;
+const lx = px + f0 + Math.floor((inner - tw - d) / 2) + shift, ly = py + f0 + Math.floor((inner - lh - d) / 2);
+prk_raise(L, M, gw, lh, lx, ly, E, d);
+if (two) prk_raise(L, M, gw, lh, lx + gw + gap, ly, E, d);
+}
+if (sign && (big || z === 'M')) {
+const u = big ? 3 : 2, x = Math.round(px + P - f0 - (big ? 6 : 4) - u * 1.5), y = py + f0 + (big ? 6 : 3);
+const cells = sign === '+' ? [[1, 0], [0, 1], [1, 1], [2, 1], [1, 2]] : [[0, 1], [1, 1], [2, 1]], S = new Uint8Array(9 * u * u);
+for (const [i, j] of cells) for (let q = 0; q < u; q++) for (let p = 0; p < u; p++) S[(j * u + q) * 3 * u + i * u + p] = 1;
+prk_raise(L, S, 3 * u, 3 * u, x, y, ['#1a1d24', '#2a2e38', '#5b6070', '#8a90a0', '#b8bdc9', '#d9dde5', '#eef0f5', '#ffffff'], big ? 1 : 0);
+}
+return L;
+}
+function prk_scene(k, div) {
+const W = PRK_W, H = PRK_H, E = PRK_HUE[k], { P } = PRK_Z.L, B = prk_badge(k, div, 'L');
+const bx = Math.round((W - B.w) / 2), by = Math.round((H - P) / 2) - (B.h - P), cx = W / 2, cy = H / 2;
+const L = pm_kp(W, H, (x, y) => {
+const g = (x % 8 === 7 || y % 8 === 7) ? '#0f141d' : '#090c13';
+const r = Math.max(Math.abs(x + 0.5 - cx) / 46, Math.abs(y + 0.5 - cy) / 40);   // a squared light, stepped
+return r < 0.75 ? mix(g, E[4], 0.13) : r < 1 ? mix(g, E[4], 0.07) : r < 1.3 ? mix(g, E[4], 0.03) : g;
+});
+prk_put(L, B, bx, by);
+return L;
+}
+function pm_rankedWall() {
+const C = 8, T = 24, G = PRK_G;
+const kase = pm_frame(C, T, q => {
+const { x, y } = q;
+if (q.d === 0) return PRK_INK;
+const X = x % 8, Y = y % 8;
+if (X === 0 || Y === 0) return PRK_INK;   // the seams
+const v = pm_h(Math.floor(x / 8), Math.floor(y / 8), 7), f = v < 0.2 ? 2 : v < 0.6 ? 0 : 1;
+const F = [[G[8], G[7], G[5], G[3], G[4]], [G[7], G[6], G[4], G[2], G[3]], [G[9], G[8], G[6], G[4], G[5]]][f];
+if (X === 1 && Y === 1) return f === 2 ? '#ffffff' : F[0];
+return Y === 1 ? F[0] : X === 1 ? F[1] : Y === 7 ? F[3] : X === 7 ? F[4] : F[2];
+});
+const grid = pm_kp(8, 8, (x, y) => x === 7 || y === 7 ? '#0e121a' : null);
+const garbage = pm_kp(80, 16, (x, y) => {
+const i = Math.floor(x / 8), j = Math.floor(y / 8), X = x % 8, Y = y % 8;
+if ((j === 0 && (i === 3 || i === 7 || i === 8)) || (j === 1 && i === 5)) return null;   // the holes
+if (X === 7 || Y === 7) return '#07090e';
+return Y === 0 ? '#1d2330' : X === 0 ? '#181e2a' : Y === 6 ? '#0d1017' : '#131823';
+});
+const fall = pm_kp(48, 120, () => null);
+for (const [i, j] of [[0, 0], [1, 0], [2, 0], [1, 1]]) for (let q = 0; q < 7; q++) for (let p = 0; p < 7; p++)
+fall.p(12 + i * 8 + p, 20 + j * 8 + q, q === 0 ? '#1a2030' : p === 0 ? '#161c29' : q === 6 ? '#0e1219' : '#131925');
+const A = PRK_BTN;
+return {
+case: kase, band: 8,
+screen: pm_well(5, 10, { out: PRK_INK, rimL: G[7], rimD: G[2], mid: G[4], gr: PRK_INK, wt: '#04060a', wb: G[3], f: '#090c13', f2: '#0c1019' }),
+slot: pm_well(4, 8, { out: PRK_INK, wt: '#04060a', wb: G[3], f: '#0b0f17', f2: '#0e131c' }),
+btn: pm_btn({ ink: A[0], lip: A[8], lt: A[7], rt: A[4], up: A[6], lo: A[5], foot: [A[3], A[2], A[1], A[0]], under: '#03050a' }),
+bg: { base: '#0a0d14', wash: '#8fa3c8', layers: [{ L: grid, at: 'tile' }, { L: garbage, at: 'bottom' }],
+ramp: ['#121722', '#111620', '#10141e', '#0f131c', '#0e121a', '#0d1118', '#0c1016', '#0b0f15'] },
+fx: { L: fall, kind: 'drift', dx: 0, dy: 120, dur: 40, h: 1, o: 1 },
+col: PRK_COL,
+};
+}
+function prk_icon() {
+const L = Layer(16, 16), R = PRK_AU, E = PRK_HUE.dm, B = PRK_BITS.S;
+for (let y = 1; y < 15; y++) for (let x = 1; x < 15; x++) {
+if (!prk_oct(x, y, 1, 1, 15, 15, [2, 2, 2, 2])) continue;
+const e = Math.min(x - 1, y - 1, 14 - x, 14 - y, x + y - 4, 14 - x + y - 3, 28 - x - y - 2, x + 14 - y - 3);
+L.p(x, y, e <= 0 ? PRK_INK : e === 1 ? (x + y < 15 ? R[7] : R[3]) : e === 2 ? PRK_INK : y < 7 ? PRK_G[2] : PRK_G[1]);
+}
+for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (B[y][x] === '#') { L.p(6 + x, 5 + y, PRK_INK); L.p(5 + x, 4 + y, y < 3 ? E[7] : E[6]); }
+return L;
+}
+function prk_css(url) {
+const P = ':root[data-px]:not(#hx) ', out = [], Z = (B, sel) => `${P}${sel}{width:${B.w * 2}px;height:${B.h * 2}px;--rki:${url(B)}}`;
+out.push(`${P}[data-i="ranked"]{--pxm:${url(prk_icon())}}`);
+out.push(`${P}.rk-scene{background:var(--rks) center/${PRK_W * 2}px ${PRK_H * 2}px no-repeat;image-rendering:pixelated}`);
+for (const k of PRK_TIERS) for (const div of k === 'ms' ? [''] : ['III', 'II', 'I']) out.push(`${P}.rk-scene[data-k="${k}"][data-d="${div}"]{--rks:${url(prk_scene(k, div))}}`);
+out.push(`${P}.rkb:not(.rk-slot),${P}.pk-tiers i{clip-path:none;border-radius:0;box-shadow:none;background:var(--rki) center/100% 100% no-repeat;image-rendering:pixelated;color:transparent;font-size:0}`);
+out.push(`${P}.rkb:not(.rk-slot)::after{display:none}${P}.rkb.dim:not(.rk-slot){opacity:1;filter:brightness(.5) saturate(.6)}`);
+for (const z of ['L', 'M', 'S', 'X']) for (const k of PRK_TIERS) for (const div of k === 'ms' ? [''] : ['', 'III', 'II', 'I'])
+out.push(Z(prk_badge(k, div, z), `.rkb.${k}.rk-${z}[data-d="${div}"]`));
+for (const [c, k, div, z] of [['t1', 'sv', '', 'S'], ['t3', 'gd', 'II', 'M'], ['t2', 'pt', '', 'S']]) out.push(Z(prk_badge(k, div, z), `.pk-tiers .${c}`));
+return out.join('\n');
+}
 const PM_ALL = { classic: pm_classicDusk, puzzle: pm_puzzle, bounty: pm_bounty, chaos: pm_chaos, amnesia: pm_amnesia, rot: pm_rotThaw,
-dig: pm_dig, blitz: pm_blitz, random: pm_randomDice, ranked: pm_rankedGold };
+dig: pm_dig, blitz: pm_blitz, random: pm_randomDice, ranked: pm_rankedWall };   // pm_rankedWall is in ranked.js
 function home_modes() {
 if (!home_modes.m) { home_modes.m = {}; for (const [k, f] of Object.entries(PM_ALL)) home_modes.m[k] = f(); }
 return home_modes.m;
 }
-return { modes: home_modes };
+return { modes: home_modes, rkb: url => prk_css(url) };
 },
 icons: () => {
 function icons_paint(L, rows, pal, dx = 0, dy = 0) {
@@ -51432,6 +51641,7 @@ function hxModes(force) {
     }
   }
   hxStyle('modes', out.join('\n'));
+  if (P.rkb) hxStyle('rkb', P.rkb(hxUrl));   // the Ranked grade badges (home/ranked.js)
 }
 // A look's backdrop at this size, or (before it's drawn) its wall tiled and darkened toward the middle.
 function hxHome(kid, W, H, where) {
@@ -54051,14 +54261,14 @@ function frame(t) {
    and ranked-battles.sql): it gathers up to 4 other players near your rating, picks the match's mode, speed and seed,
    and rates the match once everyone's game has reported. 20 seconds into a search the match starts with whoever is
    there, and ranked bots take the empty seats: a bot's skill follows its rating, games against bots count half and
-   can't lift you past Gold. Each player is rated against everyone else in the match: finishing above them is a win
+   can't lift you past grade B. Each player is rated against everyone else in the match: finishing above them is a win
    against them, below a loss. On claude.ai, players meet in a shared queue room (wordfall-rankq) and each game rates
    itself, kept in the player's scores doc (rk). While you search or play, the play card's setup is locked.
    Everything here is declared with function or var, so the play card can ask about Ranked before this part runs. */
 var RK_ST = null, RK_UP = false;
-var RK_TIERS = [['bz', 'Bronze'], ['sv', 'Silver'], ['gd', 'Gold'], ['pt', 'Platinum'], ['dm', 'Diamond'], ['ms', 'Master']];
-var RK_DIV = ['III', 'II', 'I'], RK_STEP = 200 / 3, RK_GEMS = [50, 100, 150, 250, 400, 600];
-var RK_CROWN = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg>';
+// The grades, lowest first (their keys are the old tiers': Bronze to Master).
+var RK_TIERS = [['bz', 'D'], ['sv', 'C'], ['gd', 'B'], ['pt', 'A'], ['dm', 'S'], ['ms', 'SS']];
+var RK_DIV = ['III', 'II', 'I'], RK_SIGN = { III: '−', II: '', I: '+' }, RK_STEP = 200 / 3, RK_GEMS = [50, 100, 150, 250, 400, 600];
 var RK_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg>';
 // The strongest ranked bot, for players rated 1900 and up (Hard is 1600; see rkBotLv).
 var RK_BOT_X = { label: 'Ranked', think: 700, pick: 1, clear: 1, attackDelay: 1000, blunder: 0, look: 6, hold: 1, smart: true, beat: 0.4, min: 350, panic: 0.12, half: 0.04, ot: 0.06 };
@@ -54073,16 +54283,20 @@ function rkLive() { try { return !!(acct && lb && net); } catch (e) { return fal
 function rkWhere() { return !rkLive() ? '' : window.claude ? 'ai' : lb.self ? 'web' : ''; }
 
 // ---------- tiers ----------
-// Bronze under 1200, then 200 points a tier up to Master at 2000. Each tier below Master has divisions III, II, I.
+// Grade D under 1200, then 200 points a grade up to SS at 2000. Each grade below SS has three steps (divisions III, II,
+// I), shown as −, plain and +: B−, B, B+.
 function rkTier(r) {
   r = +r || 0;
   const t = r < 1200 ? 0 : Math.min(5, Math.floor((r - 1000) / 200)), k = RK_TIERS[t][0], name = RK_TIERS[t][1];
   if (t === 5) return { t, k, name, div: '', full: name, frac: 1, to: 0, toName: '' };
   const lo = 1000 + 200 * t, d = Math.max(0, Math.min(2, Math.floor((r - lo) / RK_STEP))), top = lo + (d + 1) * RK_STEP;
-  return { t, k, name, div: RK_DIV[d], full: `${name} ${RK_DIV[d]}`, frac: Math.max(0, Math.min(1, (r - top + RK_STEP) / RK_STEP)),
-    to: Math.max(1, Math.ceil(top - r)), toName: d < 2 ? `${name} ${RK_DIV[d + 1]}` : RK_TIERS[t + 1][1] + (t + 1 < 5 ? ' III' : '') };
+  return { t, k, name, div: RK_DIV[d], full: name + RK_SIGN[RK_DIV[d]], frac: Math.max(0, Math.min(1, (r - top + RK_STEP) / RK_STEP)),
+    to: Math.max(1, Math.ceil(top - r)), toName: d < 2 ? name + RK_SIGN[RK_DIV[d + 1]] : RK_TIERS[t + 1][1] + (t + 1 < 5 ? RK_SIGN.III : '') };
 }
-function rkBadge(T, s, cls = '') { return `<i class="rkb ${T.k}${cls ? ' ' + cls : ''}" style="--s:${s}px" aria-hidden="true">${T.k === 'ms' ? RK_CROWN : T.div || ''}</i>`; }
+// A grade's badge, s px across: its letter and step in a hexagon of its colour. The pixel menu themes draw their own
+// for each size (rk-L for 80px and up, rk-M from 50, rk-S from 28, rk-X below) and step (data-d).
+function rkGrade(T) { return (RK_TIERS.find(x => x[0] === T.k) || ['', ''])[1] + (RK_SIGN[T.div] || ''); }
+function rkBadge(T, s, cls = '') { return `<i class="rkb ${T.k} rk-${s >= 80 ? 'L' : s >= 50 ? 'M' : s >= 28 ? 'S' : 'X'}${cls ? ' ' + cls : ''}" data-d="${T.div || ''}" style="--s:${s}px" aria-hidden="true">${rkGrade(T)}</i>`; }
 const rkTierAt = (t, s, cls) => rkBadge({ k: RK_TIERS[t][0], div: '' }, s, cls);
 function rkPlaced(c) { return !!c && c.games >= c.need; }
 function rkLeft(ends) {
@@ -54097,8 +54311,11 @@ const rkToNext = (T, r) => T.t === 5 ? `<b>${n0(Math.round(r))}</b> · the top t
 // The three badges on the play card: the tier below, yours, the tier above.
 function rkTrio(T, big, ring) {
   const lo = Math.max(0, T.t - 1), hi = Math.min(5, T.t + 1);
-  return `<div class="rk-badges">${T.t > 0 ? rkTierAt(lo, Math.round(big * 0.56), 'dim') : '<i class="rk-sp"></i>'}<span class="${ring ? 'rk-ring' : ''}">${rkBadge(T, big)}</span>${T.t < 5 ? rkTierAt(hi, Math.round(big * 0.56), 'dim') : '<i class="rk-sp"></i>'}</div>`;
+  return `<div class="rk-badges rk-hex">${T.t > 0 ? rkTierAt(lo, Math.round(big * 0.56), 'dim') : '<i class="rk-sp"></i>'}<span class="${ring ? 'rk-ring' : ''}">${rkBadge(T, big)}</span>${T.t < 5 ? rkTierAt(hi, Math.round(big * 0.56), 'dim') : '<i class="rk-sp"></i>'}</div>`;
 }
+// In the pixel menu themes the play card's middle is your badge on the board instead (the scene for your grade and step,
+// drawn by prk_css in the pixel block), with the progress bar, if any, over its foot; srch: it pulses while you search.
+function rkPx(T, prog = '', srch = false) { return `<div class="rk-px"><i class="rk-scene${srch ? ' rk-srch' : ''}" data-k="${T.k}" data-d="${T.div || ''}"></i>${prog}</div>`; }
 // Placement: one slot a match, a tick for a win and a cross for a loss (in the order played on this device when known).
 function rkSlots(c, s = 46) {
   const need = c ? c.need : 5, done = c ? Math.min(need, c.games) : 0, seq = rkRecent(done);
@@ -54250,7 +54467,7 @@ function rkPay(season, gems, t) {
   const P = prog(); if (P.earn['rk:' + season]) return;
   P.earn['rk:' + season] = gems; saveProg();
   const name = RK_TIERS[Math.max(0, Math.min(5, Math.floor(t) || 0))][1];
-  toast(`Season ${season} is over. You peaked in ${name}: +${gems} gems`, 'o');
+  toast(`Season ${season} is over. You peaked at grade ${name}: +${gems} gems`, 'o');
 }
 // Lifetime ranked progress on this device, for the Mastery well: placement done, wins, best peak.
 function rkLife() { let o; try { o = JSON.parse(store.get('wordfall-rk-life') || '{}') || {}; } catch (e) { o = {}; } return { pl: +o.pl || 0, ws: o.ws && typeof o.ws === 'object' ? o.ws : {}, pk: +o.pk || 0 }; }
@@ -54333,7 +54550,7 @@ function rkLocalRate(T, left) {
   }
   const nh = rkGlickoN(x.r, x.rd, x.v, gh, idle), na = rkGlickoN(x.r, x.rd, x.v, ga, idle);
   let r = na.r;
-  if (r > 1599.9 && r > nh.r) r = Math.max(nh.r, 1599.9);   // bots can't lift you past Gold
+  if (r > 1599.9 && r > nh.r) r = Math.max(nh.r, 1599.9);   // bots can't lift you past grade B
   const s = me.p !== 1 ? 0 : all.filter(p => p.p === 1).length > 1 ? 0.5 : 1;
   const y = { ...x, s: S.id, r, rd: na.rd, v: na.vol, g: x.g + 1, w: x.w + (s === 1), l: x.l + (s === 0), d: x.d + (s === 0.5), bg: x.bg + (T.bots ? 1 : 0),
     st: s === 1 ? Math.max(x.st, 0) + 1 : s === 0 ? Math.min(x.st, 0) - 1 : 0, pk: x.g + 1 >= x.n ? Math.max(x.pk, r) : x.pk, at: Date.now() };
@@ -54765,7 +54982,7 @@ function rkRankBox(T) {
   const R = rk(), c = R.me && R.me.card, sid = T.season, b0 = T.before;
   if (T.state === 'rated' && T.res && c) {
     const r1 = T.res.after, r0 = r1 - T.res.delta, d = T.res.delta, placed = rkPlaced(c), T1 = rkTier(r1);
-    const capped = !T.bots ? '' : r0 >= 1600 ? "Games against ranked bots don't count from Platinum up." : "Games against ranked bots count half, and can't lift you past Gold.";
+    const capped = !T.bots ? '' : r0 >= 1600 ? "Games against ranked bots don't count from grade A up." : "Games against ranked bots count half, and can't lift you past grade B.";
     const p0 = b0 && b0.place ? b0.place.rank : 0, p1 = c.place ? c.place.rank : 0;
     const move = p1 && p0 ? (p1 < p0 ? `up ${p1 === 1 ? 'to the top' : p0 - p1}` : p1 > p0 ? `down ${p1 - p0}` : 'no change') : p1 ? 'new on the board' : '';
     const head = placed ? `${rkBadge(T1, 62)}<div><span class="tc-k">Your rank · Season ${sid}</span><h4>${esc(T1.full)}</h4>${rkBar(T1)}<span class="rk-k">${n0(Math.round(r0))} → <b>${n0(Math.round(r1))}</b> · ${rkToNext(T1, r1)}</span>${capped ? `<small class="rke-cap">${capped}</small>` : ''}</div>`
@@ -54805,7 +55022,7 @@ function rkPane() {
     const found = Math.max(1, Math.min(5, Math.round(+w.found || 1)));
     k = 'Ranked · searching'; name = fmtUp(Date.now() - q.t0);
     desc = `Looking for up to 4 players near ${n0(Math.round(rate))}, within ±${rng}. After 20 seconds the match starts with whoever is here, and ranked bots take the empty seats.`;
-    art = T ? rkTrio(T, 96, true) : `<div class="rk-badges"><span class="rk-ring">${rkSlots(c, 40)}</span></div>`;
+    art = T ? rkTrio(T, 96, true) + rkPx(T, '', true) : `<div class="rk-badges"><span class="rk-ring">${rkSlots(c, 40)}</span></div>`;
     stats = rkStat('Found', `${found} of 5`) + rkStat('Searching', w.searching != null ? `${n0(w.searching)} now` : '–') + rkStat('Bots in', fmtUp(botIn * 1000));
   } else if (m) {
     const nb = m.bots.length, hum = m.opp.length + 1;
@@ -54816,7 +55033,7 @@ function rkPane() {
     stats = rkStat('Mode', esc(MODES[m.mode].name)) + rkStat('Speed', esc(PACES[m.pace].name)) + rkStat('Lobby', nb ? `${hum} + ${nb} bot${nb === 1 ? '' : 's'}` : `${hum} players`);
   } else if (!g.ok || !R.me) {
     desc = !g.ok ? esc(g.why) : R.err ? esc(R.err) : 'Loading your season…';
-    art = `<div class="rk-badges">${rkTierAt(1, 54, 'dim')}${rkBadge({ k: 'gd', div: 'II' }, 96)}${rkTierAt(3, 54, 'dim')}</div>`;
+    art = `<div class="rk-badges rk-hex">${rkTierAt(1, 54, 'dim')}${rkBadge({ k: 'gd', div: 'II' }, 96)}${rkTierAt(3, 54, 'dim')}</div>${rkPx({ k: 'gd', div: 'II' })}`;
     stats = rkStat('Rating', '–') + rkStat('Season', '–') + rkStat('Rank', '–');
   } else if (!T) {
     name = 'Placement';
@@ -54826,7 +55043,8 @@ function rkPane() {
   } else {
     name = T.full;
     desc = `Battles of 5 in ${esc(modeN)} at ${esc(paceN)} speed, against players near your rating. Season ${S.id} ends in ${rkLeft(S.ends)}.`;
-    art = `<div class="rk-art">${rkTrio(T, 96)}<div class="rk-prog">${rkBar(T)}<span class="rk-k">${rkToNext(T, c.rating)}</span></div></div>`;
+    const prog = `<div class="rk-prog">${rkBar(T)}<span class="rk-k">${rkToNext(T, c.rating)}</span></div>`;
+    art = `<div class="rk-art rk-hex">${rkTrio(T, 96)}${prog}</div>${rkPx(T, prog)}`;
     stats = rkStat('Rating', n0(Math.round(c.rating))) + rkStat('Season', `${c.wins}–${c.losses}`) + rkStat('Rank', c.place ? '#' + n0(c.place.rank) : '–');
   }
   if (q || m) art = `<div class="rk-art">${art}</div>`;
