@@ -1,6 +1,4 @@
 -- Wordfall: global chat and announcements on the home page.
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Safe to run again; it only creates what's missing.
 --
 -- To post an announcement: Table Editor → announcements → Insert row (title, body),
 -- or run:  insert into public.announcements (title, body) values ('Season 1 is here', 'New tiles in the shop.');

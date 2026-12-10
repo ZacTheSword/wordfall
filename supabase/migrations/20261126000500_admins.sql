@@ -1,13 +1,13 @@
 -- Wordfall: operators. An operator can post and remove announcements, and remove chat
 -- messages, from inside the game (the Announcements and Global chat tabs of the chat panel).
--- Run this once in Supabase, after chat.sql: Dashboard → SQL Editor → New query → paste → Run.
--- Safe to run again.
 --
--- It makes the player named ZacTheSword an operator. That account has to exist (sign in to the
--- game as ZacTheSword once) before you run this. The account is matched by its username only
+-- It makes the player named ZacTheSword an operator, if that account exists when this runs (on a new,
+-- empty database it doesn't, and nobody is made one). The account is matched by its username only
 -- when this runs; after that it stays an operator by its account id, even if the name changes,
--- and nobody else becomes one by taking the name. The last query lists every operator, so you
--- can check it picked the right account.
+-- and nobody else becomes one by taking the name.
+--
+-- List the operators:
+--   select p.username, a.role, a.created_at from public.admins a join public.profiles p on p.id = a.user_id order by a.created_at;
 --
 -- Make someone else an operator later:
 --   insert into public.admins (user_id) select id from public.profiles where lower(username) = lower('TheirName');
@@ -50,8 +50,3 @@ grant delete on public.chat_messages to authenticated;
 drop policy if exists "operators remove chat" on public.chat_messages;
 create policy "operators remove chat" on public.chat_messages for delete to authenticated
   using ((select public.is_admin()));
-
--- Who the operators are now.
-select p.username, a.role, a.created_at
-from public.admins a join public.profiles p on p.id = a.user_id
-order by a.created_at;

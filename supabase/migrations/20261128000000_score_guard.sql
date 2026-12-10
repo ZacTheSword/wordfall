@@ -10,13 +10,10 @@
 --
 -- This can't prove a run was played fairly (that would need the server to replay it), but it stops
 -- made-up scores, scores posted without playing, and impossible jumps.
---
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Needs schema.sql first. Safe to run again. Until it has run, the game keeps posting the old way.
 
 -- How high a score can be for how long the game lasted: up to 200,000 for any game, plus 1,000 a
 -- second. Puzzle Box is limited by its box, not the clock, and its end bonuses land all at once, so a
--- per-second rate alone turned away real runs (see score-cap.sql).
+-- per-second rate alone turned away real runs (see supabase/scripts/2026-11-29-score-cap-fix.sql).
 create or replace function public.score_cap(secs numeric) returns integer
 language sql immutable set search_path = '' as $$
   select least(99999999, floor(200000 + 1000 * greatest(secs, 0)))::integer

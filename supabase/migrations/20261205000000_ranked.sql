@@ -23,9 +23,6 @@
 --
 -- Bot matches count half, and they can't lift you past Gold: from Platinum up they don't change your
 -- rating at all.
---
--- Run this once in Supabase: Dashboard -> SQL Editor -> New query -> paste -> Run.
--- Needs schema.sql and score-guard.sql (or score-cap.sql) first. Safe to run again.
 
 -- ---------- Seasons ----------
 create table if not exists public.ranked_seasons (

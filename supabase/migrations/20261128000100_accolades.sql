@@ -3,8 +3,6 @@
 -- A day's drop is over everywhere at 12:00 UTC the next day (the last time zone's midnight). From then its
 -- reward waits in the player's Inbox until they claim it. The all-time leaderboard ranks players by the
 -- accolades they've claimed.
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run. Needs schema.sql first.
--- Safe to run again.
 
 -- Each day's best Today's drop per player. scores only holds the latest day, so this keeps the
 -- older days' boards for paying out. It's filled from scores (see the trigger below), never by the game.

@@ -1,4 +1,4 @@
--- Wordfall: Ranked lobbies of 5. Run this after ranked.sql (which made the seasons, ratings and queue).
+-- Wordfall: Ranked lobbies of 5. Builds on the ranked migration (seasons, ratings and queue).
 --
 --   1. Find match calls ranked_find() every 2 seconds. It gathers up to 4 other players near your
 --      rating (within ±100 at first, 10 more for every second you wait). A full lobby of 5 starts at
@@ -20,7 +20,6 @@
 -- never reports counts as leaving, on the score the others saw. At most 3 rated matches a day with
 -- the same player.
 --
--- Run once in Supabase: Dashboard -> SQL Editor -> New query -> paste -> Run. Safe to run again.
 -- One-on-one matches still running when it runs are called off.
 
 -- ---------- Matches of up to 5 ----------
