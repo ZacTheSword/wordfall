@@ -46507,12 +46507,12 @@ for (const [c, k, div, z] of [['t1', 'sv', '', 'S'], ['t3', 'gd', 'II', 'M'], ['
 return out.join('\n');
 }
 const PM_ALL = { classic: pm_classicDusk, puzzle: pm_puzzle, bounty: pm_bounty, chaos: pm_chaos, amnesia: pm_amnesia, rot: pm_rotThaw,
-dig: pm_dig, blitz: pm_blitz, random: pm_randomDice, ranked: pm_rankedWall };   // pm_rankedWall is in ranked.js
+dig: pm_dig, blitz: pm_blitz, random: pm_randomDice, ranked: pm_rankedWall };
 function home_modes() {
 if (!home_modes.m) { home_modes.m = {}; for (const [k, f] of Object.entries(PM_ALL)) home_modes.m[k] = f(); }
 return home_modes.m;
 }
-return { modes: home_modes, rkb: url => prk_css(url) };
+return { modes: home_modes, rkb: prk_css };
 },
 icons: () => {
 function icons_paint(L, rows, pal, dx = 0, dy = 0) {
@@ -51641,7 +51641,7 @@ function hxModes(force) {
     }
   }
   hxStyle('modes', out.join('\n'));
-  if (P.rkb) hxStyle('rkb', P.rkb(hxUrl));   // the Ranked grade badges (home/ranked.js)
+  hxStyle('rkb', P.rkb(hxUrl));   // the Ranked grade badges
 }
 // A look's backdrop at this size, or (before it's drawn) its wall tiled and darkened toward the middle.
 function hxHome(kid, W, H, where) {
@@ -54295,7 +54295,7 @@ function rkTier(r) {
 }
 // A grade's badge, s px across: its letter and step in a hexagon of its colour. The pixel menu themes draw their own
 // for each size (rk-L for 80px and up, rk-M from 50, rk-S from 28, rk-X below) and step (data-d).
-function rkGrade(T) { return (RK_TIERS.find(x => x[0] === T.k) || ['', ''])[1] + (RK_SIGN[T.div] || ''); }
+function rkGrade(T) { return RK_TIERS.find(x => x[0] === T.k)[1] + (RK_SIGN[T.div] || ''); }
 function rkBadge(T, s, cls = '') { return `<i class="rkb ${T.k} rk-${s >= 80 ? 'L' : s >= 50 ? 'M' : s >= 28 ? 'S' : 'X'}${cls ? ' ' + cls : ''}" data-d="${T.div || ''}" style="--s:${s}px" aria-hidden="true">${rkGrade(T)}</i>`; }
 const rkTierAt = (t, s, cls) => rkBadge({ k: RK_TIERS[t][0], div: '' }, s, cls);
 function rkPlaced(c) { return !!c && c.games >= c.need; }
