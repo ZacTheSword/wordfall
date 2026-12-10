@@ -14,8 +14,11 @@
 .rk-slots{gap:8px}
 .rk-px{display:none}
 :root[data-px] .rk-hex{display:none}
-:root[data-px] .pd-art:has(>.rk-px){position:relative}
-:root[data-px] .rk-px{display:block;position:absolute;inset:10px;zoom:1!important}
+/* The scene is absolutely placed, so the art box keeps a floor of its own, and the scene shrinks to fit a box
+   smaller than its 256x212 (container units: the box's own width and height). */
+:root[data-px] .pd-art:has(>.rk-px){position:relative;min-height:150px}
+:root[data-px] .rk-px{display:block;position:absolute;inset:10px;zoom:1!important;container-type:size}
+:root[data-px]:not(#hx) .rk-px .rk-scene{background-size:min(256px,100cqw,calc(100cqh * 128 / 106)) auto}
 :root[data-px] .rk-px .rk-scene{display:block;position:absolute;inset:0}
 :root[data-px] .rk-px .rk-prog{position:absolute;left:0;right:0;bottom:8px;margin:0 auto}
 :root[data-px] .rk-scene.rk-srch{animation:rkpulse 1.4s ease-in-out infinite}

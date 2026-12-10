@@ -49,7 +49,7 @@ function rkLeft(ends) {
 }
 const rkSign = d => (d > 0 ? '+' : d < 0 ? '−' : '±') + Math.abs(Math.round(d));
 const rkBar = (T, cls = '') => `<div class="rk-bar ${T.k}${cls}"><i style="width:${Math.round(T.frac * 100)}%"></i></div>`;
-const rkToNext = (T, r) => T.t === 5 ? `<b>${n0(Math.round(r))}</b> · the top tier` : `<b>${T.to}</b> point${T.to === 1 ? '' : 's'} to ${esc(T.toName)}`;
+const rkToNext = (T, r) => T.t === 5 ? `<b>${n0(Math.round(r))}</b> · the top grade` : `<b>${T.to}</b> point${T.to === 1 ? '' : 's'} to ${esc(T.toName)}`;
 // The three badges on the play card: the tier below, yours, the tier above.
 function rkTrio(T, big, ring) {
   const lo = Math.max(0, T.t - 1), hi = Math.min(5, T.t + 1);
@@ -728,7 +728,7 @@ function rkRankBox(T) {
     const p0 = b0 && b0.place ? b0.place.rank : 0, p1 = c.place ? c.place.rank : 0;
     const move = p1 && p0 ? (p1 < p0 ? `up ${p1 === 1 ? 'to the top' : p0 - p1}` : p1 > p0 ? `down ${p1 - p0}` : 'no change') : p1 ? 'new on the board' : '';
     const head = placed ? `${rkBadge(T1, 62)}<div><span class="tc-k">Your rank · Season ${sid}</span><h4>${esc(T1.full)}</h4>${rkBar(T1)}<span class="rk-k">${n0(Math.round(r0))} → <b>${n0(Math.round(r1))}</b> · ${rkToNext(T1, r1)}</span>${capped ? `<small class="rke-cap">${capped}</small>` : ''}</div>`
-      : `${rkSlots(c, 30)}<div><span class="tc-k">Placement · Season ${sid}</span><h4>${Math.min(c.games, c.need)} of ${c.need} played</h4><span class="rk-k">Your tier shows after ${c.need - c.games} more match${c.need - c.games === 1 ? '' : 'es'}.</span>${capped ? `<small class="rke-cap">${capped}</small>` : ''}</div>`;
+      : `${rkSlots(c, 30)}<div><span class="tc-k">Placement · Season ${sid}</span><h4>${Math.min(c.games, c.need)} of ${c.need} played</h4><span class="rk-k">Your grade shows after ${c.need - c.games} more match${c.need - c.games === 1 ? '' : 'es'}.</span>${capped ? `<small class="rke-cap">${capped}</small>` : ''}</div>`;
     return `${head}<b class="rke-d ${d > 0.05 ? 'up' : d < -0.05 ? 'dn' : ''}">${rkSign(d)}</b>
       <div class="rke-pl"><span class="tc-k">Placement</span><b>${p1 ? '#' + p1 : '–'}</b><small>${p1 ? `of ${n0(c.place.of)} this season${move ? ' · ' + move : ''}` : placed ? '' : 'after placement'}</small></div>`;
   }
@@ -764,7 +764,9 @@ function rkPane() {
     const found = Math.max(1, Math.min(5, Math.round(+w.found || 1)));
     k = 'Ranked · searching'; name = fmtUp(Date.now() - q.t0);
     desc = `Looking for up to 4 players near ${n0(Math.round(rate))}, within ±${rng}. After 20 seconds the match starts with whoever is here, and ranked bots take the empty seats.`;
-    art = T ? rkTrio(T, 96, true) + rkPx(T, '', true) : `<div class="rk-badges"><span class="rk-ring">${rkSlots(c, 40)}</span></div>`;
+    // The pixel scene has to stay a direct child of the art box (.pd-art:has(>.rk-px) positions it), so it sits
+    // beside the wrapped trio, not inside it.
+    art = T ? `<div class="rk-art rk-hex">${rkTrio(T, 96, true)}</div>${rkPx(T, '', true)}` : `<div class="rk-badges"><span class="rk-ring">${rkSlots(c, 40)}</span></div>`;
     stats = rkStat('Found', `${found} of 5`) + rkStat('Searching', w.searching != null ? `${n0(w.searching)} now` : '–') + rkStat('Bots in', fmtUp(botIn * 1000));
   } else if (m) {
     const nb = m.bots.length, hum = m.opp.length + 1;
@@ -789,7 +791,7 @@ function rkPane() {
     art = `<div class="rk-art rk-hex">${rkTrio(T, 96)}${prog}</div>${rkPx(T, prog)}`;
     stats = rkStat('Rating', n0(Math.round(c.rating))) + rkStat('Season', `${c.wins}–${c.losses}`) + rkStat('Rank', c.place ? '#' + n0(c.place.rank) : '–');
   }
-  if (q || m) art = `<div class="rk-art">${art}</div>`;
+  if ((q && !T) || m) art = `<div class="rk-art">${art}</div>`;
   setText(P.querySelector('#rkK'), k);
   const nm = P.querySelector('#rkName'); setText(nm, name); nm.style.setProperty('--len', name.length);
   const sig = desc + '|' + art + '|' + stats;
@@ -849,7 +851,7 @@ async function rkBoardPage() {
   const tr = (r, i, me) => { const T = rkTier(r.rating);
     return `<li class="rk-tr${me ? ' me' : ''}${i < 3 ? ' rk-top' : ''}" data-id="${esc(r.id)}" data-n="${esc(r.name)}" data-ic="${esc(r.icon || 'tile')}"><span class="tb-rk">${i + 1}</span>${iconHTML(me ? myIcon : r.icon || 'tile', 'sm')}<span class="tb-nm">${esc(me ? net.nick || r.name : r.name)}${me ? '<span class="tb-you"> (you)</span>' : ''}</span>`
       + `<span class="rk-tier">${rkBadge(T, 22)}<span>${esc(T.full)}</span></span><b class="tb-sc">${n0(Math.round(r.rating))}</b><span class="tb-sc rk-wl">${r.wins}–${r.losses}</span><span class="tb-sc rk-wl">${pct(r)}</span></li>`; };
-  let h = '<li class="rk-th" aria-hidden="true"><span>#</span><span></span><span>Player</span><span>Tier</span><span>Rating</span><span>W–L</span><span>Win</span></li>';
+  let h = '<li class="rk-th" aria-hidden="true"><span>#</span><span></span><span>Player</span><span>Grade</span><span>Rating</span><span>W–L</span><span>Win</span></li>';
   h += rows.map((r, i) => tr(r, i, r.id === lb.uid)).join('');
   if (mi < 0 && c && rkPlaced(c) && c.place) h += `<li class="rk-gap" aria-hidden="true">···</li>${tr({ id: lb.uid || '', name: net.nick || 'You', icon: myIcon, ...c }, c.place.rank - 1, true)}`;
   list.innerHTML = rows.length ? h : `<li class="lb-soon">${RK_STAR}<b>No one has placed yet</b><span>Season ${S.id} started ${new Date(S.starts || Date.now()).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}. Play 5 ranked matches to be first on the board.</span></li>`;
@@ -861,7 +863,7 @@ function rkLbMe() {
   const box = $('#tbMe'); if (!box) return;
   const R = rk(), c = R.me && R.me.card, S = R.me && R.me.season, g = rkGate(), T = c && rkPlaced(c) ? rkTier(c.rating) : null;
   const top = T ? `<div class="rk-me-top">${rkBadge(T, 58)}<div><span class="tc-k">Season ${S.id}</span><b>${esc(T.full)}</b></div></div><div class="rk-prog rk-prog-l">${rkBar(T)}<span class="rk-k">${rkToNext(T, c.rating)}</span></div>`
-    : `<div class="rk-me-top">${rkSlots(c, 30)}</div><p class="set-note">${c ? `Placement: ${Math.min(c.games, c.need)} of ${c.need} played. Your tier shows once they're done.` : 'Play 5 ranked matches to get your first tier.'}</p>`;
+    : `<div class="rk-me-top">${rkSlots(c, 30)}</div><p class="set-note">${c ? `Placement: ${Math.min(c.games, c.need)} of ${c.need} played. Your grade shows once they're done.` : 'Play 5 ranked matches to get your first grade.'}</p>`;
   box.innerHTML = `<div class="lbm-head">${iconHTML(myIcon, 'lg')}<div><span class="tc-k">You</span><b>${net.nick ? esc(net.nick) : 'No name yet'}</b></div></div>${S ? top : ''}
     <div class="lbm-stats"><div><span class="tc-k">Rank</span><b>${c && c.place ? '#' + n0(c.place.rank) : '–'}</b><small>${c && c.place ? 'of ' + n0(c.place.of) : ''}</small></div>
       <div><span class="tc-k">Rating</span><b>${c ? n0(Math.round(c.rating)) : '–'}</b></div>
@@ -926,7 +928,7 @@ function rkHistChart(list) {
   }
   const T = c && rkPlaced(c) ? rkTier(c.rating) : null;
   return `<div class="pg-card hp-chart" style="--rc:#b8a7ff"><div class="hx-h"><h3 class="rs-h">Rating</h3><span class="hx-st">${S ? `Season ${S.id} · ends in ${rkLeft(S.ends)}` : 'Ranked'}</span></div>${svg}
-    <div class="hx-tiles">${rsTile('Tier', T ? esc(T.full) : c ? 'Placement' : '–', c ? `${n0(Math.round(c.rating))} rating` : '')}${rsTile('Season', c ? `${c.wins}–${c.losses}` : '–', c && c.draws ? `${c.draws} drawn` : c ? `${c.games} played` : '')}${rsTile('Peak', c && c.peak ? n0(Math.round(c.peak)) : '–', c && c.peak ? esc(rkTier(c.peak).full) : '')}${rsTile('Rank', c && c.place ? '#' + n0(c.place.rank) : '–', c && c.place ? `of ${n0(c.place.of)} this season` : '')}</div></div>`;
+    <div class="hx-tiles">${rsTile('Grade', T ? esc(T.full) : c ? 'Placement' : '–', c ? `${n0(Math.round(c.rating))} rating` : '')}${rsTile('Season', c ? `${c.wins}–${c.losses}` : '–', c && c.draws ? `${c.draws} drawn` : c ? `${c.games} played` : '')}${rsTile('Peak', c && c.peak ? n0(Math.round(c.peak)) : '–', c && c.peak ? esc(rkTier(c.peak).full) : '')}${rsTile('Rank', c && c.place ? '#' + n0(c.place.rank) : '–', c && c.place ? `of ${n0(c.place.of)} this season` : '')}</div></div>`;
 }
 // What the Change mode page says under the Ranked card.
 function rkShort() {
@@ -936,7 +938,7 @@ function rkShort() {
 // The Online page's Ranked card.
 function rkOnlineCard() {
   const R = rk(), c = R.me && R.me.card, T = c && rkPlaced(c) ? rkTier(c.rating) : null;
-  return `<div class="pg-card on-ranked">${T ? rkBadge(T, 48) : rkTierAt(2, 48)}<div><h3>Ranked${T ? ' · ' + esc(T.full) : ''}</h3><p>Battles of 5 against players near your rating, rated on the server. Climb the tiers each season.</p></div><button class="btn sm" type="button" data-rk-go>${has('ranked') ? 'Play Ranked' : 'Unlock in Mastery'}</button></div>`;
+  return `<div class="pg-card on-ranked">${T ? rkBadge(T, 48) : rkTierAt(2, 48)}<div><h3>Ranked${T ? ' · ' + esc(T.full) : ''}</h3><p>Battles of 5 against players near your rating, rated on the server. Climb the grades each season.</p></div><button class="btn sm" type="button" data-rk-go>${has('ranked') ? 'Play Ranked' : 'Unlock in Mastery'}</button></div>`;
 }
 // Signing in or out (or picking a username): a different player's season, or the same one redrawn.
 function rkAuth() {

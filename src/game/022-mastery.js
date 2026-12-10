@@ -116,9 +116,9 @@ const MS_MULTI = [
     MSN('on-3', 'Rival', 'Win an online match.', 'flag', [['Online wins', 1]], msCount(r => r.mode === 'online' && msWon(r)), 1, 40),
     MSN('on-4', 'Host', 'Host an online match with 3 or more players.', 'star', [['Players in your match', 3]], r => r.mode === 'online' && r.host ? [+r.players || 0] : null, 0, 60),
     MSN('on-crown', 'Online master', 'Win 10 online matches.', 'crown', [['Online wins', 10]], msCount(r => r.mode === 'online' && msWon(r)), 1, 150)] },
-  { k: 'mp-ranked', name: 'Ranked', col: '#b8a7ff', em: '<i class="mi" data-i="ranked"></i>', gate: 'du-2', blurb: 'Rated duels against players near your level. Climb the tiers each season.', nodes: [
+  { k: 'mp-ranked', name: 'Ranked', col: '#b8a7ff', em: '<i class="mi" data-i="ranked"></i>', gate: 'du-2', blurb: 'Rated duels against players near your level. Climb the grades each season.', nodes: [
     MSN('rk-1', 'First ranked', 'Play a ranked match.', 'play', [['Ranked matches', 1]], r => r.ranked ? [1] : null, 1, 0),
-    { ...MSN('rk-2', 'Placed', 'Finish your placement matches to get your first tier.', 'flag', [['Placement matches', 5]], null, 0, 30), live: () => [rkLife().pl] },
+    { ...MSN('rk-2', 'Placed', 'Finish your placement matches to get your first grade.', 'flag', [['Placement matches', 5]], null, 0, 30), live: () => [rkLife().pl] },
     { ...MSN('rk-3', 'Climber', 'Win 10 ranked matches.', 'star', [['Ranked wins', 10]], null, 0, 40), live: () => [rkLifeWins()] },
     { ...MSN('rk-4', 'Grade B', 'Reach grade B in a season.', 'medal', [['Reach grade B', 1]], null, 0, 60), live: () => [rkLife().pk >= 1400 ? 1 : 0] },
     { ...MSN('rk-crown', 'Ranked master', 'Reach grade S in a season.', 'crown', [['Reach grade S', 1]], null, 0, 150), live: () => [rkLife().pk >= 1800 ? 1 : 0] }] },

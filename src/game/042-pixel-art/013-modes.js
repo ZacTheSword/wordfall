@@ -700,6 +700,7 @@ const PRK_BITS = {
 D: ['####.', '#...#', '#...#', '#...#', '#...#', '#...#', '####.'], C: ['.####', '#....', '#....', '#....', '#....', '#....', '.####'],
 B: ['####.', '#...#', '#...#', '####.', '#...#', '#...#', '####.'], A: ['.###.', '#...#', '#...#', '#####', '#...#', '#...#', '#...#'],
 S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
+SS: ['.##..##', '#...#..', '#...#..', '.#...#.', '..#...#', '..#...#', '##..##.'],   // the smallest badge's SS
 };
 function prk_glyph(ch, w, h, t) {
 const M = new Uint8Array(w * h);
@@ -823,8 +824,9 @@ if (crown) prk_put(L, crown, px + Math.round((P - crown.w) / 2), 0);
 const inner = P - 2 * f0, E = PRK_HUE[k], g0 = PRK_GRADE[k], two = g0 === 'SS', sign = div === 'III' ? '-' : div === 'I' ? '+' : '';
 const [lw, lh, lt, d] = { L: [28, 34, 8, 3], M: [13, 16, 4, 1], S: [8, 10, 2, 1], X: [5, 7, 1, 0] }[z];
 if (z === 'X') {
-const B = PRK_BITS[two ? 'S' : g0];
-for (let y = 0; y < 7; y++) for (let x = 0; x < 5; x++) if (B[y][x] === '#') L.p(px + 2 + x, py + 1 + y, y === 0 ? E[7] : E[6]);
+// SS at this size: two narrow S side by side, so it doesn't read as a plain S.
+const B = two ? PRK_BITS.SS : PRK_BITS[g0], bw = B[0].length, ox = two ? 1 : 2;
+for (let y = 0; y < 7; y++) for (let x = 0; x < bw; x++) if (B[y][x] === '#') L.p(px + ox + x, py + 1 + y, y === 0 ? E[7] : E[6]);
 } else {
 const gw = two ? Math.round(lw * 0.68) : lw, gap = big ? 2 : 1, M = prk_glyph(two ? 'S' : g0, gw, lh, two ? Math.max(1, lt - (big ? 2 : 1)) : lt);
 const shift = sign && (big || z === 'M') ? -Math.round(inner * 0.08) : 0, tw = two ? gw * 2 + gap : lw;

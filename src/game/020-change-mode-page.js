@@ -1,6 +1,6 @@
 /* ---------- Change mode page ---------- */
 const GM_TAG = { daily: 'One board for everyone', classic: 'Spell across, cash in down', rot: 'Winter and summer at war', puzzle: 'Five minutes, fill the box',
-  chaos: 'New rules every 35 seconds', amnesia: 'A jelly eats your letters', bounty: 'Hunt the wanted words', dig: 'Dig deep, strike gold', blitz: 'Race the clock', ranked: 'Climb the tiers', random: 'A surprise mode every game' };
+  chaos: 'New rules every 35 seconds', amnesia: 'A jelly eats your letters', bounty: 'Hunt the wanted words', dig: 'Dig deep, strike gold', blitz: 'Race the clock', ranked: 'Climb the grades', random: 'A surprise mode every game' };
 const gmCol = k => k === 'daily' ? DAILY_COL : k === 'ranked' ? '#9d8bff' : k === 'random' ? '#ff7ad9' : modeCol(k);
 // Each card: an empty well with the mode's emblem in the middle. The picked card plays a short preview (gmpPlay).
 // Drawn emblems for five modes. svg() is the 64×64 drawing; f(svg, ms, on, loopMs) sets one frame: on is the picked card
@@ -500,7 +500,7 @@ function gmMixToggle(el) {
 }
 function gmMore(k) {
   const dv = dailyVariant(todayStr()), m = k === 'daily' ? dv : k;
-  const desc = k === 'ranked' ? 'Rated matches against other players and ranked bots, with tiers to climb each season.'
+  const desc = k === 'ranked' ? 'Rated matches against other players and ranked bots, with grades to climb each season.'
     : k === 'daily' ? `Today it's ${MODES[dv].name}. The same board, pieces${dv === 'amnesia' ? '' : ' and bonus word'} for everyone, so scores compare fairly on the leaderboard.` : VDESC[k] || '';
   if (k === 'random') { const pool = randPool();
     return `<span class="gm-mh">Random</span><span class="gm-mt">${esc(GM_TAG.random)}</span><span class="gm-md">${esc(RANDOM_DESC)}</span>
@@ -618,7 +618,7 @@ function renderModesPage(full) {
   if (!$('#gmDesc')._mx) { const gd = $('#gmDesc'); gd._mx = true;
     gd.addEventListener('click', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (m) gmMixToggle(m); });
     gd.addEventListener('keydown', e => { const m = e.target.closest && e.target.closest('.gm-mx'); if (m && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); gmMixToggle(m); } }); }
-  $('#gmDesc').innerHTML = cur === 'ranked' ? '<b>Ranked</b>Battles of 5 against players near your rating, rated on the server, with tiers to climb each season. If the lobby isn\'t full after 20 seconds, ranked bots take the empty seats.'
+  $('#gmDesc').innerHTML = cur === 'ranked' ? '<b>Ranked</b>Battles of 5 against players near your rating, rated on the server, with grades to climb each season. If the lobby isn\'t full after 20 seconds, ranked bots take the empty seats.'
     : cur === 'daily' ? `<b>Today's drop · ${esc(MODES[dv].name)}</b>The same board, pieces and bonus word for everyone today, so scores compare fairly on the leaderboard.`
     : cur === 'random' ? `<span class="gm-dtx"><b>Random</b>${RANDOM_DESC}</span><span class="gm-dmix"><span class="gm-dmh"><b>Random</b>Tap a mode to leave it out · <b class="gm-mixn">${gmMixN(randPool().length)}</b> in</span><span class="gm-mix" role="group" aria-label="Modes Random can pick">${gmMixChips()}</span></span>`
     : `<b>${esc(MODES[cur].name)}</b>${VDESC[cur] || ''}`;
