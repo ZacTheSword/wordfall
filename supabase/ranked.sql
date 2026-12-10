@@ -743,8 +743,9 @@ revoke all on function public.ranked_card(uuid, integer) from public, anon, auth
 revoke all on function public.ranked_settle(uuid) from public, anon, authenticated;
 revoke all on function public.ranked_sweep() from public, anon, authenticated;
 revoke all on function public.ranked_view(uuid, uuid) from public, anon, authenticated;
+-- ranked_season() is only called by the ranked functions here, which run as the owner.
+revoke all on function public.ranked_season() from public, anon, authenticated;
 -- The game's calls.
-revoke all on function public.ranked_season() from public;
 revoke all on function public.ranked_me() from public;
 revoke all on function public.ranked_find() from public, anon;
 revoke all on function public.ranked_cancel() from public, anon;
@@ -753,7 +754,6 @@ revoke all on function public.ranked_report(uuid, integer, integer, boolean, boo
 revoke all on function public.ranked_result(uuid) from public, anon;
 revoke all on function public.ranked_reward_pending() from public, anon;
 revoke all on function public.ranked_reward_claim(integer) from public, anon;
-grant execute on function public.ranked_season() to anon, authenticated;
 grant execute on function public.ranked_me() to anon, authenticated;
 grant execute on function public.ranked_find() to authenticated;
 grant execute on function public.ranked_cancel() to authenticated;
