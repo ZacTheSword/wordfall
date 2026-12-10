@@ -1,0 +1,180 @@
+/* <px-home-css> */
+/* ================= Menu themes in pixel art (px-home) =================
+   A theme with a kit (html[data-px]) builds the home, the pages and the pop-ups from that kit's nine-sliced pixel
+   pieces (--px-panel, -case, -slot, -slotOn, -tag, -tab, -tabOn, -btn; written by hxKit) over a full-screen pixel
+   backdrop (#tScene, and quieter #gScene in a game). Pieces are drawn at 2 css px a cell, over the box (border-width
+   stays 0, so no box changes size). Icons and mode emblems become pixel drawings (--pxi-*, --pxm-*). */
+:root[data-px]{--f-display:'Silkscreen','Bungee',monospace;--f-ui:'Pixelify Sans','Archivo',system-ui,sans-serif;--f-mono:'Pixelify Sans','IBM Plex Mono',monospace;
+  --th-title:#07060c;--th-page:linear-gradient(#07060cd0,#07060cee 45%),var(--px-wall,none) 0 0/var(--px-wall-s,auto) repeat;--th-ov:linear-gradient(#07060cd8,#07060cf0);
+  --th-p-bg:none;--th-p-bd:0 solid transparent;--th-p-rad:0;--th-p-sh:none;--th-p-clip:none;
+  --th-b-bg:none;--th-b-bd:0 solid transparent;--th-b-rad:0;--th-b-sh:none;--th-b-clip:none;
+  --th-i-bg:#07060c80;--th-i-bd:2px solid #0000004d;--th-i-rad:0;--th-cap-bg:transparent;--th-cap-bd:2px solid #00000059;--th-cap-fg:var(--k-title);
+  --th-play-bg:none;--th-play-fg:var(--k-btn);--th-play-bd:0 solid transparent;--th-play-rad:0;--th-play-sh:none;--th-play-clip:none;--th-play-ls:.06em;
+  --th-season:var(--k-title);--th-season-sh:2px 2px 0 #0009;--th-tag:var(--k-title);--th-tag-sh:2px 2px 0 #0009;
+  --th-g-bg:#07060cc4;--th-g-rad:0;--th-g-brad:0;--th-g-sh:0 0 0 2px #0009,4px 4px 0 #0007;--th-g-dim:radial-gradient(ellipse 46% 62% at 50% 50%,#07060ca8,transparent 82%);
+  font-synthesis:none}
+.hx-cv{position:absolute;left:0;top:0;image-rendering:pixelated;pointer-events:none}
+:root[data-px] .title{background:var(--th-title)}
+/* frames */
+/* the short bars (top bar, header, chat bar) take the thinner tray frame, so their text clears it */
+:root[data-px]:not(#hx) .t-wrap.home .t-top{padding:12px 18px 16px}
+/* On a phone the season title shares a row with the header buttons: a smaller size keeps it to two lines */
+@media (max-width:560px){:root[data-px]:not(#hx) .t-wrap.home .tt-season{font-size:11px;line-height:1.3;letter-spacing:0}:root[data-px]:not(#hx) .t-wrap.home .tt-left{flex:1 1 auto;min-width:0}}
+:root[data-px]:not(#hx) .t-wrap.home :is(.t-bar,.t-top,.hc-bar){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-slot);border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-px]:not(#hx) :is(.t-wrap.home .t-lbr,.hc-panel,.pg-card,.ms-side,.ms-wl-bd,.tour .tr-card){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-panel);border-radius:0;box-shadow:none;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-px]:not(#hx) :is(.t-wrap.home .t-card.play-card,.gm-card){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-case);border-radius:0;box-shadow:none;background:none}
+/* The play card and the Game modes cards keep the kit's frame (Classic) or wear their mode's (hxModes), and clear the
+   wider of that frame and a mode's (16px), so every card keeps one size whichever mode is picked. Under Classic, the
+   kit's frame is lined inside in the mode's colour, with the mode's light
+   washing down from the top in pixel steps, so each mode keeps its mood. The card's text starts inside the lining. */
+:root[data-px]:not(#hx) .t-wrap.home .t-card.play-card{padding:max(18px,calc(max(var(--px-case-t,10px),16px) + 10px)) max(18px,calc(max(var(--px-case-r,10px),16px) + 10px)) max(18px,calc(max(var(--px-case-b,10px),16px) + 10px)) max(18px,calc(max(var(--px-case-l,10px),16px) + 10px))}
+:root[data-px]:not(#hx) :is(.t-wrap.home .t-card.play-card,.gm-card){isolation:isolate}
+:root[data-px]:not(#hx) .t-wrap.home .t-card.play-card::before,:root[data-px]:not(#hx) .gm-card::before{content:'';position:absolute;inset:var(--px-case-in,10px);height:auto;z-index:-1;pointer-events:none;border-radius:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--mc) 28%,transparent) 0 7%,color-mix(in srgb,var(--mc) 18%,transparent) 7% 16%,color-mix(in srgb,var(--mc) 10%,transparent) 16% 28%,color-mix(in srgb,var(--mc) 5%,transparent) 28% 44%,transparent 44%);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--mc) 85%,#000),inset 0 0 0 4px #0000008c}
+:root[data-px]:not(#hx) .t-wrap.home .play-card .pm-name{color:color-mix(in srgb,var(--mc) 82%,#fff)}
+/* Game modes: the picked card's details and caption sit on the card's own fill, so its frame shows all the way round,
+   and everything inside clears the frame's band. The caption's rule is a pixel line in the mode's colour. */
+:root[data-px]:not(#hx) .gm-more{background:none;border-left:2px solid color-mix(in srgb,var(--mc) 50%,#000);padding:max(24px,calc(max(var(--px-case-t,10px),16px) + 12px)) max(22px,calc(max(var(--px-case-r,10px),16px) + 12px)) max(18px,calc(max(var(--px-case-b,10px),16px) + 10px)) 22px}
+:root[data-px]:not(#hx) .gm-lbl{background:none;border-top:2px solid color-mix(in srgb,var(--mc) 60%,#000);box-shadow:0 2px 0 #0000008c inset;margin:0 max(var(--px-case-r,10px),16px) 0 max(var(--px-case-l,10px),16px);padding-bottom:max(14px,calc(max(var(--px-case-b,10px),16px) + 6px))}
+:root[data-px]:not(#hx) .gm-art{padding-top:max(14px,calc(max(var(--px-case-t,10px),16px) + 8px));padding-left:max(12px,calc(max(var(--px-case-l,10px),16px) + 6px));padding-right:max(12px,calc(max(var(--px-case-r,10px),16px) + 6px))}
+:root[data-px]:not(#hx) .gm-card.on:focus-visible{outline:none}
+:root[data-px]:not(#hx) .gm-card:not(.on):focus-visible{outline:2px solid var(--k-title);outline-offset:2px}
+/* A game mode's own card theme (hxModes) takes over from the menu theme's on the play card and on its Game modes card:
+   frame, inside, wells, Play button and colours. The pile of tiles along the card's foot belongs to the glossy themes. The demo
+   board sits in a screen (the mode's well, or the kit's tray for Classic), with room above it for the falling piece. */
+:root[data-px]:not(#hx) .t-wrap.home .play-card .rc{display:none!important}
+:root[data-px]:not(#hx) .t-wrap.home .play-card .pm-name{color:var(--k-title)}
+:root[data-px]:not(#hx) .t-wrap.home .play-card .pd-art{border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-screen,var(--px-slot));border-radius:0;box-shadow:none;background:none;padding:30px 12px 14px;place-items:center;overflow:hidden}
+:root[data-px]:not(#hx) .t-wrap.home .play-card .ha-board{background:none}
+:root[data-px]:not(#hx) .gm-card .gmw{border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-screen,var(--px-slot));border-radius:0;box-shadow:none;background:none}
+:root[data-px]:not(#hx) .gm-card :is(.gm-br,.dif){border-radius:0}
+:root[data-px] .calm :is(.play-card,.gm-card)::before,:root.calm[data-px] :is(.play-card,.gm-card)::before,:root[data-px] .calm :is(.play-card,.gm-card)::after,:root.calm[data-px] :is(.play-card,.gm-card)::after{animation:none!important}
+@media (prefers-reduced-motion:reduce){:root[data-px] :is(.play-card,.gm-card)::before,:root[data-px] :is(.play-card,.gm-card)::after{animation:none!important}}
+/* Board themes: the archive's heading spans the grid; its tiles keep their size, greyed and inert */
+.sk-arch-h{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:12px;padding-top:12px;border-top:2px solid color-mix(in srgb,var(--fg) 16%,transparent)}
+.sk-arch-h b{font:400 15px/1.2 var(--f-display);letter-spacing:.04em;color:var(--muted)}
+.sk-arch-h span{font-size:12.5px;color:var(--muted)}
+.skin.arch{cursor:default;pointer-events:none;filter:grayscale(1);opacity:.45;box-shadow:none}
+/* Rot & Thaw: winter's light from the top, summer's from the bottom */
+:root[data-px]:not(#hx) .t-wrap.home .t-card.play-card.rotframe::before{background:linear-gradient(180deg,#9fdcff47 0 7%,#9fdcff2e 7% 16%,#9fdcff1a 16% 28%,transparent 28% 72%,#e0736a1a 72% 84%,#e0736a2e 84% 93%,#e0736a47 93%)}
+/* the pixel display face runs wider than the old one, so long mode names size down to fit their line */
+:root[data-px]:not(#hx) .ha .pm-name{font-size:min(28px,calc(100cqi / var(--len,8) * 1.12))}
+:root[data-px]:not(#hx) .lbr-all{padding-inline:16px}
+:root[data-px]:not(#hx) .t-wrap.home .h2t{border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-slot);border-radius:0;box-shadow:none;background:none;overflow:visible}
+:root[data-px]:not(#hx) .t-wrap.home :is(.h2t:not(.m-modes):is(:hover,:focus-within),.m-modes:has(.ht-cap:hover,.h2-btn:focus-visible)){border-image:var(--px-slotOn);transform:none}
+:root[data-px]:not(#hx) .t-wrap.home .h2t .ht-art{background:none;border-radius:0}
+:root[data-px]:not(#hx) .t-wrap.home .h2t{padding:8px}
+:root[data-px]:not(#hx) .t-wrap.home .h2t .ht-cap{background:none;border-top:2px solid color-mix(in srgb,var(--k-dim) 30%,transparent);margin:0}
+:root[data-px]:not(#hx) .t-wrap.home .h2t .h2-btn b{font:400 17px/1.1 var(--f-display);letter-spacing:.04em;color:var(--k-title);text-shadow:2px 2px 0 #0009}
+:root[data-px]:not(#hx) :is(.hb-pill,.scn,.h2-chip,.lbr-all){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-tag);border-radius:0;box-shadow:none;background:none;color:var(--k-price)}
+:root[data-px]:not(#hx) :is(.hb-pill,.h2-chip,.lbr-all) :is(b,span,small){color:var(--k-price)}
+:root[data-px]:not(#hx) :is(.t-icb:not(.t-me),.hb-me,.t-switch,.pg-back,.ov-back,.pg-tabs button,.lbr-tabs button,.ms-rt,.gm-arr,.btn.ghostb:not(.sv-root *),.qs-way button,.qs){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-tab);border-radius:0;box-shadow:none;background:none;color:var(--k-tab)}
+:root[data-px]:not(#hx) :is(.pg-tabs button[aria-current="page"],.lbr-tabs button[aria-selected="true"],.ms-rt[aria-selected="true"],.ms-rt.on,.qs-way button[aria-pressed="true"],.qs[aria-pressed="true"]){border-image:var(--px-tabOn);color:var(--k-tabOn)}
+:root[data-px]:not(#hx) :is(.qs,.qs-way button) span{color:inherit}
+:root[data-px]:not(#hx) :is(.t-play:not(:disabled),.ms-claim,.btn:not(.ghostb):not(.sv-root *)){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-btn);border-radius:0;box-shadow:none;background:none;color:var(--k-btn);text-shadow:none}
+:root[data-px]:not(#hx) .t-play{font:400 26px/1 var(--f-display);letter-spacing:.08em}
+/* a Play button you can't press yet (Ranked before you can play it): the same pixel button, greyed, the same size */
+:root[data-px]:not(#hx) .ps-actions .t-play:disabled{border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-btn);border-radius:0;box-shadow:none;background:none;color:var(--k-btn);text-shadow:none;filter:grayscale(.9) brightness(.55);cursor:not-allowed}
+:root[data-px]:not(#hx) :is(.t-play:not(:disabled),.ms-claim,.btn:not(.sv-root *),.t-icb,.qs,.pg-tabs button):active{transform:translateY(2px)}
+:root[data-px]:not(#hx) .lbr-tabs{background:none;border:0;padding:0;gap:4px}
+:root[data-px]:not(#hx) .gm-opts{border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-panel);border-radius:0;box-shadow:none;background:none}
+:root[data-px]:not(#hx) .seg{background:none;border:0;box-shadow:none;gap:4px;padding:0}
+:root[data-px]:not(#hx) :is(.seg button,.t-lv button){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-tab);border-radius:0;box-shadow:none;background:none;color:var(--k-tab)}
+:root[data-px]:not(#hx) :is(.seg button[aria-pressed="true"],.t-lv button[aria-pressed="true"],.t-lv button.on){border-image:var(--px-tabOn);color:var(--k-tabOn)}
+/* in a game: the small panels round the board take the kit's thinner tray frame (the panel frame swamps them), its buttons the kit's tabs */
+:root[data-px]:not(#hx) .app :is(.panel,.scorecard,.wotd-panel,.mode-panel){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-slot);border-radius:0;box-shadow:none;background:none}
+:root[data-px]:not(#hx) .app .top .btn{border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-tab);border-radius:0;box-shadow:none;background:none;color:var(--k-tab)}
+/* Mastery steps: the kit's tray, its progress filling the tray from the bottom in the mode's colour */
+:root[data-px]:not(#hx) .ms-tl{--bw:8px;border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-slot);border-radius:0;background:none;box-shadow:none}
+:root[data-px]:not(#hx) .ms-tl.ms-sel{border-image:var(--px-slotOn)}
+:root[data-px]:not(#hx) .ms-tl.ms-mini{--bw:5px}
+:root[data-px]:not(#hx) .ms-fc{border-radius:0;box-shadow:none;background:linear-gradient(to top,color-mix(in srgb,var(--mc) 32%,transparent) var(--msp),transparent var(--msp))}
+/* Mastery steps in pixels: no soft rings, glows or sheen. The picked step takes the lit tray, a step that's ready to
+   claim blinks its face in two steps, an open step's face carries a flat wash of the mode's colour. */
+:root[data-px]:not(#hx) :is(.ms-tl:is(.ms-st-open,.ms-st-ready,.ms-sel),.ms-hero .ms-tl) .ms-fc{background:linear-gradient(to top,color-mix(in srgb,var(--mc) 34%,transparent) var(--msp),color-mix(in srgb,var(--mc) 12%,transparent) var(--msp))}
+:root[data-px]:not(#hx) .ms-tl .ms-fc .ms-ic{filter:drop-shadow(2px 2px 0 #000a)}
+:root[data-px]:not(#hx) .ms-tl::before,:root[data-px]:not(#hx) .ms-tl::after{content:none!important;animation:none!important}
+:root[data-px]:not(#hx) .ms-tl.ms-st-ready .ms-fc{animation:hxReady 1.2s steps(1) infinite}
+@keyframes hxReady{50%{filter:brightness(1.4)}}
+:root[data-px] .calm .ms-tl.ms-st-ready .ms-fc,:root.calm[data-px] .ms-tl.ms-st-ready .ms-fc{animation:none}
+@media (prefers-reduced-motion:reduce){:root[data-px] .ms-tl.ms-st-ready .ms-fc{animation:none}}
+:root[data-px]:not(#hx) .ms-wl-bd{padding:14px 10px 16px}
+/* type */
+:root[data-px]:not(#hx) :is(.pm-name,.pg-title,.tt-season,.ov-title,.lbr-h,.ha-big,.hm-n){font-family:var(--f-display);color:var(--k-title);text-shadow:2px 2px 0 #000a;letter-spacing:.03em}
+:root[data-px]:not(#hx) :is(.tc-k,.pcb-k,.ha-k,.lbr-k,.tt-k){font-family:var(--f-mono);font-weight:600;color:var(--k-dim);letter-spacing:.06em}
+:root[data-px]:not(#hx) .tt-season{letter-spacing:.01em}
+@media (max-width:600px){:root[data-px]:not(#hx) .tt-season{font-size:17px;line-height:1.15}:root[data-px]:not(#hx) .pm-name{letter-spacing:.01em}}
+:root[data-px]:not(#hx) :is(.pm-desc,.ha-s,.lbr-note){color:var(--k-text)}
+/* backdrops: the shop tile shows your trader */
+.hx-thumb{background:#07060c}.hx-thumb canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.xfer-door{position:fixed;left:0;top:0;z-index:59;image-rendering:pixelated;pointer-events:none}
+#hbShop .hx-shop{position:absolute;left:50%;bottom:0;transform:translateX(-50%);image-rendering:pixelated;pointer-events:none}
+:root[data-px] #hbShop{padding:0}
+/* pixel icons in place of emoji */
+:root[data-px][data-pxi]:not(#hx) [data-em]{display:inline-block;flex:none;width:24px;height:24px;font-size:0!important;line-height:0;color:transparent;text-shadow:none;vertical-align:-6px;background:var(--pxe) center/24px 24px no-repeat;image-rendering:pixelated}
+:root[data-px][data-pxi]:not(#hx) :is(.t-icb,.t-switch,.pc-guide,.h2-chip):has(> [data-em]){display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+:root[data-px][data-pxi]:not(#hx) :is(.tc-k,.pcb-k):has(> [data-em]){display:inline-flex;align-items:center;justify-content:center;gap:6px}
+:root[data-px][data-pxi]:not(#hx) .pm-ic:has(> [data-em]){background:none;box-shadow:none;border-radius:0}
+:root[data-px][data-pxi]:not(#hx) .pm-ic > [data-em]{width:48px;height:48px;background-size:48px 48px}
+:root[data-px][data-pxi]:not(#hx) [data-em] > svg{display:none}
+/* the line icons left in the menus (chat bar, gem prices), drawn in pixels */
+:root[data-px][data-pxi]:not(#hx) :is(.hc-ic,.gem-ic,.ms-gmi){background:var(--pxk) center/100% 100% no-repeat;image-rendering:pixelated}
+:root[data-px][data-pxi]:not(#hx) :is(.hc-ic,.gem-ic,.ms-gmi) > *{display:none}
+:root[data-px]:not(#hx) :is(.gem-ic,.ms-gmi){--pxk:var(--pxi-gem)}
+:root[data-px]:not(#hx) :is(#hcSec[data-t="chat"],#hcTab-chat) .hc-ic{--pxk:var(--pxi-chat)}
+:root[data-px]:not(#hx) :is(#hcSec[data-t="news"],#hcTab-news) .hc-ic{--pxk:var(--pxi-horn)}
+/* the seed box sits among the letter tiles, which keep their own font: give it the pixel one */
+:root[data-px]:not(#hx) .ps-in{font-family:'Pixelify Sans','IBM Plex Mono',monospace}
+:root[data-px] [data-em="gem"]{--pxe:var(--pxi-gem)}
+:root[data-px] [data-em="flame"]{--pxe:var(--pxi-flame)}
+:root[data-px] [data-em="clock"]{--pxe:var(--pxi-clock)}
+:root[data-px] [data-em="gear"]{--pxe:var(--pxi-gear)}
+:root[data-px] [data-em="book"]{--pxe:var(--pxi-book)}
+:root[data-px] [data-em="scroll"]{--pxe:var(--pxi-scroll)}
+:root[data-px] [data-em="cap"]{--pxe:var(--pxi-cap)}
+:root[data-px] [data-em="flask"]{--pxe:var(--pxi-flask)}
+:root[data-px] [data-em="star"]{--pxe:var(--pxi-star)}
+:root[data-px] [data-em="trophy"]{--pxe:var(--pxi-trophy)}
+:root[data-px] [data-em="crown"]{--pxe:var(--pxi-crown)}
+:root[data-px] [data-em="lock"]{--pxe:var(--pxi-lock)}
+:root[data-px] [data-em="chat"]{--pxe:var(--pxi-chat)}
+:root[data-px] [data-em="friends"]{--pxe:var(--pxi-friends)}
+:root[data-px] [data-em="inbox"]{--pxe:var(--pxi-inbox)}
+:root[data-px] [data-em="horn"]{--pxe:var(--pxi-horn)}
+:root[data-px] [data-em="hourglass"]{--pxe:var(--pxi-hourglass)}
+:root[data-px] [data-em="bag"]{--pxe:var(--pxi-bag)}
+:root[data-px] [data-em="tiles"]{--pxe:var(--pxi-tiles)}
+:root[data-px] [data-em="play"]{--pxe:var(--pxi-play)}
+:root[data-px] [data-em="back"]{--pxe:var(--pxi-back)}
+:root[data-px] [data-em="eye"]{--pxe:var(--pxi-eye)}
+:root[data-px] [data-em="podium"]{--pxe:var(--pxi-podium)}
+:root[data-px] [data-em="globe"]{--pxe:var(--pxi-globe)}
+:root[data-px] [data-em="profile"]{--pxe:var(--pxi-profile)}
+:root[data-px] [data-em="close"]{--pxe:var(--pxi-close)}
+
+/* pixel mode emblems */
+:root[data-px][data-pxi]:not(#hx) .pm-ic[data-i]{position:relative}
+:root[data-px][data-pxi]:not(#hx) :is(.mi,.pm-ic)[data-i]{--pk:2;background:none;box-shadow:none;border-radius:0;color:transparent}
+:root[data-px][data-pxi]:not(#hx) :is(.mi,.pm-ic)[data-i]::after{content:none}
+:root[data-px][data-pxi]:not(#hx) :is(.mi,.pm-ic)[data-i]::before{content:'';position:absolute;left:50%;top:50%;width:calc(16px * var(--pk));height:calc(16px * var(--pk));transform:translate(-50%,-50%);background:var(--pxm) center/100% 100% no-repeat;image-rendering:pixelated;pointer-events:none}
+:root[data-px][data-pxi]:not(#hx) .pm-ic[data-i]{--pk:3}
+:root[data-px][data-pxi]:not(#hx) :is(.hm-k,.rs-mh,.hx-m) .mi{--pk:1}
+:root[data-px] [data-i="classic"]{--pxm:var(--pxm-classic)}
+:root[data-px] [data-i="puzzle"]{--pxm:var(--pxm-puzzle)}
+:root[data-px] [data-i="bounty"]{--pxm:var(--pxm-bounty)}
+:root[data-px] [data-i="rot"]{--pxm:var(--pxm-rot)}
+:root[data-px] [data-i="chaos"]{--pxm:var(--pxm-chaos)}
+:root[data-px] [data-i="amnesia"]{--pxm:var(--pxm-amnesia)}
+:root[data-px] [data-i="dig"]{--pxm:var(--pxm-dig)}
+:root[data-px] [data-i="blitz"]{--pxm:var(--pxm-blitz)}
+:root[data-px] [data-i="random"]{--pxm:var(--pxm-random)}
+:root[data-px] [data-i="daily"]{--pxm:var(--pxm-daily)}
+:root[data-px] [data-i="practice"]{--pxm:var(--pxm-practice)}
+:root[data-px] [data-i="bot"]{--pxm:var(--pxm-bot)}
+:root[data-px] [data-i="online"]{--pxm:var(--pxm-online)}
+:root[data-px] [data-i="ranked"]{--pxm:var(--pxm-ranked)}
+
+@media (prefers-reduced-motion:reduce){:root[data-px] :is(.t-play,.btn,.t-icb,.qs,.pg-tabs button):active{transform:none}}
+/* ================= end px-home ================= */
+/* </px-home-css> */

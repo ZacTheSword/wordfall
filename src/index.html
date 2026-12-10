@@ -1,0 +1,343 @@
+<title>Wordfall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Bungee&family=IBM+Plex+Mono:wght@500;600&family=Silkscreen:wght@400;700&family=Russo+One&family=Rajdhani:wght@500;600;700&family=Kalam:wght@400;700&family=Press+Start+2P&family=Share+Tech+Mono&family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&family=Caveat+Brush&family=Pixelify+Sans:wght@400;500;600;700&family=Lilita+One&family=Fredoka:wght@400;500;600;700&family=Tiny5&family=DotGothic16&family=Titan+One&family=Nunito:wght@400;600;700;800;900&display=swap">
+<style>
+<!-- @include styles -->
+</style>
+
+<div class="t-scene g-scene" id="gScene" aria-hidden="true"></div>
+<div class="app" id="app">
+  <header class="top">
+    <div class="tb-l">
+      <button class="btn sm ghostb" id="btnPause" type="button" title="Pause (P)">❚❚<span class="tb-tx"> Pause</span></button>
+      <button class="btn sm ghostb" id="btnMenu" type="button">Menu</button>
+    </div>
+    <div class="tb-mid"><span class="modepill" id="modePill">Daily</span><span class="tb-time"><span id="sTimeLbl">Time</span> <b id="sTime">0:00</b></span></div>
+    <div class="tb-r"><button class="btn sm ghostb" id="btnMusic" type="button" aria-pressed="true" title="Music (M)">♪ Music on</button></div>
+  </header>
+
+  <section class="opp-side vs-only" id="oppL" aria-label="Opponents"><div class="os-in"></div></section>
+  <aside class="left">
+    <section class="panel hold-panel">
+      <h3 class="label">Hold <kbd data-key="hold">C</kbd></h3>
+      <div class="holds"><div class="mini" id="hold"></div><div class="mini pz-only" id="hold2"></div></div>
+    </section>
+    <section class="panel next-panel">
+      <h3 class="label">Next</h3>
+      <div class="nexts"><div class="mini" id="next0"></div><div class="mini" id="next1"></div></div>
+    </section>
+    <section class="panel powers-panel">
+      <h3 class="label">Power <kbd data-key="power">F</kbd></h3>
+      <div class="powers">
+        <button class="pw" id="pwSlot" type="button" disabled><span class="ic">·</span><span class="tx">Empty: score a glowing power letter</span><b class="cd"></b><i class="cdbar"></i></button>
+      </div>
+      <div class="atk vs-only">
+        <p class="atk-l">Every power letter you score also fires an attack at your target, in turn:</p>
+        <div class="cycle" id="atkCycle"><span data-k="stretch" class="o-stretch">⇲ Stretch</span><span data-k="stones" class="o-stones">▦ Stones</span><span data-k="speed" class="o-speed">⚡ Speed</span></div>
+      </div>
+    </section>
+    <section class="panel hz-panel">
+      <h3 class="label">Hazards</h3>
+      <p class="hz-l" id="hzLine">Hazard in <b>10</b> blocks</p>
+      <div class="cycle" id="hzCycle"><span data-k="stretch" class="o-stretch">⇲ Stretch</span><span data-k="stones" class="o-stones">▦ Stones</span><span data-k="speed" class="o-speed">⚡ Speed</span></div>
+      <p class="incoming" id="incoming"></p>
+      <p class="inc-s" id="incS" aria-hidden="true"></p>
+      <div class="hq" id="hzQ" aria-live="off">
+        <div class="hq-h"><span>Incoming</span><b id="hqN">0 / 8</b></div>
+        <div class="hq-grid" id="hqGrid"></div>
+        <div class="hq-fx" id="hqFx"></div>
+        <p class="hq-tip" id="hqTip">Nothing incoming</p>
+      </div>
+    </section>
+  </aside>
+
+  <main class="wellwrap">
+    <div class="scorecard" id="scoreCard">
+      <div class="sc-main"><span class="sc-k">Score</span><b class="sc-v" id="sScore">0</b><span class="sc-best" id="sBestW"><span id="sBestL">Best</span> <b id="sBest">0</b></span></div>
+      <div class="sc-chips">
+        <span class="chip c-spd" title="Drop speed"><i id="sPace">Speed</i><b id="sSpeed" class="spd">×1.00</b></span>
+        <span class="chip c-pts" title="Points multiplier"><i>Points</i><b id="sMult" class="pmult">×1.0</b></span>
+      </div>
+      <div class="sc-spd"><div class="spdbar" id="spdBar" title="Blocks until the next speed-up"><i></i></div><p class="spdnote" id="spdNote">Faster in 10 blocks</p></div>
+    </div>
+    <section class="wotd-panel" id="wotdPanel">
+      <div class="wp-head"><span class="label" id="wotdLbl">Word of the day</span><span class="wotd-n" id="wotdNote">Spell it for ×2 final score</span></div>
+      <div class="wotd" id="wotdTiles"></div>
+    </section>
+    <section class="mode-panel" id="modePanel" hidden></section>
+    <div class="wellbox">
+      <div class="well" id="well" aria-label="Game board"></div>
+      <div class="sweepbar" id="sweepbar"></div>
+      <div class="meter" id="meter" aria-hidden="true"></div>
+      <div class="specbar" id="spec" hidden><span id="specTx"></span><button class="btn sm ghostb" id="specSkip" type="button">Skip to results</button></div>
+      <div class="toast" id="toast" aria-live="polite"></div>
+      <div class="emo-bub me" id="emoMe" aria-live="polite"></div>
+      <div class="count" id="count" hidden></div>
+      <div class="announce" id="announce" aria-live="polite"></div>
+      <div class="blizzard" aria-hidden="true"></div>
+      <div class="sw" aria-hidden="true"><i class="sw-frost"></i><i class="sw-melt"></i><i class="sw-drip"></i></div>
+      <b class="sw-chip" id="swChip" hidden></b>
+      <div class="bolts" id="bolts" aria-hidden="true"></div>
+      <div class="powchip" id="powChip" hidden><span class="ic"></span><kbd data-key="power">F</kbd></div>
+    </div>
+  </main>
+
+  <aside class="right">
+    <section class="panel opp-panel vs-only" id="oppPanel">
+      <h3 class="label">Opponents <span id="oppTitle"></span><span class="vs-ctl"><button type="button" id="tgCycle" class="tgt-only" title="Change who your attacks go to (T)"></button><button type="button" id="emoOpen" title="Emotes"></button></span></h3>
+      <div class="opps" id="opps"></div>
+      <div class="emos emo-strip" id="emoStrip"></div>
+    </section>
+    <section class="panel tgt-panel vs-only" id="tgtPanel">
+      <h3 class="label tgt-only">Target <kbd>T</kbd></h3>
+      <div class="tg-modes tgt-only" id="tgModes" role="group" aria-label="Who your attacks go to"></div>
+      <p class="tg-line tgt-only" id="tgLine"></p>
+      <h3 class="label">Emotes <span class="emo-k"><kbd>5–0</kbd><button class="emo-mute" id="emoMute" type="button" aria-pressed="false"></button></span></h3>
+      <div class="emos" id="emoBar"></div>
+    </section>
+    <section class="panel log-panel">
+      <h3 class="label">Live words <span><b id="sWords">0</b> scored</span></h3>
+      <div class="log" id="log"></div>
+    </section>
+    <section class="panel stat-panel">
+      <dl class="stats">
+        <dt id="sStackL">Top stack</dt><dd id="sStack">–</dd>
+        <dt class="rot-only">Season</dt><dd class="rot-only" id="sSeason">☀ Summer</dd>
+      </dl>
+    </section>
+  </aside>
+  <section class="opp-side vs-only" id="oppR" aria-label="Opponents"><div class="os-in"></div></section>
+
+  <nav class="pad" id="pad" aria-label="Touch controls">
+    <div class="pad-l">
+      <button type="button" data-act="left">◀<small>LEFT</small></button>
+      <button type="button" data-act="rot">⟳<small>ROTATE</small></button>
+      <button type="button" data-act="right">▶<small>RIGHT</small></button>
+      <button type="button" data-act="soft">▼<small>SOFT</small></button>
+    </div>
+    <div class="pad-r">
+      <button type="button" data-act="hold">⇆<small>HOLD</small></button>
+      <button type="button" data-act="cycle">AB<small>SWAP</small></button>
+      <button type="button" data-act="power" class="powbtn">★<small>POWER</small></button>
+      <button type="button" data-act="hard" class="drop">⤓<small>DROP</small></button>
+    </div>
+  </nav>
+</div>
+
+
+<section class="title" id="title" aria-label="Wordfall main menu" hidden>
+  <div class="t-bg" aria-hidden="true">
+    <div class="t-sun"></div>
+    <div class="t-floor"><div class="t-grid"></div></div>
+    <div class="t-horizon"></div>
+    <div class="t-rain" id="tRain"></div>
+    <div class="t-scene" id="tScene"></div>
+  </div>
+  <div class="t-wrap home ha">
+  <div class="t-bar">
+    <div class="hb-me">
+      <button class="t-icb t-me" id="tMe" type="button" title="Your profile"></button>
+      <button class="hb-lv" id="hbLvBtn" type="button" title="Mastery"><span class="hb-lvk" id="hbLv">Pro</span><span class="hb-bar"><i id="hbBar"></i></span><span class="hb-q" id="hbQ">0 / 8 mastered</span></button>
+    </div>
+    <div class="scn-row"><div class="scn" id="scnBox" role="group" aria-label="Background scene">
+      <span class="scn-set" data-for="blocks"><button type="button" class="scn-auto" data-z="" aria-expanded="false" data-t="Rotating through the realms. Click to pick one" data-o="Back to rotating through the realms" title="Rotating through the realms. Click to pick one" aria-label="Rotating through the realms. Click to pick one"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><span class="scn-nums"><i class="scn-sep"></i><button type="button" data-z="surface" aria-pressed="false" title="1: Surface" aria-label="Scene 1, Surface">1</button><button type="button" data-z="lush" aria-pressed="false" title="2: Lush hollow" aria-label="Scene 2, Lush hollow">2</button><button type="button" data-z="mine" aria-pressed="false" title="3: Mineshaft" aria-label="Scene 3, Mineshaft">3</button><button type="button" data-z="deep" aria-pressed="false" title="4: Glow deep" aria-label="Scene 4, Glow deep">4</button><button type="button" data-z="ember" aria-pressed="false" title="5: Ember depths" aria-label="Scene 5, Ember depths">5</button><button type="button" data-z="void" aria-pressed="false" title="6: Starfall isles" aria-label="Scene 6, Starfall isles">6</button></span></span>
+      <span class="scn-set" data-for="dive"><button type="button" class="scn-auto" data-z="" aria-expanded="false" data-t="Following the time of day. Click to pick a depth" data-o="Back to following the time of day" title="Following the time of day. Click to pick a depth" aria-label="Following the time of day. Click to pick a depth"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><span class="scn-nums"><i class="scn-sep"></i><button type="button" data-z="morning" aria-pressed="false" title="1: Shallows (morning)" aria-label="Scene 1, Shallows (morning)">1</button><button type="button" data-z="afternoon" aria-pressed="false" title="2: Reef (afternoon)" aria-label="Scene 2, Reef (afternoon)">2</button><button type="button" data-z="night" aria-pressed="false" title="3: The deep (night)" aria-label="Scene 3, The deep (night)">3</button></span></span>
+      <span class="scn-set" data-for="tower"><button type="button" class="scn-auto" data-z="" aria-expanded="false" data-t="Following the time of day. Click to pick a sky" data-o="Back to following the time of day" title="Following the time of day. Click to pick a sky" aria-label="Following the time of day. Click to pick a sky"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.4 8.2A6.8 6.8 0 0 0 4.6 6"/><path d="M4.2 2.6v3.8H8"/><path d="M3.6 11.8a6.8 6.8 0 0 0 11.8 2.2"/><path d="M15.8 17.4v-3.8H12"/></svg></button><span class="scn-nums"><i class="scn-sep"></i><button type="button" data-z="eclipse" aria-pressed="false" title="1: Red sun (12am to 9am)" aria-label="Scene 1, Red sun (12am to 9am)">1</button><button type="button" data-z="sky" aria-pressed="false" title="2: Blue sky (9am to 12pm, 4 to 6pm)" aria-label="Scene 2, Blue sky (9am to 12pm, 4 to 6pm)">2</button><button type="button" data-z="moon" aria-pressed="false" title="3: Moonlit (12 to 4pm)" aria-label="Scene 3, Moonlit (12 to 4pm)">3</button><button type="button" data-z="haze" aria-pressed="false" title="4: Haze (6pm to 12am)" aria-label="Scene 4, Haze (6pm to 12am)">4</button></span></span>
+      <i class="scn-sep" id="scnPkSep"></i><button type="button" class="scn-pk" id="scnPeek" aria-pressed="false" title="Hide menu" aria-label="Hide menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/><circle cx="10" cy="10" r="2.6" fill="#fff"/></svg></button>
+    </div></div>
+    <span class="hb-pill" title="Gems"><i aria-hidden="true" data-em="gem">💎</i><b id="hbGems">0</b></span>
+    <span class="hb-pill" title="Daily streak"><i aria-hidden="true" data-em="flame">🔥</i><b id="hbStreak">0</b><span class="hb-x">day streak</span></span>
+    <span class="hb-pill" title="Next drop"><i aria-hidden="true" data-em="clock">⏱</i><span class="hb-x">Next drop</span><b id="tCountdown">–</b></span>
+  </div>
+  <header class="t-top">
+    <div class="tt-left"><span class="tt-k">Today's drop · <span id="hbDate"></span></span><b class="tt-season">Season 0 - Test Build</b></div>
+    <div class="tt-mid"><h1 class="logo t-logo" aria-label="Wordfall"><span style="--i:0">W</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">D</span><span style="--i:4">F</span><span style="--i:5">A</span><span style="--i:6">L</span><span style="--i:7">L</span></h1><p class="t-tag">Spell across. Cash in down.</p></div>
+    <div class="tt-right">
+      <!-- ARTIFACT-ONLY -->
+      <button class="t-icb sq m-samp" id="tSamples" type="button" title="Test samples" aria-label="Test samples"><i class="em" data-em="flask" aria-hidden="true">🧪</i></button>
+      <!-- /ARTIFACT-ONLY -->
+      <button class="t-icb t-guide" id="tTut" type="button" title="Learn how to play"><i class="em" data-em="book" aria-hidden="true">📖</i> Guide<i class="t-new" id="tTutNew" hidden></i></button>
+      <button class="t-icb sq" id="tSettings" type="button" aria-haspopup="dialog" title="Settings" aria-label="Settings"><i class="em" data-em="gear" aria-hidden="true">⚙</i></button>
+      <button class="t-icb sq" id="tHow" type="button" title="Full rules" aria-label="Full rules"><i class="em" data-em="scroll" aria-hidden="true">?</i></button>
+    </div>
+  </header>
+  <section class="t-card play-card" id="playCard" data-m="daily" aria-label="Play">
+    <div class="rc" aria-hidden="true"></div>
+    <div class="pc-stack">
+    <div class="pc-pane pd" data-p="daily">
+      <div class="pd-info">
+        <div class="pm-head"><span class="t-ic" id="tDay"><i>0</i><i>1</i></span><div><span class="tc-k">Today's drop · <span id="tcDate"></span></span><b class="pm-name" id="tcMode">Classic</b></div></div>
+        <p class="pm-desc pm-vdesc"></p>
+        <div class="pd-stats">
+          <div><span class="tc-k">Today's best</span><b id="tBest">0</b></div>
+          <div><span class="tc-k">Streak</span><b id="tcStreak">0</b><span class="tc-dots" id="tcDots"></span></div>
+          <div><span class="tc-k">Today's rank</span><b id="tcRank">–</b></div>
+        </div>
+      </div>
+      <div class="pd-art pd-wotd"><div class="tc-wotd big"><span class="tc-k"><i class="em" data-em="star" aria-hidden="true">⭐</i> Word of the day</span><span class="wotd" id="tcWotd"></span><small>Score it today for ×2 on your final score.</small></div><span class="ha-board big" id="pdBoard" hidden></span></div>
+    </div>
+    <div class="pc-pane pd off" data-p="practice">
+      <div class="pd-info">
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Practice">Practice · random seed</span><b class="pm-name pm-var">Classic</b></div></div>
+        <p class="pm-desc pm-vdesc"></p>
+      </div>
+      <div class="pd-art" aria-hidden="true"><span class="ha-board" aria-hidden="true"><i class="e"></i><i class="e"></i><i class="f">t</i><i class="f">h</i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i>o</i><i class="e"></i><i class="e"></i><i>r</i><i class="e"></i><i class="b">c</i><i class="b">a</i><i class="b">t</i><i class="b">e</i><i class="b">n</i><i class="b">d</i></span></div>
+    </div>
+    <div class="pc-pane pd off" data-p="bot">
+      <div class="pd-info">
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Versus">Versus · random seed</span><b class="pm-name pm-var">Classic</b></div></div>
+        <div class="pc-field vs-n"><span class="tc-k">Bots <b id="tBotsN">1 bot · Duel</b></span>
+          <div class="vs-range"><span aria-hidden="true">1</span><input type="range" id="tBots" min="1" max="16" step="1" value="1" aria-label="Number of bots"><span aria-hidden="true">16</span></div></div>
+        <div class="pc-field"><span class="tc-k">Bot skill</span><div class="t-lv" id="tLevels"><button type="button" data-l="easy">Easy</button><button type="button" data-l="normal">Normal</button><button type="button" data-l="hard">Hard</button></div></div>
+      </div>
+      <div class="pd-art vs-room" id="vsRoom" aria-label="Play with friends"></div>
+    </div>
+    <div class="pc-pane pd off" data-p="online">
+      <div class="pd-info">
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="classic"></span><div><span class="tc-k pm-k" data-play="Online">Online · random seed</span><b class="pm-name pm-var">Classic</b></div></div>
+        <p class="pm-desc pm-vdesc"></p>
+      </div>
+      <div class="pd-art" aria-hidden="true"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">L</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">I</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">V</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">E</text></g><g class="av-t"><rect x="15" y="101" width="17" height="17" rx="4"/><text x="23.5" y="113.6">R</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">A</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">C</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">E</text></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">L</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">A</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">Y</text></g><g class="av-b"><rect x="135" y="101" width="17" height="17" rx="4"/><text x="143.5" y="113.6">O</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">N</text></g><g class="av-b"><rect x="173" y="82" width="17" height="17" rx="4"/><text x="181.5" y="94.6">E</text></g><rect class="av-p1" x="35" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="50" cy="14" r="5"/><path class="av-pp" d="M41 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><rect class="av-p2" x="155" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="170" cy="14" r="5"/><path class="av-pp" d="M161 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><path class="av-link" d="M66 17C82 17 88 44 110 44S138 17 154 17"/><circle class="av-globe" cx="110" cy="85" r="18"/><path class="av-mer" d="M92 85h36M110 67c-9 9-9 27 0 36M110 67c9 9 9 27 0 36M95 76h30M95 94h30"/><circle class="av-ping" cx="110" cy="85" r="18"/></svg></div>
+    </div>
+    <div class="pc-pane pd off" data-p="ranked">
+      <div class="pd-info">
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true" data-i="ranked"></span><div><span class="tc-k" id="rkK">Ranked</span><b class="pm-name" id="rkName">Ranked</b></div></div>
+        <p class="pm-desc" id="rkDesc">Battles of 5 against players near your rating. Climb the tiers each season.</p>
+        <div class="pd-stats" id="rkStats"><div><span class="tc-k">Rating</span><b>–</b></div><div><span class="tc-k">Season</span><b>–</b></div><div><span class="tc-k">Rank</span><b>–</b></div></div>
+      </div>
+      <div class="pd-art" id="rkArt" aria-hidden="true"></div>
+    </div>
+    <div class="pc-pane pd off" data-p="tut">
+      <div class="pd-info">
+        <div class="pm-head"><span class="pm-ic" aria-hidden="true"><i class="em" data-em="cap">🎓</i></span><div><span class="tc-k" id="tutK">Start here</span><b class="pm-name" id="tutName">Learn to play</b></div></div>
+        <p class="pm-desc" id="tutDesc"></p>
+        <ul class="tut-list" id="tutList"></ul>
+      </div>
+      <div class="pd-art" aria-hidden="true"><span class="ha-board big tut-art"><i class="e"></i><i class="e"></i><i class="f">c</i><i class="f">k</i><i class="e"></i><i class="e"></i><i>d</i><i>u</i><i class="tg vh">c</i><i class="tg">k</i><i class="e"></i><i class="e"></i><i class="b">b</i><i class="b">e</i><i class="b vh">a</i><i class="b">r</i><i class="e"></i><i class="e"></i><i class="b">c</i><i class="b">a</i><i class="b vh">t</i><i class="b">s</i><i class="e"></i><i class="e"></i></span></div>
+    </div>
+    </div>
+    <div class="pc-row">
+      <button class="btn sm ghostb pc-guide" id="tGuide" type="button"><i class="em" data-em="cap" aria-hidden="true">🎓</i> Tutorial</button>
+      <div class="pc-best" id="pcBest" aria-live="polite"><span class="pcb-k"><i class="em" data-em="trophy" aria-hidden="true">🏆</i> Best</span><b id="pcBestV">–</b></div>
+      <div class="pace" id="tPace"></div>
+    </div>
+    <div class="ps-actions">
+      <button class="t-play" id="tPlay" type="button">Play</button>
+      <button class="t-switch" id="tSwitch" type="button" aria-haspopup="dialog"><i class="em" data-em="tiles" aria-hidden="true">▦</i> Change mode<span>4 ways to play</span></button>
+    </div>
+  </section>
+  <div class="t-hub2">
+    <div class="h2t m-hist"><div class="ht-art" id="hbHist"></div><div class="ht-cap"><button class="h2-btn" id="tHistory" type="button"><b>History</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
+    <div class="h2t m-quest" id="tQuestsTile"><div class="ht-art" id="hbQuest"></div><div class="ht-cap"><button class="h2-btn" id="tQuests" type="button"><b>Mastery</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
+    <div class="h2t m-modes"><div class="ht-art" id="hbModes"></div><div class="ht-cap"><button class="h2-btn" id="tModes" type="button" aria-haspopup="dialog"><b>Change mode</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
+    <div class="h2t m-shop"><div class="ht-art" id="hbShop"></div><div class="ht-cap"><button class="h2-btn" id="tShop" type="button"><b>Shop</b></button><span class="h2-go" aria-hidden="true">›</span></div></div>
+    <section class="hchat" id="hChat" aria-label="Chat and announcements">
+      <div class="hc-bar" id="hcBarW"><button class="hc-main" id="hcBar" type="button" aria-expanded="false" aria-controls="hcPanel"><span class="hc-sec" id="hcSec" aria-hidden="true"></span><span class="hc-txt"><b id="hcSecN">Chat</b><span class="hc-prev" id="hcPrev">Announcements and chat with other players</span></span></button><span class="hc-chips" id="hcChips"></span><button class="hc-up" id="hcUp" type="button" aria-label="Open chat" title="Open chat"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 14.5l5.5-5.5 5.5 5.5"/></svg></button></div>
+      <div class="hc-panel" id="hcPanel" hidden>
+        <div class="hc-head">
+          <div class="hc-tabs" role="tablist" aria-label="Chat">
+            <button class="hc-tab" id="hcTab-news" type="button" role="tab" data-t="news" aria-selected="false" aria-controls="hcList" aria-label="Announcements" title="Announcements"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9.5h3.4L12 5.6v12.8l-4.6-3.9H4z"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6"/><path d="M18.1 6.6a7.6 7.6 0 0 1 0 10.8"/></svg><i class="hc-dot" id="hcNewsN" aria-hidden="true"></i></button>
+            <button class="hc-tab" id="hcTab-chat" type="button" role="tab" data-t="chat" aria-selected="true" aria-controls="hcList" aria-label="Global chat" title="Global chat"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.5 2.3 3.7 5.2 3.7 8.6s-1.2 6.3-3.7 8.6c-2.5-2.3-3.7-5.2-3.7-8.6S9.5 5.7 12 3.4z"/></svg><i class="hc-dot" id="hcChatN" aria-hidden="true"></i></button>
+            <button class="hc-tab" id="hcTab-friends" type="button" role="tab" data-t="friends" aria-selected="false" aria-controls="hcList" aria-label="Friends" title="Friends"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8.6" r="3.2"/><path d="M3.4 19.4c.6-3.4 2.8-5.3 5.6-5.3s5 1.9 5.6 5.3"/><path d="M15.1 5.7a3 3 0 1 1 1.6 5.6"/><path d="M17.4 14.3c1.8.5 3 2.1 3.3 4.7"/></svg><i class="hc-dot" id="hcFrN" aria-hidden="true"></i></button>
+            <button class="hc-tab" id="hcTab-inbox" type="button" role="tab" data-t="inbox" aria-selected="false" aria-controls="hcList" aria-label="Inbox" title="Inbox"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 18V10.5a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4V18z"/><path d="M7.5 6.5a4 4 0 0 1 4 4V18"/><path d="M15.5 12.5V3.6h3.6v2.7h-3.6"/><path d="M14 18v3.4"/></svg><i class="hc-dot" id="hcInN" aria-hidden="true"></i></button>
+            <button class="hc-tab" id="hcTab-room" type="button" role="tab" data-t="room" aria-selected="false" aria-controls="hcList" aria-label="Room chat" title="Room chat" hidden><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.8 11.2L12 4.4l8.2 6.8"/><path d="M6.2 9.4v10h11.6v-10"/><path d="M10.2 19.4v-5.2h3.6v5.2"/></svg><i class="hc-dot" id="hcRoomN" aria-hidden="true"></i></button>
+          </div>
+          <button class="hc-x" id="hcClose" type="button" aria-label="Close chat" title="Close chat"><svg class="hc-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg></button>
+        </div>
+        <ol class="hc-list" id="hcList" role="log" aria-live="polite" tabindex="0"></ol>
+        <form class="hc-form" id="hcForm" autocomplete="off"><input id="hcIn" type="text" maxlength="200" placeholder="Say something to everyone…" aria-label="Message"><button class="btn" type="submit">Send</button></form>
+        <form class="hc-form hc-post" id="hcPost" autocomplete="off" hidden><input id="hcPostT" type="text" maxlength="80" placeholder="Announcement title" aria-label="Announcement title"><input id="hcPostB" type="text" maxlength="1000" placeholder="Details (optional)" aria-label="Announcement details"><button class="btn" type="submit">Post</button></form>
+        <div class="hc-gate" id="hcGate" hidden><span id="hcGateT"></span><button class="btn sm ghostb" id="hcGateB" type="button" hidden></button></div>
+        <p class="hc-note" id="hcNote" role="status"></p>
+      </div>
+    </section>
+  </div>
+  <aside class="t-lbr m-lb" aria-labelledby="hbLbH">
+    <h2 class="lbr-h" id="hbLbH">Today's leaderboard</h2>
+    <span class="lbr-k" id="srLb">Top ranked</span>
+    <div class="lbr-views">
+      <div class="lbr-v" id="hbLbV" role="tabpanel" aria-labelledby="hbTabTop"><ol class="lbr-list" id="hbLb"></ol><p class="lbr-note" id="hbLbNote"></p></div>
+      <div class="lbr-v off" id="hbAccV" role="tabpanel" aria-labelledby="hbTabAcc"><ol class="lbr-list" id="hbAcc"></ol><p class="lbr-note" id="hbAccNote"></p></div>
+      <div class="lbr-v off" id="hbRkV" role="tabpanel" aria-labelledby="hbTabRk"><div class="lbr-soon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.6 9.1l5.8-.8z"/></svg><b>Ranked</b><span>Loading this season’s board…</span></div></div>
+    </div>
+    <div class="lbr-tabs" role="tablist" aria-label="Today's leaderboard">
+      <button type="button" role="tab" id="hbTabTop" data-v="today" aria-selected="true" aria-controls="hbLbV">Daily</button>
+      <button type="button" role="tab" id="hbTabAcc" data-v="all" aria-selected="false" aria-controls="hbAccV" tabindex="-1">Accolades</button>
+      <button type="button" role="tab" id="hbTabRk" data-v="ranked" aria-selected="false" aria-controls="hbRkV" tabindex="-1">Ranked</button>
+    </div>
+    <button class="lbr-all" id="tLb" type="button">Full leaderboard ›</button>
+  </aside>
+  </div>
+  <div class="t-ov lv-ov" id="levelPick" role="dialog" aria-modal="true" aria-labelledby="lvTitle" hidden>
+    <div class="ov-in lv-in">
+      <span class="lv-k">Welcome to Wordfall</span>
+      <h2 class="ov-title" id="lvTitle">How much have you played?</h2>
+      <p class="lv-sub" id="lvSub"></p>
+      <div class="lv-cards" id="lvCards"></div>
+      <p class="lv-note">You can change this any time in Settings › Gameplay.</p>
+      <button class="ov-back lv-in-btn" id="lvSignIn" type="button" hidden>Played before on another device? Sign in to bring your progress back ›</button>
+      <button class="ov-back" id="lvBack" type="button" hidden>‹ Back</button>
+    </div>
+  </div>
+  <div class="t-ov" id="picker" role="dialog" aria-modal="true" aria-labelledby="pkTitle" hidden>
+    <div class="ov-in">
+      <h2 class="ov-title" id="pkTitle">Change mode</h2>
+      <h3 class="pk-sec">How to play</h3>
+      <div class="pk-cards" id="pkCards">
+        <button class="pk-card m-daily" data-m="daily" type="button" style="--i:0"><span class="pk-name">Today's drop</span><span class="pk-art"><span class="pk-cal"><b id="pkDay">01</b><small id="pkMon">Jan</small></span><span class="wotd gold" id="pkWotd"></span></span><span class="pk-desc">A new board once a day. Same pieces, hazards and bonus word for everyone, so scores compare fairly.</span><span class="pk-foot">Daily · leaderboard</span></button>
+        <button class="pk-card m-practice" data-m="practice" type="button" style="--i:1"><span class="pk-name">Practice</span><span class="pk-art"><span class="ha-board" aria-hidden="true"><i class="e"></i><i class="e"></i><i class="f">t</i><i class="f">h</i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i class="e"></i><i>o</i><i class="e"></i><i class="e"></i><i>r</i><i class="e"></i><i class="b">c</i><i class="b">a</i><i class="b">t</i><i class="b">e</i><i class="b">n</i><i class="b">d</i></span></span><span class="pk-desc">Random pieces and no clock. Learn the board and try ideas at your own pace.</span><span class="pk-foot">Classic or Rot &amp; Thaw</span></button>
+        <button class="pk-card m-bot" data-m="bot" type="button" style="--i:2"><span class="pk-name">Vs bots</span><span class="pk-art"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">W</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">O</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">R</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">D</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">S</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">E</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">A</text></g><g class="av-fall"><g class="av-t"><rect x="34" y="52" width="17" height="17" rx="4"/><text x="42.5" y="64.6">G</text></g><g class="av-t"><rect x="53" y="52" width="17" height="17" rx="4"/><text x="61.5" y="64.6">O</text></g></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">B</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">E</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">E</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="101" width="17" height="17" rx="4"/><text x="162.5" y="113.6">0</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">1</text></g><g class="av-b"><rect x="192" y="101" width="17" height="17" rx="4"/><text x="200.5" y="113.6">0</text></g><g class="av-b"><rect x="192" y="82" width="17" height="17" rx="4"/><text x="200.5" y="94.6">1</text></g><rect class="av-tag" x="28" y="14" width="44" height="18" rx="9"/><text class="av-tagt" x="50" y="27">YOU</text><line class="av-ant" x1="170" y1="4" x2="170" y2="12"/><circle class="av-antd" cx="170" cy="4" r="3"/><rect class="av-head" x="148" y="12" width="44" height="28" rx="8"/><rect class="av-eye" x="156" y="20" width="10" height="8" rx="2.5"/><rect class="av-eye" x="174" y="20" width="10" height="8" rx="2.5"/><rect class="av-mouth" x="162" y="32" width="16" height="3" rx="1.5"/><path class="av-spark" d="M96 62l-8-6M124 62l8-6M96 108l-8 6M124 108l8 6"/><circle class="av-vs" cx="110" cy="85" r="18"/><text class="av-vst" x="110" y="91">VS</text></svg></span><span class="pk-desc">Duel one bot or battle seven. Highest score wins, and topping out ends your run.</span><span class="pk-foot">Easy · normal · hard</span></button>
+        <button class="pk-card m-online" data-m="online" type="button" style="--i:3"><span class="pk-name">Online</span><span class="pk-art"><svg class="ha-art" viewBox="0 0 220 150" aria-hidden="true" focusable="false"><rect class="av-well" x="10" y="34" width="80" height="108" rx="9"/><rect class="av-well" x="130" y="34" width="80" height="108" rx="9"/><g class="av-t"><rect x="15" y="120" width="17" height="17" rx="4"/><text x="23.5" y="132.6">L</text></g><g class="av-t"><rect x="34" y="120" width="17" height="17" rx="4"/><text x="42.5" y="132.6">I</text></g><g class="av-t"><rect x="53" y="120" width="17" height="17" rx="4"/><text x="61.5" y="132.6">V</text></g><g class="av-t"><rect x="72" y="120" width="17" height="17" rx="4"/><text x="80.5" y="132.6">E</text></g><g class="av-t"><rect x="15" y="101" width="17" height="17" rx="4"/><text x="23.5" y="113.6">R</text></g><g class="av-t"><rect x="34" y="101" width="17" height="17" rx="4"/><text x="42.5" y="113.6">A</text></g><g class="av-t"><rect x="53" y="101" width="17" height="17" rx="4"/><text x="61.5" y="113.6">C</text></g><g class="av-t"><rect x="72" y="101" width="17" height="17" rx="4"/><text x="80.5" y="113.6">E</text></g><g class="av-b"><rect x="135" y="120" width="17" height="17" rx="4"/><text x="143.5" y="132.6">P</text></g><g class="av-b"><rect x="154" y="120" width="17" height="17" rx="4"/><text x="162.5" y="132.6">L</text></g><g class="av-b"><rect x="173" y="120" width="17" height="17" rx="4"/><text x="181.5" y="132.6">A</text></g><g class="av-b"><rect x="192" y="120" width="17" height="17" rx="4"/><text x="200.5" y="132.6">Y</text></g><g class="av-b"><rect x="135" y="101" width="17" height="17" rx="4"/><text x="143.5" y="113.6">O</text></g><g class="av-b"><rect x="173" y="101" width="17" height="17" rx="4"/><text x="181.5" y="113.6">N</text></g><g class="av-b"><rect x="173" y="82" width="17" height="17" rx="4"/><text x="181.5" y="94.6">E</text></g><rect class="av-p1" x="35" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="50" cy="14" r="5"/><path class="av-pp" d="M41 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><rect class="av-p2" x="155" y="2" width="30" height="30" rx="8"/><circle class="av-pp" cx="170" cy="14" r="5"/><path class="av-pp" d="M161 28c1.5-6 5-8.5 9-8.5s7.5 2.5 9 8.5z"/><path class="av-link" d="M66 17C82 17 88 44 110 44S138 17 154 17"/><circle class="av-globe" cx="110" cy="85" r="18"/><path class="av-mer" d="M92 85h36M110 67c-9 9-9 27 0 36M110 67c9 9 9 27 0 36M95 76h30M95 94h30"/><circle class="av-ping" cx="110" cy="85" r="18"/></svg></span><span class="pk-desc">Race friends who have this page open, with a room code you share.</span><span class="pk-foot">Live · casual</span></button>
+        <button class="pk-card m-ranked" data-m="ranked" type="button" style="--i:4"><span class="pk-name">Ranked</span><span class="pk-art"><span class="pk-tiers"><i class="t1">C</i><i class="t3">B</i><i class="t2">A</i></span></span><span class="pk-desc">Climb tiers each season in rated matches against players and ranked bots.</span><span class="pk-foot">Season 1</span></button>
+      </div>
+      <p class="ov-msg" id="pkMsg" aria-live="polite"></p>
+      <section class="pk-mode" aria-labelledby="pkModeH">
+        <h3 class="pk-sec" id="pkModeH">Game mode</h3>
+        <div class="pc-mode" id="pcDaily">
+          <div class="pm-col"><span class="tc-k">Today's game mode</span><div class="mtiles dm" id="tDailyMode" role="img"></div></div>
+          <div class="pm-col"><span class="tc-k">Seed</span><div class="ps-lock" title="Same pieces, hazards and word for everyone today."><svg class="ps-ic lk" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 7.2V5.4a3 3 0 0 1 6 0v1.8" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="3" y="7" width="10" height="7.6" rx="2" fill="currentColor"/></svg>Same for everyone</div></div>
+        </div>
+        <div class="pc-mode off" id="pcMode">
+          <div class="pm-col"><span class="tc-k">Game mode</span><div id="tVariant"></div></div>
+          <div class="pm-col"><span class="tc-k">Seed</span>
+          <div class="pc-seed" id="pcSeed"><svg class="ps-ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14.5V8.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8 9.2C7.9 6 5.7 4.1 2.2 4.2 2.2 7.5 4.5 9.4 8 9.2Z"/><path d="M8 7.9C8.2 4.7 10.3 2.7 13.8 2.8 13.8 6.1 11.5 8.1 8 7.9Z"/></svg><input class="ps-in" id="tSeed" type="text" maxlength="40" placeholder="Random seed" aria-label="Seed words. Leave empty for a random seed." autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="ps-x" type="button" aria-label="Clear seed">×</button></div>
+          </div>
+        </div>
+        <p class="pm-desc pm-vdesc pk-vdesc" aria-live="polite"></p>
+      </section>
+      <button class="ov-back pk-done" id="pkBack" type="button">Done</button>
+    </div>
+  </div>
+  <div class="t-ov gm-ov" id="modesPage" role="dialog" aria-modal="true" aria-labelledby="gmTitle" hidden>
+    <div class="gm-in">
+      <header class="gm-top"><button class="ov-back gm-back" id="gmBack" type="button">‹ Back</button><h2 class="ov-title" id="gmTitle">Game modes</h2><span class="gm-now" id="gmNow" aria-live="polite"></span></header>
+      <div class="gm-car"><button class="gm-arr l" id="gmPrev" type="button" aria-label="Previous mode"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="gm-cards" id="gmCards" role="listbox" aria-label="Game modes" aria-orientation="horizontal"></div><button class="gm-arr r" id="gmNext" type="button" aria-label="Next mode"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      <p class="gm-desc" id="gmDesc" aria-live="polite"></p>
+      <div class="gm-opts" id="gmOpts"></div>
+    </div>
+  </div>
+  <div class="t-ov t-page" id="pageView" role="dialog" aria-modal="true" aria-labelledby="pgTitle" hidden>
+    <div class="pg-in">
+      <header class="pg-top">
+        <button class="pg-back" id="pgBack" type="button">‹ Menu</button>
+        <nav class="pg-tabs" id="pgTabs" aria-label="Menu pages"></nav>
+      </header>
+      <div class="pg-head"><div><h2 class="pg-title" id="pgTitle"></h2><p class="pg-sub" id="pgSub"></p></div><div class="pg-act" id="pgAct"></div></div>
+      <div class="pg-body" id="pgBody"></div>
+    </div>
+  </div>
+</section>
+
+<section class="endscr" id="endScr" aria-label="Game results" hidden></section>
+<div class="modal" id="modal">
+  <div class="card" id="card"></div>
+</div>
+
+<!-- @include words -->
+<script>
+(() => {
+<!-- @include game -->
+})();
+</script>

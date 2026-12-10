@@ -1,0 +1,14 @@
+/* Online */
+.on-me{flex-direction:row;align-items:center;gap:14px;flex-wrap:wrap}
+.on-me-t{flex:1;min-width:160px;display:flex;flex-direction:column;gap:2px}
+.on-me-t b{font:400 22px/1.1 var(--f-display);overflow-wrap:anywhere}
+.on-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.on-opt{gap:10px}
+.on-opt h3{font:400 22px/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.on-opt p{color:var(--muted);font-size:13.5px}
+.on-code{font:400 40px/1 var(--f-display);letter-spacing:.14em;color:var(--bank);text-shadow:0 0 18px color-mix(in srgb,var(--bank) 45%,transparent)}
+.on-in{font:400 26px/1 var(--f-display)!important;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px!important}
+.on-ranked{flex-direction:row;align-items:center;gap:14px;background:linear-gradient(110deg,color-mix(in srgb,var(--accent) 22%,var(--panel)),color-mix(in srgb,var(--panel) 84%,transparent));border-style:dashed}
+.on-ranked h3{font:400 20px/1 var(--f-display);text-transform:uppercase}
+.on-ranked p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.on-soon{flex:none;padding:6px 11px;border-radius:999px;background:var(--accent);color:var(--ink);font:800 11px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}

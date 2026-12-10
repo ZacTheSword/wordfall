@@ -1,0 +1,16 @@
+/* Layout: arcade cabinet. Hold / next / stats / powers rail | 6-wide well | opponents + word log + scoring. Stacks on phones with a touch pad below. */
+:root{
+  --bg:#14122a; --glow:#2a2556; --panel:#1d1a3a; --line:#322e5c; --line2:#4a4585;
+  --well:#0d0b1f; --empty:#18153090; --tile:#f2e9d6; --ink:#1b1930; --fg:#ece8ff; --muted:#9a95c6;
+  --bank:#f1cf74; --bankedge:#b88a1c; --vert:#ff8d5e; --full:#4e9f5f; --accent:#ff8d5e; --bad:#e2566c;
+  --stone:#4a4660; --stone2:#3b3850;
+  --o-clear:#6fe3ff; --o-scramble:#f06bff; --o-ignite:#ff7a2a; --o-stones:#ff6b7d; --o-stretch:#c48bff; --o-speed:#9cff6b; --o-freeze:#8fdcff;
+  --scrim:#0a0918d0;
+  --sky1:#100e24; --sky2:#1b1440; --sky3:#2c1745; --sun1:#f1cf74; --sun2:#ff8d5e; --sun3:#e2566c; --gridc:#c48bff;
+  --f-display:'Bungee','Archivo Black',Impact,sans-serif;
+  --f-ui:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --cell:clamp(22px, min(calc((100dvh - 312px) / 12), 8vw), 46px);
+  color-scheme:dark;
+}
+

@@ -1,0 +1,13 @@
+{
+  "name": "wordfall",
+  "private": true,
+  "type": "module",
+  "description": "Wordfall: falling-letter word game. Source in src/, built into the single-file wordfall.html.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:site": "node tools/build.mjs --site",
+    "check": "node tools/build.mjs --check",
+    "split": "node tools/split.mjs"
+  }
+}
