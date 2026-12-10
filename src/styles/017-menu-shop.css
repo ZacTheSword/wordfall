@@ -1,0 +1,45 @@
+/* Shop */
+.sh-main{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sh-grid.ic{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.sh-item{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:12px;border-radius:14px;border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 84%,transparent);color:var(--fg);cursor:pointer;text-align:left;font:inherit;min-width:0}
+.sh-grid.ic .sh-item{align-items:center;text-align:center}
+.sh-item:hover{border-color:var(--accent)}
+.sh-item.on{border-color:var(--bank);box-shadow:0 0 0 1px var(--bank),0 10px 30px -16px var(--bank)}
+.sh-item .row{display:flex;gap:4px}
+.sh-item .lt{width:30px;height:30px;font-size:15px}
+.sh-item b{font-size:14px}
+.sh-st{font-size:11.5px;color:var(--muted)}
+.sh-item.locked .sh-st{color:var(--o-speed)}
+/* Profile icon collection: rarity sections and progress towards each locked icon. */
+.r-common,.ic-it[data-r="common"]{--rcol:#cfd6e4}.r-rare,.ic-it[data-r="rare"]{--rcol:#8fd0ff}.r-epic,.ic-it[data-r="epic"]{--rcol:#d29bff}.r-legendary,.ic-it[data-r="legendary"]{--rcol:#ffd34d}
+.sh-coll{display:grid;gap:6px;font:700 13px var(--f-ui)}
+.sh-coll .sh-pb{height:6px}
+.sh-rh{display:flex;align-items:baseline;gap:8px;margin:16px 0 8px;font:800 12px var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--rcol)}
+.sh-rh small{color:var(--muted);font:600 11px var(--f-mono);letter-spacing:0}
+.sh-pb{display:block;width:100%;height:4px;border-radius:3px;background:var(--well);overflow:hidden}
+.sh-pb i{display:block;height:100%;border-radius:inherit;background:var(--rcol,var(--accent))}
+.ic-it[data-r="rare"]{border-color:color-mix(in srgb,#8fd0ff 22%,var(--line2))}
+.ic-it[data-r="epic"]{border-color:color-mix(in srgb,#d29bff 28%,var(--line2))}
+.ic-it[data-r="legendary"]{border-color:color-mix(in srgb,#ffd34d 34%,var(--line2));background:linear-gradient(160deg,color-mix(in srgb,#ffd34d 7%,var(--panel)),color-mix(in srgb,var(--panel) 84%,transparent))}
+.ic-it .sh-st{font-variant-numeric:tabular-nums}
+.rar{display:inline-block;vertical-align:3px;margin-left:8px;padding:2px 7px;border-radius:999px;font:800 10px var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--rcol);border:1px solid color-mix(in srgb,var(--rcol) 55%,transparent);background:color-mix(in srgb,var(--rcol) 12%,transparent)}
+.sh-prog{display:grid;gap:5px;font:700 12px var(--f-mono);color:var(--muted)}
+.sh-prog .sh-pb{height:6px}
+.sh-side{position:sticky;top:0}
+.gem-ic{width:1em;height:1em;vertical-align:-.15em;flex:none}
+.gem-bal svg{width:17px;height:17px}
+.gem-bal.acc-bal{margin-left:6px;border-color:color-mix(in srgb,#ffd34d 55%,var(--line2));background:color-mix(in srgb,#ffd34d 12%,transparent)}
+.gem-bal.acc-bal b{color:#ffe08a}
+/* Daily shop (dsBody): the goods on two shelves and the accolade case, under the trader's room (dsRoomHTML) */
+.ds{display:grid;gap:14px;min-width:0}
+.ds-room{position:relative;height:240px;border-radius:16px;overflow:hidden;border:1px solid #6b452a66;isolation:isolate;container-type:inline-size;background:#0b0912}
+.ds-sign{position:absolute;left:24px;top:50px;z-index:4;display:grid;gap:3px;padding:8px 12px 9px;border-radius:7px;
+  background:linear-gradient(#8a5630,#6a3f22 60%,#5a351c);border:2px solid #3a2213;box-shadow:inset 0 1px 0 #b98352,0 7px 12px #000a;
+  font:700 10.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:#f0d9b0}
+.ds-sign::before,.ds-sign::after{content:'';position:absolute;bottom:100%;width:2px;height:22px;background:#d8bf86;box-shadow:0 0 0 1px #0004}
+.ds-sign::before{left:14px}.ds-sign::after{right:14px}
+.ds-sign>b{font:400 19px/1 var(--f-display);letter-spacing:.04em;color:#ffd98a;text-shadow:0 2px 0 #3a2213}
+.ds-sign span b{color:#fff}
+.ds-say{position:absolute;left:calc(50% + 120px);top:60px;z-index:4;max-width:min(210px,calc(50% - 140px));margin:0;padding:8px 11px;border-radius:12px 12px 12px 3px;background:#fbf0d6;color:#2b1f38;font:700 12px/1.35 var(--f-ui);box-shadow:0 4px 14px #0007}
+@container (max-width:420px){.ds-say{display:none}}

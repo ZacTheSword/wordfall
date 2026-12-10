@@ -1,0 +1,115 @@
+/* ================= Battles: targeting, knockouts, emotes, and boards down both sides ================= */
+.tgt-panel{display:flex;flex-direction:column;gap:6px}
+.tgt-panel .label{margin:0;align-items:center}
+.tg-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.tg-modes button,.emos button{display:flex;align-items:center;gap:5px;min-width:0;height:28px;border:1px solid var(--line2);background:var(--well);color:var(--muted);border-radius:7px;padding:0 7px;font:700 11.5px var(--f-ui);cursor:pointer;white-space:nowrap;transition:border-color .15s,background .15s}
+.tg-modes button span,.emos button span{overflow:hidden;text-overflow:ellipsis}
+.tg-modes svg,.emos svg{width:14px;height:14px;flex:none}
+.tg-modes button:hover,.emos button:hover{border-color:var(--accent);color:var(--fg)}
+.tg-modes button[aria-pressed="true"]{color:var(--ink);background:var(--accent);border-color:transparent}
+.tg-line{margin:0;font:600 11px/1.4 var(--f-mono);color:var(--muted);min-height:2.8em}
+.tg-line b{color:var(--fg)}
+.tg-line .onme{color:var(--bad)}
+.tg-line .kon{color:var(--bank);white-space:nowrap}
+.tg-line svg{width:10px;height:10px;vertical-align:-1px}
+.emos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.emos button{color:var(--fg);padding:0 5px;gap:4px;letter-spacing:0}
+.emos svg,.emo-bub svg{color:var(--ec,currentColor)}
+.e-gg{--ec:#7ce0a0}.e-nice{--ec:#ffd35c}.e-wow{--ec:#6fe3ff}.e-oops{--ec:#8fb8ff}.e-bring{--ec:#ff7d6b}.e-thx{--ec:#ff8fc0}
+.emo-k{display:inline-flex;align-items:center;gap:7px}
+.emo-mute{display:grid;place-items:center;width:22px;height:20px;padding:0;border:1px solid var(--line2);border-radius:5px;background:transparent;color:var(--muted);cursor:pointer}
+.emo-mute svg{width:13px;height:13px}
+.emo-mute .sl{display:none}
+.emo-mute[aria-pressed="true"]{color:var(--bad);border-color:var(--bad)}
+.emo-mute[aria-pressed="true"] .sl{display:inline}
+body[data-v="puzzle"] .tgt-only{display:none!important}
+/* Emote bubbles: over a board, or beside yours */
+.opp{position:relative}
+body.versus .opp{cursor:pointer}
+.emo-bub{position:absolute;left:50%;bottom:calc(100% - 2px);z-index:6;display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:var(--fg);color:var(--ink);font:800 11.5px/1.2 var(--f-ui);white-space:nowrap;box-shadow:0 8px 18px -8px #000;pointer-events:none;opacity:0;transform:translate(-50%,4px) scale(.8)}
+.emo-bub::after{content:'';position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:var(--fg)}
+.emo-bub svg{width:14px;height:14px;flex:none;filter:drop-shadow(0 0 1px #0006)}
+.emo-bub b{font-weight:800;color:color-mix(in srgb,var(--ink) 62%,transparent);margin-right:1px}
+.emo-bub.on{animation:emoPop 2.6s ease forwards}
+@keyframes emoPop{0%{opacity:0;transform:translate(-50%,6px) scale(.6)}9%{opacity:1;transform:translate(-50%,0) scale(1.08)}15%{transform:translate(-50%,0) scale(1)}84%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-8px) scale(1)}}
+#emoMe{top:6px;bottom:auto;font-size:12.5px;padding:4px 11px}
+#emoMe::after{display:none}
+/* Markers on a board: where your attacks go (accent) and who's aiming at you (red) */
+.ob{position:relative;line-height:0}
+.mk{display:none;position:absolute;z-index:2;top:-7px;width:18px;height:18px;border-radius:50%;place-items:center;pointer-events:none}
+.mk svg{width:12px;height:12px}
+.mk-tgt{right:-7px;background:var(--accent);color:var(--ink);box-shadow:0 0 10px var(--accent)}
+.mk-on{left:-7px;background:var(--bad);color:#fff;box-shadow:0 0 10px var(--bad)}
+.opp.tgt .mk-tgt,.opp.onme .mk-on{display:grid}
+.opp.tgt .mw{outline:2px solid var(--accent);outline-offset:1px}
+.opp.onme .mw{box-shadow:0 0 0 1px var(--bad),0 0 12px -2px var(--bad)}
+.opp.lock .mk-tgt{box-shadow:0 0 0 2px var(--fg),0 0 12px var(--accent)}
+.opps.many .mk{width:14px;height:14px;top:-5px}.opps.many .mk svg{width:9px;height:9px}
+.opps.many .mk-tgt{right:-5px}.opps.many .mk-on{left:-5px}
+.opp .kos{display:inline-flex;align-items:center;gap:1px;color:var(--bank)}
+.opp .kos:empty{display:none}
+.opp .kos svg{width:10px;height:10px}
+.opp .kos b{font:700 10px var(--f-mono);margin-left:2px}
+/* A hit lands: the target flashes */
+.opp.hitfx .mw{animation:oppHit .48s ease-out}
+@keyframes oppHit{0%{box-shadow:0 0 0 2px #fff,0 0 20px 2px var(--bad)}100%{box-shadow:0 0 0 0 transparent}}
+.wellbox.hitfx::after{content:'';position:absolute;inset:-5px;border-radius:16px;pointer-events:none;z-index:4;box-shadow:0 0 0 3px var(--bad),0 0 34px var(--bad);animation:hitFade .48s ease-out forwards}
+@keyframes hitFade{to{opacity:0}}
+.atk-fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.atk-fx i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle,#fff 0 28%,var(--oc,#fff) 62%);box-shadow:0 0 14px 4px var(--oc,#fff)}
+/* Your attack's comet: a big glowing head, a fading tail, and a ring that closes in on the target's box */
+.atk-fx i.ak-h{left:-22px;top:-22px;width:44px;height:44px;background:radial-gradient(circle,#fff 0 30%,var(--oc,#fff) 58%,color-mix(in srgb,var(--oc,#fff) 0%,transparent) 72%);box-shadow:0 0 26px 10px var(--oc,#fff),0 0 60px 14px color-mix(in srgb,var(--oc,#fff) 45%,transparent)}
+.atk-fx i.ak-t{left:-13px;top:-13px;width:26px;height:26px;background:radial-gradient(circle,color-mix(in srgb,#fff 70%,var(--oc,#fff)) 0 25%,var(--oc,#fff) 60%,transparent 72%);box-shadow:0 0 16px 4px var(--oc,#fff)}
+.atk-fx i.ak-r{left:-30px;top:-30px;width:60px;height:60px;background:none;border:3px solid var(--oc,#fff);box-shadow:0 0 18px 2px var(--oc,#fff),inset 0 0 14px var(--oc,#fff)}
+/* ...and the box it hits jerks and flashes red */
+.opp.hitbig{animation:oppJerk .46s cubic-bezier(.3,.7,.4,1)}
+.opp.hitbig::after{content:'';position:absolute;inset:-4px;border-radius:12px;pointer-events:none;z-index:3;background:color-mix(in srgb,var(--bad) 34%,transparent);box-shadow:0 0 0 2px var(--bad),0 0 34px 4px var(--bad);animation:hitFade .6s ease-out forwards}
+@keyframes oppJerk{0%{transform:none}14%{transform:translate(6px,-3px) rotate(1.6deg)}32%{transform:translate(-5px,2px) rotate(-1.2deg)}52%{transform:translate(3px,-1px) rotate(.6deg)}74%{transform:translate(-1px,0)}100%{transform:none}}
+/* The phone strip's own buttons: change target, and open the emote row in place of the boards */
+.vs-ctl{display:none}
+.opp-panel .emo-strip{display:none}
+/* Wide screens: everyone else's boards line both sides of yours */
+.opp-side{display:none}
+body.vs-side .app{grid-template-columns:minmax(0,1fr) minmax(170px,210px) auto minmax(230px,280px) minmax(0,1fr);grid-template-areas:"oppL top top top oppR" "oppL left well right oppR";justify-content:stretch;gap:12px 22px}
+body.vs-side .opp-side{display:block;position:relative;align-self:stretch;min-width:0;min-height:320px}
+#oppL{grid-area:oppL}#oppR{grid-area:oppR}
+.os-in{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--sc,1),max-content);justify-content:center;align-content:center;gap:10px}
+body.vs-side .opp-panel{display:none}
+body.vs-side .g-scene .ar-crowd{display:none}
+.opp-side .opp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 6px 5px;border-radius:10px;background:color-mix(in srgb,var(--panel) 80%,transparent);border:1px solid var(--line)}
+.opp-side .opp:hover{border-color:var(--line2)}
+body.vs-side .opp-side .mw{grid-template-columns:repeat(var(--gn,6),var(--mc,10px));grid-auto-rows:var(--mc,10px);gap:1px;padding:3px}
+body.vs-side .opp-side .mw i{font-size:calc(var(--mc,10px) * .6);line-height:var(--mc,10px);border-radius:2px}
+.opp-side.os-tiny .mw i{font-size:0!important;border-radius:1px}
+.opp-side .meta{flex-direction:row;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:1px 6px;width:100%;max-width:calc(var(--gn,6) * (var(--mc,10px) + 1px) + 10px)}
+.opp-side .nm{font-size:12px;max-width:100%}
+.opp-side .sc{font-size:11px}
+.opp-side .st,.opp-side .ev{display:none}
+.opp-side.os-big .ev{display:block;flex-basis:100%;text-align:center;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.3em}
+.opp-side.os-big .nm{font-size:13.5px}.opp-side.os-big .sc{font-size:12.5px}
+.opp-side .opp.out{opacity:.62}
+@media (prefers-reduced-motion:reduce){.emo-bub.on{animation-duration:2.6s;animation-timing-function:steps(1,end)}}
+/* Phones: the opponents strip gets two small buttons (target, emotes); the emote row swaps in for the boards */
+@media (max-width:599px),(max-width:819px) and (pointer:fine),(pointer:coarse) and (max-height:500px){
+  .tgt-panel{display:none}
+  .opp-panel .label{align-items:center}
+  .vs-ctl{display:inline-flex;gap:4px;margin:-4px 0}
+  .vs-ctl button{display:inline-flex;align-items:center;gap:3px;height:20px;padding:0 6px;border:1px solid var(--line2);border-radius:999px;background:var(--well);color:var(--fg);font:700 9.5px var(--f-ui);letter-spacing:.02em;text-transform:none;cursor:pointer}
+  .vs-ctl svg{width:11px;height:11px}
+  #tgCycle svg{color:var(--accent)}
+  .opp-panel.emoting #emoOpen{background:var(--accent);color:var(--ink);border-color:transparent}
+  .opp-panel.emoting #opps{display:none}
+  .opp-panel.emoting .emo-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;scrollbar-width:none}
+  .emo-strip button{flex:none;height:24px;padding:0 8px;font-size:11px;gap:4px}
+  .emo-strip svg{width:12px;height:12px}
+  .opp .ob{display:none}
+  .opp.tgt .meta{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .opp.onme .nm::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--bad);box-shadow:0 0 6px var(--bad);margin-right:5px;vertical-align:1px}
+  .opp .kos svg{width:9px;height:9px}
+  /* A bubble covers the chip itself (the strip scrolls sideways, so nothing can float above it) */
+  .opp .emo-bub{left:0;right:0;top:0;bottom:0;transform:none;justify-content:center;padding:0 6px;font-size:10.5px}
+  .opp .emo-bub::after{display:none}
+  .opp .emo-bub.on{animation:emoChip 2.6s ease forwards}
+  @keyframes emoChip{0%{opacity:0}8%,84%{opacity:1}100%{opacity:0}}
+  #emoMe{font-size:11.5px;padding:3px 9px}
+}
