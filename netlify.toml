@@ -1,7 +1,7 @@
 # Netlify settings for the self-hosted copy of Wordfall.
 # Drag-and-drop deploys ignore this file; the Netlify CLI and Git-connected sites use it.
 [build]
-  command = "python3 deploy/build.py"
+  command = "node tools/build.mjs --site"
   publish = "deploy/site"
 
 [[headers]]

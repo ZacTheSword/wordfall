@@ -1,0 +1,23 @@
+/* History's filters: a mode (or All), and how you played it. */
+.hx-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.hx-modes{display:flex;flex-wrap:wrap;gap:6px}
+.hx-m{--rc:var(--fg);display:flex;align-items:center;gap:7px;padding:4px 10px 4px 4px;border-radius:10px;border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 84%,transparent);color:var(--muted);font:700 12.5px var(--f-ui);cursor:pointer}
+.hx-m .mi{width:24px;height:24px;font-size:13px}
+.hx-m:hover:not(:disabled){border-color:color-mix(in srgb,var(--rc) 60%,var(--line2));color:var(--fg)}
+.hx-m[aria-pressed="true"]{border-color:var(--rc);color:var(--fg);background:color-mix(in srgb,var(--rc) 16%,var(--panel));box-shadow:0 0 12px color-mix(in srgb,var(--rc) 25%,transparent)}
+.hx-m[data-m="all"][aria-pressed="true"]{--rc:var(--accent)}
+.hx-m:disabled{opacity:.38;cursor:default}
+.hx-all{position:relative;width:24px;height:24px;border-radius:6px;background:var(--well);box-shadow:inset 0 0 0 1px var(--line2)}
+.hx-all::before{content:'';position:absolute;left:4px;top:4px;width:7px;height:7px;border-radius:2px;background:#f1cf74;box-shadow:9px 0 0 #ff4f9a,0 9px 0 #6fe3c4,9px 9px 0 #e0736a}
+.hx-kinds{flex:none}
+.hx-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.hx-st{font:600 12px var(--f-ui);color:var(--muted)}
+.hx-st b{color:var(--fg)}
+.hx-sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.hx-s{--rc:var(--accent);display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:2px 8px;padding:10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--rc) 35%,var(--line2));background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 14%,var(--well)),var(--well));color:var(--fg);text-align:left;cursor:pointer}
+.hx-s:hover{border-color:var(--rc)}
+.hx-s .mi{grid-row:span 2}
+.hx-n{font:700 12px var(--f-ui);color:color-mix(in srgb,var(--rc) 78%,var(--fg));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-s b{font:400 20px/1 var(--f-display)}
+.hx-s small{grid-column:1/-1;font-size:11px;color:var(--muted)}
+.hx-s.none{opacity:.55}

@@ -1,0 +1,50 @@
+/* END-SCREEN: the board's finale and the full-screen results that follow. */
+.efx{position:fixed;inset:0;z-index:18;pointer-events:none;overflow:hidden}
+.efx>.c{position:fixed;will-change:transform,opacity}
+.efx-flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* Knocked out of a battle: a red flash from the edges, a K.O. stamp over the board, the frame flares red */
+.efx-flash.ko{background:radial-gradient(ellipse 70% 70% at 50% 50%,#ff244033 30%,#ff2440aa 100%)}
+.ko-stamp{position:fixed;padding:8px 18px;border:4px solid var(--bad);border-radius:14px;background:#1a0710d9;color:var(--bad);font:400 clamp(40px,9vmin,72px)/1 var(--f-display);letter-spacing:.06em;text-shadow:0 0 22px var(--bad);box-shadow:0 0 0 3px #0008,0 0 60px -4px var(--bad),inset 0 0 22px #ff244033;opacity:0;white-space:nowrap}
+.wellbox.ko-hit .well{animation:kohit 1.6s ease-out}
+@keyframes kohit{0%,30%{border-color:var(--bad);box-shadow:0 0 0 2px var(--bad),0 0 70px 4px var(--bad)}100%{}}
+.well.efx-gone .c.tile,.well.efx-gone .c.stone{visibility:hidden}
+.endscr{position:fixed;inset:0;z-index:19;overflow-y:auto;overflow-x:hidden;color:var(--fg);background:radial-gradient(ellipse 90% 55% at 50% -5%,color-mix(in srgb,var(--bank) 22%,transparent),transparent 70%),radial-gradient(ellipse 70% 50% at 100% 100%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),var(--bg)}
+.es-in{box-sizing:border-box;width:min(1180px,100%);min-height:100%;margin:0 auto;padding:18px max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:16px}
+.es-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.es-k{font:700 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.es-tabs button{padding:8px 14px;font-size:13px}
+.es-main{display:flex;flex-direction:column;gap:16px;flex:1}
+.es-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:8px 0 4px}
+.es-head{margin:0;font:400 clamp(26px,4.4vw,40px)/1.05 var(--f-display);letter-spacing:.02em}
+.es-score{display:block;font:400 clamp(64px,13vw,136px)/.9 var(--f-display);color:var(--bank);text-shadow:0 4px 0 color-mix(in srgb,var(--bank) 45%,#000),0 0 40px color-mix(in srgb,var(--bank) 45%,transparent);font-variant-numeric:tabular-nums}
+.es-sub{margin:0;color:var(--muted);font-size:15px}
+.es-sub b{color:var(--fg)}
+.es-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.es-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);background:color-mix(in srgb,var(--panel) 80%,transparent);font-size:13px;font-weight:700}
+.es-chip.gold{border-color:var(--bank);color:var(--bank);box-shadow:0 0 18px -6px var(--bank)}
+.es-chip.good{border-color:var(--full);color:var(--full)}
+.es-stand{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;width:min(420px,100%)}
+.es-stand li{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;padding:7px 11px;border-radius:9px;background:var(--well);border:1px solid var(--line);font-weight:700;font-size:14px;text-align:left}
+.es-stand li.me{border-color:var(--bank);box-shadow:0 0 16px -8px var(--bank)}
+.es-stand li i{font-style:normal;color:var(--muted);font-family:var(--f-mono)}
+.es-body{display:flex;flex-direction:column;gap:14px;min-width:0}
+.es-body .hp-split .runlist{max-height:60vh}
+.runlist>*{flex-shrink:0}   /* rows keep their height; the list scrolls */
+.es-rank{flex-direction:row!important;align-items:baseline;gap:10px!important;flex-wrap:wrap}
+.es-rank b{font:400 30px var(--f-display);color:var(--bank)}
+.es-acts{position:sticky;bottom:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:16px 0 max(16px,env(safe-area-inset-bottom,0px));margin-top:auto;background:linear-gradient(transparent,var(--bg) 34%)}
+.es-acts .btn{min-width:130px}
+.es-acts .btn.main{min-width:200px;font-size:16px;padding-block:12px}
+.es-share{position:absolute;left:-9999px;top:0;opacity:0}
+/* Hero entrances */
+.es-hero>*{animation:esUp .5s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(var(--d,0) * 90ms + 120ms)}
+@keyframes esUp{from{opacity:0;transform:translateY(16px)}}
+@media (max-width:560px){
+  .es-in{padding-top:12px;gap:12px}
+  .es-top{flex-direction:column;align-items:stretch}
+  .es-tabs{display:flex;width:100%;box-sizing:border-box}.es-tabs button{flex:1;padding:8px 6px;font-size:12.5px}
+  .es-acts .btn{min-width:0;flex:1}.es-acts .btn.main{flex-basis:100%}
+}
+.calm .es-hero>*{animation:none}
+@media (prefers-reduced-motion:reduce){.es-hero>*{animation:none}}
+/* /END-SCREEN */
