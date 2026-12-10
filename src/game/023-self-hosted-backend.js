@@ -5,10 +5,14 @@
    (see supabase/schema.sql). deploy/build.py fills these values in for the hosted
    copy only; the claude.ai copy leaves them blank. */
 const WF_SUPABASE = { url: '', key: '' };
-const SUPA_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
-function loadScriptOnce(src) {
+// The package's own UMD file (already minified), pinned by hash: if the CDN ever served anything else, the browser
+// would refuse to run it. A new version needs a new hash: openssl dgst -sha384 -binary supabase.js | base64
+const SUPA_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+const SUPA_SRI = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
+function loadScriptOnce(src, integrity) {
   return new Promise((res, rej) => {
     const el = document.createElement('script');
+    if (integrity) { el.integrity = integrity; el.crossOrigin = 'anonymous'; }
     el.src = src; el.async = true; el.onload = res; el.onerror = () => rej(new Error('load'));
     document.head.appendChild(el);
   });
@@ -17,7 +21,7 @@ let supaP = null;
 function supaClient() {
   if (!WF_SUPABASE.url || !WF_SUPABASE.key || window.claude) return Promise.resolve(null);
   return supaP || (supaP = (async () => {
-    if (!window.supabase) await loadScriptOnce(SUPA_JS);
+    if (!window.supabase) await loadScriptOnce(SUPA_JS, SUPA_SRI);
     return window.supabase.createClient(WF_SUPABASE.url, WF_SUPABASE.key, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'wordfall-auth' },
       realtime: { params: { eventsPerSecond: 20 } },

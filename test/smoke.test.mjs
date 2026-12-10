@@ -92,3 +92,19 @@ test('the Netlify build loads', async () => {
   assert.deepEqual(errors, []);
   await close();
 });
+
+test('the Netlify build accepts supabase-js under its pinned hash', async () => {
+  // Serve the package's own file where the page asks the CDN for it; a wrong hash makes the browser refuse it.
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  const umd = fs.readFileSync(path.join(ROOT, 'node_modules/@supabase/supabase-js/dist/umd/supabase.js'));
+  await page.route(u => !u.href.startsWith(base), r => /cdn\.jsdelivr\.net\/npm\/@supabase\/supabase-js@2\.45\.4\/dist\/umd\/supabase\.js$/.test(r.request().url())
+    ? r.fulfill({ status: 200, contentType: 'application/javascript', headers: { 'access-control-allow-origin': '*' }, body: umd })
+    : r.abort());
+  await page.goto(`${base}/deploy/site/index.html`);
+  await page.waitForFunction(() => window.supabase && typeof window.supabase.createClient === 'function', null, { timeout: 15000 });
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
