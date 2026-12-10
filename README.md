@@ -24,13 +24,16 @@ tools/
 ```
 
 ```
+npm install          # once: the test runner's browser library
+npm run dev          # build, serve at http://127.0.0.1:8765/ and rebuild when src/ changes
 npm run build        # src/ -> wordfall.html
-npm run check        # fail if wordfall.html isn't what src/ builds (CI runs this)
+npm run check        # fail if wordfall.html isn't what src/ builds
 npm run build:site   # also write deploy/site/ for Netlify, with the Supabase settings from deploy/config.json
+npm test             # check, build the site, then play it headless (needs: npx playwright install chromium)
 ```
 
 All the game files share one scope, as they did in the single file, so a function in one can call a function
 in any other. The numbers in the names set the order; to add a section, give it a number between its
 neighbours (for example `014a-...` sorts after `014-...`).
 
-Local play: `npm run build`, then `python .claude/serve.py` and open http://127.0.0.1:8765/wordfall.html.
+GitHub Actions runs `npm run check` and `npm test` on every push and pull request.
