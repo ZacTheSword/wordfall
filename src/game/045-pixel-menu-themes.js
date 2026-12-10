@@ -119,7 +119,7 @@ function hxModes(force) {
     }
   }
   hxStyle('modes', out.join('\n'));
-  if (P.rkb) hxStyle('rkb', P.rkb(hxUrl));   // the Ranked grade badges (home/ranked.js)
+  hxStyle('rkb', P.rkb(hxUrl));   // the Ranked grade badges
 }
 // A look's backdrop at this size, or (before it's drawn) its wall tiled and darkened toward the middle.
 function hxHome(kid, W, H, where) {

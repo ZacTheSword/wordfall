@@ -37,7 +37,7 @@ function rkTier(r) {
 }
 // A grade's badge, s px across: its letter and step in a hexagon of its colour. The pixel menu themes draw their own
 // for each size (rk-L for 80px and up, rk-M from 50, rk-S from 28, rk-X below) and step (data-d).
-function rkGrade(T) { return (RK_TIERS.find(x => x[0] === T.k) || ['', ''])[1] + (RK_SIGN[T.div] || ''); }
+function rkGrade(T) { return RK_TIERS.find(x => x[0] === T.k)[1] + (RK_SIGN[T.div] || ''); }
 function rkBadge(T, s, cls = '') { return `<i class="rkb ${T.k} rk-${s >= 80 ? 'L' : s >= 50 ? 'M' : s >= 28 ? 'S' : 'X'}${cls ? ' ' + cls : ''}" data-d="${T.div || ''}" style="--s:${s}px" aria-hidden="true">${rkGrade(T)}</i>`; }
 const rkTierAt = (t, s, cls) => rkBadge({ k: RK_TIERS[t][0], div: '' }, s, cls);
 function rkPlaced(c) { return !!c && c.games >= c.need; }
