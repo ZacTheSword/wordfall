@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Break: end-of-game score card</title>
+<style>body{margin:16px;font:14px system-ui;background:#eee;color:#111}h1{font-size:18px}.sc{margin:0 0 28px}.sc h2{font-size:13px;margin:0 0 4px;font-weight:600}.sc .note{margin:0 0 6px;color:#b00020;font-weight:600}iframe{border:1px solid #888;display:block;background:#fff}</style></head><body>
+<h1>Break: end-of-game score card (showEnd in wordfall.html)</h1>
+<div id="list"></div>
+<script>
+const LONG = 'Donaudampfschiffahrtsgesellschaftskapitaenswitwenrentenkasse';
+const SENT = 'This player picked a really long display name that keeps going for several sentences. It never seems to end. Still going here.';
+const P = (name, score, extra = {}) => ({ name, score, alive: true, me: false, bot: false, ko: 0, ...extra });
+const solo = o => ({ kind: 'solo', mode: 'practice', v: 'classic', rec: null, score: 1840, words: 12, time: 183000, best: 2210, newBest: false, unlocked: [], quests: [], head: 'Stacked out', share: 'Wordfall · 1,840 pts · 12 words', ...o });
+const battle = (stand, o) => ({ kind: 'battle', mode: 'bots', royale: stand.length > 2, v: 'classic', rec: null, score: stand.find(p => p.me).score, words: 14, time: 240000, best: 0, newBest: false, unlocked: [], quests: [], head: 'You placed #2', why: 'Everyone topped out. Highest score wins.', place: 2, n: stand.length, win: false, stand, share: `Wordfall Battle of ${stand.length} · #2/${stand.length}`, ...o });
+const me = s => P('You', s, { me: true });
+const many = n => Array.from({ length: n }, (_, i) => i === 1 ? me(9000 - i * 50) : P('Bot ' + (i + 1), 9000 - i * 50, { bot: true }));
+const S = [
+  ['Typical solo, 390px', 390, solo({})],
+  ['Zero score, zero words, 0:00', 390, solo({ score: 0, words: 0, time: 0, best: 0, head: 'Game over' })],
+  ['One word', 390, solo({ score: 12, words: 1, time: 4000 })],
+  ['Huge numbers: 9,999,999,999 pts, 99,999 words, 999 min', 390, solo({ score: 9999999999, words: 99999, time: 59940000, best: 9999999999 })],
+  ['Huge numbers at 320px', 320, solo({ score: 9999999999, words: 99999, time: 59940000, best: 9999999999 })],
+  ['Every chip at once (new best, many unlocks, many quests)', 390, solo({ newBest: true, head: 'New best!', unlocked: ['Neon skin', 'Retro skin', 'Pixel tiles', 'Gold frame', 'Chiptune pack'], quests: ['Quest done: Score 5 words of 6 letters (+40 gems)', 'Quest done: Play 3 dailies in a row (+25 gems)', 'Quest done: Clear 4 rows at once (+60 gems)'] })],
+  ['Challenger name: unbreakable 60 chars (head + chip)', 390, solo({ ch: { n: LONG, sc: 2000 }, head: `${LONG} wins this one` })],
+  ['Challenger name: several sentences', 390, solo({ ch: { n: SENT, sc: 1000 }, head: `You beat ${SENT}!` })],
+  ['Challenger name: empty string', 390, solo({ ch: { n: '', sc: 1840 }, head: 'Tied with ' })],
+  ['Challenger name: emoji only and mixed', 390, solo({ ch: { n: '🔥🔥👑🔥🔥 king 🐉', sc: 500 }, head: 'You beat 🔥🔥👑🔥🔥 king 🐉!' })],
+  ['Challenger name: RTL (Arabic) and mixed direction', 390, solo({ ch: { n: 'محمد الكبير 2024', sc: 3000 }, head: 'محمد الكبير 2024 wins this one' })],
+  ['Challenger name: diacritics and tall scripts', 390, solo({ ch: { n: 'Ǻṻ̈ğ̃ ทุ่ง ཀྱི Ẓ̌', sc: 1000 }, head: 'You beat Ǻṻ̈ğ̃ ทุ่ง ཀྱི Ẓ̌!' })],
+  ['Duel: 2 players, typical names', 390, battle([P('Maya', 2400), me(1840)])],
+  ['Battle: standings names unbreakable, empty, emoji, RTL', 390, battle([P(LONG, 99999999), me(1840), P('', 900), P('🔥👑🐉🔥👑🐉🔥👑🐉', 800, { bot: true }), P('محمد الكبير', 700, { alive: false, ko: 3 })])],
+  ['Battle: standings at 320px with long name', 320, battle([P(SENT, 99999999, { ko: 12 }), me(1840)])],
+  ['Battle: 80 players (10x a Battle of 8)', 390, battle(many(80))],
+  ['Very wide container, typical battle of 8', 1440, battle(many(8))],
+  ['Very wide container, typical solo', 1440, solo({})],
+];
+const list = document.getElementById('list');
+// The real game, untouched on disk: the harness loads its text, adds the head build.py adds, and exposes showEnd to this page only.
+const HEAD = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><base href="/"></head><body>\n';
+// A returning player, so the first-visit level picker and menu tour stay closed behind the results.
+localStorage.setItem('wordfall-level', 'pro'); localStorage.setItem('wordfall-tour', 'done');
+fetch('/wordfall.html').then(r => r.text()).then(src => {
+  const end = src.lastIndexOf('})();');
+  const doc = HEAD + src.slice(0, end) + 'window.__brk = { showEnd };\n' + src.slice(end) + '\n</body></html>';
+  S.forEach(([label, w, ctx], i) => {
+    const d = document.createElement('section'); d.className = 'sc'; d.id = 's' + i;
+    d.innerHTML = `<h2>${i + 1}. ${label} · ${w}px</h2><p class="note" hidden></p>`;
+    const f = document.createElement('iframe'); f.width = w; f.height = 1000;
+    f.onload = () => setTimeout(() => { try { f.contentWindow.__brk.showEnd(ctx); f.dataset.ok = '1'; } catch (e) { f.dataset.ok = 'err: ' + e.message; } }, 1500);
+    f.srcdoc = doc;
+    d.appendChild(f); list.appendChild(d);
+  });
+  notes();
+});
+// Notes found on the single look, shown under each scenario's label.
+const NOTES = {
+  3: 'the score runs off both edges of the screen; the first and last digits are cut off.',
+  4: 'the score runs off both edges; the stats line wraps with "best" left dangling at the end of a line.',
+  6: 'the heading is clipped on both sides, and the challenger chip text spills past the chip and the screen edge.',
+  7: 'the heading grows to 8 lines and pushes the score down; the chip squeezes "you won by 840" into a narrow column beside the name.',
+  8: 'the heading reads "Tied with" with no name, and the chip starts with a dangling "\u2019s score".',
+  10: 'the number 2024 jumps to the wrong side of the Arabic name in the heading and the chip (the name is not isolated from the text around it).',
+  13: 'row 1: the unbreakable name runs past the row edge and hides its score. Row 3: an empty name leaves a row with only a number.',
+  14: 'the long name wraps to about 11 lines in a narrow column beside the score, making row 1 roughly 10 times taller than the rest.',
+  15: 'all 80 rows render with no cap or collapse; the run details sit about 3,000px further down the page.',
+};
+function notes() { for (const [i, t] of Object.entries(NOTES)) { const n = document.querySelector(`#s${i} .note`); n.textContent = 'Broke: ' + t; n.hidden = false; } }
+</script></body></html>
