@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "wordfall",
-      "runtimeExecutable": "python",
-      "runtimeArgs": [".claude/serve.py"],
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["tools/dev.mjs"],
       "port": 8765
     }
   ]

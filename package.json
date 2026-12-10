@@ -1,0 +1,21 @@
+{
+  "name": "wordfall",
+  "private": true,
+  "type": "module",
+  "description": "Wordfall: falling-letter word game. Source in src/, built into the single-file wordfall.html.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "build": "node tools/build.mjs",
+    "build:site": "node tools/build.mjs --site",
+    "check": "node tools/build.mjs --check",
+    "test": "node tools/build.mjs --check --site && node --test test/*.test.mjs",
+    "split": "node tools/split.mjs"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "2.45.4",
+    "playwright": "1.63.0"
+  }
+}

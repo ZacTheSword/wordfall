@@ -1,0 +1,261 @@
+/* ===== Phones and tablets ===== */
+.pad-l,.pad-r{display:contents}
+.inc-s{display:none}
+:root{--nfb:0px;--lift:0px}
+/* Change mode tile: Today's drop picks its own seed and is always solo, so those go; the tile wears the picked mode. */
+/* Today's drop hides the seed and Solo / VS in place, so the icons don't move when you switch to it. */
+#hbModes.daily .pc-seed,#hbModes.daily .qs-way{visibility:hidden}
+.m-modes[data-m="daily"],.m-modes[data-v="classic"]:is([data-m="practice"],[data-m="bot"],[data-m="online"]){--mc:var(--bank)}.m-modes[data-m="practice"]{--mc:var(--o-clear)}.m-modes[data-m="bot"]{--mc:var(--o-clear)}.m-modes[data-m="online"]{--mc:var(--o-clear)}.m-modes[data-m="ranked"]{--mc:#9d8bff}.m-modes[data-m="tut"]{--mc:var(--full)}
+.m-modes[data-v="puzzle"]{--mc:#6fe3c4}.m-modes[data-v="chaos"]{--mc:#ff4f9a}.m-modes[data-v="amnesia"]{--mc:#b8a7ff}.m-modes[data-v="bounty"]{--mc:#ffc94a}.m-modes[data-v="rot"]{--mc:#9fdcff}
+.m-modes[data-v="puzzle"] .ht-art{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 60%),linear-gradient(#6fe3c40e 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#6fe3c40e 1px,transparent 1px) 0 0/22px 22px,linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,var(--well)),var(--well))}
+.m-modes[data-v="chaos"] .ht-art{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 60%),repeating-linear-gradient(135deg,#ff4f9a0e 0 14px,transparent 14px 28px),linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,var(--well)),var(--well))}
+.m-modes[data-v="amnesia"] .ht-art{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 60%),radial-gradient(ellipse at 10% 100%,#b8a7ff2a,transparent 55%),linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,var(--well)),var(--well))}
+.m-modes[data-v="bounty"] .ht-art{background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mc) 30%,transparent),transparent 60%),radial-gradient(circle at 8% 92%,#ffc94a22,transparent 40%),linear-gradient(160deg,color-mix(in srgb,var(--mc) 16%,var(--well)),var(--well))}
+.m-modes[data-v="rot"] .ht-art{background:radial-gradient(ellipse at 90% 0%,#9fdcff3a,transparent 55%),radial-gradient(ellipse at 0% 100%,#a8504a4d,transparent 60%),linear-gradient(#141b3d 0%,#16142f 55%,#2a1411 100%)}
+.m-modes .ht-cap{background:color-mix(in srgb,var(--mc) 10%,transparent)}
+.qs[aria-pressed="true"]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 16%,transparent);box-shadow:0 0 14px -6px var(--mc)}
+@media (pointer:coarse){
+  /* Netlify's badge (or the iPhone home bar) at the bottom: everything that sits on the bottom edge moves up. */
+  :root{--lift:max(var(--nfb),env(safe-area-inset-bottom,0px))}
+  button,a,input,select{touch-action:manipulation}
+  .title{padding-bottom:calc(28px + var(--lift))}
+  .t-ov:not(.gm-ov){padding-bottom:calc(28px + var(--lift))}
+  .gm-in{padding-bottom:calc(20px + var(--lift))}
+  .t-page{padding-bottom:calc(32px + var(--lift))}
+  .modal{padding-bottom:calc(16px + var(--lift))}
+  .es-acts{padding-bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + var(--nfb))}
+  /* Finger-sized targets */
+  .btn{min-height:42px}
+  .btn.sm{min-height:40px}
+  .seg button,.t-lv button,.pg-tabs button,.es-tabs button,.hc-tab{min-height:40px}
+  .ov-back{min-height:44px}
+  .pg-nav button,.pg-back,.hb-lv{min-height:40px}
+  .pst-b{min-width:40px}
+  /* In a game the page never scrolls or rubber-bands under your thumbs. */
+  html.ingame,html.ingame body{overflow:hidden;overscroll-behavior:none}
+  .app{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  .pad,.pad button,.wellbox{touch-action:none}
+  .label kbd,.pw kbd{display:none}
+  .es-chip{min-height:38px}
+  .es-acts{background:linear-gradient(transparent,var(--bg) 18px)}
+}
+@media (pointer:coarse),(max-width:819px){
+  :root{--lift:max(var(--nfb),env(safe-area-inset-bottom,0px))}
+  .powchip{display:none!important}
+  body:has(#pwSlot.ready) #pad .powbtn{border-color:var(--o-scramble);box-shadow:0 0 0 1px var(--o-scramble),0 0 18px -4px var(--o-scramble);animation:padpow .9s ease-in-out infinite alternate}
+}
+@keyframes padpow{to{box-shadow:0 0 0 1px var(--o-scramble),0 0 26px 0 var(--o-scramble)}}
+@media (prefers-reduced-motion:reduce){#pad .powbtn{animation:none!important}}
+.calm #pad .powbtn{animation:none!important}
+/* Results on a sideways phone: a smaller headline so the run's details sit above the buttons. */
+@media (pointer:coarse) and (max-height:500px){
+  .es-in{gap:10px;padding-top:10px}
+  .es-hero{gap:4px;padding:0}
+  .es-head{font-size:24px}
+  .es-score{font-size:60px}
+}
+/* Phones (and narrow windows): nothing above or beside the board changes size mid-game. */
+@media (max-width:599px),(max-width:819px) and (pointer:fine),(pointer:coarse) and (max-height:500px){
+  .app{padding-bottom:calc(8px + var(--lift))}
+  .left{height:58px;flex:none}
+  .left .panel{overflow:hidden}
+  #incoming{display:none}
+  .inc-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:2px 0 0;font:700 9.5px/1.25 var(--f-mono);color:var(--bad)}
+  .inc-s:empty{display:none}
+  .hz-panel:has(.inc-s:not(:empty)) .hz-l{display:none}
+  .hq{display:none!important}
+  .hz-panel.q #hzLine{display:block!important}
+  .hz-panel.q:has(.inc-s:not(:empty)) #hzLine{display:none!important}
+  .top{min-height:40px}
+  #btnPause{min-width:46px;min-height:40px;font-size:14px}
+  .app.online .tb-l #btnMenu{min-height:40px}
+}
+/* Upright phones (and narrow windows): hold, next, power and hazards in a column beside the board, score and bonus
+   word over it, the pad along the bottom. The board is sized from the smallest viewport height, so the address bar
+   sliding in or out never resizes it, and the page itself never scrolls. */
+@media (max-width:599px) and (orientation:portrait),(max-width:819px) and (pointer:fine){
+  :root{--side:clamp(76px,22vw,100px);--cw:calc((100vw - var(--side) - 95px) / 6);
+    --cell:clamp(16px, min(calc((100svh - 306px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.versus{--cell:clamp(16px, min(calc((100svh - 360px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.has-mp{--cell:clamp(16px, min(calc((100svh - 339px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.versus.has-mp{--cell:clamp(16px, min(calc((100svh - 393px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.tutoring{--cell:clamp(16px, min(calc((100svh - 312px - var(--coachH,110px) - var(--lift)) / 12), var(--cw)), 46px)}
+  html.ingame .app{height:100svh}
+  .app{box-sizing:border-box;min-height:0;grid-template-columns:var(--side) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+    grid-template-areas:"top top" "right right" "left well" "pad pad";align-content:stretch;align-items:start;gap:6px 8px;
+    padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + var(--lift)) max(8px,env(safe-area-inset-left,0px))}
+  body.solo:not(.tutoring) .app{grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top" "left well" "pad pad"}
+  .left{grid-area:left;align-self:stretch;height:auto;flex-direction:column;gap:6px;contain:size;overflow:hidden}
+  .left .panel{flex:none;padding:6px 7px}
+  .nexts,.next-panel .nexts{flex-direction:column;align-items:stretch;gap:6px}
+  .mini{min-height:34px}
+  .mini i{width:15px;height:15px;font-size:8.5px;line-height:15px}
+  .pw{padding:6px;font-size:14px}
+  .hz-l{font-size:10px;line-height:1.3}
+  .inc-s{-webkit-line-clamp:4}
+  .wellwrap{grid-area:well;align-self:start;gap:5px;min-width:0}
+  .scorecard{position:relative;height:46px;box-sizing:border-box;padding:3px 9px 8px;align-content:center;overflow:hidden}
+  .sc-main{min-width:0;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .sc-v{flex:none}
+  .sc-best{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .sc-chips{flex-direction:column;align-items:stretch;gap:2px}
+  .chip{padding:1px 7px;font-size:10.5px;line-height:13px;gap:8px;white-space:nowrap}
+  .chip i{font-size:8px}
+  .sc-spd{position:absolute;left:9px;right:9px;bottom:3px}
+  .sc-spd .spdbar{height:3px}
+  .wotd-panel{display:flex;align-items:center;gap:8px;height:30px;box-sizing:border-box;padding:0 8px;overflow:hidden}
+  .wp-head{margin:0;flex:none;padding:0}
+  .wp-head .label{margin:0}
+  .wotd-n{display:none}
+  .wotd{flex:1;min-width:0;justify-content:flex-end;gap:3px}
+  .wotd i{flex:0 1 18px;min-width:12px;max-width:18px;font-size:10.5px;border-radius:4px}
+  .right{grid-area:right}
+  .pad{grid-area:pad;max-width:none}
+  .pad button{height:46px}
+}
+/* Short phones (an iPhone SE with Safari's bars showing): everything a little tighter so the pad never meets the board. */
+@media (max-width:599px) and (orientation:portrait) and (max-height:620px),(max-width:819px) and (pointer:fine) and (max-height:620px){
+  :root{--cell:clamp(14px, min(calc((100svh - 268px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.versus{--cell:clamp(14px, min(calc((100svh - 304px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.has-mp{--cell:clamp(14px, min(calc((100svh - 300px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.versus.has-mp{--cell:clamp(14px, min(calc((100svh - 336px - var(--lift)) / 12), var(--cw)), 46px)}
+  body.tutoring{--cell:clamp(14px, min(calc((100svh - 272px - var(--coachH,110px) - var(--lift)) / 12), var(--cw)), 46px)}
+  .app{gap:4px 8px;padding-top:6px}
+  .top{min-height:34px}
+  #btnPause{min-height:34px}
+  .scorecard{height:40px}
+  .chip{line-height:12px}
+  .wotd-panel{height:26px}
+  .wellwrap{gap:4px}
+  .opp-panel .label{display:none}
+  .pad{gap:4px}
+  .pad button{height:40px}
+}
+/* Tablets held upright: the desktop's three columns, with the pad split into the bottom corners under your thumbs. */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:600px){
+  :root{--side:clamp(176px,24vw,240px);--cw:calc((100vw - 2 * var(--side) - 107px) / 6);
+    --cell:clamp(24px, min(calc((100svh - 300px) / 12), var(--cw)), 64px)}
+  body.has-mp{--cell:clamp(24px, min(calc((100svh - 342px) / 12), var(--cw)), 64px)}
+  /* The bigger Puzzle Boxes fit the middle column's width here. */
+  html.g8:not(.gz8) .wellwrap{--pzc:min(calc((var(--cell) * 12 + 33px - (var(--gn) - 1) * var(--pg)) / var(--gn)), calc((100vw - 2 * var(--side) - 80px - (var(--gn) - 1) * var(--pg)) / var(--gn)))}
+  html.ingame .app{height:100svh}
+  .app{box-sizing:border-box;min-height:0;grid-template-columns:var(--side) auto var(--side);grid-template-rows:auto minmax(0,1fr) auto;
+    grid-template-areas:"top top top" "left well right" "padl well padr";justify-content:center;align-content:stretch;align-items:start;gap:12px 16px;
+    padding:16px max(20px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+  .wellwrap{grid-area:well;align-self:center}
+  .left,.right{align-self:stretch;min-height:0;overflow:hidden}
+  .pad{display:contents}
+  .pad-l,.pad-r{display:grid;gap:10px;align-self:end;touch-action:none}
+  .pad-l{grid-area:padl;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"rot soft" "left right"}
+  .pad-r{grid-area:padr;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"hold cycle power" "hard hard hard";margin-bottom:var(--nfb)}
+  .pad button{width:auto;height:64px;font-size:22px;border-radius:14px}
+  .pad button small{font-size:10px}
+  #btnPause{min-width:56px;min-height:46px}
+}
+/* Sideways (phones and tablets): the board fills the height in the middle, everything else on the two sides, and
+   the pad split under your thumbs: move and rotate on the left, drop, hold, swap and power on the right. */
+@media (pointer:coarse) and (orientation:landscape){
+  html.ingame .app{height:100svh}
+  .app{min-height:0;box-sizing:border-box;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;
+    grid-template-areas:"top well wotd" "sc well mp" "left well right" "padl well padr";justify-content:stretch;align-content:stretch;align-items:start;gap:8px 18px;
+    padding:10px max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+  :root,body.versus,body.has-mp,body.versus.has-mp,body.tutoring{--cell:clamp(16px, min(calc((100svh - 73px - env(safe-area-inset-bottom,0px)) / 12), calc((100vw - 540px) / 6)), 64px)}
+  .wellwrap{display:contents}
+  /* The bigger Puzzle Boxes stay as wide as the normal well's column allows, so the side panels keep their room. */
+  html.g8:not(.gz8) .wellwrap{--pzc:min(calc((var(--cell) * 12 + 33px - (var(--gn) - 1) * var(--pg)) / var(--gn)), calc((100vw - 560px - (var(--gn) - 1) * var(--pg)) / var(--gn)))}
+  .top{grid-area:top}
+  .scorecard{grid-area:sc;align-self:start}
+  .wotd-panel{grid-area:wotd;align-self:start}
+  .mode-panel{grid-area:mp;align-self:start}
+  .wellbox{grid-area:well;align-self:center}
+  .left{grid-area:left;min-height:0}
+  .right{grid-area:right;min-height:0;overflow:hidden}
+  .left .hz-panel{flex:1.6 1 0}
+  .pad{display:contents}
+  .pad-l,.pad-r{display:grid;gap:8px;align-self:end;touch-action:none}
+  .pad-l{grid-area:padl;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"rot soft" "left right"}
+  .pad-r{grid-area:padr;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"hold cycle power" "hard hard hard";margin-bottom:var(--nfb)}
+  .pad button{width:auto;height:54px}
+}
+/* Sideways tablets have room for the full side panels; keep them clear of the clusters. */
+@media (pointer:coarse) and (orientation:landscape) and (min-height:501px){
+  html.g8:not(.gz8) .wellwrap{--pzc:min(calc((var(--cell) * 12 + 33px - (var(--gn) - 1) * var(--pg)) / var(--gn)), calc((100vw - 720px - (var(--gn) - 1) * var(--pg)) / var(--gn)))}
+  .left{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:10px}
+  .pad button{height:66px;font-size:22px;border-radius:14px}
+  .pad button small{font-size:10px}
+  .pad-l,.pad-r{gap:10px}
+}
+@media (pointer:coarse) and (max-width:760px){
+  /* The mode cards take whatever height the options leave, so Play fits on screen without scrolling. */
+  .gm-in{min-height:100svh}
+  .gm-car{flex:1 1 auto;height:auto;min-height:240px;max-height:360px}
+  /* Options that don't apply to the picked mode (greyed on bigger screens) step aside on a phone. */
+  .gm-o.off{display:none}
+}
+/* Sideways tablets: the home page fits above the badge too. */
+@media (pointer:coarse) and (min-width:1021px) and (min-height:600px){
+  .title:has(.t-wrap.home.ha:not([hidden])){padding-bottom:calc(14px + var(--lift))}
+  .title .t-wrap.home.ha{height:min(calc(100svh - 28px - var(--lift)),980px)}
+}
+/* Change mode page on upright tablets: the carousel fills the screen. */
+@media (pointer:coarse) and (orientation:portrait) and (min-width:600px){
+  .gm-ov{overflow:hidden}
+  .gm-in{height:100svh;min-height:0;padding:22px 28px calc(20px + var(--lift));gap:14px}
+  .gm-car{flex:1;height:auto;min-height:0;max-height:none}
+  .gm-now{display:inline}
+  .gm-desc{height:4.4em;-webkit-line-clamp:3;font-size:14px}
+  .gm-opts{grid-template-columns:minmax(0,1fr) auto}
+  .gm-o{flex:0 1 auto}
+  .gm-play{width:auto;min-width:200px}
+}
+/* Puzzle Box on upright phones: the box needs only 8 rows, so it can take the column's full width
+   (as wide as the score card) instead of the narrower 6-wide well. */
+@media (max-width:599px) and (orientation:portrait),(max-width:819px) and (pointer:fine){
+  /* The square box is width-bound beside the side column, so Hold, Next and Power move into a row above it
+     and the box takes the whole width. No hazards or attack letters here, so those panels stay out. */
+  html.g8 .app,html.g8 body.solo:not(.tutoring) .app{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top" "left" "well" "pad"}
+  html.g8 body.versus .app{grid-template-rows:auto auto auto minmax(0,1fr) auto;grid-template-areas:"top" "right" "left" "well" "pad"}
+  html.g8 .left{flex-direction:row;align-self:start;contain:none;height:auto}
+  html.g8 .wellwrap{align-self:center}
+  html.g8 .left .panel{flex:1 1 0;min-width:0}
+  html.g8 .left .hz-panel,html.g8 .left .atk{display:none}
+  html.g8 .nexts,html.g8 .next-panel .nexts{flex-direction:row}
+  html.g8 .nexts .mini,html.g8 .holds .mini{flex:1 1 0;min-width:0}
+  html.g8 .wellwrap{--pzc:clamp(10px, min(calc((100vw - 60px - (var(--gn) - 8) * 2px) / var(--gn)), calc((100svh - 400px - var(--lift, 0px) - (var(--gn) - 8) * var(--pg)) / var(--gn))), 46px)}
+  html.g8 body.versus .wellwrap{--pzc:clamp(10px, min(calc((100vw - 60px - (var(--gn) - 8) * 2px) / var(--gn)), calc((100svh - 454px - var(--lift, 0px) - (var(--gn) - 8) * var(--pg)) / var(--gn))), 46px)}
+}
+/* Puzzle Box's finished box in results and History: the box beside a fixed-height note on what a tile made. */
+.ptag.p-box{color:#b8a7ff;border-color:#b8a7ff55;letter-spacing:.02em;text-transform:none}
+.pzm-box{--pzw:300px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 18px;align-items:flex-start;margin:14px 0 4px;padding:14px;border:1px solid var(--line2);border-radius:12px;background:color-mix(in srgb,var(--well) 70%,transparent)}
+.pzm-side{flex:1 1 220px;min-width:0}
+.pzm-box>.rs-h{flex:1 0 100%;margin:0}
+.pzm-info{height:4.2em;margin:0;overflow:hidden;font:600 13px/1.4 var(--f-ui);color:var(--muted)}
+.pzm-info b{color:var(--fg)}
+.pzm-w{display:inline-block;margin:2px 6px 0 0;padding:0 6px;border-radius:5px;background:#6fe3c422;color:#a6f2dd;font:700 11.5px/1.6 var(--f-ui)}
+.pzm-w.ban{background:#ff7d7d22;color:#ff9f9f}
+.pzm-key{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font:600 11px/1.4 var(--f-ui);color:var(--muted)}
+.pzm-key span{display:inline-flex;align-items:center;gap:5px}
+.pzm-key i{width:11px;height:11px;border-radius:3px;background:var(--tile)}
+.pzm-key i.lit{background:#a6f2dd}.pzm-key i.ban{background:#ff9f9f}.pzm-key i.st{background:#6d6791}.pzm-key i.wc{background:var(--tile);box-shadow:inset 0 0 0 2px #ffc94a}
+.pzm-box.n12{--pzw:380px}.pzm-box.n20{--pzw:440px}
+.pzm{--g:3px;flex:0 1 var(--pzw);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--g);width:var(--pzw);max-width:100%;padding:6px;box-sizing:border-box;background:var(--well);border:1px solid var(--line2);border-radius:10px;container-type:inline-size}
+.pzm.n12{--g:2px}
+.pzm.n20{--g:1px}
+.pzm i{aspect-ratio:1;display:grid;place-items:center;border-radius:max(2px,calc(100cqw / var(--n) * .14));font:800 calc(100cqw / var(--n) * .5)/1 var(--f-ui);font-style:normal;background:var(--empty);color:var(--ink);transition:opacity .15s,box-shadow .15s}
+.pzm i.st{background:#6d6791;box-shadow:inset 0 -2px 0 #0000005c}
+.pzm i.ms{background:#3f8a49;box-shadow:inset 0 -2px 0 #0000004d}
+.pzm i.gm{background:color-mix(in srgb,#3aa8d8 30%,var(--empty));color:#d6fbff;font-size:calc(100cqw / var(--n) * .3)}
+.pzm i.gm.g3{background:color-mix(in srgb,#e0a21c 32%,var(--empty));color:#fff1b8}
+.pzm-key i.ms{background:#3f8a49}.pzm-key i.gm{background:#3aa8d8}
+.rb.has-box .rb-top>.pzm-box{margin:0}
+.pzm i.t{background:var(--tile);box-shadow:inset 0 -2px 0 #bbb;cursor:default}
+.pzm i.t.lit{background:linear-gradient(160deg,#e6fff8,#a6f2dd 60%,#6fe3c4);color:#063d31;box-shadow:inset 0 -2px 0 #23977a;cursor:pointer}
+.pzm i.t.lit.ban{background:linear-gradient(160deg,#ffe4e4,#ff9f9f 60%,#e8605f);color:#4a0d0d;box-shadow:inset 0 -2px 0 #a8333a}
+.pzm i.t.wc{box-shadow:inset 0 -2px 0 #bbb,inset 0 0 0 2px #ffc94a}
+.pzm i.t.lit.wc{box-shadow:inset 0 -2px 0 #23977a,inset 0 0 0 2px #ffc94a}
+.pzm.focus i:not(.on){opacity:.3}
+.pzm i.t.on{box-shadow:0 0 0 1.5px #fff,0 0 10px #6fe3c4}
+.pzm i.t.lit.ban.on{box-shadow:0 0 0 1.5px #fff,0 0 10px #ff7d7d}
+.pzm i.t.sel{outline:2px solid #ffc94a;outline-offset:1px;z-index:1}
+.pzm i.t:focus-visible{outline:2px solid #ffc94a;outline-offset:1px}
+@media (max-width:600px){.pzm-box{padding:12px}}
