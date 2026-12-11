@@ -105,6 +105,47 @@ function svReact(k, el) {
   }
   if (!dsPx.raf) dsPx.raf = requestAnimationFrame(dsPxTick);
 }
+/* Legendary tiles wear the trader's own slot frame with a gold inlay along its inside edge (svGild) and a gold-edged price
+   tag (svGildTag), with a lit case inside (svLit) and a layer of just the gold, brightened, that a glint shows through
+   now and then (the CSS moves it). GILD_F is the ring of each kit's slot frame that meets the inside (0 is the outline);
+   the inlay is that ring and the one outside it. A kit without one keeps its plain frame. */
+const GILD = ['#1e1408', '#3a2810', '#5a3e16', '#7e581e', '#a27226', '#c48e30', '#e0ac40', '#f4cc62', '#fff0b0'];
+const GILD_F = { pedlar: 4, copyist: 6, binder: 8, broker: 4, smuggler: 4, owl: 6, astro: 4, kraken: 4, dread: 5, skyship: 5, mole: 5, knight: 5, whale: 4, spider: 5 };
+function svGild(L, f) {
+  const { w, h } = L, d = L.d.slice(), hi = new Array(w * h).fill(null);
+  const mOf = (x, y) => Math.min(x, y, w - 1 - x, h - 1 - y);
+  const sideOf = (x, y) => { const m = mOf(x, y); return m === y ? 't' : m === w - 1 - x ? 'r' : m === h - 1 - y ? 'b' : 'l'; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, m = mOf(x, y);
+    if (m > f) { d[i] = null; continue; }   // the inside: the lit case shows through
+    if (m < f - 1) continue;
+    // The inlay's inner face is lit from below and shaded above, like the frames themselves; its top catches the light.
+    const k = m === f ? { t: 3, r: 4, l: 6, b: 7 }[sideOf(x, y)] : { t: 6, r: 4, l: 5, b: 5 }[sideOf(x, y)];
+    d[i] = GILD[k]; hi[i] = GILD[Math.min(GILD.length - 1, k + 3)];
+  }
+  return { L: { w, h, d }, hi: { w, h, d: hi } };
+}
+function svGildTag(L) {
+  const { w, h } = L, d = L.d.slice(), at = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? null : L.d[y * w + x];
+  const edge = (x, y) => !at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1);
+  const n = new Map();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = at(x, y); if (c && edge(x, y)) n.set(c, (n.get(c) || 0) + 1); }
+  const rim = [...n].sort((a, b) => b[1] - a[1])[0];
+  if (rim) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (at(x, y) === rim[0] && edge(x, y)) d[y * w + x] = GILD[!at(x, y - 1) ? 7 : !at(x - 1, y) ? 6 : !at(x + 1, y) ? 4 : 3];
+  return { w, h, d };
+}
+// The lit case: warm light falling from the top middle, in dithered bands, over a deep dark (at 2 screen pixels a cell).
+function svLit(on) {
+  const W = 200, H = 110, cx = 100, cy = 3, rx = 92, ry = 100, d = new Array(W * H).fill(null);
+  const T = on ? ['#6a4920', '#55391a', '#432c15', '#33210f', '#24180c'] : ['#5a3e1c', '#483117', '#382612', '#2a1c0e', '#1e150b'];
+  const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const r = Math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry), k = Math.floor(r * T.length + B4[(y & 3) * 4 + (x & 3)] / 16 - 0.5);
+    if (k < T.length) d[y * W + x] = T[Math.max(0, k)];
+  }
+  return { w: W, h: H, d };
+}
+let svLitDone = false;
 // A look's kit becomes CSS once: its tiles as backgrounds, its frames as 9-slice border images (edges and middles
 // repeat), all at 2 screen pixels a cell, and its text colours as --k-* variables.
 const svKitDone = new Set();
@@ -128,5 +169,15 @@ function svKit(id) {
   nine(['.ds-tag'], K.tag); nine(['.ds-case'], K.case); nine(['.sh-side'], K.panel);
   nine(['.sv-tabs button', '.sv-leave', '.btn.ghostb'], K.tab); if (K.tab) nine(['.sv-tabs button[aria-current="true"]'], K.tabOn, cuts(K.tab));
   nine(['.btn:not(.ghostb)'], K.btn);
+  if (!svLitDone) { svLitDone = true; out.push(`.sv-root{--lg-lit:${url(svLit(false))};--lg-lit-on:${url(svLit(true))}}`); }
+  if (GILD_F[id] != null && K.slot && K.slot.L) {
+    const c = cuts(K.slot), bw = px(c), neg = c.map(v => -v * 2 + 'px').join(' ');
+    const leg = ['.ds-it.r-legendary', '.sl-it.leg'], on = leg.map(q => q + '.on');
+    for (const [sels, G, lit] of [[leg, svGild(K.slot.L, GILD_F[id]), '--lg-lit'], [on, svGild((K.slotOn || K.slot).L, GILD_F[id]), '--lg-lit-on']]) {
+      out.push(`${sels.map(q => `${S} ${q}`).join(',')}{border-style:solid;border-color:transparent;border-width:${bw};border-image:${url(G.L)} ${c.join(' ')} fill / ${bw} / 0 repeat;border-radius:0;background:var(${lit}) 50% 0/400px 220px no-repeat border-box,#120d09;box-shadow:none;image-rendering:pixelated}`);
+      out.push(`${sels.map(q => `${S} ${q}::after`).join(',')}{content:'';position:absolute;inset:${neg};border-style:solid;border-color:transparent;border-width:${bw};border-image:${url(G.hi)} ${c.join(' ')} / ${bw} / 0 repeat;image-rendering:pixelated}`);
+    }
+    if (K.tag && K.tag.L) nine(['.ds-it.r-legendary .ds-tag'], { L: svGildTag(K.tag.L), cut: K.tag.cut });
+  }
   const el = document.createElement('style'); el.dataset.kit = id; el.textContent = out.join('\n'); document.head.appendChild(el);
 }
