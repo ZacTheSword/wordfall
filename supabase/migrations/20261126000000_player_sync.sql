@@ -4,8 +4,6 @@
 --   player_data  one small row per player: quests, gems, unlocks, level, owned tiles and
 --                icons, stats and settings.
 -- Only the owner can read or change their own rows.
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Safe to run again. Until it has run, the game works as before and keeps everything on the device.
 
 create table if not exists public.runs (
   user_id uuid not null references public.profiles (id) on delete cascade,

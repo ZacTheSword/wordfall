@@ -2,8 +2,6 @@
 -- so the board can show a small speed tag next to it.
 --   best_pace   the speed of the player's best game ever
 --   daily_pace  the speed of their best Today's drop on `day`
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Safe to run again. Until it has run, the game still works and scores just show no speed tag.
 
 alter table public.scores add column if not exists best_pace text;
 alter table public.scores add column if not exists daily_pace text;

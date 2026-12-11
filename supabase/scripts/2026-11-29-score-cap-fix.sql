@@ -1,3 +1,6 @@
+-- ALREADY APPLIED to the live database on 29 Nov 2026. Kept for the record; do not run it again.
+-- The score_cap function it set is now part of migrations/20261128000000_score_guard.sql.
+
 -- Wordfall: a higher score limit, so Puzzle Box scores aren't turned away.
 --
 -- score-guard.sql first allowed 2,000 points plus 450 a second of real game time. That was set from

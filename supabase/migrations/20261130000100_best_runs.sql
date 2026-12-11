@@ -1,6 +1,5 @@
 -- Keep each player's best run in each mode, not just their newest 100, so profiles can always show
 -- everyone's all-time best. Runs a player left early never count as a best.
--- Run this in the Supabase SQL editor (it only replaces the trim trigger's function from player-sync.sql).
 create or replace function public.trim_runs() returns trigger
 language plpgsql security definer set search_path = '' as $$
 begin

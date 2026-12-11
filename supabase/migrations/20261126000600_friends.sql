@@ -1,6 +1,4 @@
 -- Wordfall: friends, friend requests, private messages and match invites.
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Safe to run again; it only creates what's missing. Needs schema.sql (profiles) first.
 --
 -- Only the two players involved can read a friend link or a message between them.
 

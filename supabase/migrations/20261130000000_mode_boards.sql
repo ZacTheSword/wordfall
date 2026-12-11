@@ -3,10 +3,6 @@
 -- Each player's row in public.scores keeps their best score in each mode, posted through the same
 -- server check as every other score (submit_score, from score-guard.sql), which now also takes the mode.
 -- The leaderboard view shows it, and the game's Leaderboard page has a board for each mode.
---
--- Run this once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
--- Needs schema.sql, score-guard.sql and accolades.sql first. Safe to run again. Until it has run, the
--- game posts scores the old way and the mode boards say they aren't switched on yet.
 
 -- { "classic": { "s": 12345, "p": "normal" }, ... }: best score and the speed it was played at.
 alter table public.scores add column if not exists modes jsonb not null default '{}'::jsonb;
@@ -141,5 +137,3 @@ create or replace view public.leaderboard with (security_invoker = on) as
   join public.profiles p on p.id = s.user_id
   where p.username is not null;
 grant select on public.leaderboard to anon, authenticated;
-
--- To check it worked:  select name, modes from public.leaderboard order by best desc limit 10;
