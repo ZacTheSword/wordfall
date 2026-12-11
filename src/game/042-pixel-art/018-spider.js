@@ -1458,11 +1458,4 @@ if (n !== null) { spider_grit(d, B, n); spider_dust(d, B, n); }
 return out;
 }
 return { scene: scene_spider, door: typeof door_spider === 'function' ? door_spider : get('mole').door, kit: typeof kit_spider === 'function' ? kit_spider : get('mole').kit, times: typeof spider_TIMES === 'object' ? spider_TIMES : null };
-}
-/* </boss-traders> */
-};
-const made = {};
-const get = id => made[id] || (LOAD[id] ? (made[id] = LOAD[id]()) : null);
-return get;
-})();
-/* </px-scenes> */
+},

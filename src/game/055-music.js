@@ -558,7 +558,7 @@ const SHOP_SONG = (() => {
       dread: { root: 48, sc: [0, 1, 3, 5, 7, 8, 10], bpm: 66 }, skyship: { root: 60, sc: [0, 2, 4, 5, 7, 9, 10], bpm: 120 },
       mole: { root: 55, sc: [0, 2, 4, 5, 7, 9, 10], bpm: 104 } },
     // New traders play their world-mate's arrangement for now.
-    alias: { knight: 'dread', whale: 'kraken', spider: 'mole' } };
+    alias: { knight: 'dread', whale: 'kraken', spider: 'mole', wizard: 'owl' } };
 })();
 const shopDeg = (L, d) => L.root + 12 * Math.floor(d / 7) + L.sc[((d % 7) + 7) % 7];
 function playShop(s, t, spb) {

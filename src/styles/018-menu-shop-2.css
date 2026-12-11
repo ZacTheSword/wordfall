@@ -47,6 +47,9 @@
 .ds-room[data-look="whale"] .ds-sign{background:linear-gradient(#2e4a5a,#1c3040);color:#dbe8ee;box-shadow:0 0 0 2px #081218,inset 0 2px 0 #4e7488,inset 0 -3px 0 #12222e,0 6px 10px #0008}
 .ds-room[data-look="whale"] .ds-sign>b{color:#f4eedc}.ds-room[data-look="whale"] .ds-sign span b{color:#ffe08a}
 .ds-room[data-look="whale"] .ds-say{background:#e2ecee;color:#0e1a20}
+.ds-room[data-look="wizard"] .ds-sign{background:linear-gradient(#24423f,#152a28);color:#d8eee8;box-shadow:0 0 0 2px #061210,inset 0 2px 0 #3e6a64,inset 0 -3px 0 #0c1c1a,0 6px 10px #0008}
+.ds-room[data-look="wizard"] .ds-sign>b{color:#f2e2a0}.ds-room[data-look="wizard"] .ds-sign span b{color:#7fe8d0}
+.ds-room[data-look="wizard"] .ds-say{background:#e2efe9;color:#0e1c1a}
 .ds-room[data-look="spider"] .ds-sign{background:linear-gradient(#4a3a2a,#2e2418);color:#eadcc0;box-shadow:0 0 0 2px #120c08,inset 0 2px 0 #6e5a42,inset 0 -3px 0 #1e160e,0 6px 10px #0008}
 .ds-room[data-look="spider"] .ds-sign>b{color:#e8e0c8}.ds-room[data-look="spider"] .ds-sign span b{color:#9cf0c4}
 .ds-room[data-look="spider"] .ds-say{background:#ece4d2;color:#1e160e}

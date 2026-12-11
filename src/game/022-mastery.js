@@ -170,6 +170,9 @@ const SHOP_LOOKS = [
   { id: 'whale', name: 'The White Whale', leg: 1, blurb: 'A white whale so vast you only ever see its eye, watching from the dark over the deck of the great whaling ship it sank.',
     say: ['Every ship that hunted me is mine now.', 'I have been watching you trade.', 'All of it came down with the ships.', 'New wrecks settle at midnight.', 'The case is for accolades.'],
     buy: ['Take it up to the light.', 'Yours. I will remember.', 'A fair trade, from the deep.'], no: ['Not enough. The sea keeps it.', 'Short. I can wait. I always wait.', 'Come back with more.'] },
+  { id: 'wizard', name: 'The Celestial Astronomer', leg: 1, blurb: 'An old astronomer-wizard who keeps shop in the observatory at the top of his sea-cliff tower, under a great brass astrolabe and the open dome. He flies in on his broom.',
+    say: ['The stars are set. Now, what do you seek?', 'Every star up there has its price. So does all of this.', 'Mind the telescope. It sees further than you.', 'New stock rises at midnight, with the stars.', 'The case is for accolades.'],
+    buy: ['Written in the stars. It is yours.', 'A fine choice. The heavens approve.', 'Take it, and mind the dark.'], no: ['Not enough. The stars can wait.', 'Short. Come back when they align.', 'Your purse is lighter than starlight.'] },
 ];
 const SHOP_LOOK = Object.fromEntries(SHOP_LOOKS.map(l => [l.id, l]));
 const shopLookFor = mode => SHOP_LOOKS.find(l => l.mode === mode);
