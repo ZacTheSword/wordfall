@@ -1767,14 +1767,17 @@ html:not(.ingame) #app{content-visibility:hidden}
 .ds-room[data-look="spider"] .ds-sign{background:linear-gradient(#4a3a2a,#2e2418);color:#eadcc0;box-shadow:0 0 0 2px #120c08,inset 0 2px 0 #6e5a42,inset 0 -3px 0 #1e160e,0 6px 10px #0008}
 .ds-room[data-look="spider"] .ds-sign>b{color:#e8e0c8}.ds-room[data-look="spider"] .ds-sign span b{color:#9cf0c4}
 .ds-room[data-look="spider"] .ds-say{background:#ece4d2;color:#1e160e}
-/* Legendary shop looks: a warm gold tint and a glint that sweeps across now and then (still in calm mode). */
-.ds-it.k-look,.sl-it.leg,.sh-prev.k-look{position:relative;overflow:hidden;isolation:isolate}
-.ds-it.k-look::before,.sl-it.leg::before,.sh-prev.k-look::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(155deg,#ffd34d47,#ffb84d14 42%,#ffe9a030);mix-blend-mode:screen;box-shadow:inset 0 0 0 1px #ffd34d66,inset 0 0 22px #ffd34d2e}
-.ds-it.k-look::after,.sl-it.leg::after,.sh-prev.k-look::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#fff0b040 45%,#fffbe8b0 50%,#fff0b040 55%,transparent 62%) no-repeat;background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen;animation:lkGlint 4.2s ease-in-out infinite}
-.sh-prev.k-look::after{animation-delay:1.4s}
-@keyframes lkGlint{0%,62%{background-position:130% 0}100%{background-position:-30% 0}}
-.calm .ds-it.k-look::after,.calm .sl-it.leg::after,.calm .sh-prev.k-look::after{animation:none;background-position:130% 0}
-@media (prefers-reduced-motion:reduce){.ds-it.k-look::after,.sl-it.leg::after,.sh-prev.k-look::after{animation:none}}
+/* Legendary tiles in the Shop. svKit gives each trader's its gilded frame and price tag, the lit case inside and a layer
+   of just the gold; here the name turns gold and now and then a glint runs along that gold (still in calm mode and with
+   reduced motion). The side panel's big picture gets the lit case and a gilded edge. */
+.sv-root .ds-it.r-legendary,.sv-root .sl-it.leg{position:relative;isolation:isolate}
+.sv-root .ds-it.r-legendary>b,.sv-root .sl-it.leg>b,.sv-root .sh-prev.r-legendary .sh-pn{color:#ffd34d;text-shadow:0 2px 0 #1e1408}
+.sv-root .ds-it.r-legendary::after,.sv-root .sl-it.leg::after{pointer-events:none;z-index:3;-webkit-mask:linear-gradient(110deg,transparent 41%,#000 48% 52%,transparent 59%) 130% 0/300% 100% no-repeat;mask:linear-gradient(110deg,transparent 41%,#000 48% 52%,transparent 59%) 130% 0/300% 100% no-repeat;animation:lgGlint 6.4s ease-in-out infinite}
+.sv-root .ds-it.r-legendary:nth-child(2)::after,.sv-root .sl-it.leg:nth-child(even)::after{animation-delay:-3.2s}
+@keyframes lgGlint{0%,66%{-webkit-mask-position:130% 0;mask-position:130% 0}100%{-webkit-mask-position:-30% 0;mask-position:-30% 0}}
+.calm .sv-root .ds-it.r-legendary::after,.calm .sv-root .sl-it.leg::after{animation:none}
+@media (prefers-reduced-motion:reduce){.sv-root .ds-it.r-legendary::after,.sv-root .sl-it.leg::after{animation:none}}
+.sv-root .sh-prev.r-legendary .ds-big{background:var(--lg-lit) 50% 0/400px 220px no-repeat,#120d09;box-shadow:0 0 0 2px #e0ac40,0 0 0 4px #1e1408}
 .ds-art canvas.ds-lk{height:64px;width:100%;max-width:118px;border-radius:6px;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 2px var(--rcol)}
 .ds-big canvas.ds-lk{height:120px;width:100%;max-width:none;border-radius:8px;box-shadow:0 0 0 2px var(--rcol)}
 /* The Shop screen (renderShopPage): a screen of its own over the menu, dressed in the trader's world. Their room is the
@@ -54562,6 +54565,47 @@ function svReact(k, el) {
   }
   if (!dsPx.raf) dsPx.raf = requestAnimationFrame(dsPxTick);
 }
+/* Legendary tiles wear the trader's own slot frame with a gold inlay along its inside edge (svGild) and a gold-edged price
+   tag (svGildTag), with a lit case inside (svLit) and a layer of just the gold, brightened, that a glint shows through
+   now and then (the CSS moves it). GILD_F is the ring of each kit's slot frame that meets the inside (0 is the outline);
+   the inlay is that ring and the one outside it. A kit without one keeps its plain frame. */
+const GILD = ['#1e1408', '#3a2810', '#5a3e16', '#7e581e', '#a27226', '#c48e30', '#e0ac40', '#f4cc62', '#fff0b0'];
+const GILD_F = { pedlar: 4, copyist: 6, binder: 8, broker: 4, smuggler: 4, owl: 6, astro: 4, kraken: 4, dread: 5, skyship: 5, mole: 5, knight: 5, whale: 4, spider: 5, wizard: 6 };
+function svGild(L, f) {
+  const { w, h } = L, d = L.d.slice(), hi = new Array(w * h).fill(null);
+  const mOf = (x, y) => Math.min(x, y, w - 1 - x, h - 1 - y);
+  const sideOf = (x, y) => { const m = mOf(x, y); return m === y ? 't' : m === w - 1 - x ? 'r' : m === h - 1 - y ? 'b' : 'l'; };
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, m = mOf(x, y);
+    if (m > f) { d[i] = null; continue; }   // the inside: the lit case shows through
+    if (m < f - 1) continue;
+    // The inlay's inner face is lit from below and shaded above, like the frames themselves; its top catches the light.
+    const k = m === f ? { t: 3, r: 4, l: 6, b: 7 }[sideOf(x, y)] : { t: 6, r: 4, l: 5, b: 5 }[sideOf(x, y)];
+    d[i] = GILD[k]; hi[i] = GILD[Math.min(GILD.length - 1, k + 3)];
+  }
+  return { L: { w, h, d }, hi: { w, h, d: hi } };
+}
+function svGildTag(L) {
+  const { w, h } = L, d = L.d.slice(), at = (x, y) => x < 0 || y < 0 || x >= w || y >= h ? null : L.d[y * w + x];
+  const edge = (x, y) => !at(x - 1, y) || !at(x + 1, y) || !at(x, y - 1) || !at(x, y + 1);
+  const n = new Map();
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const c = at(x, y); if (c && edge(x, y)) n.set(c, (n.get(c) || 0) + 1); }
+  const rim = [...n].sort((a, b) => b[1] - a[1])[0];
+  if (rim) for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (at(x, y) === rim[0] && edge(x, y)) d[y * w + x] = GILD[!at(x, y - 1) ? 7 : !at(x - 1, y) ? 6 : !at(x + 1, y) ? 4 : 3];
+  return { w, h, d };
+}
+// The lit case: warm light falling from the top middle, in dithered bands, over a deep dark (at 2 screen pixels a cell).
+function svLit(on) {
+  const W = 200, H = 110, cx = 100, cy = 3, rx = 92, ry = 100, d = new Array(W * H).fill(null);
+  const T = on ? ['#6a4920', '#55391a', '#432c15', '#33210f', '#24180c'] : ['#5a3e1c', '#483117', '#382612', '#2a1c0e', '#1e150b'];
+  const B4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const r = Math.hypot((x + 0.5 - cx) / rx, (y + 0.5 - cy) / ry), k = Math.floor(r * T.length + B4[(y & 3) * 4 + (x & 3)] / 16 - 0.5);
+    if (k < T.length) d[y * W + x] = T[Math.max(0, k)];
+  }
+  return { w: W, h: H, d };
+}
+let svLitDone = false;
 // A look's kit becomes CSS once: its tiles as backgrounds, its frames as 9-slice border images (edges and middles
 // repeat), all at 2 screen pixels a cell, and its text colours as --k-* variables.
 const svKitDone = new Set();
@@ -54585,6 +54629,16 @@ function svKit(id) {
   nine(['.ds-tag'], K.tag); nine(['.ds-case'], K.case); nine(['.sh-side'], K.panel);
   nine(['.sv-tabs button', '.sv-leave', '.btn.ghostb'], K.tab); if (K.tab) nine(['.sv-tabs button[aria-current="true"]'], K.tabOn, cuts(K.tab));
   nine(['.btn:not(.ghostb)'], K.btn);
+  if (!svLitDone) { svLitDone = true; out.push(`.sv-root{--lg-lit:${url(svLit(false))};--lg-lit-on:${url(svLit(true))}}`); }
+  if (GILD_F[id] != null && K.slot && K.slot.L) {
+    const c = cuts(K.slot), bw = px(c), neg = c.map(v => -v * 2 + 'px').join(' ');
+    const leg = ['.ds-it.r-legendary', '.sl-it.leg'], on = leg.map(q => q + '.on');
+    for (const [sels, G, lit] of [[leg, svGild(K.slot.L, GILD_F[id]), '--lg-lit'], [on, svGild((K.slotOn || K.slot).L, GILD_F[id]), '--lg-lit-on']]) {
+      out.push(`${sels.map(q => `${S} ${q}`).join(',')}{border-style:solid;border-color:transparent;border-width:${bw};border-image:${url(G.L)} ${c.join(' ')} fill / ${bw} / 0 repeat;border-radius:0;background:var(${lit}) 50% 0/400px 220px no-repeat border-box,#120d09;box-shadow:none;image-rendering:pixelated}`);
+      out.push(`${sels.map(q => `${S} ${q}::after`).join(',')}{content:'';position:absolute;inset:${neg};border-style:solid;border-color:transparent;border-width:${bw};border-image:${url(G.hi)} ${c.join(' ')} / ${bw} / 0 repeat;image-rendering:pixelated}`);
+    }
+    if (K.tag && K.tag.L) nine(['.ds-it.r-legendary .ds-tag'], { L: svGildTag(K.tag.L), cut: K.tag.cut });
+  }
   const el = document.createElement('style'); el.dataset.kit = id; el.textContent = out.join('\n'); document.head.appendChild(el);
 }
 /* <px-home> Menu themes in pixel art. hxSet(kid) is called (after load) whenever the theme changes: it writes the kit's

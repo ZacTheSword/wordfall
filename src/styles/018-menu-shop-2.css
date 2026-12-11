@@ -53,14 +53,17 @@
 .ds-room[data-look="spider"] .ds-sign{background:linear-gradient(#4a3a2a,#2e2418);color:#eadcc0;box-shadow:0 0 0 2px #120c08,inset 0 2px 0 #6e5a42,inset 0 -3px 0 #1e160e,0 6px 10px #0008}
 .ds-room[data-look="spider"] .ds-sign>b{color:#e8e0c8}.ds-room[data-look="spider"] .ds-sign span b{color:#9cf0c4}
 .ds-room[data-look="spider"] .ds-say{background:#ece4d2;color:#1e160e}
-/* Legendary shop looks: a warm gold tint and a glint that sweeps across now and then (still in calm mode). */
-.ds-it.k-look,.sl-it.leg,.sh-prev.k-look{position:relative;overflow:hidden;isolation:isolate}
-.ds-it.k-look::before,.sl-it.leg::before,.sh-prev.k-look::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(155deg,#ffd34d47,#ffb84d14 42%,#ffe9a030);mix-blend-mode:screen;box-shadow:inset 0 0 0 1px #ffd34d66,inset 0 0 22px #ffd34d2e}
-.ds-it.k-look::after,.sl-it.leg::after,.sh-prev.k-look::after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 38%,#fff0b040 45%,#fffbe8b0 50%,#fff0b040 55%,transparent 62%) no-repeat;background-size:260% 100%;background-position:130% 0;mix-blend-mode:screen;animation:lkGlint 4.2s ease-in-out infinite}
-.sh-prev.k-look::after{animation-delay:1.4s}
-@keyframes lkGlint{0%,62%{background-position:130% 0}100%{background-position:-30% 0}}
-.calm .ds-it.k-look::after,.calm .sl-it.leg::after,.calm .sh-prev.k-look::after{animation:none;background-position:130% 0}
-@media (prefers-reduced-motion:reduce){.ds-it.k-look::after,.sl-it.leg::after,.sh-prev.k-look::after{animation:none}}
+/* Legendary tiles in the Shop. svKit gives each trader's its gilded frame and price tag, the lit case inside and a layer
+   of just the gold; here the name turns gold and now and then a glint runs along that gold (still in calm mode and with
+   reduced motion). The side panel's big picture gets the lit case and a gilded edge. */
+.sv-root .ds-it.r-legendary,.sv-root .sl-it.leg{position:relative;isolation:isolate}
+.sv-root .ds-it.r-legendary>b,.sv-root .sl-it.leg>b,.sv-root .sh-prev.r-legendary .sh-pn{color:#ffd34d;text-shadow:0 2px 0 #1e1408}
+.sv-root .ds-it.r-legendary::after,.sv-root .sl-it.leg::after{pointer-events:none;z-index:3;-webkit-mask:linear-gradient(110deg,transparent 41%,#000 48% 52%,transparent 59%) 130% 0/300% 100% no-repeat;mask:linear-gradient(110deg,transparent 41%,#000 48% 52%,transparent 59%) 130% 0/300% 100% no-repeat;animation:lgGlint 6.4s ease-in-out infinite}
+.sv-root .ds-it.r-legendary:nth-child(2)::after,.sv-root .sl-it.leg:nth-child(even)::after{animation-delay:-3.2s}
+@keyframes lgGlint{0%,66%{-webkit-mask-position:130% 0;mask-position:130% 0}100%{-webkit-mask-position:-30% 0;mask-position:-30% 0}}
+.calm .sv-root .ds-it.r-legendary::after,.calm .sv-root .sl-it.leg::after{animation:none}
+@media (prefers-reduced-motion:reduce){.sv-root .ds-it.r-legendary::after,.sv-root .sl-it.leg::after{animation:none}}
+.sv-root .sh-prev.r-legendary .ds-big{background:var(--lg-lit) 50% 0/400px 220px no-repeat,#120d09;box-shadow:0 0 0 2px #e0ac40,0 0 0 4px #1e1408}
 .ds-art canvas.ds-lk{height:64px;width:100%;max-width:118px;border-radius:6px;object-fit:cover;object-position:50% 30%;box-shadow:0 0 0 2px var(--rcol)}
 .ds-big canvas.ds-lk{height:120px;width:100%;max-width:none;border-radius:8px;box-shadow:0 0 0 2px var(--rcol)}
 /* The Shop screen (renderShopPage): a screen of its own over the menu, dressed in the trader's world. Their room is the
