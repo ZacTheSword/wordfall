@@ -47340,17 +47340,17 @@ if (!v) { if (knight_PARTS.size > 900) knight_PARTS.clear(); v = fn(); knight_PA
 return v;
 };
 const knight_H = {
-f: 296, E: 1.6, AY: 80, // focal length (px), eye height, the row his feet stand on at the end
-HW: 4.4, HC: 8.6, // the hall's half width and its ceiling
+f: 296, E: 1.6, AY: 80, CZE: -5.1, VYE: 92, // focal length (px), eye height, the row his feet stand on from z 0 in the walk; the last frame's eye (stepped back) and horizon row
+HW: 4.4, HC: 11, // the hall's half width and its ceiling
 ZB: 9.4, NS: 4, SR: 0.2, SD: 0.4, LH: 0.8, // the flight: first riser, steps, rise, going; the landing's height
 ZG: 14.5, ZK: 12, // the gate (the hall's end wall), where he stands
 TZ: [12.4, 8.4, 3.4, -1.6, -6.6, -11.6, -16.6, -21.6, -26.6, -31.6], TY: 1.55, // torches along both walls (by the steps 4 m apart, then 5); their height
 DT: [0.95, 0.86, 10.95], // the torch dropped on the landing before him: where its flame is
-KU: 296 / 12, // his drawing's units: px per metre at the end (1 unit = 1 px there)
-KH: 76, // his height in units
+KU: 21.1, // his drawing's units per metre (he stands KH / KU, some 4.2 m)
+KH: 89, // his height in units
 };
-const knight_geom = function (W, H, cz = 0) {
-const C = knight_H, cx = knight_M.round(W / 2), ky = W < 300 ? 30 : 0, vy = C.AY + ky - C.f * (C.E - C.LH) / C.ZK;
+const knight_geom = function (W, H, cz = 0, vy0 = null) {
+const C = knight_H, cx = knight_M.round(W / 2), ky = 0, vy = vy0 != null ? vy0 : C.AY - C.f * (C.E - C.LH) / C.ZK;
 return { W, H, cx, cz, vy, ky, f: C.f, E: C.E };
 };
 const knight_pil = function (z) { if (z > 5.9) return z > 10.4 ? z - 12.4 : z - 8.4; const q = z - 3.4; return q - 5 * knight_M.round(q / 5); };
@@ -47374,8 +47374,8 @@ const knight_fall = function (Lt, d2) { const e = Lt[5] * Lt[5]; if (d2 >= e) re
 const knight_inShadow = function (px, py, pz, lx, ly, lz) {
 const C = knight_H; if ((pz - C.ZK) * (lz - C.ZK) >= 0) return false;
 const t = (C.ZK - pz) / (lz - pz), X = px + (lx - px) * t, h = py + (ly - py) * t - C.LH;
-if (h < 0 || h > 3.08) return false;
-const hw = h < 2.35 ? 0.8 + (2.35 - h) * 0.22 : h < 2.62 ? 0.95 : 0.29 * knight_M.min(1, (3.08 - h) / 0.25);
+const hh = h * 3.08 / (C.KH / C.KU); if (hh < 0 || hh > 3.08) return false;
+const hw = (hh < 2.35 ? 0.8 + (2.35 - hh) * 0.22 : hh < 2.62 ? 0.95 : 0.29 * knight_M.min(1, (3.08 - hh) / 0.25)) * 1.17;
 return knight_M.abs(X) < hw;
 };
 const knight_vnoise = function (x, z, g, s) {
@@ -47465,7 +47465,7 @@ T.wet = knight_cl((knight_vnoise(x, z, 0.7, 38) - 0.5) / 0.1) * 0.8;
 T.glow = 0.2 * knight_M.exp(-(C.ZG - z) / 2.2) * knight_M.exp(-(x * x) / 12);
 if (hash(knight_M.floor(x / 0.08), knight_M.floor(z / 0.08), 38) < 0.07) T.alb *= 0.72;
 };
-const knight_RO = 3.0, knight_YS = 2.65, knight_RT = 0.8; // the opening's half width, where the arch springs, the ring's depth
+const knight_RO = 3.0, knight_YS = 4.4, knight_RT = 0.8; // the opening's half width, where the arch springs, the ring's depth
 const knight_GOUGE = [[[-2.62, 2.42], [-2.42, 1.9], [-2.25, 1.42], [-2.16, 1.0]], [[-2.32, 2.5], [-2.1, 1.95], [-1.94, 1.45], [-1.86, 1.08]], [[-2.02, 2.38], [-1.82, 1.9], [-1.66, 1.5], [-1.6, 1.2]]];
 const knight_KNOCK = { x: 1.85, y: 2.78, r: 0.36 };
 const knight_ironFire = function (ax, h, nx, ny) {
@@ -47541,7 +47541,7 @@ T.glow = knight_ironFire(ax, h, -nx * 0.8 + 0.2, T.ny);
 return;
 }
 }
-for (const [s0, s1] of [[1.3, 1.52], [3.15, 3.37], [5.0, 5.22]]) {
+for (const [s0, s1] of [[1.3, 1.52], [3.15, 3.37], [5.0, 5.22], [6.85, 7.07]]) {
 if (gy < s0 || gy > s1) continue;
 const mid = (s0 + s1) / 2, hw2 = (s1 - s0) / 2, tip = 0.4;
 if (ax < tip - hw2) continue;
@@ -47628,9 +47628,9 @@ let glow = T.glow * gk;
 if (glow > 0 && near && kind >= 5 && pz < ZK && shadow(px, py, pz, 0, LH + 1.6, C.ZG - 0.3)) glow *= 0.2; // his shadow, thrown down the steps by the gate's fire
 const fire = (vf + glow) * att;
 let v = T.alb * (cold + fire), fv = T.alb * fire;
-if (py > 3.1) { // smoke hanging under the vault, in slow banks, lit by the fire below it
-const hz = knight_cl((py - 3.1) / 3.2) * (0.35 + 0.3 * knight_vnoise(x * 0.04 + pz * 0.05, y * 0.11, 1, 81));
-const hf = 0.2 * M.exp(-(px * px) / 6 - (C.ZG - pz) / 2.5) * gk * (1 - knight_cl((py - 6) / 3)) + 0.35 * fire, hv = 0.09 * amb * fogK + hf;
+if (py > 4.8) { // smoke hanging under the vault, in slow banks, lit by the fire below it
+const hz = knight_cl((py - 4.8) / 3.6) * (0.35 + 0.3 * knight_vnoise(x * 0.04 + pz * 0.05, y * 0.11, 1, 81));
+const hf = 0.2 * M.exp(-(px * px) / 6 - (C.ZG - pz) / 2.5) * gk * (1 - knight_cl((py - 8.2) / 3)) + 0.35 * fire, hv = 0.09 * amb * fogK + hf;
 v = v * (1 - hz) + hz * hv; fv = fv * (1 - hz) + hz * hf;
 }
 if (kind === 0) { const g = haze(px, py - LH) * gk * att; v += g; fv += g; }
@@ -47692,7 +47692,7 @@ const knight_poseKey = function (P) { return `${P.hb}|${P.ht}|${P.sh}|${P.kn}|${
 const knight_klights = function (Ls) {
 const C = knight_H, KU = C.KU;
 return knight_lights(Ls).filter(l => (l[6] === 0 && l[2] > 10) || l[6] === 2 || l[6] === 3)
-.map(([x, y, z, k, r, e, kind]) => [x * KU, C.KH - (y - C.LH) * KU, (C.ZK - z) * KU, k * (kind === 2 ? 0.75 : kind === 3 ? 0.5 : 0.24), kind === 2 ? 52 : 80, 1e4, kind]);
+.map(([x, y, z, k, r, e, kind]) => [x * KU, C.KH - (y - C.LH) * KU, (C.ZK - z) * KU, k * (kind === 2 ? 0.75 : kind === 3 ? 0.5 : 0.24), kind === 2 ? 62 : 90, 1e4, kind]);
 };
 const knight_KC = (() => { const v = [-0.45, -0.8, 0.45], n = knight_M.hypot(...v); return v.map(a => a / n); })();
 const knight_kshade = function (K, ramp, x, y, U, V, Z, nx, ny, nz, alb, flat = true, spec = 1) {
@@ -47720,11 +47720,11 @@ for (let y = y0; y <= y1; y++) { const V = KH + (y + 0.5 - ay) / s; for (let x =
 const knight_steel = function (K, x, y, U, V, Z, nx, ny, nz, alb = 1, flat = true) { return knight_kshade(K, knight_R.steel, x, y, U, V, Z, nx, ny, nz, alb, flat); };
 const knight_cape = function (Lyr, K, cv) {
 const R = knight_R, st = (cv - 1) * 0.6;
-knight_paint(Lyr, K, -31, 17, 31, 77, (U, V, x, y) => {
-const hw = 17.5 + (V - 17) * 0.2 + (V > 60 ? st * knight_M.sin(V * 0.25 + cv) * (V - 60) / 16 : 0);
+knight_paint(Lyr, K, -34, 17, 34, 90, (U, V, x, y) => {
+const hw = 17.5 + (V - 17) * 0.17 + (V > 66 ? st * knight_M.sin(V * 0.25 + cv) * (V - 66) / 20 : 0);
 if (knight_M.abs(U) > hw) return null;
-const ph = U * 0.42 + 0.25 * knight_M.sin(V * 0.06) + cv * 0.15 * (V > 50 ? 1 : 0);
-const hem = 76.3 - 0.9 * (1 - knight_M.abs(knight_M.cos(ph))) + (knight_M.abs(U) > hw - 3 ? (knight_M.abs(U) - hw + 3) * 0.25 : 0);
+const ph = U * 0.42 + 0.25 * knight_M.sin(V * 0.06) + cv * 0.15 * (V > 60 ? 1 : 0);
+const hem = 89.3 - 0.9 * (1 - knight_M.abs(knight_M.cos(ph))) + (knight_M.abs(U) > hw - 3 ? (knight_M.abs(U) - hw + 3) * 0.25 : 0);
 if (V > hem) return null;
 const edge = hw - knight_M.abs(U);
 if (edge < 1.5 && V > 34) return knight_kshade(K, R.tab, x, y, U, V, -4, knight_M.sign(U) * 0.7, 0, 0.7, 0.75); // the lining, turned out at its edges
@@ -47732,7 +47732,7 @@ const nx = knight_M.cos(ph) * 0.6 + knight_M.sign(U) * 0.3, alb = 0.45 + 0.4 * k
 return knight_kshade(K, R.cape, x, y, U, V, -6, nx, 0.05, 0.75, alb);
 });
 };
-const knight_LEG = { hip: [6.8, 47], knee: [11.6, 59.6], ankle: [15.2, 71.2], toe: [20.2, 75.7] };
+const knight_LEG = { hip: [6.8, 47], knee: [12.0, 66.3], ankle: [15.6, 84.2], toe: [20.6, 88.7] };
 const knight_capsule = function (U, V, ax, ay, bx, by) { // distance across a segment and how far along
 const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy, t = knight_cl(((U - ax) * dx + (V - ay) * dy) / l2);
 const ex = U - ax - t * dx, ey = V - ay - t * dy, l = knight_M.sqrt(l2);
@@ -47742,11 +47742,11 @@ const knight_legs = function (Lyr, K, kn) {
 const R = knight_R, Lg = knight_LEG;
 for (const s of [-1, 1]) {
 const hip = [s * Lg.hip[0], Lg.hip[1] + kn], knee = [s * (Lg.knee[0] + kn * 0.45), Lg.knee[1] + kn * 0.6], ank = [s * Lg.ankle[0], Lg.ankle[1]], toe = [s * Lg.toe[0], Lg.toe[1]];
-knight_paint(Lyr, K, knight_M.min(hip[0], toe[0]) - 8, hip[1] - 2, knight_M.max(hip[0], toe[0]) + 8, 76.5, (U, V, x, y) => {
+knight_paint(Lyr, K, knight_M.min(hip[0], toe[0]) - 8, hip[1] - 2, knight_M.max(hip[0], toe[0]) + 8, knight_H.KH + 0.5, (U, V, x, y) => {
 if (V > ank[1] - 1) {
 const a = (U - ank[0]) * s, top = ank[1] - 1 + knight_M.max(0, a) * 0.42;
-if (V < top || a < -4.2 || V > 76.3) return null;
-const tipw = toe[0] * s + 0.6 - (V > 74.8 ? 0 : (74.8 - V) * 0.9);
+if (V < top || a < -4.2 || V > knight_H.KH + 0.3) return null;
+const tipw = toe[0] * s + 0.6 - (V > knight_H.KH - 1.2 ? 0 : (knight_H.KH - 1.2 - V) * 0.9);
 if (a > tipw - ank[0] * s) return null;
 const lame = ((V - top) / 1.25) % 1;
 return knight_steel(K, x, y, U, V, 8, s * 0.3, lame < 0.3 ? -0.7 : 0.1, 0.75, lame < 0.3 ? 1.25 : 0.8);
@@ -47768,8 +47768,8 @@ return null;
 };
 const knight_tabard = function (Lyr, K, kn) {
 const R = knight_R;
-knight_paint(Lyr, K, -8, 46 + kn, 8, 66 + kn, (U, V, x, y) => {
-const v = V - kn, hw = 6.4 - (v - 46) * 0.04, hem = 64.6 - 1.4 * knight_hash(knight_M.floor((U + 9) / 1.6), 3, 51);
+knight_paint(Lyr, K, -8, 46 + kn, 8, 73 + kn, (U, V, x, y) => {
+const v = V - kn, hw = 6.4 - (v - 46) * 0.04, hem = 71.3 - 1.4 * knight_hash(knight_M.floor((U + 9) / 1.6), 3, 51);
 if (knight_M.abs(U) > hw || v > hem) return null;
 const ph = U * 0.7, nx = knight_M.cos(ph) * 0.4;
 return knight_kshade(K, R.tab, x, y, U, V, 6, nx, 0, 0.9, 0.85 + 0.25 * knight_M.sin(ph));
@@ -47903,10 +47903,10 @@ if (knight_M.abs(v - 0.5) < 0.35) return knight_steel(K, x, y, U, V, 14, 0, 0.6,
 return knight_steel(K, x, y, U, V, 14, -s * 0.3 + (a < -3.4 ? -s * 0.5 : 0), 0.25, 0.85, 0.85);
 });
 };
-const knight_SW = { pommel: 31.8, guard: 47.8, floor: 76 };
+const knight_SW = { pommel: 31.8, guard: 47.8, floor: 89 };
 const knight_sword = function (Lyr, K, sw) {
 const R = knight_R, flo = knight_SW.floor;
-knight_paint(Lyr, K, -13, 28 - sw, 13, 77, (U, V, x, y) => {
+knight_paint(Lyr, K, -13, 28 - sw, 13, 90, (U, V, x, y) => {
 const v = V + sw, a = knight_M.abs(U); // v: along the sword as it hangs
 if (V > flo + 0.15) return null; // the floor takes it
 const pd = knight_M.hypot(U, v - knight_SW.pommel);
@@ -48003,7 +48003,7 @@ out.p(xi, y, R.glow[knight_M.min(9, knight_M.round(2 + 7 * k))]);
 const knight_ITEMS = (() => {
 const L = [
 ['skullhelm', -2.4, 8.02, 0], ['stuck', 2.35, 8.75, 0], ['pouch', 3.0, 8.05, 0], ['shield', -3.45, 9.32, 0], ['skeleton', 4.36, 8.45, 0],
-['skull', -0.95, 9.7, 1], ['helm', 2.55, 10.05, 0], ['skeleton', -4.36, 12.25, 0], ['shield', 3.75, 12.1, 1],
+['skull', -1.7, 10.35, 1], ['helm', 2.45, 10.5, 0], ['skullhelm', -2.75, 10.75, 1], ['pouch', 3.1, 10.9, 1], ['skeleton', -4.36, 12.25, 0], ['shield', 3.75, 12.1, 1],
 ['skullhelm', 0.9, 6.1, 1], ['skeleton', 4.36, 2.3, 0], ['stuck', -1.5, 4.4, 1], ['helm', -2.3, 0.6, 1],
 ['shield', 2.6, -1.9, 1], ['skull', -0.6, -4.2, 0], ['skeleton', -4.36, -7.7, 0], ['stuck', 1.9, -10.5, 0],
 ['skullhelm', -2.4, -13.6, 0], ['shield', -2.9, -16.2, 1], ['skeleton', 4.36, -17.7, 0], ['helm', 1.2, -20.8, 0], ['stuck', -1.8, -24.5, 1],
@@ -48017,7 +48017,7 @@ const D = [['crack', 2.55, 8.75, 0.3, 0.9], ['tip', 1.75, 8.25, 1.1, 0.42], ['bo
 ['bones', 2.4, -6.0, 0.4, 0.42], ['bones', -0.9, -11.6, -0.9, 0.4], ['bones', 2.8, -15.0, 0.2, 0.4], ['crack', -1.8, -24.5, 0.9, 0.8], ['bones', -0.4, -19.0, 1.0, 0.4]];
 const out = D.map(([k, x, z, a, l]) => ({ k, x, z, a, l }));
 const rr = rnd(57), add = (n, x0, z0, sx, sz) => { for (let i = 0; i < n; i++) out.push({ k: 'coin', x: x0 + (rr() - 0.5) * sx, z: z0 + (rr() - 0.5) * sz, a: rr() * 3, l: 0.032 }); };
-add(20, 3.3, 8.0, 1.2, 0.7); add(8, 2.8, 7.95, 0.6, 0.4); add(12, 0.4, 10.3, 2.4, 1.2); add(14, -3.7, 2.6, 1.0, 1.6); add(12, 3.6, -12.6, 1.0, 1.4);
+add(20, 3.3, 8.0, 1.2, 0.7); add(8, 2.8, 7.95, 0.6, 0.4); add(12, 0.4, 10.3, 2.4, 1.2); add(14, -3.7, 2.6, 1.0, 1.6); add(12, 3.6, -12.6, 1.0, 1.4); add(8, 3.25, 10.75, 0.8, 0.5);
 return out;
 })();
 const knight_DB = (() => { const B = []; for (const g of knight_DECALS) for (let z = knight_M.floor(g.z - 0.8); z <= knight_M.floor(g.z + 0.8); z++) (B[z + 60] || (B[z + 60] = [])).push(g); return B; })();
@@ -48216,33 +48216,35 @@ for (let j = 0; j <= n; j++) { const x = knight_M.floor(hx + (ex - hx) * j / n),
 const hr = knight_M.max(1, 0.06 * sc);
 for (let y = knight_M.floor(hy - hr); y <= hy; y++) for (let x = knight_M.floor(hx - hr * 1.3); x <= hx + hr * 0.6; x++) L.p(x, y, knight_q(R.fire, (0.25 + 0.4 * knight_hash(x, y, 7)) * knight_M.max(0.3, k), x, y, 0.5));
 };
-const knight_TIMES = { enter: 8600 };
-const knight_ARRIVE = 4300, knight_CZ0 = -20;
+const knight_TIMES = { enter: 9200 };
+const knight_T = { WALK: 3600, TILT: 4900, KD: 3250, SLIDE: 6100, ST1: 6950, WRENCH: 7000, ST2: 7200, ST3: 7450, SLAM: 7700, IDLE: 8240 };
+const knight_CZ0 = -17, knight_CZW = 2, knight_VYW = 76, knight_VYC = 113; // the walk's start and end, its horizon; the horizon once the view has looked up
+const knight_CAMS = { st1: [-0.4, 106], st2: [-2.8, 99] }; // the eye and the horizon where each step back stops (the third is the last frame)
 const knight_camZ = function (u) {
 if (u <= 150) return knight_CZ0;
-if (u >= knight_ARRIVE) return 0;
-const q = knight_M.pow((u - 150) / (knight_ARRIVE - 150), 0.8);
-return knight_CZ0 * (1 - q * q * (3 - 2 * q));
+if (u >= knight_T.WALK) return knight_CZW;
+const q = knight_M.pow((u - 150) / (knight_T.WALK - 150), 0.8);
+return knight_CZ0 + (knight_CZW - knight_CZ0) * q * q * (3 - 2 * q);
 };
 const knight_STEPS = (() => {
 const C = knight_H, out = []; let z = knight_CZ0;
-while (z < -0.12) { out.push(z); z += knight_M.min(0.7, 0.021 * (C.ZK - z) * (C.ZK - z) / C.ZK); }
-out.push(0);
+while (z < knight_CZW - 0.12) { out.push(z); z += knight_M.min(0.7, 0.03 * (C.ZK - z) * (C.ZK - z) / C.ZK); }
+out.push(knight_CZW);
 return out;
 })();
 const knight_STT = (() => {
-const S = knight_STEPS, at = (z) => { let a = 0, b = knight_ARRIVE; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (knight_camZ(m) < z - 1e-9) a = m; else b = m; } return b; };
+const S = knight_STEPS, at = (z) => { let a = 0, b = knight_T.WALK; for (let i = 0; i < 40; i++) { const m = (a + b) / 2; if (knight_camZ(m) < z - 1e-9) a = m; else b = m; } return b; };
 const t0 = S.map(at);
-return S.map((z, k) => k + 1 < S.length ? (t0[k] + t0[k + 1]) / 2 : knight_ARRIVE);
+return S.map((z, k) => k + 1 < S.length ? (t0[k] + t0[k + 1]) / 2 : knight_T.WALK);
 })();
 const knight_stepOf = function (u) { const z = knight_camZ(u), S = knight_STEPS; let k = 0; while (k + 1 < S.length && S[k + 1] <= z + 1e-9) k++; return k; };
-const knight_KD = 3950;
-const knight_KT = (() => { // each pair catches when the eye is some 13 m short of it (and never two at once)
+const knight_KD = knight_T.KD;
+const knight_KT = (() => { // each pair catches when the eye is some 13 m short of it (and never two at once); all burn before we look up
 const C = knight_H, out = C.TZ.map(() => -1); let last = -1e9;
 for (let i = C.TZ.length - 1; i >= 0; i--) {
 const z = C.TZ[i] - 13; if (C.TZ[i] < knight_CZ0 + 6) continue; // behind us, or too close to see catch
-let a = 0, b = knight_ARRIVE; for (let j = 0; j < 40; j++) { const m = (a + b) / 2; if (knight_camZ(m) < z) a = m; else b = m; }
-out[i] = knight_M.round(knight_M.max(250, b, last + 500) / 10) * 10; last = out[i];
+let a = 0, b = knight_T.WALK; for (let j = 0; j < 40; j++) { const m = (a + b) / 2; if (knight_camZ(m) < z) a = m; else b = m; }
+out[i] = knight_M.round(knight_M.min(3100, knight_M.max(250, b, last + 450)) / 10) * 10; last = out[i];
 }
 return out;
 })();
@@ -48253,11 +48255,11 @@ const qz = (v) => knight_M.round(v * 4) / 4;
 return {
 tor: knight_KT.map(T0 => T0 < 0 ? 0 : qz(knight_ramp(u, T0 + 60, T0 + 420))),
 drop: u < knight_KD ? 0.15 : qz(0.15 + 0.85 * knight_ramp(u, knight_KD + 50, knight_KD + 350)), gate: 1,
-amb: knight_M.round((0.45 + 0.55 * knight_ramp(u, 300, 4200)) * 10) / 10,
+amb: knight_M.round((0.45 + 0.55 * knight_ramp(u, 300, 3500)) * 10) / 10,
 };
 };
+const knight_tiltVy = function (u) { const q = knight_ramp(u, knight_T.WALK, knight_T.TILT), e = q * q * (3 - 2 * q); return knight_VYW + (knight_VYC - knight_VYW) * e; };
 const knight_DORMANT = { hb: 1, ht: -1, sh: 0, kn: 0, sw: 2, grip: 0, cv: 1 };
-const knight_ST = new Map();
 const knight_glintsOf = function (G, Ls) {
 const C = knight_H, out = [], lights = knight_lights(Ls);
 for (const g of knight_DECALS) {
@@ -48269,11 +48271,12 @@ if (vf > 0.25) out.push(knight_M.floor(x), knight_M.floor(y - 0.5));
 }
 return out;
 };
-const knight_static = function (W, H) {
-const key = W + 'x' + H; let S = knight_ST.get(key);
+const knight_SETS = new Map();
+const knight_set = function (W, H, cz, vy, tag) {
+const key = W + 'x' + H + '|' + tag; let S = knight_SETS.get(key);
 if (S) return S;
-if (knight_ST.size > 6) knight_ST.clear();
-const C = knight_H, G = knight_geom(W, H, 0), Ls = knight_LIT;
+if (knight_SETS.size > 24) knight_SETS.clear();
+const C = knight_H, G = knight_geom(W, H, cz, vy), Ls = knight_LIT;
 const bg = knight_hall(G, Ls);
 for (const z of C.TZ.slice().sort((a, b) => b - a)) if (z - G.cz > 0.8) for (const s of [-1, 1]) knight_sconce(bg, G, s, z, 1);
 knight_items(bg, G, Ls, false);
@@ -48282,25 +48285,33 @@ knight_dropTorch(front, G, 1);
 knight_items(front, G, Ls, true);
 front.box = knight_box(front);
 const [ax, ay, sc] = knight_proj(G, 0, C.LH, C.ZK);
-S = { G, bg, front, ax: knight_M.round(ax), ay: knight_M.round(ay), s: sc / C.KU, glints: knight_glintsOf(G, Ls) };
+S = { G, bg, front, ax: knight_M.round(ax), ay: knight_M.round(ay), s: sc / C.KU, glints: knight_glintsOf(G, Ls), tag: tag + '|' + H };
 S.cracks = knight_cracksOf(S);
-knight_ST.set(key, S);
+knight_SETS.set(key, S);
 return S;
 };
+const knight_static = function (W, H) { return knight_set(W, H, knight_H.CZE, knight_H.VYE, 'wide'); };
+const knight_setAt = function (W, H, u) {
+const T = knight_T;
+if (u >= T.ST3) return [knight_static(W, H), 0];
+if (u >= T.ST2) return [knight_set(W, H, knight_CAMS.st2[0], knight_CAMS.st2[1], 'st2'), 0];
+if (u >= T.ST1) return [knight_set(W, H, knight_CAMS.st1[0], knight_CAMS.st1[1], 'st1'), 0];
+return [knight_set(W, H + knight_VYC - knight_VYW, knight_CZW, knight_VYC, 'close'), knight_M.round(knight_VYC - knight_tiltVy(u))];
+};
 const knight_pose = function (S, P) {
-return knight_part(S.G, 'pose|' + knight_poseKey(P), () => {
+return knight_part(S.G, 'pose|' + S.tag + '|' + knight_poseKey(P), () => {
 const K = knight_figure(S.G, S.bg, P, S.s, S.ax, S.ay, knight_LIT), b = K.box, w = b[2] - b[0] + 1, h = b[3] - b[1] + 1, d = new Array(w * h);
 for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) d[y * w + x] = K.d[(y + b[1]) * K.w + x + b[0]];
 return { x0: b[0], y0: b[1], w, h, d, g: (x, y) => (x < b[0] || y < b[1] || x > b[2] || y > b[3]) ? null : d[(y - b[1]) * w + x - b[0]] };
 });
 };
-const knight_putPose = function (out, C) {
-const W = out.w, od = out.d, d = C.d;
-for (let y = 0; y < C.h; y++) { const r = (y + C.y0) * W + C.x0, q = y * C.w; for (let x = 0; x < C.w; x++) { const c = d[q + x]; if (c) od[r + x] = c; } }
+const knight_putPose = function (out, C, dy = 0) {
+const W = out.w, H = out.h, od = out.d, d = C.d;
+for (let y = 0; y < C.h; y++) { const yy = y + C.y0 + dy; if (yy < 0 || yy >= H) continue; const r = yy * W + C.x0, q = y * C.w; for (let x = 0; x < C.w; x++) { const c = d[q + x]; if (c) od[r + x] = c; } }
 };
 const knight_walkStep = function (W, H, k) {
 return knight_part({ W }, 'walk|' + H + '|' + k, () => {
-const C = knight_H, G = knight_geom(W, H, knight_STEPS[k]), Ls = knight_lightsAt(knight_STT[k]);
+const C = knight_H, G = knight_geom(W, H, knight_STEPS[k], knight_VYW), Ls = knight_lightsAt(knight_STT[k]);
 const bg = knight_hall(G, Ls);
 for (let i = C.TZ.length - 1; i >= 0; i--) { const z = C.TZ[i]; if (z - G.cz > 0.8) for (const s of [-1, 1]) knight_sconce(bg, G, s, z, Ls.tor[i]); }
 knight_items(bg, G, Ls, false);
@@ -48340,17 +48351,17 @@ if (k <= 0) return;
 const R = knight_R, C = knight_H;
 for (let i = 0; i < 14; i++) {
 const sp = 0.35 + 0.3 * knight_hash(i, 1, 5), ph = knight_hash(i, 2, 5), s = ((t / 1000) * sp / 3.2 + ph) % 1;
-const gx = (knight_hash(i, 3, 5) - 0.5) * 2 * (knight_RO - 0.4) + knight_M.sin(s * 9 + i) * 0.12, gy = C.LH + 0.1 + s * 3.4;
+const gx = (knight_hash(i, 3, 5) - 0.5) * 2 * (knight_RO - 0.4) + knight_M.sin(s * 9 + i) * 0.12, gy = C.LH + 0.1 + s * 5.0;
 const [x, y] = knight_proj(G, gx, gy, C.ZG - 0.3), xi = knight_M.floor(x), yi = knight_M.floor(y);
 if (knight_hash(i, knight_M.floor(t / 180), 7) > k || xi < 0 || yi < 0 || xi >= G.W || yi >= G.H || (mask && mask[yi * G.W + xi])) continue;
 out.p(xi, yi, R.fire[s < 0.3 ? 8 : s < 0.65 ? 6 : 4]);
 }
 };
-const knight_glint = function (out, L, t) {
+const knight_glint = function (out, L, t, dy = 0) {
 const g = knight_R.gold;
 for (let j = 0; j < L.length; j += 2) {
 const h = knight_hash(j, knight_M.floor(t / 110), 93); if (h > 0.05) continue;
-const x = L[j], y = L[j + 1]; out.p(x, y, g[10]);
+const x = L[j], y = L[j + 1] + dy; out.p(x, y, g[10]);
 if (h < 0.025) { const c = knight_C.fl[1]; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) { const o = out.g(x + dx, y + dy); if (o) out.p(x + dx, y + dy, knight_mix(o, c, 0.6)); } }
 }
 };
@@ -48367,14 +48378,14 @@ out.d[y * G.W + x] = a == null ? c : mixf(cur, c, Mr(a * (0.4 + 0.6 * f) * 20) /
 };
 const knight_dustOf = function (S) {
 if (S.dust) return S.dust;
-const K = knight_pose(S, knight_DORMANT), out = [];
+const K = knight_pose(S, knight_DORMANT), out = [], k = S.s;
 for (let x = K.x0; x < K.x0 + K.w; x++) {
-if (knight_M.abs(x - S.ax) > 26) continue;
-let y0 = -1; for (let y = K.y0; y < S.ay - 30; y++) if (K.g(x, y)) { y0 = y + 1; break; } // under the dark outline
+if (knight_M.abs(x - S.ax) > 26 * k) continue;
+let y0 = -1; for (let y = K.y0; y < S.ay - 30 * k; y++) if (K.g(x, y)) { y0 = y + 1; break; } // under the dark outline
 if (y0 < 0) continue;
-for (let k = 0; k < 3; k++) {
-if (k && knight_hash(x, y0 + k, 61) > (k === 1 ? 0.6 : 0.25)) continue;
-const c = K.g(x, y0 + k); if (c) out.push(x, y0 + k, knight_mix(c, '#8f877c', 0.5 - k * 0.12));
+for (let j = 0; j < 3; j++) {
+if (j && knight_hash(x, y0 + j, 61) > (j === 1 ? 0.6 : 0.25)) continue;
+const c = K.g(x, y0 + j); if (c) out.push(x, y0 + j, knight_mix(c, '#8f877c', 0.5 - j * 0.12));
 }
 }
 S.dust = out;
@@ -48382,19 +48393,24 @@ return out;
 };
 const knight_PM = new Map();
 const knight_puffs = function (S) {
-const G = S.G, key = G.W; let P = knight_PM.get(key); if (P) return P;
-const rr = rnd(77), R = knight_R, cx = S.ax, fy = S.ay;
-const slide = [], D = knight_dustOf(S);
-for (let j = 0; j < D.length; j += 3) { const x = D[j], y = D[j + 1]; slide.push(x, y, knight_M.sign(x - cx) * (4 + rr() * 8), 2 + rr() * 6, 140, 5750 + knight_M.abs(x - cx) * 9 + rr() * 220, 520 + rr() * 300, '#8f877c', 0.7); }
-const sparks = [];
-for (let i = 0; i < 30; i++) { const s = 6720 + rr() * 260, a = -knight_M.PI / 2 + (rr() - 0.5) * 2.4, v = 50 + rr() * 90; sparks.push(cx + (rr() - 0.5) * 4, fy - 1, knight_M.cos(a) * v, knight_M.sin(a) * v, 260, s, 180 + rr() * 260, knight_C.fl[knight_M.floor(rr() * 3)], null); }
-for (let i = 0; i < 12; i++) { const s = 6730 + rr() * 200, a = -knight_M.PI / 2 + (rr() - 0.5) * 2, v = 30 + rr() * 50; sparks.push(cx + (rr() - 0.5) * 6, fy - 1, knight_M.cos(a) * v, knight_M.sin(a) * v, 300, s, 300 + rr() * 250, R.hst[10 + knight_M.floor(rr() * 4)], null); }
-const slam = [];
-for (let i = 0; i < 28; i++) { const sd = rr() < 0.5 ? -1 : 1, a = (0.08 + rr() * 0.45), v = 30 + rr() * 50; slam.push(cx + sd, fy - 1, sd * knight_M.cos(a) * v, -knight_M.sin(a) * v, 160, 7260 + rr() * 50, 280 + rr() * 320, rr() < 0.5 ? '#d8c4a0' : '#b7a383', null); }
-for (const f of [-17, 17]) for (let i = 0; i < 16; i++) slam.push(cx + f + (rr() - 0.5) * 10, fy - rr() * 2, knight_M.sign(f) * (3 + rr() * 12) + (rr() - 0.5) * 6, -(4 + rr() * 9), 0, 7270 + rr() * 60, 600 + rr() * 600, rr() < 0.5 ? '#8f8270' : '#6f6558', 0.6);
-for (let i = 0; i < 14; i++) { const a = -knight_M.PI / 2 + (rr() - 0.5) * 2.6, v = 40 + rr() * 60; slam.push(cx + (rr() - 0.5) * 6, fy - 1, knight_M.cos(a) * v, knight_M.sin(a) * v, 320, 7260 + rr() * 40, 250 + rr() * 200, R.hst[11 + knight_M.floor(rr() * 3)], null); }
-const jump = [];
-for (let i = 0; i < 90; i++) { const x = cx + (rr() - 0.5) * 2 * (8 + rr() * 120), y = fy + 2 + knight_M.pow(rr(), 0.7) * (G.H - fy - 3); jump.push(x, y, knight_M.sign(x - cx) * rr() * 4, -(10 + rr() * 14), 170, 7260 + knight_M.abs(x - cx) * 1.1 + rr() * 30, 180 + rr() * 120, rr() < 0.5 ? '#8f8270' : '#6f6558', 0.65); }
+const G = S.G, key = G.W + '|' + S.tag; let P = knight_PM.get(key); if (P) return P;
+if (knight_PM.size > 24) knight_PM.clear();
+const rr = rnd(77), R = knight_R, T = knight_T, cx = S.ax, fy = S.ay, k = S.s, tag = S.tag.split('|')[0];
+const slide = [], sparks = [], slam = [], jump = [];
+if (tag === 'close') { // the breath: the dust slides off his plates (gone before the first step back)
+const D = knight_dustOf(S);
+for (let j = 0; j < D.length; j += 3) { const x = D[j], y = D[j + 1]; slide.push(x, y, knight_M.sign(x - cx) * (4 + rr() * 8) * k, (2 + rr() * 6) * k, 140 * k, T.SLIDE + knight_M.abs(x - cx) * 4 / k + rr() * 150, 380 + rr() * 220, '#8f877c', 0.7); }
+}
+if (tag === 'st1') { // the wrench: sparks off the blade's edges and chips of the landing flying from the hole
+for (let i = 0; i < 30; i++) { const s = T.WRENCH + rr() * 120, a = -knight_M.PI / 2 + (rr() - 0.5) * 2.4, v = (50 + rr() * 90) * k; sparks.push(cx + (rr() - 0.5) * 4 * k, fy - 1, knight_M.cos(a) * v, knight_M.sin(a) * v, 260 * k, s, 120 + rr() * 120, knight_C.fl[knight_M.floor(rr() * 3)], null); }
+for (let i = 0; i < 12; i++) { const s = T.WRENCH + 10 + rr() * 100, a = -knight_M.PI / 2 + (rr() - 0.5) * 2, v = (30 + rr() * 50) * k; sparks.push(cx + (rr() - 0.5) * 6 * k, fy - 1, knight_M.cos(a) * v, knight_M.sin(a) * v, 300 * k, s, 150 + rr() * 90, R.hst[10 + knight_M.floor(rr() * 4)], null); }
+}
+if (tag === 'wide') { // the slam: grit skidding out low along the landing, the dust on the steps jumping, a low cloud round his feet, chips of stone
+for (let i = 0; i < 28; i++) { const sd = rr() < 0.5 ? -1 : 1, a = (0.08 + rr() * 0.45), v = (30 + rr() * 50) * k; slam.push(cx + sd, fy - 1, sd * knight_M.cos(a) * v, -knight_M.sin(a) * v, 160 * k, T.SLAM + rr() * 50, 280 + rr() * 320, rr() < 0.5 ? '#d8c4a0' : '#b7a383', null); }
+for (const f of [-17, 17]) for (let i = 0; i < 16; i++) slam.push(cx + f * k + (rr() - 0.5) * 10 * k, fy - rr() * 2, knight_M.sign(f) * (3 + rr() * 12) * k + (rr() - 0.5) * 6, -(4 + rr() * 9) * k, 0, T.SLAM + 10 + rr() * 60, 600 + rr() * 600, rr() < 0.5 ? '#8f8270' : '#6f6558', 0.6);
+for (let i = 0; i < 14; i++) { const a = -knight_M.PI / 2 + (rr() - 0.5) * 2.6, v = (40 + rr() * 60) * k; slam.push(cx + (rr() - 0.5) * 6 * k, fy - 1, knight_M.cos(a) * v, knight_M.sin(a) * v, 320 * k, T.SLAM + rr() * 40, 250 + rr() * 200, R.hst[11 + knight_M.floor(rr() * 3)], null); }
+for (let i = 0; i < 90; i++) { const x = cx + (rr() - 0.5) * 2 * (8 + rr() * 120), y = fy + 2 + knight_M.pow(rr(), 0.7) * (G.H - fy - 3); jump.push(x, y, knight_M.sign(x - cx) * rr() * 4, -(10 + rr() * 14), 170, T.SLAM + knight_M.abs(x - cx) * 1.1 + rr() * 30, 180 + rr() * 120, rr() < 0.5 ? '#8f8270' : '#6f6558', 0.65); }
+}
 P = { slide, sparks, slam, jump };
 knight_PM.set(key, P);
 return P;
@@ -48415,26 +48431,27 @@ visor: 0.55 + 0.1 * knight_M.sin(t / 2300 * knight_M.PI * 2), lvD: 1, cower: fal
 };
 };
 const knight_awake = function (u, t) {
-const I = knight_idleState(t);
-if (u >= 7800) return I;
+const I = knight_idleState(t), T = knight_T;
+if (u >= T.IDLE) return I;
 const S = Object.assign({}, I);
-S.visor = knight_key(u, [[0, 0], [4500, 0.15], [4540, 0.05], [4580, 0.4], [4620, 1], [4780, 0.9], [4860, 0.75], [4940, 0.68], [5020, I.visor]]); // a catch, a gutter, the flare, settling
+S.visor = knight_key(u, [[0, 0], [4900, 0.15], [4940, 0.05], [4980, 0.4], [5020, 1], [5180, 0.9], [5260, 0.75], [5340, 0.68], [5420, I.visor]]); // a catch, a gutter, the flare, settling
 const P = Object.assign({}, knight_DORMANT);
-P.hb = knight_key(u, [[0, 1], [4950, 0.5], [5100, 0], [7260, 0.5], [7380, 0]]);
-P.ht = knight_key(u, [[0, -1], [5300, -0.5], [5450, 0]]);
-P.sh = knight_key(u, [[0, 0], [5650, 1], [5780, 2], [5900, 3], [6200, 2], [6330, 1], [6780, 2], [7170, 3], [7260, 0], [7700, I.P.sh]]);
-P.cv = knight_key(u, [[0, 1], [5750, 2], [5950, 0], [6150, 2], [6350, 1], [7280, 0], [7500, 2], [7700, I.P.cv]]);
-P.grip = u >= 6450 && u < 7750 ? 1 : 0;
-P.kn = knight_key(u, [[0, 0], [6550, 1], [6750, 0], [7260, 2], [7460, 1], [7700, 0]]);
-P.sw = knight_key(u, [[0, 2], [6750, 5], [6820, 9], [6900, 12], [7000, 11], [7170, 13], [7230, 5], [7260, -2], [7400, -1], [7600, 0]]);
+P.hb = knight_key(u, [[0, 1], [5400, 0.5], [5550, 0], [7700, 0.5], [7820, 0]]);
+P.ht = knight_key(u, [[0, -1], [5700, -0.5], [5850, 0]]);
+P.sh = knight_key(u, [[0, 0], [6000, 1], [6130, 2], [6250, 3], [6550, 2], [6680, 1], [7050, 2], [7370, 3], [7700, 0], [8140, I.P.sh]]);
+P.cv = knight_key(u, [[0, 1], [6100, 2], [6300, 0], [6500, 2], [6700, 1], [7720, 0], [7940, 2], [8140, I.P.cv]]);
+P.grip = u >= 6700 && u < 8190 ? 1 : 0;
+P.kn = knight_key(u, [[0, 0], [6800, 1], [6950, 0], [7700, 2], [7900, 1], [8140, 0]]);
+P.sw = knight_key(u, [[0, 2], [6950, 5], [7030, 9], [7110, 12], [7250, 11], [7480, 13], [7640, 5], [7700, -2], [7840, -1], [8040, 0]]);
 S.P = P;
-if (u >= 7260 && u < 7460) S.visor = knight_M.max(S.visor, 0.95 - (u - 7260) / 200 * 0.3); // his eyes flare with the blow
+if (u >= T.SLAM && u < T.SLAM + 200) S.visor = knight_M.max(S.visor, 0.95 - (u - T.SLAM) / 200 * 0.3); // his eyes flare with the blow
 S.lvD = knight_kindle(u, knight_KD);
-S.cower = u >= 7260 && u < 7600;
-S.crackR = u < 7260 ? 6 : 6 + 40 * knight_ramp(u, 7260, 7420);
+S.cower = u >= T.SLAM && u < T.SLAM + 340;
+S.crackR = u < T.SLAM ? 6 : 6 + 40 * knight_ramp(u, T.SLAM, T.SLAM + 160);
 S.hole = P.sw >= 7;
-S.dust = u < 5750;
-S.shake = u >= 7260 && u < 7420 ? [1, 0, 1, 0][knight_M.floor((u - 7260) / 40)] : 0;
+S.dust = u < T.SLIDE;
+S.shake = u >= T.SLAM && u < T.SLAM + 160 ? [1, 0, 1, 0][knight_M.floor((u - T.SLAM) / 40)] : 0;
+for (const s of [T.ST1, T.ST2, T.ST3]) if (u >= s && u < s + 70) S.bob = -1;
 return S;
 };
 const knight_flames = function (out, G, t, lvOf, lvD, cower) {
@@ -48460,37 +48477,43 @@ knight_flames(out, G, t, (i) => knight_kindle(u, knight_KT[i]), u < knight_KD ? 
 knight_glint(out, WS.glints, t);
 return out;
 };
-const knight_compose = function (W, H, t, u) {
-if (u < knight_ARRIVE) return knight_walkFrame(W, H, t, u);
-const S = knight_static(W, H), G = S.G, st = u === Infinity ? knight_idleState(t) : knight_awake(u, t);
+const knight_frame = function (S, o, W, H, t, u, st) {
+const G = S.G, Gw = o ? knight_geom(W, H, G.cz, G.vy - o) : G, off = o * W;
 const out = Layer(W, H), d = out.d, bd = S.bg.d;
-for (let i = 0; i < d.length; i++) d[i] = bd[i];
-knight_embers(out, G, t, 1, null);
+for (let i = 0; i < d.length; i++) d[i] = bd[i + off];
+knight_embers(out, Gw, t, 1, null);
 const CR = S.cracks;
-for (let j = 0; j < CR.length; j += 3) if (CR[j + 2] <= st.crackR) d[CR[j]] = CR[j + 1];
-if (st.hole) for (const [dx, dy] of [[-1, 0], [0, 0], [1, 0], [0, -1], [-1, -1], [1, -1]]) out.p(S.ax + dx, S.ay + dy, knight_R.hst[0]);
+for (let j = 0; j < CR.length; j += 3) if (CR[j + 2] <= st.crackR) { const i = CR[j] - off; if (i >= 0 && i < d.length) d[i] = CR[j + 1]; }
+if (st.hole) for (const [dx, dy] of [[-1, 0], [0, 0], [1, 0], [0, -1], [-1, -1], [1, -1]]) out.p(S.ax + dx, S.ay - o + dy, knight_R.hst[0]);
 const PZ = u !== Infinity ? knight_puffs(S) : null;
-if (PZ) knight_motes(out, G, PZ.jump, u);
-knight_putPose(out, knight_pose(S, st.P));
-if (st.dust) { const D = knight_dustOf(S); for (let j = 0; j < D.length; j += 3) out.p(D[j], D[j + 1], D[j + 2]); }
-knight_put(out, S.front);
-knight_flames(out, G, t, () => 1, st.lvD, st.cower);
-knight_glint(out, S.glints, t);
-knight_visor(out, st.P, st.visor, S.s, S.ax, S.ay);
-if (PZ) { knight_motes(out, G, PZ.slide, u); knight_motes(out, G, PZ.sparks, u); knight_motes(out, G, PZ.slam, u); }
+if (PZ) knight_motes(out, Gw, PZ.jump, u);
+knight_putPose(out, knight_pose(S, st.P), -o);
+if (st.dust) { const D = knight_dustOf(S); for (let j = 0; j < D.length; j += 3) out.p(D[j], D[j + 1] - o, D[j + 2]); }
+const fd = S.front.d;
+for (let i = 0; i < d.length; i++) { const c = fd[i + off]; if (c) d[i] = c; }
+knight_flames(out, Gw, t, () => 1, st.lvD, st.cower);
+knight_glint(out, S.glints, t, -o);
+knight_visor(out, st.P, st.visor, S.s, S.ax, S.ay - o);
+if (PZ) { knight_motes(out, Gw, PZ.slide, u); knight_motes(out, Gw, PZ.sparks, u); knight_motes(out, Gw, PZ.slam, u); }
 if (st.shake) knight_shake(d, W, H, 0, st.shake);
+if (st.bob) knight_shake(d, W, H, 0, st.bob);
 return out;
+};
+const knight_compose = function (W, H, t, u) {
+if (u < knight_T.WALK) return knight_walkFrame(W, H, t, u);
+if (u === Infinity) return knight_frame(knight_static(W, H), 0, W, H, t, u, knight_idleState(t));
+const [S, o] = knight_setAt(W, H, u);
+return knight_frame(S, o, W, H, t, u, knight_awake(u, t));
 };
 const knight_warm = function (W, H) {
 const S = knight_static(W, H);
 if (S.warm) return;
 S.warm = true;
-for (let k = 0; k < knight_STEPS.length - 1; k++) knight_walkStep(W, H, k);
-knight_dustOf(S);
-knight_puffs(S);
-for (let u = knight_ARRIVE; u < 7800; u += 10) knight_pose(S, knight_awake(u, 0).P);
+for (let k = 0; k < knight_STEPS.length; k++) knight_walkStep(W, H, k);
+for (let u = knight_T.WALK; u < knight_T.IDLE; u += 10) { const [Sx] = knight_setAt(W, H, u); knight_pose(Sx, knight_awake(u, 0).P); }
+for (const u of [knight_T.WALK, knight_T.ST1, knight_T.ST3]) { const [Sx] = knight_setAt(W, H, u); knight_dustOf(Sx); knight_puffs(Sx); }
 for (let t = 0; t < 4600 * 2; t += 50) knight_pose(S, knight_idleState(t).P);
-for (const u of [0, 4300, 7270, 7310]) knight_compose(W, H, u, u);
+for (const u of [0, knight_T.WALK, knight_T.ST1, knight_T.SLAM + 10, knight_T.SLAM + 50]) knight_compose(W, H, u, u);
 knight_compose(W, H, 0, Infinity);
 };
 function scene_knight(W, H, t, st) {
