@@ -910,10 +910,10 @@ for (const [c, k, div, z] of [['t1', 'sv', '', 'S'], ['t3', 'gd', 'II', 'M'], ['
 return out.join('\n');
 }
 const PM_ALL = { classic: pm_classicDusk, puzzle: pm_puzzle, bounty: pm_bounty, chaos: pm_chaos, amnesia: pm_amnesia, rot: pm_rotThaw,
-dig: pm_dig, blitz: pm_blitz, random: pm_randomDice, ranked: pm_rankedWall };   // pm_rankedWall is in ranked.js
+dig: pm_dig, blitz: pm_blitz, random: pm_randomDice, ranked: pm_rankedWall };
 function home_modes() {
 if (!home_modes.m) { home_modes.m = {}; for (const [k, f] of Object.entries(PM_ALL)) home_modes.m[k] = f(); }
 return home_modes.m;
 }
-return { modes: home_modes, rkb: url => prk_css(url) };
+return { modes: home_modes, rkb: prk_css };
 },
