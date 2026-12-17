@@ -42,6 +42,11 @@ export function buildPage() {
 //  - adds the doctype, charset and viewport tags that claude.ai adds for the artifact
 //  - fills in the Supabase project URL and publishable key from deploy/config.json so Online works off claude.ai
 //  - leaves out the claude.ai-only extras between ARTIFACT-ONLY markers
+// What a search result or a shared link says about the game, and the browser tab's icon: a gold W tile.
+const DESCRIPTION = 'A falling-letter word game. Spell across to bank points, then spell down through them to cash in. A new board every day, bots to battle and friends to race.';
+const FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="1" y="1" width="30" height="30" rx="7" fill="#b88a1c"/><rect x="1" y="1" width="30" height="26" rx="7" fill="#f1cf74"/>'
+  + '<text x="16" y="22.5" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="22" fill="#1b1930">W</text></svg>';
+
 export function buildSite(src) {
   const cfgFile = path.join(ROOT, 'deploy', 'config.json');
   const cfg = { url: '', key: '' };
@@ -62,6 +67,9 @@ export function buildSite(src) {
 
   const head = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    + `<meta name="description" content="${DESCRIPTION}"><meta name="theme-color" content="#14122a">`
+    + `<meta property="og:type" content="website"><meta property="og:title" content="Wordfall"><meta property="og:description" content="${DESCRIPTION}">`
+    + `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(FAVICON)}">`
     + '</head><body>\n';
   const dir = path.join(ROOT, 'deploy', 'site');
   fs.mkdirSync(dir, { recursive: true });

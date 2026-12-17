@@ -121,6 +121,8 @@ test('the Netlify build loads', async () => {
   await page.waitForTimeout(1500);
   const samples = await page.locator('#tSamples').count();
   assert.equal(samples, 0, 'artifact-only Samples button should be left out of the Netlify build');
+  assert.ok(await page.locator('head meta[name=description]').count(), 'the Netlify build describes the game for search results and shared links');
+  assert.ok(await page.evaluate(() => document.querySelector('link[rel=icon]').href.startsWith('data:image/svg+xml')), 'the Netlify build has a tab icon');
   assert.deepEqual(errors, []);
   await close();
 });
