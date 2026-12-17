@@ -685,7 +685,7 @@ function rkShowEnd(T, ranked, place, reason, unl) {
   showEnd({ kind: 'battle', rk: T, mode: game.mode, online: game.mode === 'online', v: game.variant, rec: game.recorded, score: T.mine, words: me.words, time: me.elapsed, best: game.best,
     newBest: false, unlocked: unl, quests: questNews(), head, place, n: ranked.length, win: T.place === 1 && !T.left,
     stand: ranked.map(r => ({ name: r.name, score: r.score, alive: r.alive, me: r.kind === 'me', bot: r.kind === 'bot' || r.kind === 'rbot' })),
-    share: `Wordfall Ranked · ${rkOrd(T.place)} of ${T.of} · ${n0(T.mine)} pts` });
+    share: `Wordfall Ranked · ${rkOrd(T.place)} of ${T.of} · ${n0(T.mine)} pts\n${chBase()}` });
 }
 // The results screen's main view: your place, all the players with their tier and score, your rank (live: it fills in
 // when the server rates the match), the score-over-time chart and everyone's words.

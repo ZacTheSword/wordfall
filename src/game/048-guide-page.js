@@ -86,11 +86,12 @@ function soloShareText() {
   return [
     ...(B.variant === 'puzzle' ? [`⭐ Puzzle Box · ${B.bonusN} bonus word${B.bonusN === 1 ? '' : 's'} (score ×${fmtBX(B.bonusX())}) · best combo ${B.run.maxCombo || 0}`]
       : B.wotd ? [`⭐ ${wotdLabel()} ${B.wotdHit ? '✓ ×2' : '✗'}`] : []),
-    `Wordfall ${game.mode === 'daily' ? game.day : 'practice'} · ${B.score.toLocaleString()} pts`,
+    `Wordfall ${game.mode === 'daily' ? game.day : 'practice'}${B.variant === 'puzzle' ? '' : ' · ' + MODES[B.variant].name} · ${B.score.toLocaleString()} pts`,
     `🔤 ${B.words} word${B.words === 1 ? '' : 's'} · ⏱ ${fmtUp(B.elapsed)}`,
     `📏 Longest: ${B.longest ? B.longest.toUpperCase() : '–'}`,
     ...(B.variant === 'puzzle' ? [] : [`🔗 Top stack: ${B.topStack ? '×' + B.topStack : '–'}`]),
     ...(game.mode !== 'daily' && seedCode({ sw: game.seedWords, seed: game.seed }) ? [`🌱 Seed: ${seedCode({ sw: game.seedWords, seed: game.seed })}`] : []),
+    chBase(),
   ].join('\n');
 }
 function copyBtn(btn, txt, pre) {
@@ -121,7 +122,7 @@ function showBattleEnd(ranked, place, reason, unlocked) {
     kind: 'battle', mode: game.mode, royale: !!game.royale, online, rot: game.variant === 'rot', v: game.variant, rec: game.recorded, score: me.score, words: me.words,
     time: me.elapsed, best: game.best, newBest: false, unlocked, quests: questNews(), head, why, place, n, win: place === 1 && !draw,
     stand: ranked.map(r => ({ name: r.name, score: r.score, alive: r.alive, me: r.kind === 'me', bot: r.kind === 'bot' || r.kind === 'rbot', ko: (game.vs && game.vs.ko[r.id]) || 0 })),
-    share: `Wordfall ${online ? 'online' : game.royale ? `Battle of ${n}` : 'duel'} · #${place}/${n} · ${me.score.toLocaleString()} pts`,
+    share: `Wordfall ${online ? 'online' : game.royale ? `Battle of ${n}` : 'duel'} · ${MODES[game.variant].name} · #${place}/${n} · ${me.score.toLocaleString()} pts\n${chBase()}`,
   });
 }
 
