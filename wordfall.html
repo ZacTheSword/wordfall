@@ -4298,6 +4298,8 @@ html[data-skin="crt"] body::after{content:'';position:fixed;inset:0;z-index:40;p
 :root[data-px]:not(#hx) :is(.seg button[aria-pressed="true"],.t-lv button[aria-pressed="true"],.t-lv button.on){border-image:var(--px-tabOn);color:var(--k-tabOn)}
 /* in a game: the small panels round the board take the kit's thinner tray frame (the panel frame swamps them), its buttons the kit's tabs */
 :root[data-px]:not(#hx) .app :is(.panel,.scorecard,.wotd-panel,.mode-panel){border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-slot);border-radius:0;box-shadow:none;background:none}
+/* The tutorial and tour cards keep their gold border, which drops the frame and its fill, so they get the panel's fill back. */
+:root[data-px]:not(#hx) :is(.app .panel.coach,.tour .tr-card.coach){background:var(--panel)}
 :root[data-px]:not(#hx) .app .top .btn{border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-tab);border-radius:0;box-shadow:none;background:none;color:var(--k-tab)}
 /* Mastery steps: the kit's tray, its progress filling the tray from the bottom in the mode's colour */
 :root[data-px]:not(#hx) .ms-tl{--bw:8px;border-style:solid;border-color:transparent;border-width:0;border-image:var(--px-slot);border-radius:0;background:none;box-shadow:none}
