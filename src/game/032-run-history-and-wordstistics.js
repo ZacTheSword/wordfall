@@ -17,7 +17,7 @@ function savedRuns() {
 function modeBests() {
   const cs = v => { const n = Math.floor(+v); return n > 0 && n < 1e8 ? n : 0; };
   const saved = loadJSON('wordfall-modebest', {}), m = {}, rs = savedRuns();
-  for (const [v, x] of Object.entries(saved)) if (MODES[v] && x && cs(x.s)) m[v] = { s: cs(x.s), p: PACES[x.p] ? x.p : 'normal', at: +x.at || 0 };
+  for (const [v, x] of Object.entries(saved)) if (MODES[v] && x && cs(x.s)) m[v] = { s: cs(x.s), p: PACES[x.p] ? x.p : 'normal', at: +x.at || 0, ...(v === 'puzzle' && x.z ? { z: pzSizeOf(x.z) } : {}) };
   // Runs this device remembers count too (older runs, or ones brought back from your account).
   for (const x of Array.isArray(rs) ? rs : []) {
     if (!x || typeof x !== 'object' || x.quit) continue;   // a run you left early is never a record
@@ -26,10 +26,11 @@ function modeBests() {
   }
   return m;
 }
+// Saved after every run, whether or not it's a new best: History only keeps the last 100 runs, so the run that
+// holds the record drops off in the end.
 function noteModeBest(e) {
   const m = modeBests(), v = e.variant || 'classic', sc = cleanScore(e.score);
-  if (!sc || e.quit || (m[v] && +m[v].s >= sc)) return;
-  m[v] = { s: sc, p: e.pace || 'normal', at: e.at || Date.now(), ...(isBox(e) ? { z: pzSizeOf(e.size) } : {}) };
+  if (sc && !e.quit && !(m[v] && +m[v].s >= sc)) m[v] = { s: sc, p: e.pace || 'normal', at: e.at || Date.now(), ...(isBox(e) ? { z: pzSizeOf(e.size) } : {}) };
   store.set('wordfall-modebest', JSON.stringify(m));
 }
 function renderModeBest() {
@@ -90,8 +91,8 @@ function recordRun(B, extra = {}) {
     ...(game.seed != null ? { seed: game.seed >>> 0 } : {}), ...(game.seedWords ? { sw: game.seedWords } : {}), ...(game.mode === 'daily' ? { day: game.day } : {}), ...(game.rk ? { ranked: true, rk: { id: game.rk.id, b: game.rk.bots } } : {}), ...extra,
   };
   game.recorded = entry;
+  noteModeBest(entry);   // before the oldest run goes
   store.set(RUNS_KEY, JSON.stringify([entry, ...getRuns()].slice(0, RUNS_MAX)));
-  noteModeBest(entry);
   noteBestRun(entry);
   syncRun(entry);
   profPublish();
