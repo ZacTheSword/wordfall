@@ -38,7 +38,11 @@ export function buildPage() {
   return page;
 }
 
-// The self-hosted copy for Netlify: deploy/site/index.html and deploy/site/_headers.
+// What a shared link shows in a chat, and the tab and home-screen icon (the Classic mode's tile, deploy/icon.png).
+export const SITE = 'https://wordfall-versus.netlify.app/';
+const ABOUT = 'Letters fall in pairs. Spell words across, then cash them in down. Play solo, against bots or with friends.';
+
+// The self-hosted copy for Netlify: deploy/site/index.html, icon.png and _headers.
 //  - adds the doctype, charset and viewport tags that claude.ai adds for the artifact
 //  - fills in the Supabase project URL and publishable key from deploy/config.json so Online works off claude.ai
 //  - leaves out the claude.ai-only extras between ARTIFACT-ONLY markers
@@ -62,9 +66,14 @@ export function buildSite(src) {
 
   const head = '<!doctype html><html lang="en"><head><meta charset="utf-8">'
     + '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+    + `<meta name="description" content="${ABOUT}">`
+    + `<meta property="og:title" content="Wordfall"><meta property="og:description" content="${ABOUT}">`
+    + `<meta property="og:type" content="website"><meta property="og:image" content="${SITE}icon.png"><meta name="twitter:card" content="summary">`
+    + '<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="icon.png">'
     + '</head><body>\n';
   const dir = path.join(ROOT, 'deploy', 'site');
   fs.mkdirSync(dir, { recursive: true });
+  fs.copyFileSync(path.join(ROOT, 'deploy', 'icon.png'), path.join(dir, 'icon.png'));
   fs.writeFileSync(path.join(dir, 'index.html'), head + src + '\n</body></html>\n');
   // Security headers. Netlify reads _headers from the published folder, drag-and-drop deploys included.
   //   object-src / base-uri: no plugins, and an injected <base> tag can't redirect the page's links and scripts.

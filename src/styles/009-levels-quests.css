@@ -135,6 +135,7 @@
 }
 /* Beat my run: the score to beat in a run from a link, and the link buttons */
 .sc-best.ahead b{color:var(--full)}
+#sBestL{display:inline-block;vertical-align:bottom;max-width:4.4em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hp-ch{display:flex;justify-content:flex-end;margin:0 0 10px}
 .es-acts .btn.ch-link,.hp-ch .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px}
 .ch-ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}

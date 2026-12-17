@@ -92,12 +92,35 @@ document.querySelectorAll('#pad button').forEach(b => {
   });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stopRep));
 });
+// Touch: swipe on the board to move the block a column at a time (down steps it a row), tap to rotate. A swipe keeps
+// to one direction and ends with the block it started on, so it can't slide or drop the next one.
+let swipe = null;
+wellBox.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch' || !game || e.target.closest('button')) return;
+  if (swipe && !e.isPrimary) return;   // one finger at a time (a primary touch means no other finger is down, so that swipe is over)
+  swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now(), n: game.me.placed, ax: '' };
+});
+addEventListener('pointermove', e => {
+  if (!swipe || e.pointerId !== swipe.id || !game) return;
+  const cell = well.clientWidth / COLS;
+  while (game.me.placed === swipe.n) {
+    const dx = e.clientX - swipe.x, dy = e.clientY - swipe.y;
+    if (swipe.ax !== 'y' && Math.abs(dx) >= cell && (swipe.ax || Math.abs(dx) >= Math.abs(dy))) { swipe.ax = 'x'; swipe.x += Math.sign(dx) * cell; act(dx < 0 ? 'left' : 'right'); }
+    else if (swipe.ax !== 'x' && dy >= cell) { swipe.ax = 'y'; swipe.y += cell; act('soft'); }
+    else break;
+  }
+});
+['pointerup', 'pointercancel'].forEach(ev => addEventListener(ev, e => {
+  if (!swipe || e.pointerId !== swipe.id) return;
+  const s = swipe; swipe = null;
+  if (ev === 'pointerup' && !s.ax && game && game.me.placed === s.n && performance.now() - s.at < 300 && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 12) act('rot');
+}));
 $('#btnMenu').onclick = () => {
   const live = game && !game.over && game.me.phase !== 'over';
   if (live) { confirmQuit(); return; }
   else showMenu(false);
 };
 $('#btnPause').onclick = () => pauseGame();
-window.addEventListener('blur', () => { holdClear(); pauseGame(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { holdClear(); pauseGame(); } });
+window.addEventListener('blur', () => { holdClear(); swipe = null; pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { holdClear(); swipe = null; pauseGame(); } });
 

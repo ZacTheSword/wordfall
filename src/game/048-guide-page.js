@@ -42,7 +42,7 @@ function pauseGame() {
   openModal(`<h2>Paused</h2>
     <div class="pz-sum"><span><b>${B.score.toLocaleString()}</b> points</span><span><b>${B.words}</b> word${B.words === 1 ? '' : 's'}</span><span>Best <b>${Math.max(game.best || 0, B.score).toLocaleString()}</b></span><span>${B.variant === 'puzzle' ? `At the end <b>${B.total().toLocaleString()}</b>` : `Top stack <b>${B.topStack ? '×' + B.topStack : '–'}</b>`}</span></div>
     ${recent ? `<div class="pz-words"><h3 class="label">Live words</h3><div class="log">${recent}</div></div>` : ''}
-    <div class="btnrow"><button class="btn" id="mResume" type="button">Resume</button><button class="btn ghostb" id="mMenu" type="button">Menu</button><button class="btn ghostb" id="mRestart" type="button">Restart</button><button class="btn ghostb" id="mMusic" type="button">${music.on ? '♪ Music on' : '♪ Music off'}</button>${MODE_GUIDES[game.variant] ? `<button class="btn ghostb" id="mGuide" type="button">${MODES[game.variant].icon} Guide</button>` : ''}</div>
+    <div class="btnrow"><button class="btn" id="mResume" type="button">Resume</button><button class="btn ghostb" id="mMenu" type="button">Menu</button><button class="btn ghostb" id="mRestart" type="button">Restart</button><button class="btn ghostb" id="mMusic" type="button">${music.on ? '♪ Music on' : '♪ Music off'}</button>${MODE_GUIDES[game.variant] ? `<button class="btn ghostb" id="mGuide" type="button"><i class="mi gd-mi" data-i="${game.variant}" aria-hidden="true"></i>Guide</button>` : ''}</div>
     <div class="pz-ref">
       <div><h3 class="label">Scoring</h3><dl class="rules">
         <dt><i></i><i></i><i></i></dt><dd>3 across, banked</dd><dd class="p">30</dd>
@@ -86,11 +86,12 @@ function soloShareText() {
   return [
     ...(B.variant === 'puzzle' ? [`⭐ Puzzle Box · ${B.bonusN} bonus word${B.bonusN === 1 ? '' : 's'} (score ×${fmtBX(B.bonusX())}) · best combo ${B.run.maxCombo || 0}`]
       : B.wotd ? [`⭐ ${wotdLabel()} ${B.wotdHit ? '✓ ×2' : '✗'}`] : []),
-    `Wordfall ${game.mode === 'daily' ? game.day : 'practice'} · ${B.score.toLocaleString()} pts`,
+    `Wordfall ${game.mode === 'daily' ? game.day : 'practice'}${B.variant === 'puzzle' ? '' : ' · ' + MODES[B.variant].name} · ${B.score.toLocaleString()} pts`,
     `🔤 ${B.words} word${B.words === 1 ? '' : 's'} · ⏱ ${fmtUp(B.elapsed)}`,
     `📏 Longest: ${B.longest ? B.longest.toUpperCase() : '–'}`,
     ...(B.variant === 'puzzle' ? [] : [`🔗 Top stack: ${B.topStack ? '×' + B.topStack : '–'}`]),
     ...(game.mode !== 'daily' && seedCode({ sw: game.seedWords, seed: game.seed }) ? [`🌱 Seed: ${seedCode({ sw: game.seedWords, seed: game.seed })}`] : []),
+    chBase(),
   ].join('\n');
 }
 function copyBtn(btn, txt, pre) {
@@ -121,7 +122,7 @@ function showBattleEnd(ranked, place, reason, unlocked) {
     kind: 'battle', mode: game.mode, royale: !!game.royale, online, rot: game.variant === 'rot', v: game.variant, rec: game.recorded, score: me.score, words: me.words,
     time: me.elapsed, best: game.best, newBest: false, unlocked, quests: questNews(), head, why, place, n, win: place === 1 && !draw,
     stand: ranked.map(r => ({ name: r.name, score: r.score, alive: r.alive, me: r.kind === 'me', bot: r.kind === 'bot' || r.kind === 'rbot', ko: (game.vs && game.vs.ko[r.id]) || 0 })),
-    share: `Wordfall ${online ? 'online' : game.royale ? `Battle of ${n}` : 'duel'} · #${place}/${n} · ${me.score.toLocaleString()} pts`,
+    share: `Wordfall ${online ? 'online' : game.royale ? `Battle of ${n}` : 'duel'} · ${MODES[game.variant].name} · #${place}/${n} · ${me.score.toLocaleString()} pts\n${chBase()}`,
   });
 }
 

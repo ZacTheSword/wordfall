@@ -125,7 +125,7 @@ const rkWhy = e => e && e.code === 'P0001' && e.message ? e.message.replace(/\.?
 function rkGate() {
   if (!rkLive()) return { why: 'Connecting…', off: true };
   const R = rk(), w = rkWhere();
-  if (!w) return { why: "This copy of the game can't play Ranked.", off: true };
+  if (!w) return { why: !lb.ready ? 'Connecting…' : webOff() ? WEB_OFF : "This copy of the game can't play Ranked.", off: true };
   if (!lb.ready || (w === 'web' && !acct.ready)) return { why: 'Connecting…', off: true };
   if (w === 'web') {
     if (!acct.sb) return { why: "Ranked can't reach the server from here.", off: true };
@@ -514,7 +514,7 @@ function rkBotGo(m) {
     game.wotd = runWotd(m.seed);
     game.me = new Board({ seed: m.seed, ...modeOpts(v, true), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: m.seed }); runTicket(game);
     m.bots.forEach((x, i) => { const b = makeBot(x.id, x.n, 'hard', m.seed ^ Math.imul(0x9e3779b9, i + 1)); b.lv = rkBotLv(x.r); game.bots.push(b); });
-    game.best = +(store.get('wordfall-best') || 0);
+    game.best = modeBest(game.variant);
     paused = false;
     setLayout(); buildOpps(); updatePanels();
     closeModal(); hideTitle();
@@ -685,7 +685,7 @@ function rkShowEnd(T, ranked, place, reason, unl) {
   showEnd({ kind: 'battle', rk: T, mode: game.mode, online: game.mode === 'online', v: game.variant, rec: game.recorded, score: T.mine, words: me.words, time: me.elapsed, best: game.best,
     newBest: false, unlocked: unl, quests: questNews(), head, place, n: ranked.length, win: T.place === 1 && !T.left,
     stand: ranked.map(r => ({ name: r.name, score: r.score, alive: r.alive, me: r.kind === 'me', bot: r.kind === 'bot' || r.kind === 'rbot' })),
-    share: `Wordfall Ranked · ${rkOrd(T.place)} of ${T.of} · ${n0(T.mine)} pts` });
+    share: `Wordfall Ranked · ${rkOrd(T.place)} of ${T.of} · ${n0(T.mine)} pts\n${chBase()}` });
 }
 // The results screen's main view: your place, all the players with their tier and score, your rank (live: it fills in
 // when the server rates the match), the score-over-time chart and everyone's words.
@@ -817,7 +817,7 @@ function rkHome() {
   const R = rk(), S = R.me && R.me.season, rows = S && R.rows && R.rows.s === S.id ? R.rows.list : null, c = R.me && R.me.card;
   if (!rows) {
     const g = rkGate();
-    el.innerHTML = `<div class="lbr-soon">${RK_STAR}<b>Ranked</b><span>${esc(R.err || (rkWhere() ? (g.ok || g.act ? 'Loading this season’s board…' : g.why) : "This copy of the game can't play Ranked."))}</span></div>`;
+    el.innerHTML = `<div class="lbr-soon">${RK_STAR}<b>Ranked</b><span>${esc(R.err || (rkWhere() ? (g.ok || g.act ? 'Loading this season’s board…' : g.why) : !lb.ready ? 'Connecting…' : webOff() ? WEB_OFF : "This copy of the game can't play Ranked."))}</span></div>`;
     return;
   }
   const mi = lb.uid ? rows.findIndex(r => r.id === lb.uid) : -1;

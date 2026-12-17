@@ -29,6 +29,7 @@ npm run dev          # build, serve at http://127.0.0.1:8765/ and rebuild when s
 npm run build        # src/ -> wordfall.html
 npm run check        # fail if wordfall.html isn't what src/ builds
 npm run build:site   # also write deploy/site/ for Netlify, with the Supabase settings from deploy/config.json
+npm run live         # check the live website is serving deploy/site, after dragging it onto Netlify
 npm test             # check, build the site, then play it headless (needs: npx playwright install chromium)
 ```
 

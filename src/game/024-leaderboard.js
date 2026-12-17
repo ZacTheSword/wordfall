@@ -110,7 +110,7 @@ function bankLiveGame() {
     const mine = versusMode() ? null : tlPack([ME]);
     submitScore(game.me.score, game.mode === 'daily', game.mode === 'daily' ? tlShort(mine) : null, game.me.pace);
     if (game.mode === 'daily') recordDaily();
-    if (game.me.score > (+store.get('wordfall-best') || 0)) store.set('wordfall-best', String(game.me.score));
+    noteBest(game.me.score);
     recordRun(game.me, versusMode() ? { quit: true, tl: tlPack(rankBattlers()) } : { quit: true, tl: soloTl(mine, soloRivals()) });
   }
 }
@@ -129,6 +129,7 @@ async function renderBoard() {
   if (ranked && list) rkBoardPage();
   const ghosts = n => Array.from({ length: n }, () => '<li class="tb-ghost"></li>').join('');
   const wait = !lb.ready ? 'Connecting…'
+    : webOff() ? WEB_OFF
     : !lb.db ? 'The leaderboard lives on the shared Wordfall page. Open it on claude.ai while signed in to see everyone\'s scores.'
     : lb.failed ? 'Scores can\'t load right now. Reopen the page to try again.'
     : !lb.loaded && !lb.docs.length ? (lb.slow ? 'Can\'t reach the scores yet. They\'ll appear once the connection is back.' : 'Loading scores…') : '';

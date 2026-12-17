@@ -5,6 +5,9 @@
    (see supabase/schema.sql). deploy/build.py fills these values in for the hosted
    copy only; the claude.ai copy leaves them blank. */
 const WF_SUPABASE = { url: '', key: '' };
+// The website, once it has tried its server and couldn't reach it (no connection, or something blocking the Supabase script).
+const webOff = () => !window.claude && !!WF_SUPABASE.url && lb.ready && !lb.self;
+const WEB_OFF = 'Can’t reach Wordfall’s server right now. Check your connection, then reload the page.';
 // The package's own UMD file (already minified), pinned by hash: if the CDN ever served anything else, the browser
 // would refuse to run it. A new version needs a new hash: openssl dgst -sha384 -binary supabase.js | base64
 const SUPA_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
@@ -237,7 +240,7 @@ function syncReload() {
   rebuildSkinClasses();
   ownedIcons = new Set(['tile', ...[].concat(readJSON('wordfall-icons-owned', [])).filter(id => ICON_BY[id])]);
   applySkin(store.get('wordfall-skin') || 'pxclassic');
-  if (game) game.best = Math.max(+game.best || 0, +store.get('wordfall-best') || 0);
+  if (game) game.best = Math.max(+game.best || 0, modeBest(game.variant));
   if (paceLock(pace)) { pace = paceOk(pace); store.set('wordfall-pace', pace); }
   if (titleShown()) { setPlayTab(playTabOk()); drawPace(); renderHome(); }
   if (curPage) renderPage();

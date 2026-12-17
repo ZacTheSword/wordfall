@@ -42,7 +42,9 @@ function shopPile() {
 function renderHist() {
   const runs = getRuns(), last = runs[0];
   if (last) {
-    const top = Math.max(...runs.map(r => +r.score || 0)), best = runs.length > 1 && +last.score > 0 && +last.score >= top;
+    // A new best beats every other run of its mode here, and the mode's record if that run has left History.
+    const sc = +last.score || 0, rest = runs.slice(1).filter(r => r.variant === last.variant), rec = modeBests()[last.variant || 'classic'];
+    const best = rest.length > 0 && sc > 0 && rest.every(r => (+r.score || 0) < sc) && !(rec && rec.s >= sc && rec.at !== last.at);
     $('#hbHist').innerHTML = `<span class="ha-k">${best ? '★ New best!' : 'Last run'}</span><b class="ha-big">${n0(last.score)}</b>`
       + `<span class="ha-s">${esc(MODE_NAME(last))} · ${+last.words || 0} word${+last.words === 1 ? '' : 's'}${runTag(last)}</span>`
       + `<span class="h2-chips"><span class="h2-chip"><i class="em" data-em="scroll" aria-hidden="true">📜</i> ${runs.length} run${runs.length === 1 ? '' : 's'}</span><button class="h2-chip" id="hbWords" type="button"><i class="em" data-em="book" aria-hidden="true">📊</i> Wordstistics</button></span>`;
@@ -258,7 +260,7 @@ function showModeGuide(mk, done) {
 /* Beginner guide: the same illustrated pager as the Rot & Thaw guide, for the core game. */
 const TUTORIAL = [
   { t: 'Letters fall in pairs', art: rgArt(['_ t:fall h:fall _ _', '_ _ ↓:arw _ _', '_ _ _ _ _', 'c a _ _ _', '>↑ rotates · Z swaps the two letters']),
-    p: `<p>Pieces are common letter pairs like <b>TH</b>, <b>ER</b> and <b>IN</b>, with the odd three-letter L.</p><p>Move with <b>← →</b>, rotate with <b>↑</b>, swap the letters with <b>Z</b> and drop with <b>Space</b>. On a phone, swipe and tap.</p>` },
+    p: `<p>Pieces are common letter pairs like <b>TH</b>, <b>ER</b> and <b>IN</b>, with the odd three-letter L.</p><p>Move with <b>← →</b>, rotate with <b>↑</b>, swap the letters with <b>Z</b> and drop with <b>Space</b>. On a phone, swipe on the board to move and tap it to rotate, or use the buttons.</p>` },
   { t: 'Spell across to bank', art: rgArt(['c a t _ _', '>3–5 letters in a row', 'c:bank a:bank t:bank _ _', '>turn gold and bank']),
     p: `<p>Line up a real word of <b>3 to 5 letters</b> across and it turns <b>gold</b>. Gold words are banked: they stay on the board, waiting to be cashed in.</p><p>Fill a whole row of <b>six</b> letters with a word and it scores <b>600</b> and clears.</p>` },
   { t: 'Cash in down', art: rgArt(['h:bank a:bank.dn t:bank', '_ r:dn _', 'f:bank e:bank.dn w:bank', '>ARE down crosses HAT + FEW · ×2']),
@@ -327,7 +329,7 @@ function onlineState(join) {
   if (onlineForce && net.ready && net.lobby) return { ok: true };
   if (!has('online') && !join) return { why: 'Playing with friends opens when you claim a Duel win in Mastery.', act: ['quest', 'See Mastery'] };
   if (!net.ready) return { why: 'Connecting…' };
-  if (!net.lobby) return { why: window.claude ? 'Playing with friends needs you signed in to claude.ai, with access to this page.' : "This copy can't host online rooms." };
+  if (!net.lobby) return { why: window.claude ? 'Playing with friends needs you signed in to claude.ai, with access to this page.' : webOff() ? 'Can’t reach the server right now.' : "This copy can't host online rooms." };
   if (!window.claude && (!acct.ready || !acct.user || !acctName())) return !acct.ready ? { why: 'Checking your account…' } : { why: acct.user ? 'Pick a username to play with friends.' : 'Sign in to play with friends.', act: ['sign', acct.user ? 'Pick a username' : 'Sign in'] };
   if (!net.nick) return { why: 'Pick a username so friends know who you are.', act: ['sign', 'Pick a username'] };
   return { ok: true };
