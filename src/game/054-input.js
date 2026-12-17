@@ -96,7 +96,8 @@ document.querySelectorAll('#pad button').forEach(b => {
 // to one direction and ends with the block it started on, so it can't slide or drop the next one.
 let swipe = null;
 wellBox.addEventListener('pointerdown', e => {
-  if (swipe || e.pointerType !== 'touch' || !game || e.target.closest('button')) return;   // one finger at a time
+  if (e.pointerType !== 'touch' || !game || e.target.closest('button')) return;
+  if (swipe && !e.isPrimary) return;   // one finger at a time (a primary touch means no other finger is down, so that swipe is over)
   swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now(), n: game.me.placed, ax: '' };
 });
 addEventListener('pointermove', e => {
@@ -120,6 +121,6 @@ $('#btnMenu').onclick = () => {
   else showMenu(false);
 };
 $('#btnPause').onclick = () => pauseGame();
-window.addEventListener('blur', () => { holdClear(); pauseGame(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { holdClear(); pauseGame(); } });
+window.addEventListener('blur', () => { holdClear(); swipe = null; pauseGame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { holdClear(); swipe = null; pauseGame(); } });
 

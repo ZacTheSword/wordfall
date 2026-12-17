@@ -161,6 +161,24 @@ test('on a phone a second finger on the board leaves the swipe alone', async () 
   await close();
 });
 
+test('on a phone you can still swipe after a swipe was cut short', async () => {
+  const { page, close } = await open(SITE, { phone: true, saved: PLAYER });
+  await practice(page, 'classic');
+  const touch = await page.context().newCDPSession(page), w = await page.locator('#well').boundingBox();
+  const mid = w.x + w.width / 2, at = (type, x) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: x ? [{ x, y: w.y + w.height / 2 }] : [] });
+  const px = () => page.evaluate(() => window.__wordfall.game.me.cur.px);
+  for (const away of [false, true]) {   // the touch just vanishes, or it vanishes as you switch away from the game
+    await at('touchStart', mid);
+    await page.evaluate(() => addEventListener('pointercancel', e => e.stopImmediatePropagation(), { capture: true, once: true }));
+    await at('touchCancel');
+    if (away) { await page.evaluate(() => dispatchEvent(new Event('blur'))); await page.keyboard.press('p'); await page.waitForTimeout(400); }
+    const x = await px();
+    await at('touchStart', mid); await at('touchMove', mid - w.width / 6 * 1.2); await at('touchEnd');
+    assert.equal(await px(), x - 1, away ? 'after switching away' : 'after a lost touch');
+  }
+  await close();
+});
+
 test('on a phone a new power says to tap the Power button', async () => {
   const { page, close } = await open(SITE, { phone: true, saved: PLAYER });
   await practice(page, 'classic');
