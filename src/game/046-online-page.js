@@ -11,7 +11,7 @@ function renderOnlinePage() {
   setPgHead('Online', 'Race friends who have this page open. One of you makes a room, everyone else joins with its code.');
   if (!net.ready) { pgBody.innerHTML = '<div class="pg-card"><p>Connecting…</p></div>'; return; }
   if (!net.lobby) {
-    pgBody.innerHTML = `<div class="pg-card on-msg"><h3>Online can't connect here</h3><p>${window.claude ? 'On claude.ai, online matches need you to be signed in and invited to this page. A public link can\'t join rooms.' : 'This copy has no online server set up, so it can\'t join rooms.'} You can still play the bots.</p>
+    pgBody.innerHTML = `<div class="pg-card on-msg"><h3>Online can't connect here</h3><p>${window.claude ? 'On claude.ai, online matches need you to be signed in and invited to this page. A public link can\'t join rooms.' : webOff() ? WEB_OFF : 'This copy has no online server set up, so it can\'t join rooms.'} You can still play the bots.</p>
       <div class="btnrow"><button class="btn" id="onBot" type="button">Play the bots instead</button></div></div>${rankedCard()}`;
     pq('#onBot').onclick = () => { closeOv(true); startBot(botLevel); };
     pq('#onBot').hidden = !has('bot');
