@@ -42,7 +42,7 @@ function pauseGame() {
   openModal(`<h2>Paused</h2>
     <div class="pz-sum"><span><b>${B.score.toLocaleString()}</b> points</span><span><b>${B.words}</b> word${B.words === 1 ? '' : 's'}</span><span>Best <b>${Math.max(game.best || 0, B.score).toLocaleString()}</b></span><span>${B.variant === 'puzzle' ? `At the end <b>${B.total().toLocaleString()}</b>` : `Top stack <b>${B.topStack ? '×' + B.topStack : '–'}</b>`}</span></div>
     ${recent ? `<div class="pz-words"><h3 class="label">Live words</h3><div class="log">${recent}</div></div>` : ''}
-    <div class="btnrow"><button class="btn" id="mResume" type="button">Resume</button><button class="btn ghostb" id="mMenu" type="button">Menu</button><button class="btn ghostb" id="mRestart" type="button">Restart</button><button class="btn ghostb" id="mMusic" type="button">${music.on ? '♪ Music on' : '♪ Music off'}</button>${MODE_GUIDES[game.variant] ? `<button class="btn ghostb" id="mGuide" type="button">${MODES[game.variant].icon} Guide</button>` : ''}</div>
+    <div class="btnrow"><button class="btn" id="mResume" type="button">Resume</button><button class="btn ghostb" id="mMenu" type="button">Menu</button><button class="btn ghostb" id="mRestart" type="button">Restart</button><button class="btn ghostb" id="mMusic" type="button">${music.on ? '♪ Music on' : '♪ Music off'}</button>${MODE_GUIDES[game.variant] ? `<button class="btn ghostb" id="mGuide" type="button"><i class="mi gd-mi" data-i="${game.variant}" aria-hidden="true"></i>Guide</button>` : ''}</div>
     <div class="pz-ref">
       <div><h3 class="label">Scoring</h3><dl class="rules">
         <dt><i></i><i></i><i></i></dt><dd>3 across, banked</dd><dd class="p">30</dd>
