@@ -26,12 +26,12 @@ before(async () => {
 });
 after(async () => { await browser?.close(); server?.close(); });
 
-// A fresh page on `file`, with outside requests blocked and errors collected. phone: a 390px touch screen.
+// A fresh page on `file`, with outside requests blocked and errors collected. phone: a 390px touch screen, or 'sideways'.
 // saved: what the player's browser already holds (PLAYER skips the welcome and the mode guides).
 const PLAYER = { 'wordfall-nick': 'Ana', 'wordfall-tut': '1', 'wordfall-level': 'pro', 'wordfall-rotguide': '1',
   'wordfall-guides': JSON.stringify({ puzzle: 1, bounty: 1, chaos: 1, amnesia: 1, dig: 1, blitz: 1 }) };
 async function open(file, { phone = false, saved = {} } = {}) {
-  const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 800 } });
+  const ctx = await browser.newContext(phone ? { viewport: phone === 'sideways' ? { width: 844, height: 390 } : { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 800 } });
   await ctx.addInitScript(s => { for (const [k, v] of Object.entries(s)) if (localStorage.getItem(k) === null) localStorage.setItem(k, v); }, saved);
   const page = await ctx.newPage();
   const errors = [];
@@ -112,6 +112,20 @@ test('on a phone the bonus word fits beside its label', async () => {
     return { panel: box('#wotdPanel').right, label: box('#wotdLbl').right, first: t.firstElementChild.getBoundingClientRect().left, last: t.lastElementChild.getBoundingClientRect().right };
   });
   assert.ok(r.last <= r.panel + 1 && r.label <= r.first + 1, JSON.stringify(r));
+  await close();
+});
+
+test('on a phone held sideways the score card keeps its size and Next shows both blocks', async () => {
+  const { page, close } = await open(SITE, { phone: 'sideways', saved: { ...PLAYER, 'wordfall-modebest': '{"classic":{"s":12480,"at":1}}' } });
+  await practice(page, 'classic');
+  const look = score => page.evaluate(async score => {
+    window.__wordfall.game.me.score = score; await new Promise(r => setTimeout(r, 300));
+    const box = s => document.querySelector(s).getBoundingClientRect(), minis = [...document.querySelectorAll('.next-panel .mini i')].map(e => e.getBoundingClientRect().right);
+    return { h: box('#scoreCard').height, best: box('#sBest').right <= box('.sc-chips').left, next: Math.max(...minis) <= box('.next-panel').right };
+  }, score);
+  const a = await look(0), b = await look(12480);
+  assert.equal(a.h, b.h);
+  assert.deepEqual([b.best, b.next], [true, true]);
   await close();
 });
 
