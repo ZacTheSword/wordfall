@@ -258,7 +258,7 @@ function showModeGuide(mk, done) {
 /* Beginner guide: the same illustrated pager as the Rot & Thaw guide, for the core game. */
 const TUTORIAL = [
   { t: 'Letters fall in pairs', art: rgArt(['_ t:fall h:fall _ _', '_ _ ↓:arw _ _', '_ _ _ _ _', 'c a _ _ _', '>↑ rotates · Z swaps the two letters']),
-    p: `<p>Pieces are common letter pairs like <b>TH</b>, <b>ER</b> and <b>IN</b>, with the odd three-letter L.</p><p>Move with <b>← →</b>, rotate with <b>↑</b>, swap the letters with <b>Z</b> and drop with <b>Space</b>. On a phone, swipe and tap.</p>` },
+    p: `<p>Pieces are common letter pairs like <b>TH</b>, <b>ER</b> and <b>IN</b>, with the odd three-letter L.</p><p>Move with <b>← →</b>, rotate with <b>↑</b>, swap the letters with <b>Z</b> and drop with <b>Space</b>. On a phone, swipe on the board to move and tap it to rotate, or use the buttons.</p>` },
   { t: 'Spell across to bank', art: rgArt(['c a t _ _', '>3–5 letters in a row', 'c:bank a:bank t:bank _ _', '>turn gold and bank']),
     p: `<p>Line up a real word of <b>3 to 5 letters</b> across and it turns <b>gold</b>. Gold words are banked: they stay on the board, waiting to be cashed in.</p><p>Fill a whole row of <b>six</b> letters with a word and it scores <b>600</b> and clears.</p>` },
   { t: 'Cash in down', art: rgArt(['h:bank a:bank.dn t:bank', '_ r:dn _', 'f:bank e:bank.dn w:bank', '>ARE down crosses HAT + FEW · ×2']),
