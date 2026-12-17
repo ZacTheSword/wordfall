@@ -8079,7 +8079,8 @@ function flashPower(k) {
   updatePanels();
   const el = $('#pwSlot');
   el.classList.remove('flashy'); void el.offsetWidth; el.classList.add('flashy');
-  announce('POWER READY', `${ORB[k].icon ? ORB[k].icon + ' ' : ''}${ORB[k].name} · press F`, 'pow o-' + k);
+  const how = matchMedia('(pointer:coarse)').matches ? 'tap Power' : 'press ' + $('.powers-panel kbd').textContent;
+  announce('POWER READY', `${ORB[k].icon ? ORB[k].icon + ' ' : ''}${ORB[k].name} · ${how}`, 'pow o-' + k);
   sfx('power');
 }
 function usePower() {
