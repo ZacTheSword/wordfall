@@ -39,7 +39,7 @@ export function buildPage() {
 }
 
 // What a shared link shows in a chat, and the tab and home-screen icon (the Classic mode's tile, deploy/icon.png).
-const SITE = 'https://wordfall-versus.netlify.app/';
+export const SITE = 'https://wordfall-versus.netlify.app/';
 const ABOUT = 'Letters fall in pairs. Spell words across, then cash them in down. Play solo, against bots or with friends.';
 
 // The self-hosted copy for Netlify: deploy/site/index.html, icon.png and _headers.

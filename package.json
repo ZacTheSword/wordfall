@@ -11,6 +11,7 @@
     "build": "node tools/build.mjs",
     "build:site": "node tools/build.mjs --site",
     "check": "node tools/build.mjs --check",
+    "live": "node tools/live.mjs",
     "test": "node tools/build.mjs --check --site && node --test test/*.test.mjs",
     "split": "node tools/split.mjs"
   },
