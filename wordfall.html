@@ -56506,6 +56506,29 @@ document.querySelectorAll('#pad button').forEach(b => {
   });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stopRep));
 });
+// Phones: drag sideways on the board to move a column per cell, drag down to soft drop, flick down to drop, tap to rotate.
+const swipe = { id: null };
+wellBox.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !game || game.over || e.target.closest('button')) return;
+  const cell = well.getBoundingClientRect().width / COLS;
+  if (!cell) return;
+  Object.assign(swipe, { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), cell, dx: 0, dy: 0, far: false });
+});
+wellBox.addEventListener('pointermove', e => {
+  if (e.pointerId !== swipe.id) return;
+  const x = e.clientX - swipe.x, y = e.clientY - swipe.y;
+  if (Math.abs(x) > 10 || Math.abs(y) > 10) swipe.far = true;
+  for (let c = Math.trunc(x / swipe.cell); swipe.dx !== c;) { const s = Math.sign(c - swipe.dx); act(s < 0 ? 'left' : 'right'); swipe.dx += s; }
+  if (y > Math.abs(x)) for (let r = Math.trunc(y / swipe.cell); swipe.dy < r; swipe.dy++) act('soft');
+});
+wellBox.addEventListener('pointerup', e => {
+  if (e.pointerId !== swipe.id) return;
+  swipe.id = null;
+  const x = e.clientX - swipe.x, y = e.clientY - swipe.y, ms = performance.now() - swipe.t;
+  if (!swipe.far && ms < 300) act('rot');
+  else if (y > swipe.cell * 2 && y > Math.abs(x) * 2 && y / ms > 0.8) act('hard');
+});
+wellBox.addEventListener('pointercancel', () => { swipe.id = null; });
 $('#btnMenu').onclick = () => {
   const live = game && !game.over && game.me.phase !== 'over';
   if (live) { confirmQuit(); return; }

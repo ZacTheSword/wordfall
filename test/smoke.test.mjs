@@ -74,6 +74,38 @@ test('a solo practice game runs and takes input', async () => {
   await close();
 });
 
+test('on a phone, swipes on the board move the piece and a tap rotates it', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+  await page.route(u => !u.href.startsWith(base), r => r.abort());
+  // A returning player, so the first-visit level picker doesn't cover the board.
+  await page.addInitScript(() => { localStorage.setItem('wordfall-level', 'pro'); localStorage.setItem('wordfall-tour', 'done'); });
+  await page.goto(`${base}/deploy/site/index.html`);
+  await page.waitForFunction(() => window.__wordfall && window.__wordfall.DICT, null, { timeout: 30000 });
+  await page.evaluate(() => window.__wordfall.startSolo('practice', true));
+  await page.waitForFunction(() => { const g = window.__wordfall.game; return g && !g.counting && g.me.phase === 'play' && g.me.cur; }, null, { timeout: 10000 });
+  const cdp = await ctx.newCDPSession(page);
+  const touch = async pts => {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: pts[0][0], y: pts[0][1] }] });
+    for (const [x, y] of pts.slice(1)) { await page.waitForTimeout(30); await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] }); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  };
+  const box = await page.locator('#well').boundingBox(), cell = box.width / 6, x = box.x + box.width / 2, y = box.y + box.height / 2;
+  // The opening screen fades out over the board first.
+  await page.waitForFunction(([x, y]) => { const e = document.elementFromPoint(x, y); return e && e.closest('.wellbox'); }, [x, y], { timeout: 15000 });
+  const cur = () => page.evaluate(() => { const c = window.__wordfall.game.me.cur; return { px: c.px, shape: JSON.stringify(c.b.map(o => [o.x, o.y])) }; });
+  const a = await cur();
+  await touch([[x - cell, y], [x, y], [x + cell * 0.6, y]]);
+  const b = await cur();
+  assert.equal(b.px, a.px + 1, 'a swipe of about a cell and a half moves one column right');
+  await touch([[x, y]]);
+  assert.notEqual((await cur()).shape, b.shape, 'a tap rotates the piece');
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('a battle against bots runs', async () => {
   const { page, errors, close } = await open('wordfall.html');
   await page.evaluate(() => { const w = window.__wordfall; w.startBot(Object.keys(w.BOT_LEVELS)[0], 1); });
