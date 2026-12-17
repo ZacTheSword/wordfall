@@ -327,7 +327,7 @@ function onlineState(join) {
   if (onlineForce && net.ready && net.lobby) return { ok: true };
   if (!has('online') && !join) return { why: 'Playing with friends opens when you claim a Duel win in Mastery.', act: ['quest', 'See Mastery'] };
   if (!net.ready) return { why: 'Connecting…' };
-  if (!net.lobby) return { why: window.claude ? 'Playing with friends needs you signed in to claude.ai, with access to this page.' : webOff() ? WEB_OFF : "This copy can't host online rooms." };
+  if (!net.lobby) return { why: window.claude ? 'Playing with friends needs you signed in to claude.ai, with access to this page.' : webOff() ? 'Can’t reach the server right now.' : "This copy can't host online rooms." };
   if (!window.claude && (!acct.ready || !acct.user || !acctName())) return !acct.ready ? { why: 'Checking your account…' } : { why: acct.user ? 'Pick a username to play with friends.' : 'Sign in to play with friends.', act: ['sign', acct.user ? 'Pick a username' : 'Sign in'] };
   if (!net.nick) return { why: 'Pick a username so friends know who you are.', act: ['sign', 'Pick a username'] };
   return { ok: true };
