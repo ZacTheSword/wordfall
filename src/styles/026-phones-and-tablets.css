@@ -173,6 +173,7 @@
   .left{grid-area:left;min-height:0}
   .right{grid-area:right;min-height:0;overflow:hidden}
   .left .hz-panel{flex:1.6 1 0}
+  .left .next-panel{flex:1.6 1 0}
   .pad{display:contents}
   .pad-l,.pad-r{display:grid;gap:8px;align-self:end;touch-action:none}
   .pad-l{grid-area:padl;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"rot soft" "left right"}
