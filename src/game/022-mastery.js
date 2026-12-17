@@ -1136,7 +1136,7 @@ bindSeed($('#pcSeed'));
 syncSeedText();
 syncVariant();
 if (window.ResizeObserver) new ResizeObserver(() => rotDeco()).observe($('#playCard'));
-document.fonts?.ready.then(rotDeco);
+onFonts(rotDeco);
 $('#tLevels').querySelectorAll('button').forEach(b => { b.onclick = () => { botLevel = b.dataset.l; store.set('wordfall-bot', botLevel); syncBotSel(); }; });
 $('#tQuests').onclick = () => openPage('quests');
 $('#hbLvBtn').onclick = () => openPage('quests');

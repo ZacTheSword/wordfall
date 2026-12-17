@@ -4737,6 +4737,9 @@ const $ = s => document.querySelector(s);
 // By id, remembered for the game's per-frame updates; looked up again if the element was replaced.
 const byIdMemo = new Map();
 const byId = id => { let e = byIdMemo.get(id); if (!e || !e.isConnected) { e = document.getElementById(id); if (e) byIdMemo.set(id, e); } return e; };
+// Runs fn once the fonts are in. Just reading document.fonts.ready makes the browser lay out the whole page there and
+// then, so while the page is still starting it waits for the first frame (0.2s off the start on a PC).
+const onFonts = fn => { if (document.fonts) requestAnimationFrame(() => document.fonts.ready.then(fn)); };
 const DICT = new Set(window.WF_WORDS.split(' '));
 // After that, let the 180 KB word string and its script tag go.
 try { delete window.WF_WORDS; const w = document.currentScript && document.currentScript.previousElementSibling;
@@ -11135,7 +11138,8 @@ function fitStat(el) {
   const ro = new ResizeObserver(fitAll), mo = new MutationObserver(fitAll);
   stats.forEach(b => { ro.observe(b.parentElement); mo.observe(b, { childList: true, characterData: true, subtree: true }); });
   new MutationObserver(fitAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
-  if (document.fonts) { document.fonts.addEventListener('loadingdone', fitAll); document.fonts.ready.then(fitAll); }
+  if (document.fonts) document.fonts.addEventListener('loadingdone', fitAll);
+  onFonts(fitAll);
 }
 new MutationObserver(() => { if ($('#modesPage').hidden && GMP.w) gmpStop(); }).observe($('#modesPage'), { attributes: true, attributeFilter: ['hidden'] });
 $('#gmBack').onclick = () => { closeOv(true); const pc = $('#playCard'); pc.classList.remove('flash'); void pc.offsetWidth; pc.classList.add('flash'); $('#tPlay').focus({ preventScroll: true }); };
@@ -12585,7 +12589,7 @@ bindSeed($('#pcSeed'));
 syncSeedText();
 syncVariant();
 if (window.ResizeObserver) new ResizeObserver(() => rotDeco()).observe($('#playCard'));
-document.fonts?.ready.then(rotDeco);
+onFonts(rotDeco);
 $('#tLevels').querySelectorAll('button').forEach(b => { b.onclick = () => { botLevel = b.dataset.l; store.set('wordfall-bot', botLevel); syncBotSel(); }; });
 $('#tQuests').onclick = () => openPage('quests');
 $('#hbLvBtn').onclick = () => openPage('quests');

@@ -718,7 +718,8 @@ function fitStat(el) {
   const ro = new ResizeObserver(fitAll), mo = new MutationObserver(fitAll);
   stats.forEach(b => { ro.observe(b.parentElement); mo.observe(b, { childList: true, characterData: true, subtree: true }); });
   new MutationObserver(fitAll).observe(document.documentElement, { attributes: true, attributeFilter: ['data-skin'] });
-  if (document.fonts) { document.fonts.addEventListener('loadingdone', fitAll); document.fonts.ready.then(fitAll); }
+  if (document.fonts) document.fonts.addEventListener('loadingdone', fitAll);
+  onFonts(fitAll);
 }
 new MutationObserver(() => { if ($('#modesPage').hidden && GMP.w) gmpStop(); }).observe($('#modesPage'), { attributes: true, attributeFilter: ['hidden'] });
 $('#gmBack').onclick = () => { closeOv(true); const pc = $('#playCard'); pc.classList.remove('flash'); void pc.offsetWidth; pc.classList.add('flash'); $('#tPlay').focus({ preventScroll: true }); };
