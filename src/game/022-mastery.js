@@ -941,7 +941,7 @@ const GAME_STEPS = [
   { sel: '#pad|#well', t: 'Controls', b: () => matchMedia('(pointer:coarse)').matches ? 'Use the buttons: <b>◀ ▶</b> move, <b>⟳</b> rotates, <b>AB</b> swaps the two letters, <b>Drop</b> drops it. <b>Hold</b> keeps a block for later.' : keysLine() + ' <kbd>C</kbd> holds a block for later.' },
   { sel: '.next-panel|.hold-panel', t: 'What’s coming', b: () => 'The next blocks show here, and <b>Hold</b> keeps one for later.' },
   { sel: '.powers-panel|#powChip', t: 'Powers', b: () => 'Every fifth block has a glowing letter. Score a word with it to earn a power, then press <kbd>F</kbd> (or tap it) to use it.' },
-  { sel: '#scoreCard', t: 'The score to beat', b: () => `Your score, and <b>${esc(game && game.ch ? game.ch.n : 'their')}</b>’s to beat: <b>${n0(game && game.ch ? game.ch.sc : 0)}</b>. The game speeds up as you go, and it ends when the stack reaches the top. Good luck!`, next: 'Start' },
+  { sel: '#scoreCard', t: 'The score to beat', b: () => `Your score, and <b>${esc(game && game.ch ? game.ch.n : 'their')}</b>’s to beat: <b>${n0(game && game.ch ? game.ch.sc : 0)}</b>.${game && game.ch && game.ch.tl ? ' Once you start, theirs climbs beside yours the way it did in their run.' : ''} The game speeds up as you go, and it ends when the stack reaches the top. Good luck!`, next: 'Start' },
 ];
 const TOUR_STEPS = {
   game: GAME_STEPS,

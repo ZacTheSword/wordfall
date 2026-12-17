@@ -146,6 +146,16 @@ async function chFetch(at) {
   const p = await sb.from('profiles').select('username').eq('id', row.user_id).maybeSingle().then(x => x.data, () => null);
   return chRead(chObj(row.data, p && p.username));
 }
+// The race: beside your score, theirs as it stood at this second of their run. Before the start, after their run had
+// ended, and on links without a score line, it's their final score to beat.
+function chRival(B) {
+  const c = game.ch, at = c.tl && !game.counting ? tlAt(Math.floor(B.elapsed / 1000), c.tl.t, c.tl.s) : null, v = at == null ? c.sc : at;
+  if (at != null) game.chLive = true;
+  else if (game.chLive) { game.chLive = false; if (B.phase !== 'over') toast(`${c.n}’s run ended here, on ${n0(c.sc)}`, ''); }
+  setText(byId('sBestL'), at == null ? 'To beat' : c.n);
+  setText(byId('sBest'), n0(v));
+  byId('sBestW').classList.toggle('ahead', B.score > v);
+}
 // Holds the welcome sheet and the menu tour until the link's run is over.
 var chalOn = !!chal;
 async function chalBoot() {

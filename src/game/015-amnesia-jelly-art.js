@@ -456,6 +456,7 @@ function render(now) {
   else { setText(t, fmtUp(B.elapsed)); t.classList.remove('warn'); }
   if (pz) puzzleClock(B);
   setText(byId('sScore'), B.score.toLocaleString());
+  if (game.ch) chRival(B);
   const scd = byId('scoreCard');
   if (B.score - (scd._s ?? B.score) >= 20) { scd.classList.remove('pop'); void scd.offsetWidth; scd.classList.add('pop'); }
   scd._s = B.score;
@@ -593,7 +594,7 @@ function updatePanels() {
   setMini($('#next0'), B.queue[0]);
   setMini($('#next1'), B.queue[1]);
   setText(byId('sScore'), B.score.toLocaleString());
-  if (game.ch) { setText($('#sBestL'), 'To beat'); $('#sBest').textContent = game.ch.sc.toLocaleString(); $('#sBestW').classList.toggle('ahead', B.score > game.ch.sc); }
+  if (game.ch) chRival(B);
   else { setText($('#sBestL'), 'Best'); $('#sBest').textContent = Math.max(game.best || 0, B.score).toLocaleString(); $('#sBestW').classList.remove('ahead'); }
   $('#sWords').textContent = B.words;
   // Puzzle Box has no stacks: show what the score comes to with the bonus words' doubling instead.
