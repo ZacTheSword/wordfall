@@ -3444,6 +3444,11 @@ button.vr-big.main{background:color-mix(in srgb,var(--mc) 20%,var(--well));borde
   .pad-r{grid-area:padr;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:"hold cycle power" "hard hard hard";margin-bottom:var(--nfb)}
   .pad button{width:auto;height:54px}
 }
+/* Sideways phones: both coming blocks and the hazard line fit their boxes. */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:500px){
+  body:not([data-v="puzzle"]) .left :is(.next-panel,.hz-panel){flex:1.8 1 0}
+  .left .hz-l{font-size:9.5px;line-height:1.25}
+}
 /* Sideways tablets have room for the full side panels; keep them clear of the clusters. */
 @media (pointer:coarse) and (orientation:landscape) and (min-height:501px){
   html.g8:not(.gz8) .wellwrap{--pzc:min(calc((var(--cell) * 12 + 33px - (var(--gn) - 1) * var(--pg)) / var(--gn)), calc((100vw - 720px - (var(--gn) - 1) * var(--pg)) / var(--gn)))}
