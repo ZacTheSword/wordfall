@@ -73,8 +73,8 @@ export function buildSite(src) {
     + '</head><body>\n';
   const dir = path.join(ROOT, 'deploy', 'site');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), head + src + '\n</body></html>\n');
   fs.copyFileSync(path.join(ROOT, 'deploy', 'icon.png'), path.join(dir, 'icon.png'));
+  fs.writeFileSync(path.join(dir, 'index.html'), head + src + '\n</body></html>\n');
   // Security headers. Netlify reads _headers from the published folder, drag-and-drop deploys included.
   //   object-src / base-uri: no plugins, and an injected <base> tag can't redirect the page's links and scripts.
   //   form-action: forms only post back to this site.  frame-ancestors: other sites can't frame the game.
