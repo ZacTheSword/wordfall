@@ -3334,6 +3334,16 @@ button.vr-big.main{background:color-mix(in srgb,var(--mc) 20%,var(--well));borde
   .top{min-height:40px}
   #btnPause{min-width:46px;min-height:40px;font-size:14px}
   .app.online .tb-l #btnMenu{min-height:40px}
+  .scorecard{position:relative;height:46px;box-sizing:border-box;padding:3px 9px 8px;align-content:center;overflow:hidden}
+  .sc-main{min-width:0;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+  .sc-v{flex:none}
+  .sc-best{min-width:0;overflow:hidden;display:flex;gap:4px}
+  #sBestL{flex:0 1 auto;min-width:0}
+  .sc-chips{flex-direction:column;align-items:stretch;gap:2px}
+  .chip{padding:1px 7px;font-size:10.5px;line-height:13px;gap:8px;white-space:nowrap}
+  .chip i{font-size:8px}
+  .sc-spd{position:absolute;left:9px;right:9px;bottom:3px}
+  .sc-spd .spdbar{height:3px}
 }
 /* Upright phones (and narrow windows): hold, next, power and hazards in a column beside the board, score and bonus
    word over it, the pad along the bottom. The board is sized from the smallest viewport height, so the address bar
@@ -3359,16 +3369,6 @@ button.vr-big.main{background:color-mix(in srgb,var(--mc) 20%,var(--well));borde
   .hz-l{font-size:10px;line-height:1.3}
   .inc-s{-webkit-line-clamp:4}
   .wellwrap{grid-area:well;align-self:start;gap:5px;min-width:0}
-  .scorecard{position:relative;height:46px;box-sizing:border-box;padding:3px 9px 8px;align-content:center;overflow:hidden}
-  .sc-main{min-width:0;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
-  .sc-v{flex:none}
-  .sc-best{min-width:0;overflow:hidden;display:flex;gap:4px}
-  #sBestL{flex:0 1 auto;min-width:0}
-  .sc-chips{flex-direction:column;align-items:stretch;gap:2px}
-  .chip{padding:1px 7px;font-size:10.5px;line-height:13px;gap:8px;white-space:nowrap}
-  .chip i{font-size:8px}
-  .sc-spd{position:absolute;left:9px;right:9px;bottom:3px}
-  .sc-spd .spdbar{height:3px}
   .wotd-panel{display:flex;align-items:center;gap:8px;height:30px;box-sizing:border-box;padding:0 8px;overflow:hidden}
   .wp-head{margin:0;flex:none;padding:0}
   .wp-head .label{margin:0}
