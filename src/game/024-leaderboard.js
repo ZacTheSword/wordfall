@@ -110,7 +110,7 @@ function bankLiveGame() {
     const mine = versusMode() ? null : tlPack([ME]);
     submitScore(game.me.score, game.mode === 'daily', game.mode === 'daily' ? tlShort(mine) : null, game.me.pace);
     if (game.mode === 'daily') recordDaily();
-    if (game.me.score > (+store.get('wordfall-best') || 0)) store.set('wordfall-best', String(game.me.score));
+    noteBest(game.me.score);
     recordRun(game.me, versusMode() ? { quit: true, tl: tlPack(rankBattlers()) } : { quit: true, tl: soloTl(mine, soloRivals()) });
   }
 }

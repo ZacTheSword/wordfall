@@ -255,7 +255,7 @@ function onNetStart(msg) {
   game.me = new Board({ seed, ...modeOpts(nv, true), hooks: { ...myHooks(), changed: () => { updatePanels(); netPush(); } }, variant: nv, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   if (d.rk) rkOnStart(d);   // before the screen is laid out, so it reads as Ranked
   if (isHost()) game.bots = bots.map((b, i) => { const x = makeBot(b.id, b.name, b.level, seed ^ Math.imul(0x85ebca6b, i + 1)); if (d.rk) x.lv = rkBotLv(b.r); return x; });
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   paused = false;
   setLayout();
   buildOpps();

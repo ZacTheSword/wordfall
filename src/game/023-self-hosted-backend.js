@@ -237,7 +237,7 @@ function syncReload() {
   rebuildSkinClasses();
   ownedIcons = new Set(['tile', ...[].concat(readJSON('wordfall-icons-owned', [])).filter(id => ICON_BY[id])]);
   applySkin(store.get('wordfall-skin') || 'pxclassic');
-  if (game) game.best = Math.max(+game.best || 0, +store.get('wordfall-best') || 0);
+  if (game) game.best = Math.max(+game.best || 0, modeBest(game.variant));
   if (paceLock(pace)) { pace = paceOk(pace); store.set('wordfall-pace', pace); }
   if (titleShown()) { setPlayTab(playTabOk()); drawPace(); renderHome(); }
   if (curPage) renderPage();

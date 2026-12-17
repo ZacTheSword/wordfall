@@ -93,7 +93,7 @@ function startTutorialNow(id, opt = {}) {
     game.wotd = T.wotd || pickWotd((Math.random() * 2 ** 32) >>> 0);
     game.me = new Board({ seed, orbKinds: ['clear', 'scramble'], hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: T.pace ? 1 : 1.7, seasonMs: T.seasons, script: T.script, pace: T.pace, ramp: !T.pace }); runTicket(game);
   }
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   game.tut = { id, i: -1, tgt: null, hint: null, sent: 0, onboard: !!opt.onboard };
   paused = false;
   setLayout();

@@ -7389,7 +7389,7 @@ function startSoloNow(mode, boot = false, opt = {}) {
   hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : ch && v === 'puzzle' ? pzSizeOf(ch.z) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : ch ? ch.w : runSeed(), rnd: !ch && mode !== 'daily' && randomPick, seed, pace: paceFor(v, ch ? ch.p : opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard, ch };
   game.wotd = mode === 'daily' ? dailyWord(day) : runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   paused = false;
   setLayout();
   updatePanels();
@@ -7433,7 +7433,7 @@ function startBotNow(level, count = botCount) {
   game.me = new Board({ seed, ...modeOpts(variant, true), hooks: myHooks(), variant, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   const names = shuffled(BOT_NAMES);
   for (let i = 0; i < botCount; i++) game.bots.push(makeBot('bot-' + i, names[i], botLevel, seed ^ Math.imul(0x9e3779b9, i + 1)));
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   paused = false;
   setLayout();
   buildOpps();
@@ -7692,7 +7692,8 @@ function onMeOver() {
   const mine = tlPack([ME]), riv = soloRivals();
   const before = unlockedIds();
   const newBest = game.me.score > game.best;
-  if (newBest) { game.best = game.me.score; store.set('wordfall-best', String(game.me.score)); }
+  if (newBest) game.best = game.me.score;
+  noteBest(game.me.score);
   if (game.mode === 'daily' && game.me.score > 0) recordDaily();
   const unlocked = newlyUnlocked(before);
   submitScore(game.me.score, game.mode === 'daily', game.mode === 'daily' ? tlShort(mine) : null, game.me.pace);
@@ -7818,7 +7819,7 @@ function finishBattle(reason, heard) {
   me.phase = 'over'; me.cur = null;
   for (const b of game.bots) { b.board.phase = 'over'; b.board.cur = null; }
   const before = unlockedIds(), real = !game.tut;
-  if (real && me.score > game.best) { game.best = me.score; store.set('wordfall-best', String(me.score)); }
+  if (real) { game.best = Math.max(game.best, me.score); noteBest(me.score); }
   if (real) submitScore(me.score, false, null, me.pace);
   const place = ranked.findIndex(p => p.kind === 'me') + 1;
   if (real) recordBattle(place, ranked.length);
@@ -7928,7 +7929,7 @@ function startTutorialNow(id, opt = {}) {
     game.wotd = T.wotd || pickWotd((Math.random() * 2 ** 32) >>> 0);
     game.me = new Board({ seed, orbKinds: ['clear', 'scramble'], hooks: myHooks(), hazards: false, variant: v, wotd: game.wotd, slow: T.pace ? 1 : 1.7, seasonMs: T.seasons, script: T.script, pace: T.pace, ramp: !T.pace }); runTicket(game);
   }
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   game.tut = { id, i: -1, tgt: null, hint: null, sent: 0, onboard: !!opt.onboard };
   paused = false;
   setLayout();
@@ -9829,7 +9830,7 @@ function shopPile() {
 function renderHist() {
   const runs = getRuns(), last = runs[0];
   if (last) {
-    const top = Math.max(...runs.map(r => +r.score || 0)), best = runs.length > 1 && +last.score > 0 && +last.score >= top;
+    const same = runs.filter(r => r.variant === last.variant), top = Math.max(...same.map(r => +r.score || 0)), best = same.length > 1 && +last.score > 0 && +last.score >= top;
     $('#hbHist').innerHTML = `<span class="ha-k">${best ? '★ New best!' : 'Last run'}</span><b class="ha-big">${n0(last.score)}</b>`
       + `<span class="ha-s">${esc(MODE_NAME(last))} · ${+last.words || 0} word${+last.words === 1 ? '' : 's'}${runTag(last)}</span>`
       + `<span class="h2-chips"><span class="h2-chip"><i class="em" data-em="scroll" aria-hidden="true">📜</i> ${runs.length} run${runs.length === 1 ? '' : 's'}</span><button class="h2-chip" id="hbWords" type="button"><i class="em" data-em="book" aria-hidden="true">📊</i> Wordstistics</button></span>`;
@@ -12834,7 +12835,7 @@ function syncReload() {
   rebuildSkinClasses();
   ownedIcons = new Set(['tile', ...[].concat(readJSON('wordfall-icons-owned', [])).filter(id => ICON_BY[id])]);
   applySkin(store.get('wordfall-skin') || 'pxclassic');
-  if (game) game.best = Math.max(+game.best || 0, +store.get('wordfall-best') || 0);
+  if (game) game.best = Math.max(+game.best || 0, modeBest(game.variant));
   if (paceLock(pace)) { pace = paceOk(pace); store.set('wordfall-pace', pace); }
   if (titleShown()) { setPlayTab(playTabOk()); drawPace(); renderHome(); }
   if (curPage) renderPage();
@@ -13052,7 +13053,7 @@ function bankLiveGame() {
     const mine = versusMode() ? null : tlPack([ME]);
     submitScore(game.me.score, game.mode === 'daily', game.mode === 'daily' ? tlShort(mine) : null, game.me.pace);
     if (game.mode === 'daily') recordDaily();
-    if (game.me.score > (+store.get('wordfall-best') || 0)) store.set('wordfall-best', String(game.me.score));
+    noteBest(game.me.score);
     recordRun(game.me, versusMode() ? { quit: true, tl: tlPack(rankBattlers()) } : { quit: true, tl: soloTl(mine, soloRivals()) });
   }
 }
@@ -13984,6 +13985,12 @@ function modeBests() {
   }
   return m;
 }
+// The score to beat in a mode while you play it. Unlike the record on the menu, a run you left early counts here.
+function modeBest(v) {
+  return savedRuns().reduce((n, x) => (MODES[x.variant] ? x.variant : 'classic') === v ? Math.max(n, cleanScore(x.score)) : n, (modeBests()[v] || { s: 0 }).s);
+}
+// Your best score in any mode, for the leaderboard and unlocks.
+function noteBest(sc) { if (sc > (+store.get('wordfall-best') || 0)) store.set('wordfall-best', String(sc)); }
 // Saved after every run, whether or not it's a new best: History only keeps the last 100 runs, so the run that
 // holds the record drops off in the end.
 function noteModeBest(e) {
@@ -56096,7 +56103,7 @@ function onNetStart(msg) {
   game.me = new Board({ seed, ...modeOpts(nv, true), hooks: { ...myHooks(), changed: () => { updatePanels(); netPush(); } }, variant: nv, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   if (d.rk) rkOnStart(d);   // before the screen is laid out, so it reads as Ranked
   if (isHost()) game.bots = bots.map((b, i) => { const x = makeBot(b.id, b.name, b.level, seed ^ Math.imul(0x85ebca6b, i + 1)); if (d.rk) x.lv = rkBotLv(b.r); return x; });
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   paused = false;
   setLayout();
   buildOpps();
@@ -57899,7 +57906,7 @@ function rkBotGo(m) {
     game.wotd = runWotd(m.seed);
     game.me = new Board({ seed: m.seed, ...modeOpts(v, true), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: m.seed }); runTicket(game);
     m.bots.forEach((x, i) => { const b = makeBot(x.id, x.n, 'hard', m.seed ^ Math.imul(0x9e3779b9, i + 1)); b.lv = rkBotLv(x.r); game.bots.push(b); });
-    game.best = +(store.get('wordfall-best') || 0);
+    game.best = modeBest(game.variant);
     paused = false;
     setLayout(); buildOpps(); updatePanels();
     closeModal(); hideTitle();

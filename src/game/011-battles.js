@@ -287,7 +287,7 @@ function startSoloNow(mode, boot = false, opt = {}) {
   hideEnd(); game = { mode, day, variant: v, pzSize: mode === 'daily' ? dailyPzSize(day) : ch && v === 'puzzle' ? pzSizeOf(ch.z) : pzSize, me: null, bots: [], over: false, outAt: {}, seedWords: mode === 'daily' ? '' : ch ? ch.w : runSeed(), rnd: !ch && mode !== 'daily' && randomPick, seed, pace: paceFor(v, ch ? ch.p : opt.onboard ? (prog().level === 'mid' ? 'normal' : 'slow') : paceOk(pace)), onboard: !!opt.onboard, ch };
   game.wotd = mode === 'daily' ? dailyWord(day) : runWotd(seed);
   game.me = new Board({ seed, ...modeOpts(v, false), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   paused = false;
   setLayout();
   updatePanels();
@@ -331,7 +331,7 @@ function startBotNow(level, count = botCount) {
   game.me = new Board({ seed, ...modeOpts(variant, true), hooks: myHooks(), variant, wotd: game.wotd, pace: game.pace, mseed: seed }); runTicket(game);
   const names = shuffled(BOT_NAMES);
   for (let i = 0; i < botCount; i++) game.bots.push(makeBot('bot-' + i, names[i], botLevel, seed ^ Math.imul(0x9e3779b9, i + 1)));
-  game.best = +(store.get('wordfall-best') || 0);
+  game.best = modeBest(game.variant);
   paused = false;
   setLayout();
   buildOpps();
@@ -590,7 +590,8 @@ function onMeOver() {
   const mine = tlPack([ME]), riv = soloRivals();
   const before = unlockedIds();
   const newBest = game.me.score > game.best;
-  if (newBest) { game.best = game.me.score; store.set('wordfall-best', String(game.me.score)); }
+  if (newBest) game.best = game.me.score;
+  noteBest(game.me.score);
   if (game.mode === 'daily' && game.me.score > 0) recordDaily();
   const unlocked = newlyUnlocked(before);
   submitScore(game.me.score, game.mode === 'daily', game.mode === 'daily' ? tlShort(mine) : null, game.me.pace);
@@ -716,7 +717,7 @@ function finishBattle(reason, heard) {
   me.phase = 'over'; me.cur = null;
   for (const b of game.bots) { b.board.phase = 'over'; b.board.cur = null; }
   const before = unlockedIds(), real = !game.tut;
-  if (real && me.score > game.best) { game.best = me.score; store.set('wordfall-best', String(me.score)); }
+  if (real) { game.best = Math.max(game.best, me.score); noteBest(me.score); }
   if (real) submitScore(me.score, false, null, me.pace);
   const place = ranked.findIndex(p => p.kind === 'me') + 1;
   if (real) recordBattle(place, ranked.length);

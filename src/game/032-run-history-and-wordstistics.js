@@ -26,6 +26,12 @@ function modeBests() {
   }
   return m;
 }
+// The score to beat in a mode while you play it. Unlike the record on the menu, a run you left early counts here.
+function modeBest(v) {
+  return savedRuns().reduce((n, x) => (MODES[x.variant] ? x.variant : 'classic') === v ? Math.max(n, cleanScore(x.score)) : n, (modeBests()[v] || { s: 0 }).s);
+}
+// Your best score in any mode, for the leaderboard and unlocks.
+function noteBest(sc) { if (sc > (+store.get('wordfall-best') || 0)) store.set('wordfall-best', String(sc)); }
 // Saved after every run, whether or not it's a new best: History only keeps the last 100 runs, so the run that
 // holds the record drops off in the end.
 function noteModeBest(e) {

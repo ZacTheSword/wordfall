@@ -42,7 +42,7 @@ function shopPile() {
 function renderHist() {
   const runs = getRuns(), last = runs[0];
   if (last) {
-    const top = Math.max(...runs.map(r => +r.score || 0)), best = runs.length > 1 && +last.score > 0 && +last.score >= top;
+    const same = runs.filter(r => r.variant === last.variant), top = Math.max(...same.map(r => +r.score || 0)), best = same.length > 1 && +last.score > 0 && +last.score >= top;
     $('#hbHist').innerHTML = `<span class="ha-k">${best ? '★ New best!' : 'Last run'}</span><b class="ha-big">${n0(last.score)}</b>`
       + `<span class="ha-s">${esc(MODE_NAME(last))} · ${+last.words || 0} word${+last.words === 1 ? '' : 's'}${runTag(last)}</span>`
       + `<span class="h2-chips"><span class="h2-chip"><i class="em" data-em="scroll" aria-hidden="true">📜</i> ${runs.length} run${runs.length === 1 ? '' : 's'}</span><button class="h2-chip" id="hbWords" type="button"><i class="em" data-em="book" aria-hidden="true">📊</i> Wordstistics</button></span>`;

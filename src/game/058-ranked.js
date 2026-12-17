@@ -514,7 +514,7 @@ function rkBotGo(m) {
     game.wotd = runWotd(m.seed);
     game.me = new Board({ seed: m.seed, ...modeOpts(v, true), hooks: myHooks(), variant: v, wotd: game.wotd, pace: game.pace, mseed: m.seed }); runTicket(game);
     m.bots.forEach((x, i) => { const b = makeBot(x.id, x.n, 'hard', m.seed ^ Math.imul(0x9e3779b9, i + 1)); b.lv = rkBotLv(x.r); game.bots.push(b); });
-    game.best = +(store.get('wordfall-best') || 0);
+    game.best = modeBest(game.variant);
     paused = false;
     setLayout(); buildOpps(); updatePanels();
     closeModal(); hideTitle();
