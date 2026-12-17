@@ -125,7 +125,7 @@ const rkWhy = e => e && e.code === 'P0001' && e.message ? e.message.replace(/\.?
 function rkGate() {
   if (!rkLive()) return { why: 'Connecting…', off: true };
   const R = rk(), w = rkWhere();
-  if (!w) return { why: webOff() ? WEB_OFF : "This copy of the game can't play Ranked.", off: true };
+  if (!w) return { why: !lb.ready ? 'Connecting…' : webOff() ? WEB_OFF : "This copy of the game can't play Ranked.", off: true };
   if (!lb.ready || (w === 'web' && !acct.ready)) return { why: 'Connecting…', off: true };
   if (w === 'web') {
     if (!acct.sb) return { why: "Ranked can't reach the server from here.", off: true };
@@ -817,7 +817,7 @@ function rkHome() {
   const R = rk(), S = R.me && R.me.season, rows = S && R.rows && R.rows.s === S.id ? R.rows.list : null, c = R.me && R.me.card;
   if (!rows) {
     const g = rkGate();
-    el.innerHTML = `<div class="lbr-soon">${RK_STAR}<b>Ranked</b><span>${esc(R.err || (rkWhere() ? (g.ok || g.act ? 'Loading this season’s board…' : g.why) : webOff() ? WEB_OFF : "This copy of the game can't play Ranked."))}</span></div>`;
+    el.innerHTML = `<div class="lbr-soon">${RK_STAR}<b>Ranked</b><span>${esc(R.err || (rkWhere() ? (g.ok || g.act ? 'Loading this season’s board…' : g.why) : !lb.ready ? 'Connecting…' : webOff() ? WEB_OFF : "This copy of the game can't play Ranked."))}</span></div>`;
     return;
   }
   const mi = lb.uid ? rows.findIndex(r => r.id === lb.uid) : -1;
