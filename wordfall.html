@@ -9841,7 +9841,9 @@ function shopPile() {
 function renderHist() {
   const runs = getRuns(), last = runs[0];
   if (last) {
-    const same = runs.filter(r => r.variant === last.variant), top = Math.max(...same.map(r => +r.score || 0)), best = same.length > 1 && +last.score > 0 && +last.score >= top;
+    // A new best beats every other run of its mode here, and the mode's record if that run has left History.
+    const sc = +last.score || 0, rest = runs.slice(1).filter(r => r.variant === last.variant), rec = modeBests()[last.variant || 'classic'];
+    const best = rest.length > 0 && sc > 0 && rest.every(r => (+r.score || 0) < sc) && !(rec && rec.s >= sc && rec.at !== last.at);
     $('#hbHist').innerHTML = `<span class="ha-k">${best ? '★ New best!' : 'Last run'}</span><b class="ha-big">${n0(last.score)}</b>`
       + `<span class="ha-s">${esc(MODE_NAME(last))} · ${+last.words || 0} word${+last.words === 1 ? '' : 's'}${runTag(last)}</span>`
       + `<span class="h2-chips"><span class="h2-chip"><i class="em" data-em="scroll" aria-hidden="true">📜</i> ${runs.length} run${runs.length === 1 ? '' : 's'}</span><button class="h2-chip" id="hbWords" type="button"><i class="em" data-em="book" aria-hidden="true">📊</i> Wordstistics</button></span>`;
@@ -56548,7 +56550,7 @@ document.querySelectorAll('#pad button').forEach(b => {
 // to one direction and ends with the block it started on, so it can't slide or drop the next one.
 let swipe = null;
 wellBox.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'touch' || !game || e.target.closest('button')) return;
+  if (swipe || e.pointerType !== 'touch' || !game || e.target.closest('button')) return;   // one finger at a time
   swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now(), n: game.me.placed, ax: '' };
 });
 addEventListener('pointermove', e => {

@@ -10,9 +10,15 @@ import { SITE } from './build.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const url = process.argv[2] || SITE;
 const bad = [];
-const res = await fetch(url, { cache: 'no-store' });
+let res, page;
+try {
+  res = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(30000) });
+  page = await res.text();
+} catch (e) {
+  console.error(`Couldn't reach ${url} (${(e.cause && e.cause.code) || e.message}). Check your connection, then try again.`);
+  process.exit(1);
+}
 if (!res.ok) { console.error(`${url} answered ${res.status}`); process.exit(1); }
-const page = await res.text();
 if (!/^<!doctype html>/i.test(page) || !page.slice(0, 1000).includes('name="viewport"')) bad.push('phones get the desktop page shrunk down (no doctype or viewport tag)');
 if (page.includes("const WF_SUPABASE = { url: '', key: '' };")) bad.push('sign-in, scores, online and chat are off (no Supabase settings)');
 if (page.includes('ARTIFACT-ONLY')) bad.push('the claude.ai-only extras are showing (Test samples)');

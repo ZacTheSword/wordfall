@@ -96,7 +96,7 @@ document.querySelectorAll('#pad button').forEach(b => {
 // to one direction and ends with the block it started on, so it can't slide or drop the next one.
 let swipe = null;
 wellBox.addEventListener('pointerdown', e => {
-  if (e.pointerType !== 'touch' || !game || e.target.closest('button')) return;
+  if (swipe || e.pointerType !== 'touch' || !game || e.target.closest('button')) return;   // one finger at a time
   swipe = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now(), n: game.me.placed, ax: '' };
 });
 addEventListener('pointermove', e => {

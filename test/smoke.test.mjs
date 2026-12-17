@@ -5,6 +5,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -144,6 +145,22 @@ test('on a phone a swipe moves the block and a tap rotates it', async () => {
   await close();
 });
 
+test('on a phone a second finger on the board leaves the swipe alone', async () => {
+  const { page, close } = await open(SITE, { phone: true, saved: PLAYER });
+  await practice(page, 'classic');
+  const touch = await page.context().newCDPSession(page), w = await page.locator('#well').boundingBox();
+  const mid = w.x + w.width / 2, y = w.y + w.height / 2, other = { x: mid + 40, y: y + 80, id: 2 };
+  const send = (type, touchPoints) => touch.send('Input.dispatchTouchEvent', { type, touchPoints });
+  const cur = () => page.evaluate(() => { const B = window.__wordfall.game.me; return [B.cur.px, JSON.stringify(B.cur.b)]; });
+  const [x, b] = await cur();
+  await send('touchStart', [{ x: mid, y, id: 1 }]);
+  await send('touchStart', [{ x: mid, y, id: 1 }, other]);
+  await send('touchMove', [{ x: mid - w.width / 6 * 1.2, y, id: 1 }, other]);
+  await send('touchEnd', []);
+  assert.deepEqual(await cur(), [x - 1, b]);
+  await close();
+});
+
 test('on a phone a new power says to tap the Power button', async () => {
   const { page, close } = await open(SITE, { phone: true, saved: PLAYER });
   await practice(page, 'classic');
@@ -188,6 +205,23 @@ test('bests are kept per mode and outlive the 100 runs in History', async () => 
   await practice(page, 'blitz');
   assert.equal(await best(), '7,777');
   await close();
+});
+
+test('the History tile says New best only when the last run beat the record', async () => {
+  const runs = scores => JSON.stringify(scores.map((score, i) => ({ at: 1e12 - i * 6e5, mode: 'practice', variant: 'blitz', score, words: 3, time: 6e4, pace: 'normal' })));
+  for (const [scores, record, says] of [[[600, 500], null, 'New best!'], [[500, 500], null, 'Last run'], [[500, 100], 7777, 'Last run']]) {
+    const { page, close } = await open('wordfall.html', { saved: { ...PLAYER, 'wordfall-runs': runs(scores), ...(record ? { 'wordfall-modebest': JSON.stringify({ blitz: { s: record, at: 1 } }) } : {}) } });
+    assert.ok((await page.locator('#hbHist .ha-k').textContent()).includes(says), `${scores} with ${record || 'no older'} record`);
+    await close();
+  }
+});
+
+test('npm run live says so plainly when it cannot reach the site', async () => {
+  const gone = http.createServer(); await new Promise(r => gone.listen(0, '127.0.0.1', r));
+  const url = `http://127.0.0.1:${gone.address().port}/`; await new Promise(r => gone.close(r));
+  const r = await new Promise(done => execFile(process.execPath, ['tools/live.mjs', url], { cwd: ROOT }, (err, out, said) => done({ code: err && err.code, said })));
+  assert.equal(r.code, 1);
+  assert.match(r.said, /^Couldn't reach http.*\n$/);
 });
 
 test('a Beat my run link races your friend\'s score', async () => {
